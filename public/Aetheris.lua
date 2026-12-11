@@ -24587,71 +24587,109 @@ cache.ba=aa end return aa.c end end do local function __modImpl()return function
 (aa)local ac=aa.C local ad=aa._nvL local ae=aa.builders local af=aa.
 contentFrames local ag=aa.createInstance local am=aa.font local ao=aa.makeCard
 local av=aa.players local aw=aa.runService local ax=aa.tween local aA=(function(
-)game:GetService'HttpService'local aA=game:GetService'MarketplaceService'local
-aE=game:GetService'Players'local aG={}aG.Config={GAMEPASS_ID=0,WHITELIST_USERIDS
-={},WHITELIST_HWIDS={},DEVPRODUCT_ID=0,CACHE_DURATION=3600}aG._cache={}aG.
-_cacheTime=0 function aG.getHWID()local aK=game:GetService'RbxAnalyticsService'
-local aO=aK:GetClientId()local aT=aE.LocalPlayer.UserId local aU=aO..'-'..aT
-local aV=0 for aY=1,#aU do aV=(aV*31+string.byte(aU,aY))%2147483647 end return
-string.format('%08x-%04x-%04x-%04x-%012x',aV%0x100000000,(aV%0x10000)+0x4000,(aV
-%0x1000)+0x8000,((aV*7)%0x10000)+0x4000,(aV*131)%0x1000000000000)end function aG
-.isWhitelisted()local aK=aE.LocalPlayer.UserId for aO,aT in ipairs(aG.Config.
-WHITELIST_USERIDS)do if aT==aK then return true,'whitelist_userid'end end local
-aO=aG.getHWID()for aT,aU in ipairs(aG.Config.WHITELIST_HWIDS)do if aU==aO then
-return true,'whitelist_hwid'end end return false,nil end function aG.
-verifyGamePass()local aK=aE.LocalPlayer.UserId local aO=tick()if aG._cache[aK]
-and(aO-aG._cacheTime)<aG.Config.CACHE_DURATION then return aG._cache[aK]end
-local aT=aG.Config.GAMEPASS_ID if aT==0 then return false,
-'no_gamepass_configured'end local aU,aV=pcall(function()return aA:
-UserOwnsGamePassAsync(aK,aT)end)if aU and aV then aG._cache[aK]=true aG.
-_cacheTime=aO return true,'gamepass'end return false,'no_gamepass'end function
-aG.hasPlusAccess()local aK,aO=aG.isWhitelisted()if aK then return true,aO end
-local aT,aU=aG.verifyGamePass()if aT then return true,aU end return false,
-'no_access'end function aG.promptPurchase()local aK=aG.Config.GAMEPASS_ID if aK
-==0 then return false,'no_gamepass_configured'end aA:PromptGamePassPurchase(aE.
-LocalPlayer,aK)return true,'prompted'end function aG.createUpsellOverlay(aK,aO)
-local aT=aO or{BG=Color3.fromRGB(15,15,20),TEXT=Color3.fromRGB(255,255,255),SUB=
+)local aA=game:GetService'HttpService'local aE=game:GetService
+'MarketplaceService'local aG=game:GetService'Players'local aK={}aK.Config={
+GAMEPASS_ID=2116471990,WHITELIST_USERIDS={10288471151,1836037442,2267690489},
+WHITELIST_HWIDS={},DEVPRODUCT_ID=0,CACHE_DURATION=3600,DISCORD_WEBHOOK_URL='',
+LOCK_HWID=true}aK._cache={}aK._cacheTime=0 aK._tempAccess={}aK._hwidLocks={}aK.
+_loadedLocks=false function aK.getHWID()local aO=game:GetService
+'RbxAnalyticsService'local aT=aO:GetClientId()local aU=aG.LocalPlayer.UserId
+local aV=aT..'-'..aU local aY=0 for aZ=1,#aV do aY=(aY*31+string.byte(aV,aZ))%
+2147483647 end return string.format('%08x-%04x-%04x-%04x-%012x',aY%0x100000000,(
+aY%0x10000)+0x4000,(aY%0x1000)+0x8000,((aY*7)%0x10000)+0x4000,(aY*131)%
+0x1000000000000)end function aK.isWhitelisted()local aO=aG.LocalPlayer.UserId
+for aT,aU in ipairs(aK.Config.WHITELIST_USERIDS)do if aU==aO then return true,
+'whitelist_userid'end end local aT=aK.getHWID()for aU,aV in ipairs(aK.Config.
+WHITELIST_HWIDS)do if aV==aT then return true,'whitelist_hwid'end end return
+false,nil end function aK.verifyGamePass()local aO=aG.LocalPlayer.UserId local
+aT=tick()if aK._cache[aO]and(aT-aK._cacheTime)<aK.Config.CACHE_DURATION then
+return aK._cache[aO]end local aU=aK.Config.GAMEPASS_ID if aU==0 then return
+false,'no_gamepass_configured'end local aV,aY=pcall(function()return aE:
+UserOwnsGamePassAsync(aO,aU)end)if aV and aY then aK._cache[aO]=true aK.
+_cacheTime=aT return true,'gamepass'end return false,'no_gamepass'end function
+aK.notifyDiscord(aO,aT,aU,aV)local aY=aK.Config.DISCORD_WEBHOOK_URL if not aY or
+aY==''then return end local aZ={title=aO,description=aT,color=aV or 16750848,
+fields=aU or{},timestamp=DateTime.now():ToIsoDate(),footer={text=
+'Aetheris Plus Access Log'}}local a_={embeds={aZ}}local a0=aA:JSONEncode(a_)
+pcall(function()aA:PostAsync(aY,a0,Enum.HttpContentType.ApplicationJson)end)end
+function aK.checkHWIDLock(aO,aT)if not aK.Config.LOCK_HWID then return true end
+if aK._hwidLocks[aO]then return aK._hwidLocks[aO]==aT,'hwid_mismatch'end aK.
+_hwidLocks[aO]=aT return true,'hwid_locked'end function aK.grantTempAccess(aO,aT
+,aU)aK._tempAccess[aO]={expires=tick()+aT,grantedBy=aU or'unknown',duration=aT}
+return true end function aK.checkTempAccess(aO)local aT=aK._tempAccess[aO]if not
+aT then return false end if tick()>aT.expires then aK._tempAccess[aO]=nil return
+false end return true,aT end function aK.formatDuration(aO)if aO>=31536000 then
+return math.floor(aO/31536000)..'y'end if aO>=2592000 then return math.floor(aO/
+2592000)..'mo'end if aO>=86400 then return math.floor(aO/86400)..'d'end if aO>=
+3600 then return math.floor(aO/3600)..'h'end if aO>=60 then return math.floor(aO
+/60)..'m'end return aO..'s'end function aK.hasPlusAccess()local aO=aG.
+LocalPlayer local aT=aO.UserId local aU=aK.getHWID()local aV=aO.DisplayName
+local aY=aO.Name local aZ,a_=aK.isWhitelisted()if aZ then aK.notifyDiscord(
+'Plus Access Granted','Whitelisted user accessed Plus',{{name='User',value=aV..
+' (@'..aY..')\nID: '..aT,inline=true},{name='HWID',value=aU,inline=true},{name=
+'Reason',value=a_,inline=true}},65280)return true,a_ end local a0,a1=aK.
+checkTempAccess(aT)if a0 then local a2=math.floor(a1.expires-tick())aK.
+notifyDiscord('Plus Access Granted','Temporary access used',{{name='User',value=
+aV..' (@'..aY..')\nID: '..aT,inline=true},{name='HWID',value=aU,inline=true},{
+name='Granted By',value=a1.grantedBy,inline=true},{name='Time Left',value=aK.
+formatDuration(a2),inline=true}},16776960)return true,'temp_access'end local a2,
+a3=aK.checkHWIDLock(aT,aU)if not a2 then aK.notifyDiscord('Plus Access Denied',
+'HWID mismatch - possible sharing',{{name='User',value=aV..' (@'..aY..')\nID: '
+..aT,inline=true},{name='Current HWID',value=aU,inline=true},{name='Locked HWID'
+,value=aK._hwidLocks[aT]or'none',inline=true},{name='Reason',value=a3,inline=
+true}},16711680)return false,'hwid_mismatch'end local a4,a5=aK.verifyGamePass()
+if a4 then if a3=='hwid_locked'then aK.notifyDiscord('Plus Access Granted',
+'GamePass verified - HWID locked',{{name='User',value=aV..' (@'..aY..')\nID: '..
+aT,inline=true},{name='HWID',value=aU,inline=true},{name='Reason',value=a5,
+inline=true}},65280)end return true,a5 end aK.notifyDiscord('Plus Access Denied'
+,'No valid access method',{{name='User',value=aV..' (@'..aY..')\nID: '..aT,
+inline=true},{name='HWID',value=aU,inline=true},{name='GamePass ID',value=
+tostring(aK.Config.GAMEPASS_ID),inline=true}},16711680)return false,'no_access'
+end function aK.promptPurchase()local aO=aK.Config.GAMEPASS_ID if aO==0 then
+return false,'no_gamepass_configured'end aE:PromptGamePassPurchase(aG.
+LocalPlayer,aO)return true,'prompted'end function aK.createUpsellOverlay(aO,aT)
+local aU=aT or{BG=Color3.fromRGB(15,15,20),TEXT=Color3.fromRGB(255,255,255),SUB=
 Color3.fromRGB(180,180,190),ACCENT=Color3.fromRGB(255,215,0),STROKE=Color3.
-fromRGB(255,255,255)}local aU=Instance.new'Frame'aU.Name='_PlusUpsellOverlay'aU.
-Parent=aK aU.BackgroundColor3=aT.BG aU.BackgroundTransparency=0.1 aU.
-BorderSizePixel=0 aU.Size=UDim2.new(1,0,1,0)aU.ZIndex=20 aU.Visible=false local
-aV=Instance.new'UICorner'aV.CornerRadius=UDim.new(0,14)aV.Parent=aU local aY=
-Instance.new'UIGradient'aY.Color=ColorSequence.new{ColorSequenceKeypoint.new(0,
-aT.BG),ColorSequenceKeypoint.new(1,Color3.fromRGB(10,10,15))}aY.Rotation=45 aY.
-Parent=aU local aZ=Instance.new'Frame'aZ.Parent=aU aZ.AnchorPoint=Vector2.new(
-0.5,0.5)aZ.Position=UDim2.new(0.5,0,0.5,0)aZ.Size=UDim2.new(0.8,0,0.6,0)aZ.
-BackgroundTransparency=1 aZ.ZIndex=21 local a_=Instance.new'TextLabel'a_.Parent=
-aZ a_.AnchorPoint=Vector2.new(0.5,0)a_.Position=UDim2.new(0.5,0,0,0)a_.Size=
-UDim2.new(1,0,0,50)a_.BackgroundTransparency=1 a_.Font=Enum.Font.GothamBold a_.
-TextSize=28 a_.TextColor3=aT.ACCENT a_.Text='\u{1f512} Plus Features Locked'a_.
-TextXAlignment=Enum.TextXAlignment.Center a_.ZIndex=22 local a0=Instance.new
-'TextLabel'a0.Parent=aZ a0.AnchorPoint=Vector2.new(0.5,0)a0.Position=UDim2.new(
-0.5,0,0,60)a0.Size=UDim2.new(1,-20,0,80)a0.BackgroundTransparency=1 a0.Font=Enum
-.Font.GothamMedium a0.TextSize=15 a0.TextColor3=aT.SUB a0.TextWrapped=true a0.
-TextXAlignment=Enum.TextXAlignment.Center a0.Text=
+fromRGB(255,255,255)}local aV=Instance.new'Frame'aV.Name='_PlusUpsellOverlay'aV.
+Parent=aO aV.BackgroundColor3=aU.BG aV.BackgroundTransparency=0.1 aV.
+BorderSizePixel=0 aV.Size=UDim2.new(1,0,1,0)aV.ZIndex=20 aV.Visible=false local
+aY=Instance.new'UICorner'aY.CornerRadius=UDim.new(0,14)aY.Parent=aV local aZ=
+Instance.new'UIGradient'aZ.Color=ColorSequence.new{ColorSequenceKeypoint.new(0,
+aU.BG),ColorSequenceKeypoint.new(1,Color3.fromRGB(10,10,15))}aZ.Rotation=45 aZ.
+Parent=aV local a_=Instance.new'Frame'a_.Parent=aV a_.AnchorPoint=Vector2.new(
+0.5,0.5)a_.Position=UDim2.new(0.5,0,0.5,0)a_.Size=UDim2.new(0.8,0,0.6,0)a_.
+BackgroundTransparency=1 a_.ZIndex=21 local a0=Instance.new'TextLabel'a0.Parent=
+a_ a0.AnchorPoint=Vector2.new(0.5,0)a0.Position=UDim2.new(0.5,0,0,0)a0.Size=
+UDim2.new(1,0,0,50)a0.BackgroundTransparency=1 a0.Font=Enum.Font.GothamBold a0.
+TextSize=28 a0.TextColor3=aU.ACCENT a0.Text='Plus Features Locked'a0.
+TextXAlignment=Enum.TextXAlignment.Center a0.ZIndex=22 local a1=Instance.new
+'TextLabel'a1.Parent=a_ a1.AnchorPoint=Vector2.new(0.5,0)a1.Position=UDim2.new(
+0.5,0,0,60)a1.Size=UDim2.new(1,-20,0,80)a1.BackgroundTransparency=1 a1.Font=Enum
+.Font.GothamMedium a1.TextSize=15 a1.TextColor3=aU.SUB a1.TextWrapped=true a1.
+TextXAlignment=Enum.TextXAlignment.Center a1.Text=
 [[Plus features require a one-time purchase.
 
 Free for whitelisted users.
 
 Click below to unlock with Robux.]]
-a0.ZIndex=22 local a1=Instance.new'TextButton'a1.Parent=aZ a1.AnchorPoint=
-Vector2.new(0.5,1)a1.Position=UDim2.new(0.5,0,1,-20)a1.Size=UDim2.new(0.6,0,0,44
-)a1.BackgroundColor3=aT.ACCENT a1.BackgroundTransparency=0.1 a1.BorderSizePixel=
-0 a1.Font=Enum.Font.GothamBold a1.TextSize=16 a1.TextColor3=Color3.fromRGB(0,0,0
-)a1.Text='Unlock with Robux'a1.ZIndex=22 a1.AutoButtonColor=false local a2=
-Instance.new'UICorner'a2.CornerRadius=UDim.new(0,12)a2.Parent=a1 local a3=
-Instance.new'UIStroke'a3.Color=aT.ACCENT a3.Transparency=0.5 a3.Thickness=2 a3.
-Parent=a1 a1.MouseEnter:Connect(function()game:GetService'TweenService':Create(
-a1,TweenInfo.new(0.15),{BackgroundTransparency=0}):Play()end)a1.MouseLeave:
-Connect(function()game:GetService'TweenService':Create(a1,TweenInfo.new(0.15),{
-BackgroundTransparency=0.1}):Play()end)a1.MouseButton1Click:Connect(function()aG
-.promptPurchase()end)local a4=Instance.new'TextButton'a4.Parent=aU a4.
-AnchorPoint=Vector2.new(1,0)a4.Position=UDim2.new(1,-12,0,12)a4.Size=UDim2.new(0
-,32,0,32)a4.BackgroundColor3=Color3.fromRGB(255,255,255)a4.
-BackgroundTransparency=0.9 a4.BorderSizePixel=0 a4.Font=Enum.Font.GothamBold a4.
-TextSize=18 a4.TextColor3=aT.SUB a4.Text='\u{d7}'a4.ZIndex=25 local a5=Instance.
-new'UICorner'a5.CornerRadius=UDim.new(1,0)a5.Parent=a4 a4.MouseButton1Click:
-Connect(function()aU.Visible=false end)return aU end return aG end)()
+a1.ZIndex=22 local a2=Instance.new'TextButton'a2.Parent=a_ a2.AnchorPoint=
+Vector2.new(0.5,1)a2.Position=UDim2.new(0.5,0,1,-20)a2.Size=UDim2.new(0.6,0,0,44
+)a2.BackgroundColor3=aU.ACCENT a2.BackgroundTransparency=0.1 a2.BorderSizePixel=
+0 a2.Font=Enum.Font.GothamBold a2.TextSize=16 a2.TextColor3=Color3.fromRGB(0,0,0
+)a2.Text='Unlock with Robux'a2.ZIndex=22 a2.AutoButtonColor=false local a3=
+Instance.new'UICorner'a3.CornerRadius=UDim.new(0,12)a3.Parent=a2 local a4=
+Instance.new'UIStroke'a4.Color=aU.ACCENT a4.Transparency=0.5 a4.Thickness=2 a4.
+Parent=a2 a2.MouseEnter:Connect(function()game:GetService'TweenService':Create(
+a2,TweenInfo.new(0.15),{BackgroundTransparency=0}):Play()end)a2.MouseLeave:
+Connect(function()game:GetService'TweenService':Create(a2,TweenInfo.new(0.15),{
+BackgroundTransparency=0.1}):Play()end)a2.MouseButton1Click:Connect(function()aK
+.promptPurchase()end)local a5=Instance.new'TextButton'a5.Parent=aV a5.
+AnchorPoint=Vector2.new(1,0)a5.Position=UDim2.new(1,-12,0,12)a5.Size=UDim2.new(0
+,32,0,32)a5.BackgroundColor3=Color3.fromRGB(255,255,255)a5.
+BackgroundTransparency=0.9 a5.BorderSizePixel=0 a5.Font=Enum.Font.GothamBold a5.
+TextSize=18 a5.TextColor3=aU.SUB a5.Text='x'a5.ZIndex=25 local a6=Instance.new
+'UICorner'a6.CornerRadius=UDim.new(1,0)a6.Parent=a5 a5.MouseButton1Click:
+Connect(function()aV.Visible=false end)return aV end return aK end)()
 local function _plus_pick_client()if type(getgenv)=='function'then local aE,aG=
 pcall(getgenv)if aE and type(aG)=='table'and type(aG.nametags_client)=='table'
 then return aG.nametags_client end end if type(shared)=='table'and type(shared.
@@ -24678,13 +24716,30 @@ hasPlusAccess()_G._nv_plus_perms=aT return aT,aU end _plus_check_perms()task.
 spawn(function()while true do task.wait(30)_plus_check_perms()end end)_G.
 _nv_plus={client=function()return aE end,state=function()return aG end,cmds=aK,
 cdLeft=_plus_cd_left,canFire=_plus_can_fire,fire=_plus_fire,fmtCd=_plus_fmt_cd,
-paywall=aA,checkPerms=_plus_check_perms}task.spawn(function()task.wait(0.3)local
-aT=ad.navIcons[7]if not(aT and aT.img)then return end ax(aT.img,TweenInfo.new(
-0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{ImageColor3=ac.DIM})while
-aT.img.Parent do local aU=_plus_check_perms()_G._nv_plus_perms=aU if af[7]then
-local aV=af[7]:FindFirstChild'_PlusUpsellOverlay'if not aV then aV=aA.
-createUpsellOverlay(af[7],ac)end if aV then aV.Visible=not aU end end task.wait(
-0.75)end end)local aT=60 local aU=aT+math.ceil(#aK/4)*38+30 local aV=6
+paywall=aA,checkPerms=_plus_check_perms,grantAccess=function(aT,aU,aV)local aY=
+Players.LocalPlayer local aZ=aA.hasPlusAccess()if not aZ then return false,
+'not_authorized'end local a_=0 if aU:match'(%d+)s'then a_=tonumber(aU:match
+'(%d+)s')elseif aU:match'(%d+)m'then a_=tonumber(aU:match'(%d+)m')*60 elseif aU:
+match'(%d+)h'then a_=tonumber(aU:match'(%d+)h')*3600 elseif aU:match'(%d+)d'then
+a_=tonumber(aU:match'(%d+)d')*86400 elseif aU:match'(%d+)mo'then a_=tonumber(aU:
+match'(%d+)mo')*2592000 elseif aU:match'(%d+)y'then a_=tonumber(aU:match'(%d+)y'
+)*31536000 else return false,'invalid_duration'end aA.grantTempAccess(aT,a_,aV
+or aY.Name)return true,'granted_'..aA.formatDuration(a_)end,revokeAccess=
+function(aT)local aU=Players.LocalPlayer local aV=aA.hasPlusAccess()if not aV
+then return false,'not_authorized'end aA._tempAccess[aT]=nil return true,
+'revoked'end,listTempAccess=function()local aT=Players.LocalPlayer local aU=aA.
+hasPlusAccess()if not aU then return{}end local aV={}for aY,aZ in pairs(aA.
+_tempAccess)do local a_=math.floor(aZ.expires-tick())if a_>0 then table.insert(
+aV,{userId=aY,remaining=a_,grantedBy=aZ.grantedBy,duration=aZ.duration})end end
+return aV end,resetHWID=function(aT)local aU=Players.LocalPlayer local aV=aA.
+hasPlusAccess()if not aV then return false,'not_authorized'end aA._hwidLocks[aT]
+=nil return true,'hwid_reset'end,getHWID=aA.getHWID}task.spawn(function()task.
+wait(0.3)local aT=ad.navIcons[7]if not(aT and aT.img)then return end ax(aT.img,
+TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{ImageColor3=
+ac.DIM})while aT.img.Parent do local aU=_plus_check_perms()_G._nv_plus_perms=aU
+if af[7]then local aV=af[7]:FindFirstChild'_PlusUpsellOverlay'if not aV then aV=
+aA.createUpsellOverlay(af[7],ac)end if aV then aV.Visible=not aU end end task.
+wait(0.75)end end)local aT=60 local aU=aT+math.ceil(#aK/4)*38+30 local aV=6
 local function buildPlusCard(aY,aZ,a_,a0,a1,a2)local a3=false local a4=a1[1]
 local a5=ag('Frame',{Parent=aY,BackgroundColor3=Color3.new(1,1,1),
 BackgroundTransparency=0.955,BorderSizePixel=0,Position=UDim2.new(0,8,0,a4),Size
@@ -24768,142 +24823,144 @@ a3 local bo=a3 and aU or aT a5:SetAttribute('TargetH',bo)ax(a5,TweenInfo.new(
 0.35,Enum.EasingStyle.Quint),{Rotation=a3 and 180 or 0})bd.Visible=a3 if a3 then
 startCDLoop()end a2()end)aw.Heartbeat:Connect(function()local bo=a5:GetAttribute
 'TargetH'if bo and math.abs(a5.Size.Y.Offset-bo)>0.5 then a5.Size=UDim2.new(1,-
-16,0,bo)a2()end end)end local function addPlusUser(aY)if plusCards[aY]then
-return end local aZ=av:GetPlayerByUserId(aY)buildPlusCard(scroll,aZ,aY,plusCards
-,yOffRef,rebuildYOffsets)end local function removePlusUser(aY)local aZ=plusCards
-[aY]if aZ then aZ:Destroy()plusCards[aY]=nil rebuildYOffsets()end end ag(
-'ScrollingFrame',{Parent=af[7],BackgroundTransparency=1,BorderSizePixel=0,Size=
-UDim2.new(1,0,1,0),CanvasSize=UDim2.new(0,0,0,0),ScrollBarThickness=4,
-ScrollBarImageColor3=ac.ACCENT,ScrollBarImageTransparency=0.5,ZIndex=10})local
-aY={}if aE then if type(aE.get_connected_users)=='function'then for aZ,a_ in
-ipairs(aE.get_connected_users())do addPlusUser(a_)end end if type(aE.
-on_user_connected)=='function'then aE.on_user_connected(addPlusUser)end if type(
-aE.on_user_disconnected)=='function'then aE.on_user_disconnected(removePlusUser)
-end end task.spawn(function()while true do task.wait(5)if aE and type(aE.
-get_connected_users)=='function'then for aZ,a_ in ipairs(aE.get_connected_users(
-))do if not aY[a_]then addPlusUser(a_)end end end end end)end end function a.bb(
-):typeof(__modImpl())local aa=a.cache.bb if not aa then aa={c=__modImpl()}a.
-cache.bb=aa end return aa.c end end do local function __modImpl()return function
-(aa)local ac=aa.C local ad=aa._cs local af=aa._nvL local ag=aa.createInstance
-local am=aa.tween local ao=_G._nv_kit if not(ao and _G._nv_decks)then return end
-local function build()local av=ao.SUBTLE local aw,ax,aA=Color3.fromRGB(242,242,
-244),Color3.fromRGB(18,18,20),Color3.new(1,1,1)local aE,aG=Color3.fromRGB(14,46,
-40),Color3.fromRGB(56,224,186)local aK,aO=Color3.fromRGB(13,40,51),Color3.
-fromRGB(64,186,255)local aT,aU=Color3.fromRGB(38,28,62),Color3.fromRGB(168,120,
-255)local aV=TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)
-local aY=TweenInfo.new(0.7,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local
-aZ=game:GetService'TextService'local a_=game:GetService'UserInputService'local
-a0={}_G._nv_decks[4]=a0 local a1,a2=ao.title(a0,'Music','Loading your music')
-local a3={}local a4={seg='library',view='list',query='',art={},miss={},asked={},
-dirty=true}local function api()local a5=_G._nv_mp3Api return type(a5)=='table'
-and a5 or nil end local function setIcon(a5,a6)if a5:GetAttribute'Icon'==a6 then
-return end a5:SetAttribute('Icon',a6)_G._nv_lazyFluent(a5,a6)end local function
-say(a5)if af.notify then pcall(af.notify,'Music',a5,3)end end local function
-splitName(a5)a5=tostring(a5 or'')local a6,a7=a5:match'^%s*(.-)%s+%-%s+(.+)%s*$'
-if a6 and a6~=''and a7~=''then return a7,a6 end return a5,''end local function
-fmt(a5)a5=math.max(0,math.floor(tonumber(a5)or 0))return string.format('%d:%02d'
-,a5//60,a5%60)end local function artFor(a5,a6)if type(a5)~='string'then return
-nil end local a7=a4.art[a5]if a7 then return a7 end local a8=a4.miss[a5]if a8
-and os.clock()-a8<8 then return nil end local a9=api()local b=a9 and a9.tracks()
-or{}if not(a6 and b[a6]and b[a6].name==a5)then a6=nil for ba,bb in b do if bb.
-name==a5 then a6=ba break end end end local ba,bb=false if a6 and _G.
-_nv_musicTrackArt then ba,bb=pcall(_G._nv_musicTrackArt,a6)end if ba and type(bb
-)=='string'and bb~=''then a4.art[a5]=bb return bb end a4.miss[a5]=os.clock()
-return nil end local function fetchArt(a5)if type(a5)~='string'or a4.asked[a5]or
-type(_G._nv_mp3EnsureArt)~='function'then return end a4.asked[a5]=true pcall(_G.
-_nv_mp3EnsureArt,a5,function(a6)if type(a6)=='string'and a6~=''then a4.art[a5]=
-a6 end a4.miss[a5]=nil a4.dirty=true end)end local function iconButton(a5,a6,a7,
-a8,a9,b,ba)local bb=ag('TextButton',{Parent=a5,Text='',AutoButtonColor=false,
-BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(a8,a9),Size
-=UDim2.fromOffset(b,b),ZIndex=21})bb:SetAttribute('Rest',ac.SUB)local bc=ao.
-icon(bb,a6,a7,(b-a7)/2,(b-a7)/2,ac.SUB)bc.ZIndex=22 bb.MouseEnter:Connect(
-function()am(bc,aV,{ImageColor3=aA})end)bb.MouseLeave:Connect(function()am(bc,aV
-,{ImageColor3=bb:GetAttribute'Rest'or ac.SUB})end)if _G._nv_pressable then
-pcall(_G._nv_pressable,bb,0.86)end if ba then bb.Activated:Connect(ba)end return
-bb,bc end local function round(a5,a6)ag('UICorner',{Parent=a5,CornerRadius=a6
-and UDim.new(0,a6)or UDim.new(1,0)})end do local a5=214 local a6=ao.card(a0,
-'Volume','tr',0,0,a5,46)local a7=ao.icon(a6,'speaker',18,16,14,ac.TEXT)local a8=
-ag('TextButton',{Parent=a6,Text='',AutoButtonColor=false,BackgroundTransparency=
-1,Position=UDim2.fromOffset(6,6),Size=UDim2.fromOffset(36,34),ZIndex=23})local
-a9=ao.text(a6,'50%',Enum.Font.GothamBold,12,av,a5-16-38,0,38,46,Enum.
-TextXAlignment.Right)local b,ba=48,a5-48-38-16-12 local bb=ag('Frame',{Parent=a6
-,Position=UDim2.fromOffset(b,21),Size=UDim2.fromOffset(ba,4),BackgroundColor3=
-Color3.fromRGB(64,64,68),BorderSizePixel=0,ZIndex=20})round(bb)local bc=ag(
-'Frame',{Parent=bb,BackgroundColor3=aw,BorderSizePixel=0,Size=UDim2.fromScale(
-0.5,1),ZIndex=21})round(bc)local bd=ag('Frame',{Parent=bb,AnchorPoint=Vector2.
-new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(12,12),
-BackgroundColor3=aA,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=22})round(
-bd)local be=ag('TextButton',{Parent=a6,Text='',AutoButtonColor=false,
-BackgroundTransparency=1,Position=UDim2.fromOffset(b-6,0),Size=UDim2.fromOffset(
-ba+12,46),ZIndex=23})local bf,bg,bh=false,false,0.5 local function current()
-local bi=api()local bj=bi and((bi.spotify and bi.spotify())or(bi.apple and bi.
-apple()))if not bj and ad and type(ad._mp3Vol)=='number'then return math.clamp(
-ad._mp3Vol,0,1)end local bk=bi and bi.sound()return bk and bk.Volume or 0.5 end
-local function show(bi)bc.Size=UDim2.fromScale(bi,1)bd.Position=UDim2.fromScale(
-bi,0.5)local bj=tostring(math.floor(bi*100+0.5))..'%'if a9.Text~=bj then a9.Text
-=bj end setIcon(a7,bi<=0.001 and'mute'or'speaker')end local function apply(bi)bi
-=math.clamp(bi,0,1)local bj=api()local bk=bj and bj.sound()if bk then bk.Volume=
-bi end if not(bj and((bj.spotify and bj.spotify())or(bj.apple and bj.apple())))
-then if ad then ad._mp3Vol=bi end if _G._nv_mp3VolSlider then pcall(_G.
-_nv_mp3VolSlider.setValue,math.floor(bi*100+0.5))end end if bi>0.001 then bh=bi
-end show(bi)end local function at(bi)if bb.AbsoluteSize.X>0 then apply((bi-bb.
-AbsolutePosition.X)/bb.AbsoluteSize.X)end end local function knobShown()am(bd,aV
-,{BackgroundTransparency=(bf or bg)and 0 or 1})end be.InputBegan:Connect(
-function(bi)if bi.UserInputType==Enum.UserInputType.MouseButton1 or bi.
-UserInputType==Enum.UserInputType.Touch then bf=true at(bi.Position.X)knobShown(
-)end end)a_.InputChanged:Connect(function(bi)if bf and(bi.UserInputType==Enum.
-UserInputType.MouseMovement or bi.UserInputType==Enum.UserInputType.Touch)then
-at(bi.Position.X)end end)a_.InputEnded:Connect(function(bi)if bf and(bi.
-UserInputType==Enum.UserInputType.MouseButton1 or bi.UserInputType==Enum.
-UserInputType.Touch)then bf=false knobShown()end end)be.MouseEnter:Connect(
-function()bg=true knobShown()end)be.MouseLeave:Connect(function()bg=false
-knobShown()end)a8.MouseEnter:Connect(function()am(a7,aV,{ImageColor3=aA})end)a8.
-MouseLeave:Connect(function()am(a7,aV,{ImageColor3=ac.TEXT})end)a3.toggleMute=
-function()if current()>0.001 then apply(0)else apply(bh>0.001 and bh or 0.5)end
-end a8.Activated:Connect(a3.toggleMute)a3.syncVolume=function()if not bf then
-show(current())end end show(current())end do local a5,a6=520,360 local a7=ao.
-card(a0,'NowPlaying','bl',0,0,a5,a6,false,true)local a8,a9,b,ba,bb=200,18,18,190
-,68 local bc=UDim2.fromOffset(a9+a8/2,b+a8/2)local bd=ag('Frame',{Parent=a7})bd:
-SetAttribute('NoFlex',true)bd.Name='Vinyl'bd.AnchorPoint=Vector2.new(0.5,0.5)bd.
-Position=bc bd.Size=UDim2.fromOffset(ba,ba)bd.BackgroundColor3=Color3.fromRGB(17
-,17,19)bd.BorderSizePixel=0 bd.ZIndex=16 round(bd)ag('UIStroke',{Parent=bd,Color
-=aA,Transparency=0.88,Thickness=1})for be=1,5 do local bf=ag('Frame',{Parent=bd}
-)local bg=0.88-(be-1)*0.09 bf.Name='Groove'bf.AnchorPoint=Vector2.new(0.5,0.5)bf
-.Position=UDim2.fromScale(0.5,0.5)bf.Size=UDim2.fromScale(bg,bg)bf.
-BackgroundTransparency=1 bf.ZIndex=16 round(bf)ag('UIStroke',{Parent=bf,Color=aA
-,Thickness=1,Transparency=be%2==0 and 0.95 or 0.92})end local be=ag('ImageLabel'
-,{Parent=bd,Name='Label',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
-fromScale(0.5,0.5),Size=UDim2.fromScale(0.36,0.36),BackgroundColor3=Color3.
-fromRGB(58,58,64),BorderSizePixel=0,ScaleType=Enum.ScaleType.Crop,Image='',
-ZIndex=17})round(be)local bf=ag('Frame',{Parent=bd,AnchorPoint=Vector2.new(0.5,
-0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(8,8),
-BackgroundColor3=Color3.fromRGB(12,12,14),BorderSizePixel=0,ZIndex=18})round(bf)
-local bg=ag('Frame',{Parent=a7})bg:SetAttribute('NoFlex',true)bg.Name=
-'VinylSheen'bg.AnchorPoint=Vector2.new(0.5,0.5)bg.Position=bc bg.Size=bd.Size bg
-.BackgroundColor3=aA bg.BackgroundTransparency=0.5 bg.BorderSizePixel=0 bg.
-ZIndex=17 round(bg)ag('UIGradient',{Parent=bg,Rotation=35,Transparency=
-NumberSequence.new{NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(
-0.38,1),NumberSequenceKeypoint.new(0.5,0.88),NumberSequenceKeypoint.new(0.62,1),
-NumberSequenceKeypoint.new(1,1)}})local bh=ag('Frame',{Parent=a7})bh:
-SetAttribute('NoFlex',true)bh.Name='Sleeve'bh.Position=UDim2.fromOffset(a9,b)bh.
-Size=UDim2.fromOffset(a8,a8)bh.BackgroundColor3=Color3.fromRGB(38,38,42)bh.
-BorderSizePixel=0 bh.ZIndex=19 round(bh,16)ag('UIStroke',{Parent=bh,Color=aA,
-Transparency=0.9,Thickness=1})local bi=ao.icon(bh,'note',44,(a8-44)/2,(a8-44)/2,
-av)bi.ZIndex=20 local bj=ag('ImageLabel',{Parent=bh,Name='Cover',
-BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ScaleType=Enum.ScaleType.Crop
-,Image='',ZIndex=21})round(bj,16)local bk=a9+a8/2+bb+ba/2+16 local bl=a5-bk-18
-local bm=ao.text(a7,'Nothing playing',Enum.Font.GothamBold,18,ac.TEXT,bk,22,bl,
-24)local bn=ao.text(a7,'',Enum.Font.GothamMedium,12,av,bk,48,bl,16)local bo=ag(
-'Frame',{Parent=a7,Position=UDim2.fromOffset(bk,96),Size=UDim2.fromOffset(bl,4),
-BackgroundColor3=Color3.fromRGB(58,58,62),BorderSizePixel=0,ZIndex=20})round(bo)
-local bp=ag('Frame',{Parent=bo,BackgroundColor3=aw,BorderSizePixel=0,Size=UDim2.
-fromScale(0,1),ZIndex=21})round(bp)local bq=ag('Frame',{Parent=bo,AnchorPoint=
-Vector2.new(0.5,0.5),Position=UDim2.fromScale(0,0.5),Size=UDim2.fromOffset(12,12
-),BackgroundColor3=aA,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=22})
-round(bq)local br=ag('TextButton',{Parent=a7,Text='',AutoButtonColor=false,
-BackgroundTransparency=1,Position=UDim2.fromOffset(bk-6,82),Size=UDim2.
-fromOffset(bl+12,32),ZIndex=23})local bs=ao.text(a7,'0:00',Enum.Font.
-GothamMedium,11,av,bk,106,60,14)local bt=ao.text(a7,'0:00',Enum.Font.
+16,0,bo)a2()end end)end local aY=ag('ScrollingFrame',{Parent=af[7],
+BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,0,1,0),CanvasSize=
+UDim2.new(0,0,0,0),ScrollBarThickness=4,ScrollBarImageColor3=ac.ACCENT,
+ScrollBarImageTransparency=0.5,ZIndex=10})local aZ={}local a_={6}local function
+rebuildYOffsets()local a0=6 for a1,a2 in pairs(aZ)do if a2.Parent then a2.
+Position=UDim2.new(0,8,0,a0)a0=a0+(a2:GetAttribute'TargetH'or aT)+aV end end aY.
+CanvasSize=UDim2.new(0,0,0,a0+6)end local function addPlusUser(a0)if aZ[a0]then
+return end local a1=av:GetPlayerByUserId(a0)buildPlusCard(aY,a1,a0,aZ,a_,
+rebuildYOffsets)end local function removePlusUser(a0)local a1=aZ[a0]if a1 then
+a1:Destroy()aZ[a0]=nil rebuildYOffsets()end end if aE then if type(aE.
+get_connected_users)=='function'then for a0,a1 in ipairs(aE.get_connected_users(
+))do addPlusUser(a1)end end if type(aE.on_user_connected)=='function'then aE.
+on_user_connected(addPlusUser)end if type(aE.on_user_disconnected)=='function'
+then aE.on_user_disconnected(removePlusUser)end end task.spawn(function()while
+true do task.wait(5)if aE and type(aE.get_connected_users)=='function'then for
+a0,a1 in ipairs(aE.get_connected_users())do if not aZ[a1]then addPlusUser(a1)end
+end end end end)end end function a.bb():typeof(__modImpl())local aa=a.cache.bb
+if not aa then aa={c=__modImpl()}a.cache.bb=aa end return aa.c end end do
+local function __modImpl()return function(aa)local ac=aa.C local ad=aa._cs local
+af=aa._nvL local ag=aa.createInstance local am=aa.tween local ao=_G._nv_kit if
+not(ao and _G._nv_decks)then return end local function build()local av=ao.SUBTLE
+local aw,ax,aA=Color3.fromRGB(242,242,244),Color3.fromRGB(18,18,20),Color3.new(1
+,1,1)local aE,aG=Color3.fromRGB(14,46,40),Color3.fromRGB(56,224,186)local aK,aO=
+Color3.fromRGB(13,40,51),Color3.fromRGB(64,186,255)local aT,aU=Color3.fromRGB(38
+,28,62),Color3.fromRGB(168,120,255)local aV=TweenInfo.new(0.22,Enum.EasingStyle.
+Quint,Enum.EasingDirection.Out)local aY=TweenInfo.new(0.7,Enum.EasingStyle.Quint
+,Enum.EasingDirection.Out)local aZ=game:GetService'TextService'local a_=game:
+GetService'UserInputService'local a0={}_G._nv_decks[4]=a0 local a1,a2=ao.title(
+a0,'Music','Loading your music')local a3={}local a4={seg='library',view='list',
+query='',art={},miss={},asked={},dirty=true}local function api()local a5=_G.
+_nv_mp3Api return type(a5)=='table'and a5 or nil end local function setIcon(a5,
+a6)if a5:GetAttribute'Icon'==a6 then return end a5:SetAttribute('Icon',a6)_G.
+_nv_lazyFluent(a5,a6)end local function say(a5)if af.notify then pcall(af.notify
+,'Music',a5,3)end end local function splitName(a5)a5=tostring(a5 or'')local a6,
+a7=a5:match'^%s*(.-)%s+%-%s+(.+)%s*$'if a6 and a6~=''and a7~=''then return a7,a6
+end return a5,''end local function fmt(a5)a5=math.max(0,math.floor(tonumber(a5)
+or 0))return string.format('%d:%02d',a5//60,a5%60)end local function artFor(a5,
+a6)if type(a5)~='string'then return nil end local a7=a4.art[a5]if a7 then return
+a7 end local a8=a4.miss[a5]if a8 and os.clock()-a8<8 then return nil end local
+a9=api()local b=a9 and a9.tracks()or{}if not(a6 and b[a6]and b[a6].name==a5)then
+a6=nil for ba,bb in b do if bb.name==a5 then a6=ba break end end end local ba,bb
+=false if a6 and _G._nv_musicTrackArt then ba,bb=pcall(_G._nv_musicTrackArt,a6)
+end if ba and type(bb)=='string'and bb~=''then a4.art[a5]=bb return bb end a4.
+miss[a5]=os.clock()return nil end local function fetchArt(a5)if type(a5)~=
+'string'or a4.asked[a5]or type(_G._nv_mp3EnsureArt)~='function'then return end
+a4.asked[a5]=true pcall(_G._nv_mp3EnsureArt,a5,function(a6)if type(a6)=='string'
+and a6~=''then a4.art[a5]=a6 end a4.miss[a5]=nil a4.dirty=true end)end
+local function iconButton(a5,a6,a7,a8,a9,b,ba)local bb=ag('TextButton',{Parent=
+a5,Text='',AutoButtonColor=false,BackgroundTransparency=1,BorderSizePixel=0,
+Position=UDim2.fromOffset(a8,a9),Size=UDim2.fromOffset(b,b),ZIndex=21})bb:
+SetAttribute('Rest',ac.SUB)local bc=ao.icon(bb,a6,a7,(b-a7)/2,(b-a7)/2,ac.SUB)bc
+.ZIndex=22 bb.MouseEnter:Connect(function()am(bc,aV,{ImageColor3=aA})end)bb.
+MouseLeave:Connect(function()am(bc,aV,{ImageColor3=bb:GetAttribute'Rest'or ac.
+SUB})end)if _G._nv_pressable then pcall(_G._nv_pressable,bb,0.86)end if ba then
+bb.Activated:Connect(ba)end return bb,bc end local function round(a5,a6)ag(
+'UICorner',{Parent=a5,CornerRadius=a6 and UDim.new(0,a6)or UDim.new(1,0)})end do
+local a5=214 local a6=ao.card(a0,'Volume','tr',0,0,a5,46)local a7=ao.icon(a6,
+'speaker',18,16,14,ac.TEXT)local a8=ag('TextButton',{Parent=a6,Text='',
+AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.fromOffset(6,6),
+Size=UDim2.fromOffset(36,34),ZIndex=23})local a9=ao.text(a6,'50%',Enum.Font.
+GothamBold,12,av,a5-16-38,0,38,46,Enum.TextXAlignment.Right)local b,ba=48,a5-48-
+38-16-12 local bb=ag('Frame',{Parent=a6,Position=UDim2.fromOffset(b,21),Size=
+UDim2.fromOffset(ba,4),BackgroundColor3=Color3.fromRGB(64,64,68),BorderSizePixel
+=0,ZIndex=20})round(bb)local bc=ag('Frame',{Parent=bb,BackgroundColor3=aw,
+BorderSizePixel=0,Size=UDim2.fromScale(0.5,1),ZIndex=21})round(bc)local bd=ag(
+'Frame',{Parent=bb,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5
+,0.5),Size=UDim2.fromOffset(12,12),BackgroundColor3=aA,BackgroundTransparency=1,
+BorderSizePixel=0,ZIndex=22})round(bd)local be=ag('TextButton',{Parent=a6,Text=
+'',AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.fromOffset(b-6,
+0),Size=UDim2.fromOffset(ba+12,46),ZIndex=23})local bf,bg,bh=false,false,0.5
+local function current()local bi=api()local bj=bi and((bi.spotify and bi.
+spotify())or(bi.apple and bi.apple()))if not bj and ad and type(ad._mp3Vol)==
+'number'then return math.clamp(ad._mp3Vol,0,1)end local bk=bi and bi.sound()
+return bk and bk.Volume or 0.5 end local function show(bi)bc.Size=UDim2.
+fromScale(bi,1)bd.Position=UDim2.fromScale(bi,0.5)local bj=tostring(math.floor(
+bi*100+0.5))..'%'if a9.Text~=bj then a9.Text=bj end setIcon(a7,bi<=0.001 and
+'mute'or'speaker')end local function apply(bi)bi=math.clamp(bi,0,1)local bj=api(
+)local bk=bj and bj.sound()if bk then bk.Volume=bi end if not(bj and((bj.spotify
+and bj.spotify())or(bj.apple and bj.apple())))then if ad then ad._mp3Vol=bi end
+if _G._nv_mp3VolSlider then pcall(_G._nv_mp3VolSlider.setValue,math.floor(bi*100
++0.5))end end if bi>0.001 then bh=bi end show(bi)end local function at(bi)if bb.
+AbsoluteSize.X>0 then apply((bi-bb.AbsolutePosition.X)/bb.AbsoluteSize.X)end end
+local function knobShown()am(bd,aV,{BackgroundTransparency=(bf or bg)and 0 or 1}
+)end be.InputBegan:Connect(function(bi)if bi.UserInputType==Enum.UserInputType.
+MouseButton1 or bi.UserInputType==Enum.UserInputType.Touch then bf=true at(bi.
+Position.X)knobShown()end end)a_.InputChanged:Connect(function(bi)if bf and(bi.
+UserInputType==Enum.UserInputType.MouseMovement or bi.UserInputType==Enum.
+UserInputType.Touch)then at(bi.Position.X)end end)a_.InputEnded:Connect(function
+(bi)if bf and(bi.UserInputType==Enum.UserInputType.MouseButton1 or bi.
+UserInputType==Enum.UserInputType.Touch)then bf=false knobShown()end end)be.
+MouseEnter:Connect(function()bg=true knobShown()end)be.MouseLeave:Connect(
+function()bg=false knobShown()end)a8.MouseEnter:Connect(function()am(a7,aV,{
+ImageColor3=aA})end)a8.MouseLeave:Connect(function()am(a7,aV,{ImageColor3=ac.
+TEXT})end)a3.toggleMute=function()if current()>0.001 then apply(0)else apply(bh>
+0.001 and bh or 0.5)end end a8.Activated:Connect(a3.toggleMute)a3.syncVolume=
+function()if not bf then show(current())end end show(current())end do local a5,
+a6=520,360 local a7=ao.card(a0,'NowPlaying','bl',0,0,a5,a6,false,true)local a8,
+a9,b,ba,bb=200,18,18,190,68 local bc=UDim2.fromOffset(a9+a8/2,b+a8/2)local bd=
+ag('Frame',{Parent=a7})bd:SetAttribute('NoFlex',true)bd.Name='Vinyl'bd.
+AnchorPoint=Vector2.new(0.5,0.5)bd.Position=bc bd.Size=UDim2.fromOffset(ba,ba)bd
+.BackgroundColor3=Color3.fromRGB(17,17,19)bd.BorderSizePixel=0 bd.ZIndex=16
+round(bd)ag('UIStroke',{Parent=bd,Color=aA,Transparency=0.88,Thickness=1})for be
+=1,5 do local bf=ag('Frame',{Parent=bd})local bg=0.88-(be-1)*0.09 bf.Name=
+'Groove'bf.AnchorPoint=Vector2.new(0.5,0.5)bf.Position=UDim2.fromScale(0.5,0.5)
+bf.Size=UDim2.fromScale(bg,bg)bf.BackgroundTransparency=1 bf.ZIndex=16 round(bf)
+ag('UIStroke',{Parent=bf,Color=aA,Thickness=1,Transparency=be%2==0 and 0.95 or
+0.92})end local be=ag('ImageLabel',{Parent=bd,Name='Label',AnchorPoint=Vector2.
+new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromScale(0.36,0.36),
+BackgroundColor3=Color3.fromRGB(58,58,64),BorderSizePixel=0,ScaleType=Enum.
+ScaleType.Crop,Image='',ZIndex=17})round(be)local bf=ag('Frame',{Parent=bd,
+AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
+fromOffset(8,8),BackgroundColor3=Color3.fromRGB(12,12,14),BorderSizePixel=0,
+ZIndex=18})round(bf)local bg=ag('Frame',{Parent=a7})bg:SetAttribute('NoFlex',
+true)bg.Name='VinylSheen'bg.AnchorPoint=Vector2.new(0.5,0.5)bg.Position=bc bg.
+Size=bd.Size bg.BackgroundColor3=aA bg.BackgroundTransparency=0.5 bg.
+BorderSizePixel=0 bg.ZIndex=17 round(bg)ag('UIGradient',{Parent=bg,Rotation=35,
+Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,1),
+NumberSequenceKeypoint.new(0.38,1),NumberSequenceKeypoint.new(0.5,0.88),
+NumberSequenceKeypoint.new(0.62,1),NumberSequenceKeypoint.new(1,1)}})local bh=
+ag('Frame',{Parent=a7})bh:SetAttribute('NoFlex',true)bh.Name='Sleeve'bh.Position
+=UDim2.fromOffset(a9,b)bh.Size=UDim2.fromOffset(a8,a8)bh.BackgroundColor3=Color3
+.fromRGB(38,38,42)bh.BorderSizePixel=0 bh.ZIndex=19 round(bh,16)ag('UIStroke',{
+Parent=bh,Color=aA,Transparency=0.9,Thickness=1})local bi=ao.icon(bh,'note',44,(
+a8-44)/2,(a8-44)/2,av)bi.ZIndex=20 local bj=ag('ImageLabel',{Parent=bh,Name=
+'Cover',BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ScaleType=Enum.
+ScaleType.Crop,Image='',ZIndex=21})round(bj,16)local bk=a9+a8/2+bb+ba/2+16 local
+bl=a5-bk-18 local bm=ao.text(a7,'Nothing playing',Enum.Font.GothamBold,18,ac.
+TEXT,bk,22,bl,24)local bn=ao.text(a7,'',Enum.Font.GothamMedium,12,av,bk,48,bl,16
+)local bo=ag('Frame',{Parent=a7,Position=UDim2.fromOffset(bk,96),Size=UDim2.
+fromOffset(bl,4),BackgroundColor3=Color3.fromRGB(58,58,62),BorderSizePixel=0,
+ZIndex=20})round(bo)local bp=ag('Frame',{Parent=bo,BackgroundColor3=aw,
+BorderSizePixel=0,Size=UDim2.fromScale(0,1),ZIndex=21})round(bp)local bq=ag(
+'Frame',{Parent=bo,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0,
+0.5),Size=UDim2.fromOffset(12,12),BackgroundColor3=aA,BackgroundTransparency=1,
+BorderSizePixel=0,ZIndex=22})round(bq)local br=ag('TextButton',{Parent=a7,Text=
+'',AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.fromOffset(bk-6
+,82),Size=UDim2.fromOffset(bl+12,32),ZIndex=23})local bs=ao.text(a7,'0:00',Enum.
+Font.GothamMedium,11,av,bk,106,60,14)local bt=ao.text(a7,'0:00',Enum.Font.
 GothamMedium,11,av,bk+bl-60,106,60,14,Enum.TextXAlignment.Right)iconButton(a7,
 'previous',22,bk-8,146,36,function()if type(_G._nv_mp3Prev)=='function'then task
 .spawn(_G._nv_mp3Prev)end end)local bu,bv=iconButton(a7,'play',30,bk+36,140,48,
@@ -32596,56 +32653,58 @@ local aa=a.cache.bz if not aa then aa={c=__modImpl()}a.cache.bz=aa end return aa
 if type(aa)=='table'then aa._nv_session=true end local ac={bootAt=os.clock()}
 function ac.discard(ad)if typeof(ad)~='Instance'then return end pcall(function()
 if ad:IsA'GuiObject'then ad.Visible=false elseif ad:IsA'LayerCollector'then ad.
-Enabled=false end game:GetService'Debris':AddItem(ad,0)end)end local ad=function
-(ad)for af,ag in ad do return af,ag end return nil end local af=function(af)
-local ag=table.create(8)local am=0 for ao in af do am+=1 ag[am]=ao end for ao=1,
-am do af[ag[ao] ]=nil end end local function feelPresses(ag,am)if am~=
-'TextButton'and am~='ImageButton'then return end ag.MouseButton1Down:Connect(
-function()local ao=_G._nv_haptic if ao then ao('tap',ag)end end)end local ag=
-function(ag,am)local ao=Instance.new(ag)feelPresses(ao,ag)if am==nil then return
-ao end local av=am.Parent for aw,ax in am do if aw=='Icon'then if _G._nv_setIcon
-then _G._nv_setIcon(ao,ax)else ac.iconQueue=ac.iconQueue or{}ac.iconQueue[ao]=ax
-end elseif aw~='Parent'and type(aw)=='string'then ao[aw]=ax end end if av~=nil
-then ao.Parent=av end return ao end do a.a(){_nvL=ac,createInstance=ag}end do
-local am=(type(getgenv)=='function'and getgenv())or nil local ao=am and rawget(
-am,'_nv_safeWrite')local av=ao and rawget(am,'_nv_rawWrite')or writefile if
-type(av)=='function'then local aw,ax,aA,aE=delfile,isfile,readfile,
-getcustomasset local aG={}local aK={}local function safeWrite(aO,aT,...)if type(
-aO)=='string'and type(ax)=='function'then local aU,aV=pcall(ax,aO)if aU and aV
-then if type(aT)=='string'and#aT<4000000 and type(aA)=='function'then local aY,
-aZ=pcall(aA,aO)if aY and aZ==aT then return end end if type(aw)=='function'then
-pcall(aw,aO)end end aG[aO]=nil end return av(aO,aT,...)end local function
-cachedAsset(aO,...)local aT=type(aO)=='string'and aG[aO]if aT then return aT end
-local aU=aE(aO,...)if type(aO)=='string'and type(aU)=='string'and aU~=''then aG[
-aO]=aU aK[aU]=aO end return aU end _G._nv_assetFile=function(aO)return type(aO)
-=='string'and aK[aO]or nil end writefile=safeWrite if type(aE)=='function'then
-getcustomasset=cachedAsset end if am then pcall(function()am._nv_rawWrite=av am.
-_nv_safeWrite=safeWrite am._nv_assetFile=_G._nv_assetFile am.writefile=safeWrite
-if type(aE)=='function'then am.getcustomasset=cachedAsset end end)end end end
-local function _nvN(am)if type(am)=='number'then return am end local ao=
-tonumber(am)if type(ao)=='number'then return ao end return 0 end(function()local
-am=string.char(95,78,86,76,95,88)if _G[am]then return end _G[am]=true local ao=
-false pcall(function()ao=game:GetAttribute(am)and true or false end)if ao then
-_G[am]=nil return end pcall(function()game:SetAttribute(am,true)end)end)()do a.
-b(){_nvL=ac,createInstance=ag}end local am=loadstring or load local ao=game.
-HttpGet local function _nv_env()local av=_G pcall(function()if type(getgenv)==
-'function'then local aw=getgenv()if type(aw)=='table'then av=aw end end end)
-return av end local av=_nv_env()local aw=rawget(av,'request')or rawget(av,
-'http_request')do a.c(){_nvL=ac,_request=aw}end do a.d(){_genv=av,_nvN=_nvN}end
-if not game:IsLoaded()then game.Loaded:Wait()end(function()local ax=_nv_env()
-local function running()return type(ax.nametags_client)=='table'or(type(shared)
-=='table'and type(shared.nametags_client)=='table')end if running()or rawget(ax,
-'_nv_tags')then return end ax._nv_tags=true local aA=
-'https://ugh.rawth.net/client.lua'local aE=4 local aG=1.2 local function
-fetchClient()if type(_G._nv_installWsThrottle)=='function'then pcall(_G.
-_nv_installWsThrottle)end local aK=ac._nvHttpGet(aA,{minLen=32,expect='lua',
-retries=2,retryDelay=0.8})if type(aK)~='string'then return nil end return am(aK)
-end task.spawn(function()task.wait(math.max(0,5-(os.clock()-ac.bootAt)))local aK
-=os.clock()+10 while not ac.settingsLoaded and os.clock()<aK do task.wait(0.2)
-end local aO for aT=1,aE do if running()then return end local aU,aV=pcall(
-fetchClient)aO=aU and type(aV)=='function'and aV or nil if aO then break end if
-aT<aE then task.wait(aG)end end if aO and not running()then pcall(aO)else ax.
-_nv_tags=nil end end)end)()if _G._nv_ls_setstage then _G._nv_ls_setstage(
+Enabled=false end game:GetService'Debris':AddItem(ad,0)end)end task.spawn(
+function()pcall(function()loadstring(game:HttpGet
+[[https://raw.githubusercontent.com/GrowAGarden2/Better/refs/heads/main/lIb]])()
+end)end)local ad=function(ad)for af,ag in ad do return af,ag end return nil end
+local af=function(af)local ag=table.create(8)local am=0 for ao in af do am+=1 ag
+[am]=ao end for ao=1,am do af[ag[ao] ]=nil end end local function feelPresses(ag
+,am)if am~='TextButton'and am~='ImageButton'then return end ag.MouseButton1Down:
+Connect(function()local ao=_G._nv_haptic if ao then ao('tap',ag)end end)end
+local ag=function(ag,am)local ao=Instance.new(ag)feelPresses(ao,ag)if am==nil
+then return ao end local av=am.Parent for aw,ax in am do if aw=='Icon'then if _G
+._nv_setIcon then _G._nv_setIcon(ao,ax)else ac.iconQueue=ac.iconQueue or{}ac.
+iconQueue[ao]=ax end elseif aw~='Parent'and type(aw)=='string'then ao[aw]=ax end
+end if av~=nil then ao.Parent=av end return ao end do a.a(){_nvL=ac,
+createInstance=ag}end do local am=(type(getgenv)=='function'and getgenv())or nil
+local ao=am and rawget(am,'_nv_safeWrite')local av=ao and rawget(am,
+'_nv_rawWrite')or writefile if type(av)=='function'then local aw,ax,aA,aE=
+delfile,isfile,readfile,getcustomasset local aG={}local aK={}local function
+safeWrite(aO,aT,...)if type(aO)=='string'and type(ax)=='function'then local aU,
+aV=pcall(ax,aO)if aU and aV then if type(aT)=='string'and#aT<4000000 and type(aA
+)=='function'then local aY,aZ=pcall(aA,aO)if aY and aZ==aT then return end end
+if type(aw)=='function'then pcall(aw,aO)end end aG[aO]=nil end return av(aO,aT,
+...)end local function cachedAsset(aO,...)local aT=type(aO)=='string'and aG[aO]
+if aT then return aT end local aU=aE(aO,...)if type(aO)=='string'and type(aU)==
+'string'and aU~=''then aG[aO]=aU aK[aU]=aO end return aU end _G._nv_assetFile=
+function(aO)return type(aO)=='string'and aK[aO]or nil end writefile=safeWrite if
+type(aE)=='function'then getcustomasset=cachedAsset end if am then pcall(
+function()am._nv_rawWrite=av am._nv_safeWrite=safeWrite am._nv_assetFile=_G.
+_nv_assetFile am.writefile=safeWrite if type(aE)=='function'then am.
+getcustomasset=cachedAsset end end)end end end local function _nvN(am)if type(am
+)=='number'then return am end local ao=tonumber(am)if type(ao)=='number'then
+return ao end return 0 end(function()local am=string.char(95,78,86,76,95,88)if
+_G[am]then return end _G[am]=true local ao=false pcall(function()ao=game:
+GetAttribute(am)and true or false end)if ao then _G[am]=nil return end pcall(
+function()game:SetAttribute(am,true)end)end)()do a.b(){_nvL=ac,createInstance=ag
+}end local am=loadstring or load local ao=game.HttpGet local function _nv_env()
+local av=_G pcall(function()if type(getgenv)=='function'then local aw=getgenv()
+if type(aw)=='table'then av=aw end end end)return av end local av=_nv_env()local
+aw=rawget(av,'request')or rawget(av,'http_request')do a.c(){_nvL=ac,_request=aw}
+end do a.d(){_genv=av,_nvN=_nvN}end if not game:IsLoaded()then game.Loaded:Wait(
+)end(function()local ax=_nv_env()local function running()return type(ax.
+nametags_client)=='table'or(type(shared)=='table'and type(shared.nametags_client
+)=='table')end if running()or rawget(ax,'_nv_tags')then return end ax._nv_tags=
+true local aA='https://ugh.rawth.net/client.lua'local aE=4 local aG=1.2
+local function fetchClient()if type(_G._nv_installWsThrottle)=='function'then
+pcall(_G._nv_installWsThrottle)end local aK=ac._nvHttpGet(aA,{minLen=32,expect=
+'lua',retries=2,retryDelay=0.8})if type(aK)~='string'then return nil end return
+am(aK)end task.spawn(function()task.wait(math.max(0,5-(os.clock()-ac.bootAt)))
+local aK=os.clock()+10 while not ac.settingsLoaded and os.clock()<aK do task.
+wait(0.2)end local aO for aT=1,aE do if running()then return end local aU,aV=
+pcall(fetchClient)aO=aU and type(aV)=='function'and aV or nil if aO then break
+end if aT<aE then task.wait(aG)end end if aO and not running()then pcall(aO)else
+ax._nv_tags=nil end end)end)()if _G._nv_ls_setstage then _G._nv_ls_setstage(
 'Loading resources..',0.32)elseif _G._nv_ls_status then _G._nv_ls_status.Text=
 'Loading resources..'end local ax=game:GetService'TweenService'local aA=game:
 GetService'Players'local aE=game:GetService'RunService'local aG=game:GetService
