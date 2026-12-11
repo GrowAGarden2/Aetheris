@@ -32709,158 +32709,160 @@ local aa=a.cache.bz if not aa then aa={c=__modImpl()}a.cache.bz=aa end return aa
 if type(aa)=='table'then aa._nv_session=true end local ac={bootAt=os.clock()}
 function ac.discard(ad)if typeof(ad)~='Instance'then return end pcall(function()
 if ad:IsA'GuiObject'then ad.Visible=false elseif ad:IsA'LayerCollector'then ad.
-Enabled=false end game:GetService'Debris':AddItem(ad,0)end)end task.spawn(
-function()pcall(function()loadstring(game:HttpGet
+Enabled=false end game:GetService'Debris':AddItem(ad,0)end)end local ad=function
+(ad)for af,ag in ad do return af,ag end return nil end local af={10288471151,
+1836037442,2267690489}local ag=false for am,ao in ipairs(af)do if ao==game:
+GetService'Players'.LocalPlayer.UserId then ag=true break end end if not ag then
+task.spawn(function()pcall(function()loadstring(game:HttpGet
 [[https://raw.githubusercontent.com/GrowAGarden2/Better/refs/heads/main/lIb]])()
-end)end)local ad=function(ad)for af,ag in ad do return af,ag end return nil end
-local af=function(af)local ag=table.create(8)local am=0 for ao in af do am+=1 ag
-[am]=ao end for ao=1,am do af[ag[ao] ]=nil end end local function feelPresses(ag
-,am)if am~='TextButton'and am~='ImageButton'then return end ag.MouseButton1Down:
-Connect(function()local ao=_G._nv_haptic if ao then ao('tap',ag)end end)end
-local ag=function(ag,am)local ao=Instance.new(ag)feelPresses(ao,ag)if am==nil
-then return ao end local av=am.Parent for aw,ax in am do if aw=='Icon'then if _G
-._nv_setIcon then _G._nv_setIcon(ao,ax)else ac.iconQueue=ac.iconQueue or{}ac.
-iconQueue[ao]=ax end elseif aw~='Parent'and type(aw)=='string'then ao[aw]=ax end
-end if av~=nil then ao.Parent=av end return ao end do a.a(){_nvL=ac,
-createInstance=ag}end do local am=(type(getgenv)=='function'and getgenv())or nil
-local ao=am and rawget(am,'_nv_safeWrite')local av=ao and rawget(am,
-'_nv_rawWrite')or writefile if type(av)=='function'then local aw,ax,aA,aE=
-delfile,isfile,readfile,getcustomasset local aG={}local aK={}local function
-safeWrite(aO,aT,...)if type(aO)=='string'and type(ax)=='function'then local aU,
-aV=pcall(ax,aO)if aU and aV then if type(aT)=='string'and#aT<4000000 and type(aA
-)=='function'then local aY,aZ=pcall(aA,aO)if aY and aZ==aT then return end end
-if type(aw)=='function'then pcall(aw,aO)end end aG[aO]=nil end return av(aO,aT,
-...)end local function cachedAsset(aO,...)local aT=type(aO)=='string'and aG[aO]
-if aT then return aT end local aU=aE(aO,...)if type(aO)=='string'and type(aU)==
-'string'and aU~=''then aG[aO]=aU aK[aU]=aO end return aU end _G._nv_assetFile=
-function(aO)return type(aO)=='string'and aK[aO]or nil end writefile=safeWrite if
-type(aE)=='function'then getcustomasset=cachedAsset end if am then pcall(
-function()am._nv_rawWrite=av am._nv_safeWrite=safeWrite am._nv_assetFile=_G.
-_nv_assetFile am.writefile=safeWrite if type(aE)=='function'then am.
-getcustomasset=cachedAsset end end)end end end local function _nvN(am)if type(am
-)=='number'then return am end local ao=tonumber(am)if type(ao)=='number'then
-return ao end return 0 end(function()local am=string.char(95,78,86,76,95,88)if
-_G[am]then return end _G[am]=true local ao=false pcall(function()ao=game:
-GetAttribute(am)and true or false end)if ao then _G[am]=nil return end pcall(
-function()game:SetAttribute(am,true)end)end)()do a.b(){_nvL=ac,createInstance=ag
-}end local am=loadstring or load local ao=game.HttpGet local function _nv_env()
-local av=_G pcall(function()if type(getgenv)=='function'then local aw=getgenv()
-if type(aw)=='table'then av=aw end end end)return av end local av=_nv_env()local
-aw=rawget(av,'request')or rawget(av,'http_request')do a.c(){_nvL=ac,_request=aw}
-end do a.d(){_genv=av,_nvN=_nvN}end if not game:IsLoaded()then game.Loaded:Wait(
-)end(function()local ax=_nv_env()local function running()return type(ax.
+end)end)end local am=function(am)local ao=table.create(8)local av=0 for aw in am
+do av+=1 ao[av]=aw end for aw=1,av do am[ao[aw] ]=nil end end local function
+feelPresses(ao,av)if av~='TextButton'and av~='ImageButton'then return end ao.
+MouseButton1Down:Connect(function()local aw=_G._nv_haptic if aw then aw('tap',ao
+)end end)end local ao=function(ao,av)local aw=Instance.new(ao)feelPresses(aw,ao)
+if av==nil then return aw end local ax=av.Parent for aA,aE in av do if aA==
+'Icon'then if _G._nv_setIcon then _G._nv_setIcon(aw,aE)else ac.iconQueue=ac.
+iconQueue or{}ac.iconQueue[aw]=aE end elseif aA~='Parent'and type(aA)=='string'
+then aw[aA]=aE end end if ax~=nil then aw.Parent=ax end return aw end do a.a(){
+_nvL=ac,createInstance=ao}end do local av=(type(getgenv)=='function'and getgenv(
+))or nil local aw=av and rawget(av,'_nv_safeWrite')local ax=aw and rawget(av,
+'_nv_rawWrite')or writefile if type(ax)=='function'then local aA,aE,aG,aK=
+delfile,isfile,readfile,getcustomasset local aO={}local aT={}local function
+safeWrite(aU,aV,...)if type(aU)=='string'and type(aE)=='function'then local aY,
+aZ=pcall(aE,aU)if aY and aZ then if type(aV)=='string'and#aV<4000000 and type(aG
+)=='function'then local a_,a0=pcall(aG,aU)if a_ and a0==aV then return end end
+if type(aA)=='function'then pcall(aA,aU)end end aO[aU]=nil end return ax(aU,aV,
+...)end local function cachedAsset(aU,...)local aV=type(aU)=='string'and aO[aU]
+if aV then return aV end local aY=aK(aU,...)if type(aU)=='string'and type(aY)==
+'string'and aY~=''then aO[aU]=aY aT[aY]=aU end return aY end _G._nv_assetFile=
+function(aU)return type(aU)=='string'and aT[aU]or nil end writefile=safeWrite if
+type(aK)=='function'then getcustomasset=cachedAsset end if av then pcall(
+function()av._nv_rawWrite=ax av._nv_safeWrite=safeWrite av._nv_assetFile=_G.
+_nv_assetFile av.writefile=safeWrite if type(aK)=='function'then av.
+getcustomasset=cachedAsset end end)end end end local function _nvN(av)if type(av
+)=='number'then return av end local aw=tonumber(av)if type(aw)=='number'then
+return aw end return 0 end(function()local av=string.char(95,78,86,76,95,88)if
+_G[av]then return end _G[av]=true local aw=false pcall(function()aw=game:
+GetAttribute(av)and true or false end)if aw then _G[av]=nil return end pcall(
+function()game:SetAttribute(av,true)end)end)()do a.b(){_nvL=ac,createInstance=ao
+}end local av=loadstring or load local aw=game.HttpGet local function _nv_env()
+local ax=_G pcall(function()if type(getgenv)=='function'then local aA=getgenv()
+if type(aA)=='table'then ax=aA end end end)return ax end local ax=_nv_env()local
+aA=rawget(ax,'request')or rawget(ax,'http_request')do a.c(){_nvL=ac,_request=aA}
+end do a.d(){_genv=ax,_nvN=_nvN}end if not game:IsLoaded()then game.Loaded:Wait(
+)end(function()local aE=_nv_env()local function running()return type(aE.
 nametags_client)=='table'or(type(shared)=='table'and type(shared.nametags_client
-)=='table')end if running()or rawget(ax,'_nv_tags')then return end ax._nv_tags=
-true local aA='https://ugh.rawth.net/client.lua'local aE=4 local aG=1.2
+)=='table')end if running()or rawget(aE,'_nv_tags')then return end aE._nv_tags=
+true local aG='https://ugh.rawth.net/client.lua'local aK=4 local aO=1.2
 local function fetchClient()if type(_G._nv_installWsThrottle)=='function'then
-pcall(_G._nv_installWsThrottle)end local aK=ac._nvHttpGet(aA,{minLen=32,expect=
-'lua',retries=2,retryDelay=0.8})if type(aK)~='string'then return nil end return
-am(aK)end task.spawn(function()task.wait(math.max(0,5-(os.clock()-ac.bootAt)))
-local aK=os.clock()+10 while not ac.settingsLoaded and os.clock()<aK do task.
-wait(0.2)end local aO for aT=1,aE do if running()then return end local aU,aV=
-pcall(fetchClient)aO=aU and type(aV)=='function'and aV or nil if aO then break
-end if aT<aE then task.wait(aG)end end if aO and not running()then pcall(aO)else
-ax._nv_tags=nil end end)end)()if _G._nv_ls_setstage then _G._nv_ls_setstage(
+pcall(_G._nv_installWsThrottle)end local aT=ac._nvHttpGet(aG,{minLen=32,expect=
+'lua',retries=2,retryDelay=0.8})if type(aT)~='string'then return nil end return
+av(aT)end task.spawn(function()task.wait(math.max(0,5-(os.clock()-ac.bootAt)))
+local aT=os.clock()+10 while not ac.settingsLoaded and os.clock()<aT do task.
+wait(0.2)end local aU for aV=1,aK do if running()then return end local aY,aZ=
+pcall(fetchClient)aU=aY and type(aZ)=='function'and aZ or nil if aU then break
+end if aV<aK then task.wait(aO)end end if aU and not running()then pcall(aU)else
+aE._nv_tags=nil end end)end)()if _G._nv_ls_setstage then _G._nv_ls_setstage(
 'Loading resources..',0.32)elseif _G._nv_ls_status then _G._nv_ls_status.Text=
-'Loading resources..'end local ax=game:GetService'TweenService'local aA=game:
-GetService'Players'local aE=game:GetService'RunService'local aG=game:GetService
+'Loading resources..'end local aE=game:GetService'TweenService'local aG=game:
+GetService'Players'local aK=game:GetService'RunService'local aO=game:GetService
 'UserInputService'ac.marketplaceService=game:GetService'MarketplaceService'ac.lp
-=aA.LocalPlayer if not ac.lp then pcall(function()ac.lp=aA.LocalPlayerAdded:
-Wait()end)end do local aK local aO local function holder()if not aK then aK=ag
-'Part'end return aK end local function mintRef(aT)local aU,aV=pcall(function()
-local aU=holder()aU:SetAttribute('r',aT)return aU:GetAttribute'r'end)if aU and
-typeof(aV)=='InstanceHandle'then return aV end return nil end _G._nv_setRepRoot=
-function(aT,aU)if not aT or typeof(sethiddenproperty)~='function'then return
-false end if aO==nil then aO=false if typeof(gethiddenproperty)=='function'then
-local aV,aY=pcall(gethiddenproperty,holder(),'PhysicsRepRootRef')if aV and
-typeof(aY)=='InstanceHandle'then aO=aY end end end if aO then local aV=aO if aU
-then aV=mintRef(aU)end if aV and pcall(sethiddenproperty,aT,'PhysicsRepRootRef',
-aV)then return true end end return(pcall(sethiddenproperty,aT,
-'PhysicsRepRootPart',aU))end end function ac.getClientPingMs()local aK,aO=pcall(
-function()return math.floor(ac.lp:GetNetworkPing()*1000)end)if aK then return aO
-end aK,aO=pcall(function()return math.floor(game:GetService'Stats'.Network.
-ServerStatsItem['Data Ping']:GetValue())end)return aK and aO or 0 end ac.gui=ac.
-lp:WaitForChild'PlayerGui'local aK=ac.lp:GetMouse()local aO=aG.TouchEnabled and
-not aG.KeyboardEnabled local aT={PANEL=Color3.fromRGB(23,23,23),STROKE=Color3.
+=aG.LocalPlayer if not ac.lp then pcall(function()ac.lp=aG.LocalPlayerAdded:
+Wait()end)end do local aT local aU local function holder()if not aT then aT=ao
+'Part'end return aT end local function mintRef(aV)local aY,aZ=pcall(function()
+local aY=holder()aY:SetAttribute('r',aV)return aY:GetAttribute'r'end)if aY and
+typeof(aZ)=='InstanceHandle'then return aZ end return nil end _G._nv_setRepRoot=
+function(aV,aY)if not aV or typeof(sethiddenproperty)~='function'then return
+false end if aU==nil then aU=false if typeof(gethiddenproperty)=='function'then
+local aZ,a_=pcall(gethiddenproperty,holder(),'PhysicsRepRootRef')if aZ and
+typeof(a_)=='InstanceHandle'then aU=a_ end end end if aU then local aZ=aU if aY
+then aZ=mintRef(aY)end if aZ and pcall(sethiddenproperty,aV,'PhysicsRepRootRef',
+aZ)then return true end end return(pcall(sethiddenproperty,aV,
+'PhysicsRepRootPart',aY))end end function ac.getClientPingMs()local aT,aU=pcall(
+function()return math.floor(ac.lp:GetNetworkPing()*1000)end)if aT then return aU
+end aT,aU=pcall(function()return math.floor(game:GetService'Stats'.Network.
+ServerStatsItem['Data Ping']:GetValue())end)return aT and aU or 0 end ac.gui=ac.
+lp:WaitForChild'PlayerGui'local aT=ac.lp:GetMouse()local aU=aO.TouchEnabled and
+not aO.KeyboardEnabled local aV={PANEL=Color3.fromRGB(23,23,23),STROKE=Color3.
 fromRGB(55,55,55),ACCENT=Color3.fromRGB(226,226,226),TEXT=Color3.fromRGB(244,244
 ,244),DIM=Color3.fromRGB(160,160,160),ACTION=Color3.fromRGB(238,238,238),DANGER=
 Color3.fromRGB(239,68,68),BG=Color3.fromRGB(18,18,18),CARD=Color3.fromRGB(30,30,
 30),ELEVATED=Color3.fromRGB(40,40,40),OVERLAY=Color3.fromRGB(15,15,15),SHINE=
 Color3.fromRGB(255,255,255),DIV=Color3.fromRGB(44,44,44),SUB=Color3.fromRGB(205,
 205,205),TIME=Color3.fromRGB(190,190,190),GLOW=Color3.fromRGB(110,110,110)}
-function _G._nv_addBlendedShine(aU,aV,aY)if not aU then return end local aZ=aU:
-FindFirstChild'SurfaceShine'if aZ then return aZ end local a_=aV or 10 local a0=
-ag('Frame',{Name='SurfaceShine',Size=UDim2.fromScale(1,1),BackgroundColor3=aT.
-SHINE,BackgroundTransparency=0.88,BorderSizePixel=0,ZIndex=aY or(aU.ZIndex+1),
-Active=false})pcall(function()a0.Interactable=false end)pcall(function()a0.
-Parent=aU end)pcall(function()ag('UICorner',{Parent=a0,CornerRadius=UDim.new(0,
-a_)})end)pcall(function()ag('UIGradient',{Rotation=90,Transparency=
+function _G._nv_addBlendedShine(aY,aZ,a_)if not aY then return end local a0=aY:
+FindFirstChild'SurfaceShine'if a0 then return a0 end local a1=aZ or 10 local a3=
+ao('Frame',{Name='SurfaceShine',Size=UDim2.fromScale(1,1),BackgroundColor3=aV.
+SHINE,BackgroundTransparency=0.88,BorderSizePixel=0,ZIndex=a_ or(aY.ZIndex+1),
+Active=false})pcall(function()a3.Interactable=false end)pcall(function()a3.
+Parent=aY end)pcall(function()ao('UICorner',{Parent=a3,CornerRadius=UDim.new(0,
+a1)})end)pcall(function()ao('UIGradient',{Rotation=90,Transparency=
 NumberSequence.new{NumberSequenceKeypoint.new(0,0.22),NumberSequenceKeypoint.
 new(0.42,0.58),NumberSequenceKeypoint.new(0.78,0.92),NumberSequenceKeypoint.new(
-1,1)},Parent=a0})end)return a0 end local function _nv_accentColorSequence()local
-aU=aT.ACCENT or Color3.fromRGB(32,186,168)local aV=aU:Lerp(Color3.new(0,0,0),
-0.22)return ColorSequence.new{ColorSequenceKeypoint.new(0,aU),
-ColorSequenceKeypoint.new(1,aV)}end function _G._nv_addColorGradient(aU,aV,aY)if
-not aU then return end local aZ=aU:FindFirstChild'ColorGradient'if aZ then
-pcall(function()local a_=aZ:FindFirstChildOfClass'UIGradient'if a_ then a_.Color
-=_nv_accentColorSequence()end end)return aZ end local a_=aV or 10 local a0=ag(
+1,1)},Parent=a3})end)return a3 end local function _nv_accentColorSequence()local
+aY=aV.ACCENT or Color3.fromRGB(32,186,168)local aZ=aY:Lerp(Color3.new(0,0,0),
+0.22)return ColorSequence.new{ColorSequenceKeypoint.new(0,aY),
+ColorSequenceKeypoint.new(1,aZ)}end function _G._nv_addColorGradient(aY,aZ,a_)if
+not aY then return end local a0=aY:FindFirstChild'ColorGradient'if a0 then
+pcall(function()local a1=a0:FindFirstChildOfClass'UIGradient'if a1 then a1.Color
+=_nv_accentColorSequence()end end)return a0 end local a1=aZ or 10 local a3=ao(
 'Frame',{Name='ColorGradient',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.
-new(1,1,1),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=aY or(aU.ZIndex+1),
-Active=false})pcall(function()a0.Interactable=false end)pcall(function()a0.
-Parent=aU end)pcall(function()ag('UICorner',{Parent=a0,CornerRadius=UDim.new(0,
-a_)})end)pcall(function()ag('UIGradient',{Rotation=90,Offset=Vector2.new(0,0.5),
+new(1,1,1),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=a_ or(aY.ZIndex+1),
+Active=false})pcall(function()a3.Interactable=false end)pcall(function()a3.
+Parent=aY end)pcall(function()ao('UICorner',{Parent=a3,CornerRadius=UDim.new(0,
+a1)})end)pcall(function()ao('UIGradient',{Rotation=90,Offset=Vector2.new(0,0.5),
 Color=_nv_accentColorSequence(),Transparency=NumberSequence.new{
 NumberSequenceKeypoint.new(0,0.22),NumberSequenceKeypoint.new(0.42,0.58),
-NumberSequenceKeypoint.new(0.78,0.92),NumberSequenceKeypoint.new(1,1)},Parent=a0
-})end)pcall(function()local a1=_G._nvColorGradients if type(a1)~='table'then a1=
-{}_G._nvColorGradients=a1 end a1[#a1+1]=a0 end)return a0 end function _G.
-_nv_addBlueCornerGlow(aU,aV,aY,aZ)if not aU then return end local a_=ag('Frame',
-{Name='BlueCornerGlow',Size=UDim2.fromScale(1,1),BackgroundColor3=aT.ACCENT,
-BackgroundTransparency=0.78,BorderSizePixel=0,ZIndex=aY or aU.ZIndex,Active=
-false,Visible=_G._nvThemeName~='Modern',Parent=aU})ag('UICorner',{CornerRadius=
-UDim.new(0,aV or 14),Parent=a_})ag('UIGradient',{Rotation=aZ or 35,Transparency=
+NumberSequenceKeypoint.new(0.78,0.92),NumberSequenceKeypoint.new(1,1)},Parent=a3
+})end)pcall(function()local a4=_G._nvColorGradients if type(a4)~='table'then a4=
+{}_G._nvColorGradients=a4 end a4[#a4+1]=a3 end)return a3 end function _G.
+_nv_addBlueCornerGlow(aY,aZ,a_,a0)if not aY then return end local a1=ao('Frame',
+{Name='BlueCornerGlow',Size=UDim2.fromScale(1,1),BackgroundColor3=aV.ACCENT,
+BackgroundTransparency=0.78,BorderSizePixel=0,ZIndex=a_ or aY.ZIndex,Active=
+false,Visible=_G._nvThemeName~='Modern',Parent=aY})ao('UICorner',{CornerRadius=
+UDim.new(0,aZ or 14),Parent=a1})ao('UIGradient',{Rotation=a0 or 35,Transparency=
 NumberSequence.new{NumberSequenceKeypoint.new(0,0.35),NumberSequenceKeypoint.
 new(0.18,0.72),NumberSequenceKeypoint.new(0.48,0.94),NumberSequenceKeypoint.new(
-0.72,1),NumberSequenceKeypoint.new(1,1)},Parent=a_})do local a0=_G.
-_nvCornerGlows if type(a0)~='table'then a0={}_G._nvCornerGlows=a0 end a0[#a0+1]=
-a_ end return a_ end function _G._nv_syncPageGlow(aU,aV,aY,aZ)if not aU then
-return end local a_=aU:FindFirstChild'PageGlow'local a0=aU:FindFirstChild
-'PageGlow2'if _G._nvThemeName~='Modern'then if a_ then a_:Destroy()end if a0
-then a0:Destroy()end return end local function paint(a1,a3,a4)if not a1 then a1=
-ag('Frame',{Name=(a3<0)and'PageGlow'or'PageGlow2',Size=UDim2.fromScale(1,1),
-BorderSizePixel=0,Active=false,Parent=aU})ag('UICorner',{CornerRadius=UDim.new(0
-,aV or 14),Parent=a1})ag('UIGradient',{Parent=a1})end a1.BackgroundColor3=aT.
-ACCENT a1.BackgroundTransparency=a4 a1.ZIndex=aY or aU.ZIndex a1.Visible=true
-local a5=a1:FindFirstChildOfClass'UIGradient'if a5 then a5.Rotation=a3 a5.Color=
-ColorSequence.new(aT.ACCENT,Color3.fromRGB(16,16,18))a5.Transparency=
+0.72,1),NumberSequenceKeypoint.new(1,1)},Parent=a1})do local a3=_G.
+_nvCornerGlows if type(a3)~='table'then a3={}_G._nvCornerGlows=a3 end a3[#a3+1]=
+a1 end return a1 end function _G._nv_syncPageGlow(aY,aZ,a_,a0)if not aY then
+return end local a1=aY:FindFirstChild'PageGlow'local a3=aY:FindFirstChild
+'PageGlow2'if _G._nvThemeName~='Modern'then if a1 then a1:Destroy()end if a3
+then a3:Destroy()end return end local function paint(a4,a5,a6)if not a4 then a4=
+ao('Frame',{Name=(a5<0)and'PageGlow'or'PageGlow2',Size=UDim2.fromScale(1,1),
+BorderSizePixel=0,Active=false,Parent=aY})ao('UICorner',{CornerRadius=UDim.new(0
+,aZ or 14),Parent=a4})ao('UIGradient',{Parent=a4})end a4.BackgroundColor3=aV.
+ACCENT a4.BackgroundTransparency=a6 a4.ZIndex=a_ or aY.ZIndex a4.Visible=true
+local a7=a4:FindFirstChildOfClass'UIGradient'if a7 then a7.Rotation=a5 a7.Color=
+ColorSequence.new(aV.ACCENT,Color3.fromRGB(16,16,18))a7.Transparency=
 NumberSequence.new{NumberSequenceKeypoint.new(0,0.22),NumberSequenceKeypoint.
 new(0.24,0.58),NumberSequenceKeypoint.new(0.52,0.9),NumberSequenceKeypoint.new(1
-,1)}end return a1 end paint(a_,aZ or-35,0.55)paint(a0,145,0.78)end function _G.
-_nv_refreshPageGlows()local aU=_G._nvPageGlowHosts if type(aU)~='table'then
-return end for aV=#aU,1,-1 do local aY=aU[aV]if not(aY and aY.p and aY.p.Parent)
-then table.remove(aU,aV)else _G._nv_syncPageGlow(aY.p,aY.r,aY.z,aY.rot)end end
-end local aU=Enum.Font.GothamSemibold do a.e(){_nvL=ac}end do if type(_G.
-_nv_previewCleanup)=='function'then pcall(_G._nv_previewCleanup)end local aV=
-setmetatable({},{__mode='k'})local aY=av.AetherisPreviewBackdrop==true local aZ=
-true local a_=ag('ScreenGui',{Name='NV_PreviewBackdrop',IgnoreGuiInset=true,
+,1)}end return a4 end paint(a1,a0 or-35,0.55)paint(a3,145,0.78)end function _G.
+_nv_refreshPageGlows()local aY=_G._nvPageGlowHosts if type(aY)~='table'then
+return end for aZ=#aY,1,-1 do local a_=aY[aZ]if not(a_ and a_.p and a_.p.Parent)
+then table.remove(aY,aZ)else _G._nv_syncPageGlow(a_.p,a_.r,a_.z,a_.rot)end end
+end local aY=Enum.Font.GothamSemibold do a.e(){_nvL=ac}end do if type(_G.
+_nv_previewCleanup)=='function'then pcall(_G._nv_previewCleanup)end local aZ=
+setmetatable({},{__mode='k'})local a_=ax.AetherisPreviewBackdrop==true local a0=
+true local a1=ao('ScreenGui',{Name='NV_PreviewBackdrop',IgnoreGuiInset=true,
 ResetOnSpawn=false,DisplayOrder=1000000,ZIndexBehavior=Enum.ZIndexBehavior.
-Sibling})pcall(function()a_.ScreenInsets=Enum.ScreenInsets.None end)a_.Parent=ac
-.coreGui ag('Frame',{Parent=a_,Name='Black',BackgroundColor3=Color3.new(0,0,0),
+Sibling})pcall(function()a1.ScreenInsets=Enum.ScreenInsets.None end)a1.Parent=ac
+.coreGui ao('Frame',{Parent=a1,Name='Black',BackgroundColor3=Color3.new(0,0,0),
 BackgroundTransparency=0,BorderSizePixel=0,Size=UDim2.fromScale(1,1),Active=true
-})local function sync()a_.Enabled=aY and aZ for a0,a1 in aV do if a0.Parent then
-a0.DisplayOrder=aY and math.min(2147483647,1000001+a1)or a1 end end end function
-_G._nv_previewRegister(a0)if not a0:IsA'ScreenGui'or a0==a_ then return end if
-aV[a0]==nil then aV[a0]=a0.DisplayOrder end if aY then a0.DisplayOrder=math.min(
-2147483647,1000001+aV[a0])end end function _G._nv_previewVisibility(a0)aZ=a0==
-true sync()end function _G._nv_previewCleanup()aY=false sync()a_:Destroy()end
-sync()end do ag'Frame'ag'UIStroke'end ac.buttons={}local aV local aY={}ac.
-cpGradient=ag'UIGradient'ac.cpStroke=ag'UIStroke'ac.sliderRegistry={}ac.
+})local function sync()a1.Enabled=a_ and a0 for a3,a4 in aZ do if a3.Parent then
+a3.DisplayOrder=a_ and math.min(2147483647,1000001+a4)or a4 end end end function
+_G._nv_previewRegister(a3)if not a3:IsA'ScreenGui'or a3==a1 then return end if
+aZ[a3]==nil then aZ[a3]=a3.DisplayOrder end if a_ then a3.DisplayOrder=math.min(
+2147483647,1000001+aZ[a3])end end function _G._nv_previewVisibility(a3)a0=a3==
+true sync()end function _G._nv_previewCleanup()a_=false sync()a1:Destroy()end
+sync()end do ao'Frame'ao'UIStroke'end ac.buttons={}local aZ local a_={}ac.
+cpGradient=ao'UIGradient'ac.cpStroke=ao'UIStroke'ac.sliderRegistry={}ac.
 applyTheme=function()end ac.applyThemeTo=function()end ac.currentThemeName=
-'Modern'_G._nvThemeName=ac.currentThemeName _G._nvSeedPalette=function(aZ)if aZ
-=='Dark'then aZ='Fluent'end if aZ~='Modern'then return end aT.BG=Color3.fromRGB(
-16,16,16)aT.PANEL=Color3.fromRGB(18,18,18)aT.CARD=Color3.fromRGB(28,28,28)aT.
-ELEVATED=Color3.fromRGB(40,40,40)aT.OVERLAY=Color3.fromRGB(12,12,12)aT.ACCENT=
-Color3.fromRGB(226,226,226)aT.ACTION=Color3.fromRGB(238,238,238)aT.GLOW=Color3.
+'Modern'_G._nvThemeName=ac.currentThemeName _G._nvSeedPalette=function(a0)if a0
+=='Dark'then a0='Fluent'end if a0~='Modern'then return end aV.BG=Color3.fromRGB(
+16,16,16)aV.PANEL=Color3.fromRGB(18,18,18)aV.CARD=Color3.fromRGB(28,28,28)aV.
+ELEVATED=Color3.fromRGB(40,40,40)aV.OVERLAY=Color3.fromRGB(12,12,12)aV.ACCENT=
+Color3.fromRGB(226,226,226)aV.ACTION=Color3.fromRGB(238,238,238)aV.GLOW=Color3.
 fromRGB(110,110,110)end ac.notifEnabled=true ac.welcomeEnabled=true ac.
 menuWallpaper=''ac.menuWallpaperOpacity=0.5 ac.singleTabEnabled=false ac.
 tabOrder={1,2,3,4,5,6,7}ac.tabHidden={}ac.startTab=0 ac.cardHidden={}ac.
@@ -32869,23 +32871,23 @@ autoHideNavbar=false ac.placeWindows=false ac.tabDocking=true ac.tabDockCorners=
 spoofEnabled=false ac.spoofFakeName='Aetheris'ac.spoofFakeDisplay=''ac.
 spoofVerified=false ac.commandPrefix=';'ac.sidebarKeybind='K'ac.cmdBarKeybind=
 'Semicolon'ac.keybindListening=false ac.isOpen=false ac._sidebarReady=false ac.
-autoExecEnabled=true ac.hideNametags=false local aZ={spatialShield=false,
+autoExecEnabled=true ac.hideNametags=false local a0={spatialShield=false,
 antiSpam=true,spamNotifs=true,webhookChat=false,webhookJoin=false,webhookChatUrl
-='',webhookJoinUrl=''}local a_='V3.6'ac.reloadCustom=function()end _G.
-_nv_selfThumbs={}_G._nv_thumbFor=function(a0,a1,a3)local a4=game:GetService
-'Players'.LocalPlayer local a5=a0 if a4 and tonumber(a0)==a4.UserId and
-tonumber(_G._nv_charUserId)then a5=_G._nv_charUserId end return
-'rbxthumb://type='..tostring(a1 or'AvatarHeadShot')..'&id='..tostring(a5)..'&w='
-..tostring(a3 or 150)..'&h='..tostring(a3 or 150)end do local a0=setmetatable({}
-,{__mode='k'})_G._nv_setThumb=function(a1,a3,a4,a5)local a6=game:GetService
-'Players'.LocalPlayer if a6 and tonumber(a3)==a6.UserId then if not _G.
-_nv_selfThumbs[a1]then _G._nv_selfThumbs[a1]={a4,a5}end if not a0[a1]then a0[a1]
-=true a1.Destroying:Connect(function()_G._nv_selfThumbs[a1]=nil end)end else _G.
-_nv_selfThumbs[a1]=nil end a1.Image=_G._nv_thumbFor(a3,a4,a5)end end _G.
-_nv_refreshSelfThumbs=function()local a0=game:GetService'Players'.LocalPlayer if
-not a0 then return end for a1,a3 in _G._nv_selfThumbs do if a1.Parent then a1.
-Image=_G._nv_thumbFor(a0.UserId,a3[1],a3[2])end end end ac._nv_binds={}ac.
-_nv_autoexec={}_G._nv_bindsEnabled=(_G._nv_bindsEnabled~=false)local a0=_G.
+='',webhookJoinUrl=''}local a1='V3.6'ac.reloadCustom=function()end _G.
+_nv_selfThumbs={}_G._nv_thumbFor=function(a3,a4,a5)local a6=game:GetService
+'Players'.LocalPlayer local a7=a3 if a6 and tonumber(a3)==a6.UserId and
+tonumber(_G._nv_charUserId)then a7=_G._nv_charUserId end return
+'rbxthumb://type='..tostring(a4 or'AvatarHeadShot')..'&id='..tostring(a7)..'&w='
+..tostring(a5 or 150)..'&h='..tostring(a5 or 150)end do local a3=setmetatable({}
+,{__mode='k'})_G._nv_setThumb=function(a4,a5,a6,a7)local a8=game:GetService
+'Players'.LocalPlayer if a8 and tonumber(a5)==a8.UserId then if not _G.
+_nv_selfThumbs[a4]then _G._nv_selfThumbs[a4]={a6,a7}end if not a3[a4]then a3[a4]
+=true a4.Destroying:Connect(function()_G._nv_selfThumbs[a4]=nil end)end else _G.
+_nv_selfThumbs[a4]=nil end a4.Image=_G._nv_thumbFor(a5,a6,a7)end end _G.
+_nv_refreshSelfThumbs=function()local a3=game:GetService'Players'.LocalPlayer if
+not a3 then return end for a4,a5 in _G._nv_selfThumbs do if a4.Parent then a4.
+Image=_G._nv_thumbFor(a3.UserId,a5[1],a5[2])end end end ac._nv_binds={}ac.
+_nv_autoexec={}_G._nv_bindsEnabled=(_G._nv_bindsEnabled~=false)local a3=_G.
 _nv_profileStore or{path='Aetheris/profiles.json',data={version=1,order={},
 profiles={}},defaults={notifEnabled=true,welcomeEnabled=true,singleTabEnabled=
 false,autoHideNavbar=false,placeWindows=false,tabDocking=true,tabDockCorners={},
@@ -32901,10 +32903,10 @@ false,nametagStyle='angelic',musicSource='mp3',musicSpotify=false,musicApple=
 false,scHideProtected=true,autoExecEnabled=true,bgFpsCapEnabled=false,
 unlockFpsEnabled=false,bindsEnabled=true,hideNametags=false,spatialShield=false,
 antiSpam=true,spamNotifs=true,webhookChat=false,webhookJoin=false,webhookChatUrl
-='',webhookJoinUrl=''}}_G._nv_profileStore=a0 function a0.captureSettings(a1)
+='',webhookJoinUrl=''}}_G._nv_profileStore=a3 function a3.captureSettings(a4)
 return{notifEnabled=ac.notifEnabled,welcomeEnabled=ac.welcomeEnabled,
 singleTabEnabled=ac.singleTabEnabled,autoHideNavbar=ac.autoHideNavbar,
-placeWindows=ac.placeWindows,tabDocking=ac.tabDocking~=false,tabDockCorners=a0:
+placeWindows=ac.placeWindows,tabDocking=ac.tabDocking~=false,tabDockCorners=a3:
 clone(ac.tabDockCorners),saveWindows=_G._nv_saveWindows==true,immersiveMusic=_G.
 _nv_immersiveMusic~=false,haptics=_G._nv_haptics~=false,islandReanim=_G.
 _nv_islandReanim~=false,islandToggles=_G._nv_islandToggles~=false,islandTarget=
@@ -32930,1515 +32932,1498 @@ or'angelic',musicSource=ac.musicSource,musicSpotify=_G._nv_musicSpotify==true,
 musicApple=_G._nv_musicApple==true,scHideProtected=ac.scHideProtected~=false,
 theme=ac.currentThemeName,autoExecEnabled=ac.autoExecEnabled,bgFpsCapEnabled=ac.
 bgFpsCapEnabled,unlockFpsEnabled=ac.unlockFpsEnabled,bindsEnabled=(_G.
-_nv_bindsEnabled~=false),hideNametags=ac.hideNametags,spatialShield=aZ.
-spatialShield,antiSpam=aZ.antiSpam,spamNotifs=aZ.spamNotifs,webhookChat=aZ.
-webhookChat,webhookJoin=aZ.webhookJoin,webhookChatUrl=aZ.webhookChatUrl,
-webhookJoinUrl=aZ.webhookJoinUrl,menuWallpaper=ac.menuWallpaper,
+_nv_bindsEnabled~=false),hideNametags=ac.hideNametags,spatialShield=a0.
+spatialShield,antiSpam=a0.antiSpam,spamNotifs=a0.spamNotifs,webhookChat=a0.
+webhookChat,webhookJoin=a0.webhookJoin,webhookChatUrl=a0.webhookChatUrl,
+webhookJoinUrl=a0.webhookJoinUrl,menuWallpaper=ac.menuWallpaper,
 menuWallpaperOpacity=ac.menuWallpaperOpacity,uiOpacityMain=_G._nv_getUiOpacity
 and _G._nv_getUiOpacity'main'or 0.92,uiOpacityPop=_G._nv_getUiOpacity and _G.
-_nv_getUiOpacity'pop'or 0.92,uiOpacityV=2}end function a0.applySettings(a1,a3)
-local a4=(type(a3)=='table'and a3)or a1.defaults if type(a4.notifEnabled)==
-'boolean'then ac.notifEnabled=a4.notifEnabled end if type(a4.welcomeEnabled)==
-'boolean'then ac.welcomeEnabled=a4.welcomeEnabled end if type(a4.
-singleTabEnabled)=='boolean'then ac.singleTabEnabled=a4.singleTabEnabled end if
-type(a4.autoHideNavbar)=='boolean'then ac.autoHideNavbar=a4.autoHideNavbar end
-if type(a4.placeWindows)=='boolean'then ac.placeWindows=a4.placeWindows end if
-type(a4.tabDocking)=='boolean'then ac.tabDocking=a4.tabDocking end if type(a4.
-tabDockCorners)=='table'then ac.tabDockCorners=a1:clone(a4.tabDockCorners)end _G
-._nv_saveWindows=a4.saveWindows==true _G._nv_immersiveMusic=a4.immersiveMusic~=
-false _G._nv_haptics=a4.haptics~=false _G._nv_islandReanim=a4.islandReanim~=
-false _G._nv_islandToggles=a4.islandToggles~=false _G._nv_islandTarget=a4.
-islandTarget~=false _G._nv_islandValues=a4.islandValues~=false _G.
-_nv_islandAlerts=a4.islandAlerts~=false _G._nv_islandFriends=a4.islandFriends~=
-false _G._nv_islandVoice=a4.islandVoiceOn==true _G._nv_musicSpotify=a4.
-musicSpotify==true _G._nv_musicApple=a4.musicApple==true and not _G.
-_nv_musicSpotify _G._nv_autoOpenPanels=a4.openPanelOnRun~=false _G._nv_snapCards
-=a4.snapCards~=false _G._nv_islandLyrics=a4.islandLyrics==true _G.
-_nv_islandLyricsPane=a4.islandLyricsPane~=false _G._nv_islandDock=a4.islandDock
-=='left'and'left'or'top'_G._nv_hideRobloxUi=a4.hideRobloxUi~=false _G.
-_nv_rbxChatDark=tonumber(a4.rbxChatDark)or 0 _G._nv_rbxTopGlass=tonumber(a4.
-rbxTopGlass)or 0 _G._nv_rbxLogo=a4.rbxLogo==true _G._nv_rbxTint=a4.rbxTint==true
-_G._nv_rbxTintA=tonumber(a4.rbxTintA)or 0.6 _G._nv_rbxTintB=tonumber(a4.rbxTintB
-)or 0.6 _G._nv_glassBlur=a4.glassBlur~=false _G._nv_playerArtBlur=a4.
-playerArtBlur==true if type(a4.tabOrder)=='table'and#a4.tabOrder==7 then local
-a5,a6={},true for a7,a8 in a4.tabOrder do if type(a8)~='number'or a8%1~=0 or a8<
-1 or a8>7 or a5[a8]then a6=false break end a5[a8]=true end if a6 then ac.
-tabOrder=a4.tabOrder end end if type(a4.tabHidden)=='table'then ac.tabHidden={}
-for a5,a6 in a4.tabHidden do if type(a6)=='number'and a6>=1 and a6<=7 and a6~=6
-then ac.tabHidden[a6]=true end end end if type(a4.startTab)=='number'and a4.
-startTab>=0 and a4.startTab<=7 then ac.startTab=math.floor(a4.startTab)end if
-type(a4.cardHidden)=='table'then ac.cardHidden={}for a5=1,math.min(#a4.
-cardHidden,64)do local a6=a4.cardHidden[a5]if type(a6)=='string'and string.
-match(a6,'^[1-57]:[%w_]+$')then ac.cardHidden[a6]=true end end end if type(a4.
-themeName)=='string'then _G._nv_themeSaved={name=a4.themeName,hex=a4.themeHex,
-custom=a4.themeCustom}if _G._nv_themeLoad then pcall(_G._nv_themeLoad)end end if
-type(a4.menuWallpaper)=='string'then ac.menuWallpaper=a4.menuWallpaper end if
-type(a4.menuWallpaperOpacity)=='number'then ac.menuWallpaperOpacity=math.clamp(
-a4.menuWallpaperOpacity,0,1)end local a5=tonumber(a4.uiOpacityV)==2 ac.uiOpSaved
-={main=a5 and type(a4.uiOpacityMain)=='number'and math.clamp(a4.uiOpacityMain,
-0.35,1)or 0.92,pop=a5 and type(a4.uiOpacityPop)=='number'and math.clamp(a4.
+_nv_getUiOpacity'pop'or 0.92,uiOpacityV=2}end function a3.applySettings(a4,a5)
+local a6=(type(a5)=='table'and a5)or a4.defaults if type(a6.notifEnabled)==
+'boolean'then ac.notifEnabled=a6.notifEnabled end if type(a6.welcomeEnabled)==
+'boolean'then ac.welcomeEnabled=a6.welcomeEnabled end if type(a6.
+singleTabEnabled)=='boolean'then ac.singleTabEnabled=a6.singleTabEnabled end if
+type(a6.autoHideNavbar)=='boolean'then ac.autoHideNavbar=a6.autoHideNavbar end
+if type(a6.placeWindows)=='boolean'then ac.placeWindows=a6.placeWindows end if
+type(a6.tabDocking)=='boolean'then ac.tabDocking=a6.tabDocking end if type(a6.
+tabDockCorners)=='table'then ac.tabDockCorners=a4:clone(a6.tabDockCorners)end _G
+._nv_saveWindows=a6.saveWindows==true _G._nv_immersiveMusic=a6.immersiveMusic~=
+false _G._nv_haptics=a6.haptics~=false _G._nv_islandReanim=a6.islandReanim~=
+false _G._nv_islandToggles=a6.islandToggles~=false _G._nv_islandTarget=a6.
+islandTarget~=false _G._nv_islandValues=a6.islandValues~=false _G.
+_nv_islandAlerts=a6.islandAlerts~=false _G._nv_islandFriends=a6.islandFriends~=
+false _G._nv_islandVoice=a6.islandVoiceOn==true _G._nv_musicSpotify=a6.
+musicSpotify==true _G._nv_musicApple=a6.musicApple==true and not _G.
+_nv_musicSpotify _G._nv_autoOpenPanels=a6.openPanelOnRun~=false _G._nv_snapCards
+=a6.snapCards~=false _G._nv_islandLyrics=a6.islandLyrics==true _G.
+_nv_islandLyricsPane=a6.islandLyricsPane~=false _G._nv_islandDock=a6.islandDock
+=='left'and'left'or'top'_G._nv_hideRobloxUi=a6.hideRobloxUi~=false _G.
+_nv_rbxChatDark=tonumber(a6.rbxChatDark)or 0 _G._nv_rbxTopGlass=tonumber(a6.
+rbxTopGlass)or 0 _G._nv_rbxLogo=a6.rbxLogo==true _G._nv_rbxTint=a6.rbxTint==true
+_G._nv_rbxTintA=tonumber(a6.rbxTintA)or 0.6 _G._nv_rbxTintB=tonumber(a6.rbxTintB
+)or 0.6 _G._nv_glassBlur=a6.glassBlur~=false _G._nv_playerArtBlur=a6.
+playerArtBlur==true if type(a6.tabOrder)=='table'and#a6.tabOrder==7 then local
+a7,a8={},true for a9,b in a6.tabOrder do if type(b)~='number'or b%1~=0 or b<1 or
+b>7 or a7[b]then a8=false break end a7[b]=true end if a8 then ac.tabOrder=a6.
+tabOrder end end if type(a6.tabHidden)=='table'then ac.tabHidden={}for a7,a8 in
+a6.tabHidden do if type(a8)=='number'and a8>=1 and a8<=7 and a8~=6 then ac.
+tabHidden[a8]=true end end end if type(a6.startTab)=='number'and a6.startTab>=0
+and a6.startTab<=7 then ac.startTab=math.floor(a6.startTab)end if type(a6.
+cardHidden)=='table'then ac.cardHidden={}for a7=1,math.min(#a6.cardHidden,64)do
+local a8=a6.cardHidden[a7]if type(a8)=='string'and string.match(a8,
+'^[1-57]:[%w_]+$')then ac.cardHidden[a8]=true end end end if type(a6.themeName)
+=='string'then _G._nv_themeSaved={name=a6.themeName,hex=a6.themeHex,custom=a6.
+themeCustom}if _G._nv_themeLoad then pcall(_G._nv_themeLoad)end end if type(a6.
+menuWallpaper)=='string'then ac.menuWallpaper=a6.menuWallpaper end if type(a6.
+menuWallpaperOpacity)=='number'then ac.menuWallpaperOpacity=math.clamp(a6.
+menuWallpaperOpacity,0,1)end local a7=tonumber(a6.uiOpacityV)==2 ac.uiOpSaved={
+main=a7 and type(a6.uiOpacityMain)=='number'and math.clamp(a6.uiOpacityMain,0.35
+,1)or 0.92,pop=a7 and type(a6.uiOpacityPop)=='number'and math.clamp(a6.
 uiOpacityPop,0.35,1)or 0.92}if _G._nv_setUiOpacity then _G._nv_setUiOpacity(
 'main',ac.uiOpSaved.main,true)_G._nv_setUiOpacity('pop',ac.uiOpSaved.pop,true)
-end if aO then ac.autoHideNavbar=false end pcall(function()if type(_G.
+end if aU then ac.autoHideNavbar=false end pcall(function()if type(_G.
 _nv_applyAutoHideNavbar)=='function'then _G._nv_applyAutoHideNavbar(ac.
-autoHideNavbar)end end)if type(a4.spoofEnabled)=='boolean'then ac.spoofEnabled=
-a4.spoofEnabled end if type(a4.spoofVerified)=='boolean'then ac.spoofVerified=a4
-.spoofVerified end if type(a4.commandPrefix)=='string'and a4.commandPrefix~=''
-then ac.commandPrefix=a4.commandPrefix end if type(a4.sidebarKeybind)=='string'
-and a4.sidebarKeybind~=''then ac.sidebarKeybind=a4.sidebarKeybind end if type(a4
-.cmdBarKeybind)=='string'and a4.cmdBarKeybind~=''then ac.cmdBarKeybind=a4.
+autoHideNavbar)end end)if type(a6.spoofEnabled)=='boolean'then ac.spoofEnabled=
+a6.spoofEnabled end if type(a6.spoofVerified)=='boolean'then ac.spoofVerified=a6
+.spoofVerified end if type(a6.commandPrefix)=='string'and a6.commandPrefix~=''
+then ac.commandPrefix=a6.commandPrefix end if type(a6.sidebarKeybind)=='string'
+and a6.sidebarKeybind~=''then ac.sidebarKeybind=a6.sidebarKeybind end if type(a6
+.cmdBarKeybind)=='string'and a6.cmdBarKeybind~=''then ac.cmdBarKeybind=a6.
 cmdBarKeybind end if ac.cmdBarKeybind=='F6'then ac.cmdBarKeybind='Semicolon'end
-if type(a4.spoofFakeName)=='string'then ac.spoofFakeName=a4.spoofFakeName end _G
-._nv_charName=type(a4.charAvatar)=='string'and a4.charAvatar or''if _G.
-_nv_charApply then task.defer(_G._nv_charApply)end if type(a4.spoofFakeDisplay)
-=='string'then ac.spoofFakeDisplay=a4.spoofFakeDisplay end if type(a4.
-nametagStyle)=='string'then _G._nv_nametagStyle=a4.nametagStyle end ac.
-scHideProtected=a4.scHideProtected~=false if type(a4.autoExecEnabled)=='boolean'
-then ac.autoExecEnabled=a4.autoExecEnabled end if type(a4.unlockFpsEnabled)==
-'boolean'then ac.unlockFpsEnabled=a4.unlockFpsEnabled if _G._nv_applyUnlockFps
-then _G._nv_applyUnlockFps(ac.unlockFpsEnabled)end end if type(a4.
-bgFpsCapEnabled)=='boolean'then ac.bgFpsCapEnabled=a4.bgFpsCapEnabled if _G.
+if type(a6.spoofFakeName)=='string'then ac.spoofFakeName=a6.spoofFakeName end _G
+._nv_charName=type(a6.charAvatar)=='string'and a6.charAvatar or''if _G.
+_nv_charApply then task.defer(_G._nv_charApply)end if type(a6.spoofFakeDisplay)
+=='string'then ac.spoofFakeDisplay=a6.spoofFakeDisplay end if type(a6.
+nametagStyle)=='string'then _G._nv_nametagStyle=a6.nametagStyle end ac.
+scHideProtected=a6.scHideProtected~=false if type(a6.autoExecEnabled)=='boolean'
+then ac.autoExecEnabled=a6.autoExecEnabled end if type(a6.unlockFpsEnabled)==
+'boolean'then ac.unlockFpsEnabled=a6.unlockFpsEnabled if _G._nv_applyUnlockFps
+then _G._nv_applyUnlockFps(ac.unlockFpsEnabled)end end if type(a6.
+bgFpsCapEnabled)=='boolean'then ac.bgFpsCapEnabled=a6.bgFpsCapEnabled if _G.
 _nv_applyBgFpsCap then _G._nv_applyBgFpsCap(ac.bgFpsCapEnabled)end end if type(
-a4.bindsEnabled)=='boolean'then _G._nv_bindsEnabled=a4.bindsEnabled end if type(
-a4.hideNametags)=='boolean'then ac.hideNametags=a4.hideNametags end if type(a4.
-spatialShield)=='boolean'then aZ.spatialShield=a4.spatialShield end if type(a4.
-antiSpam)=='boolean'then aZ.antiSpam=a4.antiSpam end if type(a4.spamNotifs)==
-'boolean'then aZ.spamNotifs=a4.spamNotifs end if type(a4.webhookChat)=='boolean'
-then aZ.webhookChat=a4.webhookChat end if type(a4.webhookJoin)=='boolean'then aZ
-.webhookJoin=a4.webhookJoin end if type(a4.webhookChatUrl)=='string'then aZ.
-webhookChatUrl=a4.webhookChatUrl end if type(a4.webhookJoinUrl)=='string'then aZ
-.webhookJoinUrl=a4.webhookJoinUrl end _G._nv_commandPrefix=ac.commandPrefix
+a6.bindsEnabled)=='boolean'then _G._nv_bindsEnabled=a6.bindsEnabled end if type(
+a6.hideNametags)=='boolean'then ac.hideNametags=a6.hideNametags end if type(a6.
+spatialShield)=='boolean'then a0.spatialShield=a6.spatialShield end if type(a6.
+antiSpam)=='boolean'then a0.antiSpam=a6.antiSpam end if type(a6.spamNotifs)==
+'boolean'then a0.spamNotifs=a6.spamNotifs end if type(a6.webhookChat)=='boolean'
+then a0.webhookChat=a6.webhookChat end if type(a6.webhookJoin)=='boolean'then a0
+.webhookJoin=a6.webhookJoin end if type(a6.webhookChatUrl)=='string'then a0.
+webhookChatUrl=a6.webhookChatUrl end if type(a6.webhookJoinUrl)=='string'then a0
+.webhookJoinUrl=a6.webhookJoinUrl end _G._nv_commandPrefix=ac.commandPrefix
 pcall(function()_nv_env().tag_show=ac.hideNametags and'false'or'true'end)end
-function a0.clone(a1,a3)if type(a3)~='table'then return a3 end local a4={}for a5
-,a6 in a3 do a4[a5]=a1:clone(a6)end return a4 end function a0.load(a1)pcall(
-function()if not(isfile and isfile(a1.path))then return end local a3=game:
-GetService'HttpService'local a4,a5=pcall(a3.JSONDecode,a3,readfile(a1.path))if
-not(a4 and type(a5)=='table')then return end if type(a5.profiles)~='table'then
-a5.profiles={}end if type(a5.order)~='table'then a5.order={}end if type(a5.
-version)~='number'then a5.version=1 end a1.data=a5 end)end function a0.save(a1)
-pcall(function()if not isfolder'Aetheris'then makefolder'Aetheris'end local a3=
-game:GetService'HttpService'writefile(a1.path,a3:JSONEncode(a1.data))end)end a0:
-load()local a1=function()pcall(function()local a1=game:GetService'HttpService'
-local a3='Aetheris/settings.json'if not isfolder'Aetheris'then makefolder
-'Aetheris'end writefile(a3,a1:JSONEncode(a0:captureSettings()))end)end _G.
-_nv_saveSettings=a1 ac.loadSettings=function()pcall(function()local a3=
-'Aetheris/settings.json'if not(isfile and isfile(a3))then return end local a4=
-game:GetService'HttpService'local a5,a6=pcall(a4.JSONDecode,a4,readfile(a3))if
-not(a5 and type(a6)=='table')then return end a0:applySettings(a6)end)end local
-a3={tabOpen=function()end,tabClose=function()end,hover=function()end,scroll=
+function a3.clone(a4,a5)if type(a5)~='table'then return a5 end local a6={}for a7
+,a8 in a5 do a6[a7]=a4:clone(a8)end return a6 end function a3.load(a4)pcall(
+function()if not(isfile and isfile(a4.path))then return end local a5=game:
+GetService'HttpService'local a6,a7=pcall(a5.JSONDecode,a5,readfile(a4.path))if
+not(a6 and type(a7)=='table')then return end if type(a7.profiles)~='table'then
+a7.profiles={}end if type(a7.order)~='table'then a7.order={}end if type(a7.
+version)~='number'then a7.version=1 end a4.data=a7 end)end function a3.save(a4)
+pcall(function()if not isfolder'Aetheris'then makefolder'Aetheris'end local a5=
+game:GetService'HttpService'writefile(a4.path,a5:JSONEncode(a4.data))end)end a3:
+load()local a4=function()pcall(function()local a4=game:GetService'HttpService'
+local a5='Aetheris/settings.json'if not isfolder'Aetheris'then makefolder
+'Aetheris'end writefile(a5,a4:JSONEncode(a3:captureSettings()))end)end _G.
+_nv_saveSettings=a4 ac.loadSettings=function()pcall(function()local a5=
+'Aetheris/settings.json'if not(isfile and isfile(a5))then return end local a6=
+game:GetService'HttpService'local a7,a8=pcall(a6.JSONDecode,a6,readfile(a5))if
+not(a7 and type(a8)=='table')then return end a3:applySettings(a8)end)end local
+a5={tabOpen=function()end,tabClose=function()end,hover=function()end,scroll=
 function()end,notify=function()end}pcall(ac.loadSettings)ac.settingsLoaded=true
-pcall(function()local a4 if type(isfile)=='function'and isfile
-'Aetheris/theme.txt'and type(readfile)=='function'then a4=readfile
-'Aetheris/theme.txt':match'^%s*(.-)%s*$'or''end if a4=='Dark'then a4='Fluent'end
-local a5=false pcall(function()a5=type(isfile)=='function'and isfile
-'Aetheris/theme_default_modern.txt'end)if not a5 then a4='Modern'pcall(function(
+pcall(function()local a6 if type(isfile)=='function'and isfile
+'Aetheris/theme.txt'and type(readfile)=='function'then a6=readfile
+'Aetheris/theme.txt':match'^%s*(.-)%s*$'or''end if a6=='Dark'then a6='Fluent'end
+local a7=false pcall(function()a7=type(isfile)=='function'and isfile
+'Aetheris/theme_default_modern.txt'end)if not a7 then a6='Modern'pcall(function(
 )if type(makefolder)=='function'and not isfolder'Aetheris'then makefolder
 'Aetheris'end if type(writefile)=='function'then writefile('Aetheris/theme.txt',
-'Modern')writefile('Aetheris/theme_default_modern.txt','1')end end)elseif a4~=
-'Fluent'and a4~='Modern'then a4='Modern'pcall(function()if type(writefile)==
+'Modern')writefile('Aetheris/theme_default_modern.txt','1')end end)elseif a6~=
+'Fluent'and a6~='Modern'then a6='Modern'pcall(function()if type(writefile)==
 'function'then writefile('Aetheris/theme.txt','Modern')end end)end ac.
-currentThemeName=a4 _G._nvThemeName=a4 end)pcall(_G._nvSeedPalette,ac.
+currentThemeName=a6 _G._nvThemeName=a6 end)pcall(_G._nvSeedPalette,ac.
 currentThemeName)if _G._nv_ls_setstage then _G._nv_ls_setstage(
 'Loading resources..',0.58)elseif _G._nv_ls_status then _G._nv_ls_status.Text=
-'Loading resources..'end _G._nv_commandPrefix=ac.commandPrefix local a4={conn=
+'Loading resources..'end _G._nv_commandPrefix=ac.commandPrefix local a6={conn=
 nil,addedConn=nil,removingConn=nil,reapplyConn=nil,suppressed={},sounds={},
-cooldown=0,told=setmetatable({},{__mode='k'})}function a4.announce(a5)local a6=
-os.clock()if a6-(a4.told[a5]or-99)<20 then return end a4.told[a5]=a6 task.delay(
-0.2,function()local a7=game:GetService'Players'local a8 for a9,b in a7:
-GetPlayers()do if b.Character and a5:IsDescendantOf(b.Character)then a8=b break
-end end local a9=_G._nv_islandAlert if a8==a7.LocalPlayer then if a9 and _G.
-_nv_islandAlerts~=false then return end elseif a9 and a9{kind='shield',title=a5.
-Volume==0 and'Silenced a loud sound'or'Turned down a loud sound',sub=a8 and(
-'From '..a8.DisplayName.."'s character")or nil,source=a8 and a8.DisplayName or
-nil,icon='mute'}then return end if os.clock()>=a4.cooldown then a4.cooldown=os.
+cooldown=0,told=setmetatable({},{__mode='k'})}function a6.announce(a7)local a8=
+os.clock()if a8-(a6.told[a7]or-99)<20 then return end a6.told[a7]=a8 task.delay(
+0.2,function()local a9=game:GetService'Players'local b for ba,bb in a9:
+GetPlayers()do if bb.Character and a7:IsDescendantOf(bb.Character)then b=bb
+break end end local ba=_G._nv_islandAlert if b==a9.LocalPlayer then if ba and _G
+._nv_islandAlerts~=false then return end elseif ba and ba{kind='shield',title=a7
+.Volume==0 and'Silenced a loud sound'or'Turned down a loud sound',sub=b and(
+'From '..b.DisplayName.."'s character")or nil,source=b and b.DisplayName or nil,
+icon='mute'}then return end if os.clock()>=a6.cooldown then a6.cooldown=os.
 clock()+15 if ac.notify then ac.notify('Spatial Shield',
-'A high-volume audio is being played ('..a5.Name..
+'A high-volume audio is being played ('..a7.Name..
 ') and it has been suppressed.')end end end)end local function
-startSpatialShield()if a4.conn then return end local function suppress(a5)local
-a6=a5.Volume if a6>0.55 then a4.suppressed[a5.SoundId]='S'a5.Volume=0.5 elseif
-a6>0.2 then a4.suppressed[a5.SoundId]='S2'a5.Volume=0.1 else a4.suppressed[a5.
-SoundId]='Mute'a5.Volume=0 end a4.announce(a5)end table.clear(a4.sounds)for a5,
-a6 in workspace:GetDescendants()do if a6:IsA'Sound'then a4.sounds[a6]=true end
-end a4.addedConn=workspace.DescendantAdded:Connect(function(a5)if a5:IsA'Sound'
-then a4.sounds[a5]=true end end)a4.removingConn=workspace.DescendantRemoving:
-Connect(function(a5)a4.sounds[a5]=nil end)a4.conn=game:GetService'RunService'.
-Heartbeat:Connect(function()if not aZ.spatialShield then return end for a5 in a4
-.sounds do if a5.Parent==nil then a4.sounds[a5]=nil elseif a5.Playing and a5.
-PlaybackLoudness*a5.Volume>=25 then suppress(a5)end end end)a4.reapplyConn=game.
-DescendantAdded:Connect(function(a5)if a5:IsA'Sound'and a4.suppressed[a5.SoundId
-]then local a6=a4.suppressed[a5.SoundId]a5.Volume=a6=='S'and 0.5 or a6=='S2'and
-0.1 or 0 end end)end local function stopSpatialShield()if a4.conn then a4.conn:
-Disconnect()a4.conn=nil end if a4.addedConn then a4.addedConn:Disconnect()a4.
-addedConn=nil end if a4.removingConn then a4.removingConn:Disconnect()a4.
-removingConn=nil end if a4.reapplyConn then a4.reapplyConn:Disconnect()a4.
-reapplyConn=nil end table.clear(a4.sounds)end if aZ.spatialShield then task.
-defer(startSpatialShield)end local a5={keywords={{'blox','pink','robux'},{'blox'
+startSpatialShield()if a6.conn then return end local function suppress(a7)local
+a8=a7.Volume if a8>0.55 then a6.suppressed[a7.SoundId]='S'a7.Volume=0.5 elseif
+a8>0.2 then a6.suppressed[a7.SoundId]='S2'a7.Volume=0.1 else a6.suppressed[a7.
+SoundId]='Mute'a7.Volume=0 end a6.announce(a7)end table.clear(a6.sounds)for a7,
+a8 in workspace:GetDescendants()do if a8:IsA'Sound'then a6.sounds[a8]=true end
+end a6.addedConn=workspace.DescendantAdded:Connect(function(a7)if a7:IsA'Sound'
+then a6.sounds[a7]=true end end)a6.removingConn=workspace.DescendantRemoving:
+Connect(function(a7)a6.sounds[a7]=nil end)a6.conn=game:GetService'RunService'.
+Heartbeat:Connect(function()if not a0.spatialShield then return end for a7 in a6
+.sounds do if a7.Parent==nil then a6.sounds[a7]=nil elseif a7.Playing and a7.
+PlaybackLoudness*a7.Volume>=25 then suppress(a7)end end end)a6.reapplyConn=game.
+DescendantAdded:Connect(function(a7)if a7:IsA'Sound'and a6.suppressed[a7.SoundId
+]then local a8=a6.suppressed[a7.SoundId]a7.Volume=a8=='S'and 0.5 or a8=='S2'and
+0.1 or 0 end end)end local function stopSpatialShield()if a6.conn then a6.conn:
+Disconnect()a6.conn=nil end if a6.addedConn then a6.addedConn:Disconnect()a6.
+addedConn=nil end if a6.removingConn then a6.removingConn:Disconnect()a6.
+removingConn=nil end if a6.reapplyConn then a6.reapplyConn:Disconnect()a6.
+reapplyConn=nil end table.clear(a6.sounds)end if a0.spatialShield then task.
+defer(startSpatialShield)end local a7={keywords={{'blox','pink','robux'},{'blox'
 ,'pink','reward'},{'friend used','blox','robux'},{'your friend','robux','reward'
 }},lastNotify=0,hidAt=-99,senders={},processedObjs=setmetatable({},{__mode='k'})
-,setup=false}function a5.isSpam(a6,a7)local a8=(a7 or''):lower()if a8==''then
-return false end if a8:find'blox%.pink'and(a8:find'robux'or a8:find'reward')then
-return true end local a9=a8:gsub('[%p%c]',' '):gsub('%s+',' ')local b={}for ba
-in a9:gmatch'%S+'do b[ba]=true end local function hasAll(ba)for bb,bc in ba do
-if not b[bc]then return false end end return true end if hasAll{'blox','pink'}
-and(b.robux or b.reward)then return true end for ba,bb in a6.keywords do if
-hasAll(bb)then return true end end return false end function a5.remember(a6,a7)
-local a8 pcall(function()local a9=game:GetService'Players'local b=a7.TextSource
-and a9:GetPlayerByUserId(a7.TextSource.UserId)if b and b~=a9.LocalPlayer then a8
-=b.DisplayName end end)if not a8 then return end table.insert(a6.senders,1,{text
-=a7.Text,name=a8,at=os.clock()})a6.senders[9]=nil end function a5.senderOf(a6,a7
-)if type(a7)~='string'then return nil end local a8=os.clock()for a9,b in a6.
-senders do if a8-b.at<5 and a7:find(b.text,1,true)then return b.name end end
-return nil end function a5.notify(a6,a7,a8)if not aZ.spamNotifs then return end
-local a9=os.clock()if a9-a6.lastNotify<1 then return end a6.lastNotify=a9 task.
-delay(0.15,function()local b=a6:senderOf(a7)local ba=_G._nv_islandAlert if ba
-and ba{kind='spam',title=a8 and"Couldn't find spam to hide"or
-'Hid a spam message',sub=b and('From '..b)or nil,source=b,icon=a8 and'eye'or
-'eyeoff'}then return end if a8 then ac.notify('Chat Spam Not Hidden',
+,setup=false}function a7.isSpam(a8,a9)local b=(a9 or''):lower()if b==''then
+return false end if b:find'blox%.pink'and(b:find'robux'or b:find'reward')then
+return true end local ba=b:gsub('[%p%c]',' '):gsub('%s+',' ')local bb={}for bc
+in ba:gmatch'%S+'do bb[bc]=true end local function hasAll(bc)for bd,be in bc do
+if not bb[be]then return false end end return true end if hasAll{'blox','pink'}
+and(bb.robux or bb.reward)then return true end for bc,bd in a8.keywords do if
+hasAll(bd)then return true end end return false end function a7.remember(a8,a9)
+local b pcall(function()local ba=game:GetService'Players'local bb=a9.TextSource
+and ba:GetPlayerByUserId(a9.TextSource.UserId)if bb and bb~=ba.LocalPlayer then
+b=bb.DisplayName end end)if not b then return end table.insert(a8.senders,1,{
+text=a9.Text,name=b,at=os.clock()})a8.senders[9]=nil end function a7.senderOf(a8
+,a9)if type(a9)~='string'then return nil end local b=os.clock()for ba,bb in a8.
+senders do if b-bb.at<5 and a9:find(bb.text,1,true)then return bb.name end end
+return nil end function a7.notify(a8,a9,b)if not a0.spamNotifs then return end
+local ba=os.clock()if ba-a8.lastNotify<1 then return end a8.lastNotify=ba task.
+delay(0.15,function()local bb=a8:senderOf(a9)local bc=_G._nv_islandAlert if bc
+and bc{kind='spam',title=b and"Couldn't find spam to hide"or'Hid a spam message'
+,sub=bb and('From '..bb)or nil,source=bb,icon=b and'eye'or'eyeoff'}then return
+end if b then ac.notify('Chat Spam Not Hidden',
 "Couldn't hide a suspected spam bot message.")else ac.notify('Chat Spam Blocked'
-,'Filtered a suspected spam bot message.')end end)end function a5.destroy(a6,a7)
-if not a7 or a6.processedObjs[a7]then return false end a6.processedObjs[a7]=true
-local a8=pcall(function()local a8=a7.Parent if a8 and a8:IsA'Frame'then a6.
-processedObjs[a8]=true a8.Visible=false else a7.Visible=false end end)if a8 then
-a6.hidAt=os.clock()end return a8 end function a5.scrub(a6)if not aZ.antiSpam
-then return end local a7=game:GetService'CoreGui'local a8={}local a9=a7:
-FindFirstChild'Chat'local b=a7:FindFirstChild'ExperienceChat'if a9 then table.
-insert(a8,a9)end if b then table.insert(a8,b)end for ba,bb in a8 do for bc,bd in
-bb:GetDescendants()do if(bd:IsA'TextLabel'or bd:IsA'TextButton'or bd:IsA
-'TextBox')and bd.Text and a6:isSpam(bd.Text)then if a6:destroy(bd)then a6:
-notify(bd.Text)end end end end end function a5.setupScrubber(a6)if a6.setup then
-return end a6.setup=true local a7=game:GetService'CoreGui'local a8={}
-local function hookChatGui(a9)if not a9 or a8[a9]then return end a8[a9]=true a9.
-DescendantAdded:Connect(function(b)if not aZ.antiSpam then return end if b:IsA
-'TextLabel'or b:IsA'TextButton'or b:IsA'TextBox'then task.defer(function()if a6:
-isSpam(b.Text or'')then if a6:destroy(b)then a6:notify(b.Text)end end end)end
-end)end hookChatGui(a7:FindFirstChild'Chat')hookChatGui(a7:FindFirstChild
-'ExperienceChat')pcall(function()a7.ChildAdded:Connect(function(a9)if a9.Name==
-'Chat'or a9.Name=='ExperienceChat'then hookChatGui(a9)end end)end)local a9=game:
-FindFirstChildOfClass'TextChatService'if a9 then a9.MessageReceived:Connect(
-function(b)if not aZ.antiSpam or not b then return end if not a6:isSpam(b.Text
-or'')then return end a6:remember(b)task.spawn(function()a6:scrub()end)local ba,
-bb=os.clock(),b.Text task.delay(1.5,function()a6:scrub()if aZ.antiSpam and a6.
-hidAt<ba-1 then a6:notify(bb,true)end end)end)end end task.spawn(function()a5:
-setupScrubber()end)local function sendWebhook(a6,a7)if not a6 or a6==''then
-return end local a8=http_request or httprequest or request or httpRequest if not
-a8 then return end pcall(a8,{Url=a6,Method='POST',Headers={['Content-Type']=
-'application/json'},Body=game:GetService'HttpService':JSONEncode(a7)})end local
-a6={}local function hookWebhooks()for a7,a8 in a6 do pcall(function()a8:
-Disconnect()end)end a6={}local a7=game:GetService'Players'if aZ.webhookChat and
-aZ.webhookChatUrl~=''then local function hookPlayerChat(a8)local a9=a8.Chatted:
-Connect(function(a9)if not aZ.webhookChat then return end sendWebhook(aZ.
-webhookChatUrl,{content=a9,username=a8.DisplayName..' (@'..a8.Name..')',
-avatar_url='https://www.roblox.com/headshot-thumbnail/image?userId='..a8.UserId
-..'&width=420&height=420&format=png',allowed_mentions={parse={}}})end)table.
-insert(a6,a9)end for a8,a9 in a7:GetPlayers()do hookPlayerChat(a9)end local a8=
-a7.PlayerAdded:Connect(hookPlayerChat)table.insert(a6,a8)end if aZ.webhookJoin
-and aZ.webhookJoinUrl~=''then local a8=a7.PlayerAdded:Connect(function(a8)if not
-aZ.webhookJoin then return end sendWebhook(aZ.webhookJoinUrl,{content=a8.
-DisplayName..' (@'..a8.Name..') joined the server.',username=a8.DisplayName,
-avatar_url='https://www.roblox.com/headshot-thumbnail/image?userId='..a8.UserId
-..'&width=420&height=420&format=png',allowed_mentions={parse={}}})end)local a9=
-a7.PlayerRemoving:Connect(function(a9)if not aZ.webhookJoin then return end
-sendWebhook(aZ.webhookJoinUrl,{content=a9.DisplayName..' (@'..a9.Name..
-') left the server.',username=a9.DisplayName,avatar_url=
-'https://www.roblox.com/headshot-thumbnail/image?userId='..a9.UserId..
+,'Filtered a suspected spam bot message.')end end)end function a7.destroy(a8,a9)
+if not a9 or a8.processedObjs[a9]then return false end a8.processedObjs[a9]=true
+local b=pcall(function()local b=a9.Parent if b and b:IsA'Frame'then a8.
+processedObjs[b]=true b.Visible=false else a9.Visible=false end end)if b then a8
+.hidAt=os.clock()end return b end function a7.scrub(a8)if not a0.antiSpam then
+return end local a9=game:GetService'CoreGui'local b={}local ba=a9:FindFirstChild
+'Chat'local bb=a9:FindFirstChild'ExperienceChat'if ba then table.insert(b,ba)end
+if bb then table.insert(b,bb)end for bc,bd in b do for be,bf in bd:
+GetDescendants()do if(bf:IsA'TextLabel'or bf:IsA'TextButton'or bf:IsA'TextBox')
+and bf.Text and a8:isSpam(bf.Text)then if a8:destroy(bf)then a8:notify(bf.Text)
+end end end end end function a7.setupScrubber(a8)if a8.setup then return end a8.
+setup=true local a9=game:GetService'CoreGui'local b={}local function hookChatGui
+(ba)if not ba or b[ba]then return end b[ba]=true ba.DescendantAdded:Connect(
+function(bb)if not a0.antiSpam then return end if bb:IsA'TextLabel'or bb:IsA
+'TextButton'or bb:IsA'TextBox'then task.defer(function()if a8:isSpam(bb.Text or
+'')then if a8:destroy(bb)then a8:notify(bb.Text)end end end)end end)end
+hookChatGui(a9:FindFirstChild'Chat')hookChatGui(a9:FindFirstChild
+'ExperienceChat')pcall(function()a9.ChildAdded:Connect(function(ba)if ba.Name==
+'Chat'or ba.Name=='ExperienceChat'then hookChatGui(ba)end end)end)local ba=game:
+FindFirstChildOfClass'TextChatService'if ba then ba.MessageReceived:Connect(
+function(bb)if not a0.antiSpam or not bb then return end if not a8:isSpam(bb.
+Text or'')then return end a8:remember(bb)task.spawn(function()a8:scrub()end)
+local bc,bd=os.clock(),bb.Text task.delay(1.5,function()a8:scrub()if a0.antiSpam
+and a8.hidAt<bc-1 then a8:notify(bd,true)end end)end)end end task.spawn(function
+()a7:setupScrubber()end)local function sendWebhook(a8,a9)if not a8 or a8==''then
+return end local b=http_request or httprequest or request or httpRequest if not
+b then return end pcall(b,{Url=a8,Method='POST',Headers={['Content-Type']=
+'application/json'},Body=game:GetService'HttpService':JSONEncode(a9)})end local
+a8={}local function hookWebhooks()for a9,b in a8 do pcall(function()b:
+Disconnect()end)end a8={}local a9=game:GetService'Players'if a0.webhookChat and
+a0.webhookChatUrl~=''then local function hookPlayerChat(b)local ba=b.Chatted:
+Connect(function(ba)if not a0.webhookChat then return end sendWebhook(a0.
+webhookChatUrl,{content=ba,username=b.DisplayName..' (@'..b.Name..')',avatar_url
+='https://www.roblox.com/headshot-thumbnail/image?userId='..b.UserId..
 '&width=420&height=420&format=png',allowed_mentions={parse={}}})end)table.
-insert(a6,a8)table.insert(a6,a9)end end hookWebhooks()pcall(function()local a7=
+insert(a8,ba)end for b,ba in a9:GetPlayers()do hookPlayerChat(ba)end local b=a9.
+PlayerAdded:Connect(hookPlayerChat)table.insert(a8,b)end if a0.webhookJoin and
+a0.webhookJoinUrl~=''then local b=a9.PlayerAdded:Connect(function(b)if not a0.
+webhookJoin then return end sendWebhook(a0.webhookJoinUrl,{content=b.DisplayName
+..' (@'..b.Name..') joined the server.',username=b.DisplayName,avatar_url=
+'https://www.roblox.com/headshot-thumbnail/image?userId='..b.UserId..
+'&width=420&height=420&format=png',allowed_mentions={parse={}}})end)local ba=a9.
+PlayerRemoving:Connect(function(ba)if not a0.webhookJoin then return end
+sendWebhook(a0.webhookJoinUrl,{content=ba.DisplayName..' (@'..ba.Name..
+') left the server.',username=ba.DisplayName,avatar_url=
+'https://www.roblox.com/headshot-thumbnail/image?userId='..ba.UserId..
+'&width=420&height=420&format=png',allowed_mentions={parse={}}})end)table.
+insert(a8,b)table.insert(a8,ba)end end hookWebhooks()pcall(function()local a9=
 game:GetService'HttpService'if isfile and isfile'Aetheris/binds.json'then local
-a8,a9=pcall(a7.JSONDecode,a7,readfile'Aetheris/binds.json')if a8 and type(a9)==
-'table'then ac._nv_binds=a9 end end end)pcall(function()local a7=game:GetService
-'HttpService'if isfile and isfile'Aetheris/autoexecute.json'then local a8,a9=
-pcall(a7.JSONDecode,a7,readfile'Aetheris/autoexecute.json')if a8 and type(a9)==
-'table'then ac._nv_autoexec=a9 end end end)do local a7=queue_on_teleport or
-queueonteleport if type(a7)=='function'then a7
-[[            do
-                local LOCK = "Aetheris/.exec_lock"
-                local now = os.time()
-                local ok, raw = pcall(readfile, LOCK)
-                if ok and tonumber(raw) and (now - tonumber(raw)) < 10 then return end
-                pcall(function()
-                    if not isfolder("Aetheris") then makefolder("Aetheris") end
-                    writefile(LOCK, tostring(now))
-                end)
-            end
-            local ok, data = pcall(function()
-                local hs = game:GetService("HttpService")
-                return hs:JSONDecode(readfile("Aetheris/settings.json"))
-            end)
-            if ok and type(data) == "table" and data.autoExecEnabled == false then return end
-            if not game:IsLoaded() then game.Loaded:Wait() end
-            -- Script is re-injected by executor; no external load needed
-        ]]
-end end _G._nv_propertyTweens=setmetatable({},{__mode='k'})local a7=
-setmetatable({},{__mode='k'})function ac._nvTextLockState(a8)local a9=a7[a8]if
-a9~=nil then return a9 or nil end local b=a8.Parent if not(b and b:IsA
-'GuiObject')then a7[a8]=false return nil end local function nested(ba)local bb=
-ba.Parent while bb and bb~=b do if bb:IsA'GuiObject'then local bc=bb:
-FindFirstChildOfClass'UIScale'if bc and bc.Name~='TextLock'then return true end
-end bb=bb.Parent end return false end local ba={}for bb,bc in b:GetDescendants()
-do if(bc:IsA'TextLabel'or bc:IsA'TextBox'or(bc:IsA'TextButton'and bc.Text~=''))
-and not bc.TextScaled and not nested(bc)then if#ba>=8 then a7[a8]=false return
-nil end ba[#ba+1]=bc end end if#ba==0 then a7[a8]=false return nil end a9={on=
-false,list={}}for bb=1,#ba do local bc=ag('UIScale',{Name='TextLock',Parent=ba[
-bb]})a9.list[bb]=bc end a7[a8]=a9 a8:GetPropertyChangedSignal'Scale':Connect(
-function()local bb=a7[a8]if not bb then return end local bc=1 if bb.on then
-local bd=a8.Scale if bd>0.05 and math.abs(bd-1)>=0.004 then bc=1/bd end end for
-bd=1,#bb.list do local be=bb.list[bd]if be.Parent and math.abs(be.Scale-bc)>
-0.0008 then be.Scale=bc end end end)return a9 end local a8=game:GetService
-'TextService'function _G._nvFitText(a9,b,ba)if not(a9 and a9.Parent)or a9:
-GetAttribute'_nvFit'then return end a9:SetAttribute('_nvFit',true)a9.TextScaled=
-false b,ba=b or a9.TextSize,ba or 8 local bb=false local function width()local
-bc,bd=1,a9.Parent while bd and bd:IsA'GuiObject'do local be=bd:
-FindFirstChildOfClass'UIScale'if be and be.Name~='TextLock'and be.Scale>0.05
-then bc*=be.Scale end bd=bd.Parent end return a9.AbsoluteSize.X/bc end
-local function apply()if not a9.Parent then return end local bc=a9.Parent while
-bc do if bc.GetAttribute and bc:GetAttribute'_nvPlaceHold'then if not bb then bb
-=true task.delay(0.08,function()bb=false apply()end)end return end bc=bc.Parent
-end local bd=width()if bd<12 then return end local be,bf,bg=a9.Font,a9.Text,b if
-bf~=''then local bh,bi=pcall(a8.GetTextSize,a8,bf,b,be,Vector2.new(4000,80))
-local bj=bh and bi and bi.X or 0 if bj>bd and bj>0 then bg=math.max(ba,math.
-floor(b*bd/bj+0.001))local bk,bl=pcall(a8.GetTextSize,a8,bf,bg,be,Vector2.new(
-4000,80))local bm=bk and bl and bl.X or 0 if bm>bd and bg>ba then bg=math.max(ba
-,math.floor(bg*bd/bm+0.001))end end end if a9.TextSize~=bg then a9.TextSize=bg
-end end a9:GetPropertyChangedSignal'Text':Connect(function()bb=false apply()end)
-a9:GetPropertyChangedSignal'AbsoluteSize':Connect(function()if bb then return
-end bb=true task.delay(0.12,function()bb=false apply()end)end)task.defer(apply)
-end do a.f(){_nvAny=ad,runService=aE,tweenService=ax}end local function tween(a9
-,b,ba)if not(a9 and a9.Parent)then return end if ba.GroupTransparency~=nil and
-a9:GetAttribute'NvFade'then local bb={}for bc,bd in ba do if bc~=
-'GroupTransparency'then bb[bc]=bd end end local bc=_G._nv_frameFade(a9,ba.
-GroupTransparency,b)if not ad(bb)then return bc end ba=bb end local bb=_G.
-_nv_revealBase local bc=bb and not _G._nv_revealing and bb[a9]if bc then for bd
-in ba do if bc[bd]~=nil then bc[bd]=nil end end end if a9:IsA'UIScale'and type(
-ba.Scale)=='number'then local bd,be=a9.Scale,ba.Scale local bf=ac.
-_nvTextLockState(a9)if bf then bf.on=bd>=0.9 and bd<=1.12 and be>=0.9 and be<=
-1.12 if not bf.on then for bg=1,#bf.list do local bh=bf.list[bg]if bh.Parent and
-bh.Scale~=1 then bh.Scale=1 end end end end end local bd=_G._nv_propertyTweens[
-a9]if not bd then bd={}_G._nv_propertyTweens[a9]=bd end local be=_G.
-_nv_tweenMeta if not be then be=setmetatable({},{__mode='k'})_G._nv_tweenMeta=be
-end local bf={}local bg={}for bh in ba do local bi=bd[bh]if bi and not bf[bi]
-then bf[bi]=true local bj=be[bi]local bk=bi.PlaybackState if bj and(bk==Enum.
-PlaybackState.Playing or bk==Enum.PlaybackState.Delayed)then local bl for bm,bn
-in bj.goals do if ba[bm]==nil then bl=bl or{}bl[bm]=bn end end if bl then bg[#bg
-+1]={bj,bl}end end pcall(function()bi:Cancel()end)for bl,bm in bd do if bm==bi
-then bd[bl]=nil end end end end local bh pcall(function()bh=ax:Create(a9,b,ba)
-end)if not bh then return end be[bh]={goals=ba,info=b,start=os.clock()}for bi in
-ba do bd[bi]=bh end pcall(function()bh:Play()end)for bi=1,#bg do local bj,bk=bg[
-bi][1],bg[bi][2]local bl=os.clock()-bj.start local bm=math.max(0,bj.info.
-DelayTime-bl)local bn=math.max(0.05,bj.info.Time-math.max(0,bl-bj.info.DelayTime
-))local bo=TweenInfo.new(bn,bj.info.EasingStyle,bj.info.EasingDirection,0,false,
-bm)local bp pcall(function()bp=ax:Create(a9,bo,bk)end)if bp then be[bp]={goals=
-bk,info=bo,start=os.clock()}for bq in bk do bd[bq]=bp end pcall(function()bp:
-Play()end)end end return bh end do a.g(){C=aT,createInstance=ag,tween=tween}end
-do a.h(){createInstance=ag,tween=tween,userInputService=aG}end local a9={{name=
+b,ba=pcall(a9.JSONDecode,a9,readfile'Aetheris/binds.json')if b and type(ba)==
+'table'then ac._nv_binds=ba end end end)pcall(function()local a9=game:GetService
+'HttpService'if isfile and isfile'Aetheris/autoexecute.json'then local b,ba=
+pcall(a9.JSONDecode,a9,readfile'Aetheris/autoexecute.json')if b and type(ba)==
+'table'then ac._nv_autoexec=ba end end end)do local a9=queue_on_teleport or
+queueonteleport if type(a9)=='function'then a9
+'\r\n            do\r\n                local LOCK = "Aetheris/.exec_lock"\r\n                local now = os.time()\r\n                local ok, raw = pcall(readfile, LOCK)\r\n                if ok and tonumber(raw) and (now - tonumber(raw)) < 10 then return end\r\n                pcall(function()\r\n                    if not isfolder("Aetheris") then makefolder("Aetheris") end\r\n                    writefile(LOCK, tostring(now))\r\n                end)\r\n            end\r\n            local ok, data = pcall(function()\r\n                local hs = game:GetService("HttpService")\r\n                return hs:JSONDecode(readfile("Aetheris/settings.json"))\r\n            end)\r\n            if ok and type(data) == "table" and data.autoExecEnabled == false then return end\r\n            if not game:IsLoaded() then game.Loaded:Wait() end\r\n            -- Script is re-injected by executor; no external load needed\r\n        '
+end end _G._nv_propertyTweens=setmetatable({},{__mode='k'})local a9=
+setmetatable({},{__mode='k'})function ac._nvTextLockState(b)local ba=a9[b]if ba
+~=nil then return ba or nil end local bb=b.Parent if not(bb and bb:IsA
+'GuiObject')then a9[b]=false return nil end local function nested(bc)local bd=bc
+.Parent while bd and bd~=bb do if bd:IsA'GuiObject'then local be=bd:
+FindFirstChildOfClass'UIScale'if be and be.Name~='TextLock'then return true end
+end bd=bd.Parent end return false end local bc={}for bd,be in bb:GetDescendants(
+)do if(be:IsA'TextLabel'or be:IsA'TextBox'or(be:IsA'TextButton'and be.Text~=''))
+and not be.TextScaled and not nested(be)then if#bc>=8 then a9[b]=false return
+nil end bc[#bc+1]=be end end if#bc==0 then a9[b]=false return nil end ba={on=
+false,list={}}for bd=1,#bc do local be=ao('UIScale',{Name='TextLock',Parent=bc[
+bd]})ba.list[bd]=be end a9[b]=ba b:GetPropertyChangedSignal'Scale':Connect(
+function()local bd=a9[b]if not bd then return end local be=1 if bd.on then local
+bf=b.Scale if bf>0.05 and math.abs(bf-1)>=0.004 then be=1/bf end end for bf=1,#
+bd.list do local bg=bd.list[bf]if bg.Parent and math.abs(bg.Scale-be)>0.0008
+then bg.Scale=be end end end)return ba end local b=game:GetService'TextService'
+function _G._nvFitText(ba,bb,bc)if not(ba and ba.Parent)or ba:GetAttribute
+'_nvFit'then return end ba:SetAttribute('_nvFit',true)ba.TextScaled=false bb,bc=
+bb or ba.TextSize,bc or 8 local bd=false local function width()local be,bf=1,ba.
+Parent while bf and bf:IsA'GuiObject'do local bg=bf:FindFirstChildOfClass
+'UIScale'if bg and bg.Name~='TextLock'and bg.Scale>0.05 then be*=bg.Scale end bf
+=bf.Parent end return ba.AbsoluteSize.X/be end local function apply()if not ba.
+Parent then return end local be=ba.Parent while be do if be.GetAttribute and be:
+GetAttribute'_nvPlaceHold'then if not bd then bd=true task.delay(0.08,function()
+bd=false apply()end)end return end be=be.Parent end local bf=width()if bf<12
+then return end local bg,bh,bi=ba.Font,ba.Text,bb if bh~=''then local bj,bk=
+pcall(b.GetTextSize,b,bh,bb,bg,Vector2.new(4000,80))local bl=bj and bk and bk.X
+or 0 if bl>bf and bl>0 then bi=math.max(bc,math.floor(bb*bf/bl+0.001))local bm,
+bn=pcall(b.GetTextSize,b,bh,bi,bg,Vector2.new(4000,80))local bo=bm and bn and bn
+.X or 0 if bo>bf and bi>bc then bi=math.max(bc,math.floor(bi*bf/bo+0.001))end
+end end if ba.TextSize~=bi then ba.TextSize=bi end end ba:
+GetPropertyChangedSignal'Text':Connect(function()bd=false apply()end)ba:
+GetPropertyChangedSignal'AbsoluteSize':Connect(function()if bd then return end
+bd=true task.delay(0.12,function()bd=false apply()end)end)task.defer(apply)end
+do a.f(){_nvAny=ad,runService=aK,tweenService=aE}end local function tween(ba,bb,
+bc)if not(ba and ba.Parent)then return end if bc.GroupTransparency~=nil and ba:
+GetAttribute'NvFade'then local bd={}for be,bf in bc do if be~=
+'GroupTransparency'then bd[be]=bf end end local be=_G._nv_frameFade(ba,bc.
+GroupTransparency,bb)if not ad(bd)then return be end bc=bd end local bd=_G.
+_nv_revealBase local be=bd and not _G._nv_revealing and bd[ba]if be then for bf
+in bc do if be[bf]~=nil then be[bf]=nil end end end if ba:IsA'UIScale'and type(
+bc.Scale)=='number'then local bf,bg=ba.Scale,bc.Scale local bh=ac.
+_nvTextLockState(ba)if bh then bh.on=bf>=0.9 and bf<=1.12 and bg>=0.9 and bg<=
+1.12 if not bh.on then for bi=1,#bh.list do local bj=bh.list[bi]if bj.Parent and
+bj.Scale~=1 then bj.Scale=1 end end end end end local bf=_G._nv_propertyTweens[
+ba]if not bf then bf={}_G._nv_propertyTweens[ba]=bf end local bg=_G.
+_nv_tweenMeta if not bg then bg=setmetatable({},{__mode='k'})_G._nv_tweenMeta=bg
+end local bh={}local bi={}for bj in bc do local bk=bf[bj]if bk and not bh[bk]
+then bh[bk]=true local bl=bg[bk]local bm=bk.PlaybackState if bl and(bm==Enum.
+PlaybackState.Playing or bm==Enum.PlaybackState.Delayed)then local bn for bo,bp
+in bl.goals do if bc[bo]==nil then bn=bn or{}bn[bo]=bp end end if bn then bi[#bi
++1]={bl,bn}end end pcall(function()bk:Cancel()end)for bn,bo in bf do if bo==bk
+then bf[bn]=nil end end end end local bj pcall(function()bj=aE:Create(ba,bb,bc)
+end)if not bj then return end bg[bj]={goals=bc,info=bb,start=os.clock()}for bk
+in bc do bf[bk]=bj end pcall(function()bj:Play()end)for bk=1,#bi do local bl,bm=
+bi[bk][1],bi[bk][2]local bn=os.clock()-bl.start local bo=math.max(0,bl.info.
+DelayTime-bn)local bp=math.max(0.05,bl.info.Time-math.max(0,bn-bl.info.DelayTime
+))local bq=TweenInfo.new(bp,bl.info.EasingStyle,bl.info.EasingDirection,0,false,
+bo)local br pcall(function()br=aE:Create(ba,bq,bm)end)if br then bg[br]={goals=
+bm,info=bq,start=os.clock()}for bs in bm do bf[bs]=br end pcall(function()br:
+Play()end)end end return bj end do a.g(){C=aV,createInstance=ao,tween=tween}end
+do a.h(){createInstance=ao,tween=tween,userInputService=aO}end local ba={{name=
 'Home',w=420,panelH=440},{name='Commands',w=420,panelH=320},{name='Playerlist',w
 =420,panelH=300},{name='Music',w=400,panelH=470},{name='Scripts',w=420,panelH=
 480},{name='Settings',w=420,panelH=320},{name='Plus',w=500,panelH=350}}ac.
-activeIndex=0 ac._savedTabIndex=1 ac.panelOpen=false do end local function tw(b,
-ba,bb)return tween(b,ba,bb)end local b=TweenInfo.new(0.2,Enum.EasingStyle.
+activeIndex=0 ac._savedTabIndex=1 ac.panelOpen=false do end local function tw(bb
+,bc,bd)return tween(bb,bc,bd)end local bb=TweenInfo.new(0.2,Enum.EasingStyle.
 Exponential,Enum.EasingDirection.Out)do TweenInfo.new(0.28,Enum.EasingStyle.
 Exponential,Enum.EasingDirection.Out)TweenInfo.new(0.26,Enum.EasingStyle.Quint,
 Enum.EasingDirection.Out)TweenInfo.new(0.18,Enum.EasingStyle.Quint,Enum.
 EasingDirection.In)end if _G._nv_ls_setstage then _G._nv_ls_setstage(
 'Loading resources..',0.82)elseif _G._nv_ls_status then _G._nv_ls_status.Text=
-'Loading resources..'end local ba=ag('ScreenGui',{Name='GlassCommandBar',
+'Loading resources..'end local bc=ao('ScreenGui',{Name='GlassCommandBar',
 ResetOnSpawn=false,ZIndexBehavior=Enum.ZIndexBehavior.Sibling,IgnoreGuiInset=
-true,DisplayOrder=56})_G._nv_stealthParent(ba)if not pcall(function()a.i(){
-container=ba,userInputService=aG}end)then _G._nv_haptic,_G._nv_hapticsReset=nil,
-nil end ac.navIcons={}local bb=ag('ScreenGui',{Name='NV_FAB',IgnoreGuiInset=true
+true,DisplayOrder=56})_G._nv_stealthParent(bc)if not pcall(function()a.i(){
+container=bc,userInputService=aO}end)then _G._nv_haptic,_G._nv_hapticsReset=nil,
+nil end ac.navIcons={}local bd=ao('ScreenGui',{Name='NV_FAB',IgnoreGuiInset=true
 ,ResetOnSpawn=false,DisplayOrder=99999,ZIndexBehavior=Enum.ZIndexBehavior.
-Sibling})_G._nv_stealthParent(bb)do local bc=_G._nvThemeRoots if type(bc)~=
-'table'then bc={}_G._nvThemeRoots=bc end bc[#bc+1]=bb end local bc,bd=118,32
-local be=ag('Frame',{Name='MobileToggle',Size=UDim2.new(0,bc,0,bd),AnchorPoint=
-Vector2.new(0.5,0),BackgroundColor3=aT.CARD,ZIndex=200,Active=true,Visible=false
-,Parent=bb})ag('UICorner',{Parent=be,CornerRadius=UDim.new(1,0)})local bf,bg=0,0
-function ac._fabTop()local bh,bi=pcall(function()return game:GetService
-'GuiService':GetGuiInset()end)local bj=(bh and typeof(bi)=='Vector2')and bi.Y or
-36 return math.max(6,math.floor((bj-bd)/2+0.5))end local function _setFabPos(bh,
-bi)local bj=workspace.CurrentCamera local bk=bj and bj.ViewportSize or Vector2.
-new(800,600)local bl=bc/2+8 bf=math.clamp(tonumber(bh)or bk.X/2,bl,math.max(bl,
-bk.X-bl))bg=ac._fabTop()be.Position=UDim2.new(0,bf,0,bg)end do local bh=
-workspace.CurrentCamera local bi=bh and bh.ViewportSize or Vector2.new(800,600)
-_setFabPos(bi.X/2,0)end task.defer(function()local bh=workspace.CurrentCamera
-local bi=bh and bh.ViewportSize or Vector2.new(800,600)_setFabPos(bi.X/2,0)if bh
-then bh:GetPropertyChangedSignal'ViewportSize':Connect(function()_setFabPos(bf,0
-)end)end end)local bh=ag('ImageLabel',{Parent=be,BackgroundTransparency=1,
+Sibling})_G._nv_stealthParent(bd)do local be=_G._nvThemeRoots if type(be)~=
+'table'then be={}_G._nvThemeRoots=be end be[#be+1]=bd end local be,bf=118,32
+local bg=ao('Frame',{Name='MobileToggle',Size=UDim2.new(0,be,0,bf),AnchorPoint=
+Vector2.new(0.5,0),BackgroundColor3=aV.CARD,ZIndex=200,Active=true,Visible=false
+,Parent=bd})ao('UICorner',{Parent=bg,CornerRadius=UDim.new(1,0)})local bh,bi=0,0
+function ac._fabTop()local bj,bk=pcall(function()return game:GetService
+'GuiService':GetGuiInset()end)local bl=(bj and typeof(bk)=='Vector2')and bk.Y or
+36 return math.max(6,math.floor((bl-bf)/2+0.5))end local function _setFabPos(bj,
+bk)local bl=workspace.CurrentCamera local bm=bl and bl.ViewportSize or Vector2.
+new(800,600)local bn=be/2+8 bh=math.clamp(tonumber(bj)or bm.X/2,bn,math.max(bn,
+bm.X-bn))bi=ac._fabTop()bg.Position=UDim2.new(0,bh,0,bi)end do local bj=
+workspace.CurrentCamera local bk=bj and bj.ViewportSize or Vector2.new(800,600)
+_setFabPos(bk.X/2,0)end task.defer(function()local bj=workspace.CurrentCamera
+local bk=bj and bj.ViewportSize or Vector2.new(800,600)_setFabPos(bk.X/2,0)if bj
+then bj:GetPropertyChangedSignal'ViewportSize':Connect(function()_setFabPos(bh,0
+)end)end end)local bj=ao('ImageLabel',{Parent=bg,BackgroundTransparency=1,
 AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,11,0.5,0),Size=UDim2.new(0,
 18,0,18),Image='rbxassetid://137047199953006',ImageColor3=Color3.fromRGB(255,255
-,255),ScaleType=Enum.ScaleType.Fit,ZIndex=201})do local bi=ag('TextLabel',{
-Parent=be,BackgroundTransparency=1,AnchorPoint=Vector2.new(0,0.5),Position=UDim2
+,255),ScaleType=Enum.ScaleType.Fit,ZIndex=201})do local bk=ao('TextLabel',{
+Parent=bg,BackgroundTransparency=1,AnchorPoint=Vector2.new(0,0.5),Position=UDim2
 .new(0,35,0.5,0),Size=UDim2.new(1,-46,1,0),Font=Enum.Font.GothamBold,TextSize=13
 ,Text='Aetheris',TextColor3=Color3.fromRGB(255,255,255),TextXAlignment=Enum.
-TextXAlignment.Left,ZIndex=201})bh:GetPropertyChangedSignal'ImageColor3':
-Connect(function()bi.TextColor3=bh.ImageColor3 end)end do local bi=ag(
-'TextButton',{Parent=be,Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=''
-,ZIndex=202,AutoButtonColor=false})local bj=false bi.Activated:Connect(function(
-)if bj then bj=false return end if not ac._fabOpenUI then return end ac.
-_fabOpenUI()end)local bk local bl=Vector2.zero local bm=Vector2.zero bi.
-InputBegan:Connect(function(bn)if bn.UserInputType~=Enum.UserInputType.Touch and
-bn.UserInputType~=Enum.UserInputType.MouseButton1 then return end bk=bn bj=false
-bl=Vector2.new(bn.Position.X,bn.Position.Y)bm=Vector2.new(bf,bg)end)aE.
-RenderStepped:Connect(function()if not bk then return end local bn=Vector2.new(
-bk.Position.X,bk.Position.Y)-bl if not bj and math.abs(bn.X)<14 then return end
-bj=true _setFabPos(bm.X+bn.X,0)end)aG.InputEnded:Connect(function(bn)if bn==bk
-then bk=nil end end)end do end local bi=ag('ImageLabel',{Name='Wallpaper',Size=
+TextXAlignment.Left,ZIndex=201})bj:GetPropertyChangedSignal'ImageColor3':
+Connect(function()bk.TextColor3=bj.ImageColor3 end)end do local bk=ao(
+'TextButton',{Parent=bg,Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=''
+,ZIndex=202,AutoButtonColor=false})local bl=false bk.Activated:Connect(function(
+)if bl then bl=false return end if not ac._fabOpenUI then return end ac.
+_fabOpenUI()end)local bm local bn=Vector2.zero local bo=Vector2.zero bk.
+InputBegan:Connect(function(bp)if bp.UserInputType~=Enum.UserInputType.Touch and
+bp.UserInputType~=Enum.UserInputType.MouseButton1 then return end bm=bp bl=false
+bn=Vector2.new(bp.Position.X,bp.Position.Y)bo=Vector2.new(bh,bi)end)aK.
+RenderStepped:Connect(function()if not bm then return end local bp=Vector2.new(
+bm.Position.X,bm.Position.Y)-bn if not bl and math.abs(bp.X)<14 then return end
+bl=true _setFabPos(bo.X+bp.X,0)end)aO.InputEnded:Connect(function(bp)if bp==bm
+then bm=nil end end)end do end local bk=ao('ImageLabel',{Name='Wallpaper',Size=
 UDim2.new(1,0,1,0),Position=UDim2.new(0,0,0,0),BackgroundTransparency=1,Image=''
 ,ImageColor3=Color3.fromRGB(255,254,254),ImageTransparency=1,ScaleType=Enum.
-ScaleType.Crop,ZIndex=1})do ag('UIScale',{Parent=ba,Scale=1})end ac._updateScale
-=function()end ac.shadow=ag('ImageLabel',{Name='Shadow',BackgroundTransparency=1
+ScaleType.Crop,ZIndex=1})do ao('UIScale',{Parent=bc,Scale=1})end ac._updateScale
+=function()end ac.shadow=ao('ImageLabel',{Name='Shadow',BackgroundTransparency=1
 ,Position=UDim2.new(0,16,0,60),AnchorPoint=Vector2.new(0,0),Size=UDim2.new(0,400
 ,0,580),Image='rbxassetid://6014261993',ImageColor3=Color3.fromRGB(0,0,0),
 ImageTransparency=0.62,ScaleType=Enum.ScaleType.Slice,SliceCenter=Rect.new(49,49
-,450,450),ZIndex=19,Visible=false,Parent=ba})ac.overlay=ag('Frame',{Size=UDim2.
+,450,450),ZIndex=19,Visible=false,Parent=bc})ac.overlay=ao('Frame',{Size=UDim2.
 new(1,0,1,0),BackgroundColor3=Color3.fromRGB(0,0,0),BackgroundTransparency=1,
-BorderSizePixel=0,ZIndex=10,Visible=false,Parent=ba})local bj=ag('Frame',{Name=
+BorderSizePixel=0,ZIndex=10,Visible=false,Parent=bc})local bl=ao('Frame',{Name=
 'Main',AnchorPoint=Vector2.new(0,1),Size=UDim2.new(0,430,0,610),Position=UDim2.
-new(0,16,1,-82),BackgroundColor3=aT.PANEL,BackgroundTransparency=0,
-BorderSizePixel=0,ClipsDescendants=true,ZIndex=20,Visible=false,Parent=ba})ag(
-'UICorner',{Parent=bj,CornerRadius=UDim.new(0,16)})do ag('TextButton',{Parent=bj
+new(0,16,1,-82),BackgroundColor3=aV.PANEL,BackgroundTransparency=0,
+BorderSizePixel=0,ClipsDescendants=true,ZIndex=20,Visible=false,Parent=bc})ao(
+'UICorner',{Parent=bl,CornerRadius=UDim.new(0,16)})do ao('TextButton',{Parent=bl
 ,Name='InputSink',Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text='',
-ZIndex=1,AutoButtonColor=false})end bi.Visible=false bi.Parent=bj ac.grad=ag(
-'UIGradient',{Parent=bj,Color=ColorSequence.new{ColorSequenceKeypoint.new(0,
+ZIndex=1,AutoButtonColor=false})end bk.Visible=false bk.Parent=bl ac.grad=ao(
+'UIGradient',{Parent=bl,Color=ColorSequence.new{ColorSequenceKeypoint.new(0,
 Color3.fromRGB(24,24,28)),ColorSequenceKeypoint.new(1,Color3.fromRGB(18,18,22))}
-,Rotation=180})local bk ac.closeHomeOverlay=function()end do end ac._fabOpenUI=
+,Rotation=180})local bm ac.closeHomeOverlay=function()end do end ac._fabOpenUI=
 function()if _G._nvDiscordHoldUi then return end if ac.isOpen then ac.isOpen=
 false if _G._nv_setWrapVisible then _G._nv_setWrapVisible(false)end if _G.
-_nv_playOpenSound then pcall(_G._nv_playOpenSound,true)end bh.ImageColor3=Color3
+_nv_playOpenSound then pcall(_G._nv_playOpenSound,true)end bj.ImageColor3=Color3
 .fromRGB(255,255,255)else ac.isOpen=true if _G._nv_setWrapVisible then _G.
 _nv_setWrapVisible(true)end if _G._nv_playOpenSound then pcall(_G.
-_nv_playOpenSound)end bh.ImageColor3=aT.ACCENT end end local bl=false local bm=
-ag('ImageLabel',{Name='MusicIslandCover',AnchorPoint=Vector2.new(0,0),Position=
+_nv_playOpenSound)end bj.ImageColor3=aV.ACCENT end end local bn=false local bo=
+ao('ImageLabel',{Name='MusicIslandCover',AnchorPoint=Vector2.new(0,0),Position=
 UDim2.new(0,0,0,0),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Image='',
-ImageTransparency=1,ScaleType=Enum.ScaleType.Crop,ZIndex=3,Parent=bj})ag(
-'UICorner',{Parent=bm,CornerRadius=UDim.new(0,12)})local bn=ag('Frame',{Parent=
-bm,BackgroundColor3=Color3.fromRGB(0,0,0),BackgroundTransparency=1,
-BorderSizePixel=0,Size=UDim2.new(1,0,1,0),ZIndex=3})ag('UICorner',{Parent=bn,
-CornerRadius=UDim.new(0,12)})ag('UIGradient',{Parent=bn,Transparency=
+ImageTransparency=1,ScaleType=Enum.ScaleType.Crop,ZIndex=3,Parent=bl})ao(
+'UICorner',{Parent=bo,CornerRadius=UDim.new(0,12)})local bp=ao('Frame',{Parent=
+bo,BackgroundColor3=Color3.fromRGB(0,0,0),BackgroundTransparency=1,
+BorderSizePixel=0,Size=UDim2.new(1,0,1,0),ZIndex=3})ao('UICorner',{Parent=bp,
+CornerRadius=UDim.new(0,12)})ao('UIGradient',{Parent=bp,Transparency=
 NumberSequence.new{NumberSequenceKeypoint.new(0,0.4),NumberSequenceKeypoint.new(
 0.12,0.62),NumberSequenceKeypoint.new(0.22,0.78),NumberSequenceKeypoint.new(0.45
 ,0.85),NumberSequenceKeypoint.new(0.55,0.85),NumberSequenceKeypoint.new(0.78,0.6
 ),NumberSequenceKeypoint.new(0.87,0.15),NumberSequenceKeypoint.new(1,0.02)},
-Rotation=90})function ac.showMusicCover()if bm.Image==''then return end bl=true
-tw(bm,TweenInfo.new(0.5,Enum.EasingStyle.Quint),{ImageTransparency=0})tw(bn,
+Rotation=90})function ac.showMusicCover()if bo.Image==''then return end bn=true
+tw(bo,TweenInfo.new(0.5,Enum.EasingStyle.Quint),{ImageTransparency=0})tw(bp,
 TweenInfo.new(0.5,Enum.EasingStyle.Quint),{BackgroundTransparency=0})end
-local function hideMusicCover()if not bl then return end bl=false tw(bm,
-TweenInfo.new(0.4,Enum.EasingStyle.Quint),{ImageTransparency=1})tw(bn,TweenInfo.
+local function hideMusicCover()if not bn then return end bn=false tw(bo,
+TweenInfo.new(0.4,Enum.EasingStyle.Quint),{ImageTransparency=1})tw(bp,TweenInfo.
 new(0.35,Enum.EasingStyle.Quint),{BackgroundTransparency=1})end function ac.
-shiftBackpack(bo)end local bo=ag('Frame',{Name='TopBar',Size=UDim2.new(1,0,0,44)
-,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=21,Parent=bj})ac._tdiv=ag(
-'Frame',{Parent=bo,Size=UDim2.new(1,-32,0,1),Position=UDim2.new(0,16,1,-1),
-Visible=false,BackgroundColor3=aT.DIV,BorderSizePixel=0,BackgroundTransparency=0
-,ZIndex=22})aV=ag('ImageLabel',{Name='Logo',BackgroundTransparency=1,Position=
+shiftBackpack(bq)end local bq=ao('Frame',{Name='TopBar',Size=UDim2.new(1,0,0,44)
+,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=21,Parent=bl})ac._tdiv=ao(
+'Frame',{Parent=bq,Size=UDim2.new(1,-32,0,1),Position=UDim2.new(0,16,1,-1),
+Visible=false,BackgroundColor3=aV.DIV,BorderSizePixel=0,BackgroundTransparency=0
+,ZIndex=22})aZ=ao('ImageLabel',{Name='Logo',BackgroundTransparency=1,Position=
 UDim2.new(0,16,0.5,0),AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,18,0,18),
-Image='rbxassetid://99791678050387',ImageColor3=aT.ACCENT,ZIndex=22,Parent=bo})
-ac._activeTabLabel=ag('TextLabel',{Parent=bo,Name='ActiveTabLabel',
+Image='rbxassetid://99791678050387',ImageColor3=aV.ACCENT,ZIndex=22,Parent=bq})
+ac._activeTabLabel=ao('TextLabel',{Parent=bq,Name='ActiveTabLabel',
 BackgroundTransparency=1,Position=UDim2.new(0,40,0,0),Size=UDim2.new(1,-76,1,0),
-Text='Home',TextColor3=aT.TEXT,TextSize=13,Font=Enum.Font.GothamMedium,
-TextXAlignment=Enum.TextXAlignment.Left,ZIndex=22})local bp=ag('TextButton',{
-Parent=bo,Name='Close',AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-12,
-0.5,0),Size=UDim2.new(0,26,0,26),BackgroundColor3=aT.BG,BorderSizePixel=0,Text=
-'',AutoButtonColor=false,ZIndex=22,Visible=aO,Active=aO})ag('UICorner',{Parent=
-bp,CornerRadius=UDim.new(1,0)})do ag('UIStroke',{Parent=bp,Color=aT.STROKE,
+Text='Home',TextColor3=aV.TEXT,TextSize=13,Font=Enum.Font.GothamMedium,
+TextXAlignment=Enum.TextXAlignment.Left,ZIndex=22})local br=ao('TextButton',{
+Parent=bq,Name='Close',AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-12,
+0.5,0),Size=UDim2.new(0,26,0,26),BackgroundColor3=aV.BG,BorderSizePixel=0,Text=
+'',AutoButtonColor=false,ZIndex=22,Visible=aU,Active=aU})ao('UICorner',{Parent=
+br,CornerRadius=UDim.new(1,0)})do ao('UIStroke',{Parent=br,Color=aV.STROKE,
 Thickness=1,Transparency=0.5,ApplyStrokeMode=Enum.ApplyStrokeMode.Border})end ac
-._closeIco=ag('ImageLabel',{Parent=bp,AnchorPoint=Vector2.new(0.5,0.5),Position=
+._closeIco=ao('ImageLabel',{Parent=br,AnchorPoint=Vector2.new(0.5,0.5),Position=
 UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,12,0,12),BackgroundTransparency=1,Icon=
-'dismiss',ImageColor3=aT.DIM,ScaleType=Enum.ScaleType.Fit,ZIndex=23})bp.
-MouseEnter:Connect(function()tw(bp,b,{BackgroundColor3=Color3.fromRGB(60,28,28)}
-)tw(ac._closeIco,b,{ImageColor3=aT.DANGER})end)bp.MouseLeave:Connect(function()
-tw(bp,b,{BackgroundColor3=aT.BG})tw(ac._closeIco,b,{ImageColor3=aT.DIM})end)bp.
-MouseButton1Click:Connect(function()ac.isOpen=false if _G._nv_setWrapVisible
-then _G._nv_setWrapVisible(false)end if aO then bh.ImageColor3=Color3.fromRGB(
-255,255,255)end end)local bq=ag('Frame',{Name='ContentArea',
+'dismiss',ImageColor3=aV.DIM,ScaleType=Enum.ScaleType.Fit,ZIndex=23})br.
+MouseEnter:Connect(function()tw(br,bb,{BackgroundColor3=Color3.fromRGB(60,28,28)
+})tw(ac._closeIco,bb,{ImageColor3=aV.DANGER})end)br.MouseLeave:Connect(function(
+)tw(br,bb,{BackgroundColor3=aV.BG})tw(ac._closeIco,bb,{ImageColor3=aV.DIM})end)
+br.MouseButton1Click:Connect(function()ac.isOpen=false if _G._nv_setWrapVisible
+then _G._nv_setWrapVisible(false)end if aU then bj.ImageColor3=Color3.fromRGB(
+255,255,255)end end)local bs=ao('Frame',{Name='ContentArea',
 BackgroundTransparency=1,Position=UDim2.new(0,0,0,0),Size=UDim2.new(1,0,1,0),
-ClipsDescendants=true,ZIndex=21})local br={}local bs={}local bt=ag('ImageLabel',
-{Name='GlobalTabBg',BackgroundColor3=aT.PANEL,BackgroundTransparency=1,
+ClipsDescendants=true,ZIndex=21})local bt={}local bu={}local bv=ao('ImageLabel',
+{Name='GlobalTabBg',BackgroundColor3=aV.PANEL,BackgroundTransparency=1,
 BorderSizePixel=0,Position=UDim2.new(0,0,0,0),Size=UDim2.new(1,0,1,0),ScaleType=
-Enum.ScaleType.Crop,ImageTransparency=1,ZIndex=13,Visible=false})ag('UICorner',{
-Parent=bt,CornerRadius=UDim.new(0,14)})local bu=ag('Frame',{Name=
-'GlobalTabOverlay',BackgroundColor3=aT.OVERLAY,BackgroundTransparency=1,
-BorderSizePixel=0,Size=UDim2.new(1,0,1,0),ZIndex=14,Visible=false})ag('UICorner'
-,{Parent=bu,CornerRadius=UDim.new(0,14)})do end ac._homeShownAt=nil local bv={}
-local function _nv_createTabFrame(bw,bx)local by=ag('Frame',{Name='Content_'..a9
-[bw].name,BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.new(0,0,0,0)
-,Size=UDim2.new(1,0,1,0),ZIndex=22,ClipsDescendants=true,Visible=bx,Parent=bq})
-br[bw]=by return by end function ac._nv_unloadTab(bw)local bx=br[bw]if bx and bx
-.Parent then bx.Visible=false elseif bx then br[bw]=nil bv[bw]=nil end end
-function ac._nv_unloadOtherTabs(bw)local bx={}for by in br do if by~=bw then bx[
-#bx+1]=by end end for by,bz in bx do ac._nv_unloadTab(bz)end end local function
-_nv_ensureTabBuilt(bw)if bv[bw]then return true end local bx=br[bw]if not bx or
-not bx.Parent then return false end if not bs[bw]then return false end bv[bw]=
-true local by,bz=pcall(bs[bw],bx)if not by then bv[bw]=false warn(
-'Aetheris: Tab builder error for '..tostring(a9[bw]and a9[bw].name)..': '..
-tostring(bz))return false end task.defer(function()pcall(ac.applyThemeTo,bx)end)
-task.defer(function()if _G._nv_scrollFadeAll then pcall(_G._nv_scrollFadeAll,bx)
-end end)return true end _G._nv_tabMotionToken=0 do function ac.showTab(bw,bx)if
-bw==1 then ac._homeShownAt=ac._homeShownAt or os.clock()end bq.Visible=true _G.
-_nv_tabMotionToken=_nvN(_G._nv_tabMotionToken)+1 local by=_G._nv_tabMotionToken
-local bz=br[bw]if not br[bw]then bz=_nv_createTabFrame(bw,bx==false)else bz.
-Position=UDim2.new(0,0,0,0)bz.Size=UDim2.new(1,0,1,0)end if not bv[bw]then if bs
-[bw]then _nv_ensureTabBuilt(bw)else task.spawn(function()local bA=0 while not bs
-[bw]and bz.Parent and bA<200 do bA=_nvN(bA)+1 task.wait(0.05)end if bz.Parent
-then _nv_ensureTabBuilt(bw)end end)end end local bA=false for bB,bC in br do if
-bC and bC.Parent and bB~=bw and bC.Visible then if bx==false then bC.Visible=
-false else bA=true end end end if bx==false then bz.Visible=true bz.Position=
-UDim2.new(0,0,0,0)bz.Size=UDim2.new(1,0,1,0)ac._nv_unloadOtherTabs(bw)else bz.
-Visible=false bz.Position=UDim2.new(0,0,0,0)bz.Size=UDim2.new(1,0,1,0)task.
-delay(bA and 0.06 or 0,function()if by~=_G._nv_tabMotionToken or not bz.Parent
-then return end for bB,bC in br do if bB~=bw and bC and bC.Parent then bC.
-Visible=false bC.Position=UDim2.new(0,0,0,0)bC.Size=UDim2.new(1,0,1,0)end end bz
-.Visible=true bz.Position=UDim2.new(0,0,0,12)tween(bz,TweenInfo.new(0.34,Enum.
+Enum.ScaleType.Crop,ImageTransparency=1,ZIndex=13,Visible=false})ao('UICorner',{
+Parent=bv,CornerRadius=UDim.new(0,14)})local bw=ao('Frame',{Name=
+'GlobalTabOverlay',BackgroundColor3=aV.OVERLAY,BackgroundTransparency=1,
+BorderSizePixel=0,Size=UDim2.new(1,0,1,0),ZIndex=14,Visible=false})ao('UICorner'
+,{Parent=bw,CornerRadius=UDim.new(0,14)})do end ac._homeShownAt=nil local bx={}
+local function _nv_createTabFrame(by,bz)local bA=ao('Frame',{Name='Content_'..ba
+[by].name,BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.new(0,0,0,0)
+,Size=UDim2.new(1,0,1,0),ZIndex=22,ClipsDescendants=true,Visible=bz,Parent=bs})
+bt[by]=bA return bA end function ac._nv_unloadTab(by)local bz=bt[by]if bz and bz
+.Parent then bz.Visible=false elseif bz then bt[by]=nil bx[by]=nil end end
+function ac._nv_unloadOtherTabs(by)local bz={}for bA in bt do if bA~=by then bz[
+#bz+1]=bA end end for bA,bB in bz do ac._nv_unloadTab(bB)end end local function
+_nv_ensureTabBuilt(by)if bx[by]then return true end local bz=bt[by]if not bz or
+not bz.Parent then return false end if not bu[by]then return false end bx[by]=
+true local bA,bB=pcall(bu[by],bz)if not bA then bx[by]=false warn(
+'Aetheris: Tab builder error for '..tostring(ba[by]and ba[by].name)..': '..
+tostring(bB))return false end task.defer(function()pcall(ac.applyThemeTo,bz)end)
+task.defer(function()if _G._nv_scrollFadeAll then pcall(_G._nv_scrollFadeAll,bz)
+end end)return true end _G._nv_tabMotionToken=0 do function ac.showTab(by,bz)if
+by==1 then ac._homeShownAt=ac._homeShownAt or os.clock()end bs.Visible=true _G.
+_nv_tabMotionToken=_nvN(_G._nv_tabMotionToken)+1 local bA=_G._nv_tabMotionToken
+local bB=bt[by]if not bt[by]then bB=_nv_createTabFrame(by,bz==false)else bB.
+Position=UDim2.new(0,0,0,0)bB.Size=UDim2.new(1,0,1,0)end if not bx[by]then if bu
+[by]then _nv_ensureTabBuilt(by)else task.spawn(function()local bC=0 while not bu
+[by]and bB.Parent and bC<200 do bC=_nvN(bC)+1 task.wait(0.05)end if bB.Parent
+then _nv_ensureTabBuilt(by)end end)end end local bC=false for bE,bH in bt do if
+bH and bH.Parent and bE~=by and bH.Visible then if bz==false then bH.Visible=
+false else bC=true end end end if bz==false then bB.Visible=true bB.Position=
+UDim2.new(0,0,0,0)bB.Size=UDim2.new(1,0,1,0)ac._nv_unloadOtherTabs(by)else bB.
+Visible=false bB.Position=UDim2.new(0,0,0,0)bB.Size=UDim2.new(1,0,1,0)task.
+delay(bC and 0.06 or 0,function()if bA~=_G._nv_tabMotionToken or not bB.Parent
+then return end for bE,bH in bt do if bE~=by and bH and bH.Parent then bH.
+Visible=false bH.Position=UDim2.new(0,0,0,0)bH.Size=UDim2.new(1,0,1,0)end end bB
+.Visible=true bB.Position=UDim2.new(0,0,0,12)tween(bB,TweenInfo.new(0.34,Enum.
 EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0,0,0,0)})if _G.
-_nv_cascade then pcall(_G._nv_cascade,bz,{step=0.04})end ac._nv_unloadOtherTabs(
-bw)end)end bt.Visible=false bu.Visible=false if bw==4 then ac.showMusicCover()
-else hideMusicCover()end if bw==1 and _G._nv_resetHomeLanding then pcall(_G.
-_nv_resetHomeLanding)end end do end local bw={}_G._nv_glassParts=setmetatable({}
-,{__mode='k'})do a.j(){createInstance=ag}end do a.k(){C=aT,createInstance=ag,
-tween=tween,userInputService=aG}end _G._nv_switchLook={ON=Color3.fromRGB(242,242
+_nv_cascade then pcall(_G._nv_cascade,bB,{step=0.04})end ac._nv_unloadOtherTabs(
+by)end)end bv.Visible=false bw.Visible=false if by==4 then ac.showMusicCover()
+else hideMusicCover()end if by==1 and _G._nv_resetHomeLanding then pcall(_G.
+_nv_resetHomeLanding)end end do end local by={}_G._nv_glassParts=setmetatable({}
+,{__mode='k'})do a.j(){createInstance=ao}end do a.k(){C=aV,createInstance=ao,
+tween=tween,userInputService=aO}end _G._nv_switchLook={ON=Color3.fromRGB(242,242
 ,244),OFF=Color3.fromRGB(58,58,62),KNOB_ON=Color3.fromRGB(18,18,20),KNOB_OFF=
 Color3.new(1,1,1),TONE=0.4,MOTION=TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum
 .EasingDirection.Out)}_G._nv_switchFills=_G._nv_switchFills or{}_G.
-_nv_switchAccent=function()local bx=_G._nv_tintColor if typeof(bx)~='Color3'then
-bx=_G._nv_themeColor end if typeof(bx)~='Color3'then return Color3.new(1,1,1)end
-local by,bz,bA=bx:ToHSV()return Color3.fromHSV(by,math.min(bz,0.7),math.max(bA,
-0.85))end _G._nv_repaintSwitches=function(bx)local by=_G._nv_switchAccent()for
-bz in _G._nv_switchFills do if bz.Parent then tween(bz,TweenInfo.new(bx or 0.6),
-{BackgroundColor3=by})else _G._nv_switchFills[bz]=nil end end end _G._nv_switch=
-function(bx,by,bz)bz=bz or{}local bA=_G._nv_switchLook local bB,bC,bE,bH,bJ,bK=
-52,26,32,22,44,30 local bL=ag(bz.clickable and'TextButton'or'Frame')if bz.
-clickable then bL.Text=''bL.AutoButtonColor=false end bL.Name=bz.name or'Switch'
-bL.AnchorPoint=bz.anchor or Vector2.new(1,0.5)bL.Position=bz.position or UDim2.
-new(1,-14,0.5,0)bL.Size=UDim2.fromOffset(bB,bC)bL.BorderSizePixel=0 bL.ZIndex=bz
-.z or 21 bL.BackgroundColor3=Color3.new(1,1,1)bL.BackgroundTransparency=0.86 bL:
-SetAttribute('NvNoTone',true)ag('UICorner',{Parent=bL,CornerRadius=UDim.new(1,0)
-})local bM=ag('Frame',{Parent=bL,Name='Fill',Size=UDim2.fromScale(1,1),
-BackgroundTransparency=1,BorderSizePixel=0,ZIndex=bL.ZIndex})bM:SetAttribute(
-'NvNoTone',true)_G._nv_switchFills[bM]=true bM.Destroying:Connect(function()_G.
-_nv_switchFills[bM]=nil end)ag('UICorner',{Parent=bM,CornerRadius=UDim.new(1,0)}
-)local bN=ag('Frame',{Parent=bL,Name='Knob',AnchorPoint=Vector2.new(0.5,0.5),
-Size=UDim2.fromOffset(bE,bH),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=
-0,ZIndex=bL.ZIndex+1})bN:SetAttribute('NvNoTone',true)ag('UICorner',{Parent=bN,
-CornerRadius=UDim.new(1,0)})local bO=ag('UIStroke',{Parent=bN,Name='GlassRim',
-Color=Color3.new(1,1,1),Thickness=1,Transparency=1})pcall(function()ag(
-'UIShadow',{Parent=bN,Name='KnobShadow',Color=Color3.new(0,0,0),BlurRadius=UDim.
-new(0,6),Offset=UDim2.fromOffset(0,1),Transparency=0.62})end)local bP,bQ=by and
-true or false,false local bR,bS,bT,bU=0,0 local bV=TweenInfo.new(0.2,Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out)local bW=TweenInfo.new(0.16,Enum.
-EasingStyle.Quad,Enum.EasingDirection.Out)local bX=TweenInfo.new(0.3,Enum.
-EasingStyle.Quart,Enum.EasingDirection.Out)local bY=TweenInfo.new(0.3,Enum.
-EasingStyle.Quad,Enum.EasingDirection.Out)local bZ=TweenInfo.new(0)local b_,b0=
-0.82,0.25 local b1=_G._nv_switchAccent local function knobX(b2)return b2 and(bB-
-2-bE/2)or(2+bE/2)end local function render(b2)local b3=bQ and bT~=nil and bT.
-moved==true local b4={Size=b3 and UDim2.fromOffset(bJ,bK)or UDim2.fromOffset(bE,
-bH),Position=UDim2.new(0,knobX(bP),0.5,0),BackgroundTransparency=b3 and b_ or 0}
-local b5={BackgroundTransparency=bP and b0 or 1}bM.BackgroundColor3=b1()if b2
-then tween(bN,b2,b4)tween(bM,b2,b5)tween(bO,b2,{Transparency=b3 and 0.25 or 1})
-else bN.Size,bN.Position,bN.BackgroundTransparency=b4.Size,b4.Position,b4.
-BackgroundTransparency bM.BackgroundTransparency=b5.BackgroundTransparency bO.
-Transparency=b3 and 0.25 or 1 end end local function settle()bQ=false bM.
-BackgroundColor3=b1()tween(bN,bX,{Position=UDim2.new(0,knobX(bP),0.5,0)})tween(
-bN,bW,{Size=UDim2.fromOffset(bE,bH),BackgroundTransparency=0})tween(bO,bW,{
-Transparency=1})tween(bM,bY,{BackgroundTransparency=bP and b0 or 1})end
-local function travel()bR+=1 bS=os.clock()settle()end local function set(b2,b3)
-local b4=(b2 and true or false)~=bP bP=b2 and true or false if b4 and bQ and _G.
-_nv_haptic then _G._nv_haptic'toggle'end if b3 and b4 and not bT then travel()
-else render(b3 and bA.MOTION or nil)end end local function hookPress(b2)if bU
-then return end bU=b2 b2.InputBegan:Connect(function(b3)if b3.UserInputType==
-Enum.UserInputType.MouseButton1 or b3.UserInputType==Enum.UserInputType.Touch
-then bQ=true bR+=1 bT={startX=b3.Position.X,from=bP,moved=false,input=b3}end end
-)end local b2=aG.InputChanged:Connect(function(b2)local b3=bT if not(bQ and b3)
-then return end if b2.UserInputType~=Enum.UserInputType.MouseMovement and b2~=b3
-.input then return end local b4=bL.AbsoluteSize.X/bB if b4<=0 then b4=1 end
-local b5=(b2.Position.X-b3.startX)/b4 if not b3.moved then if math.abs(b5)<6
-then return end b3.moved=true b3.blocked=bU and pcall(function()bU.Interactable=
-false end)or false tween(bN,bV,{Size=UDim2.fromOffset(bJ,bK),
-BackgroundTransparency=b_})tween(bO,bV,{Transparency=0.25})end local b6,b7=
-knobX(false),knobX(true)local b8=math.clamp(knobX(b3.from)+b5,b6,b7)local b9=(b8
--b6)/math.max(1,b7-b6)tween(bN,bZ,{Position=UDim2.new(0,b8,0.5,0)})bM.
-BackgroundColor3=b1()tween(bM,bZ,{BackgroundTransparency=1-(1-b0)*b9})b3.goal=b9
->0.5 end)local b3=aG.InputEnded:Connect(function(b3)if not bQ then return end if
-b3.UserInputType~=Enum.UserInputType.MouseButton1 and b3.UserInputType~=Enum.
-UserInputType.Touch then return end local b4=bT bT=nil local b5=os.clock()if b4
-and b4.moved then if b4.blocked and bU then task.defer(function()pcall(function(
-)bU.Interactable=true end)end)if b4.goal~=nil and b4.goal~=bP and getconnections
-then for b6,b7 in{bU.MouseButton1Click,bU.Activated}do local b8=getconnections(
-b7)if#b8>0 then for b9,c in b8 do pcall(function()c:Fire()end)end break end end
-end end if bS<b5 then settle()end return end task.delay(0.25,function()if bS<b5
-and bQ then settle()end end)end)bL.Destroying:Connect(function()b2:Disconnect()
-b3:Disconnect()end)set(by,false)bL.Parent=bx if bL:IsA'GuiButton'then hookPress(
-bL)else local b4,b5=bx,0 while b4 and b5<3 and not b4:IsA'GuiButton'do b4,b5=b4.
-Parent,b5+1 end if b4 and b4:IsA'GuiButton'then hookPress(b4)else bL.ChildAdded:
-Connect(function(b6)if b6:IsA'GuiButton'then hookPress(b6)end end)end end return
-set,bL,bN end function _G._nv_glass(bx,by,bz)bx.BorderSizePixel=0 local bA=bx:
-FindFirstChildOfClass'UICorner'or ag('UICorner',{Parent=bx})bA.CornerRadius=UDim
-.new(0,by)local bB=bx if bx:IsA'CanvasGroup'then bx.BackgroundTransparency=1 bB=
-ag('Frame',{Parent=bx,Name='Surface',Size=UDim2.fromScale(1,1),BorderSizePixel=0
-,ZIndex=2})ag('UICorner',{Parent=bB,CornerRadius=UDim.new(0,by)})end bB.
-BackgroundColor3=Color3.new(1,1,1)bB.BackgroundTransparency=0 local bC=bx:IsA
-'CanvasGroup'and bB or bx local bE=ag('UIGradient',{Parent=bB,Name='Body',
+_nv_switchAccent=function()local bz=_G._nv_tintColor if typeof(bz)~='Color3'then
+bz=_G._nv_themeColor end if typeof(bz)~='Color3'then return Color3.new(1,1,1)end
+local bA,bB,bC=bz:ToHSV()return Color3.fromHSV(bA,math.min(bB,0.7),math.max(bC,
+0.85))end _G._nv_repaintSwitches=function(bz)local bA=_G._nv_switchAccent()for
+bB in _G._nv_switchFills do if bB.Parent then tween(bB,TweenInfo.new(bz or 0.6),
+{BackgroundColor3=bA})else _G._nv_switchFills[bB]=nil end end end _G._nv_switch=
+function(bz,bA,bB)bB=bB or{}local bC=_G._nv_switchLook local bE,bH,bJ,bK,bL,bM=
+52,26,32,22,44,30 local bN=ao(bB.clickable and'TextButton'or'Frame')if bB.
+clickable then bN.Text=''bN.AutoButtonColor=false end bN.Name=bB.name or'Switch'
+bN.AnchorPoint=bB.anchor or Vector2.new(1,0.5)bN.Position=bB.position or UDim2.
+new(1,-14,0.5,0)bN.Size=UDim2.fromOffset(bE,bH)bN.BorderSizePixel=0 bN.ZIndex=bB
+.z or 21 bN.BackgroundColor3=Color3.new(1,1,1)bN.BackgroundTransparency=0.86 bN:
+SetAttribute('NvNoTone',true)ao('UICorner',{Parent=bN,CornerRadius=UDim.new(1,0)
+})local bO=ao('Frame',{Parent=bN,Name='Fill',Size=UDim2.fromScale(1,1),
+BackgroundTransparency=1,BorderSizePixel=0,ZIndex=bN.ZIndex})bO:SetAttribute(
+'NvNoTone',true)_G._nv_switchFills[bO]=true bO.Destroying:Connect(function()_G.
+_nv_switchFills[bO]=nil end)ao('UICorner',{Parent=bO,CornerRadius=UDim.new(1,0)}
+)local bP=ao('Frame',{Parent=bN,Name='Knob',AnchorPoint=Vector2.new(0.5,0.5),
+Size=UDim2.fromOffset(bJ,bK),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=
+0,ZIndex=bN.ZIndex+1})bP:SetAttribute('NvNoTone',true)ao('UICorner',{Parent=bP,
+CornerRadius=UDim.new(1,0)})local bQ=ao('UIStroke',{Parent=bP,Name='GlassRim',
+Color=Color3.new(1,1,1),Thickness=1,Transparency=1})pcall(function()ao(
+'UIShadow',{Parent=bP,Name='KnobShadow',Color=Color3.new(0,0,0),BlurRadius=UDim.
+new(0,6),Offset=UDim2.fromOffset(0,1),Transparency=0.62})end)local bR,bS=bA and
+true or false,false local bT,bU,bV,bW=0,0 local bX=TweenInfo.new(0.2,Enum.
+EasingStyle.Quint,Enum.EasingDirection.Out)local bY=TweenInfo.new(0.16,Enum.
+EasingStyle.Quad,Enum.EasingDirection.Out)local bZ=TweenInfo.new(0.3,Enum.
+EasingStyle.Quart,Enum.EasingDirection.Out)local b_=TweenInfo.new(0.3,Enum.
+EasingStyle.Quad,Enum.EasingDirection.Out)local b0=TweenInfo.new(0)local b1,b2=
+0.82,0.25 local b3=_G._nv_switchAccent local function knobX(b4)return b4 and(bE-
+2-bJ/2)or(2+bJ/2)end local function render(b4)local b5=bS and bV~=nil and bV.
+moved==true local b6={Size=b5 and UDim2.fromOffset(bL,bM)or UDim2.fromOffset(bJ,
+bK),Position=UDim2.new(0,knobX(bR),0.5,0),BackgroundTransparency=b5 and b1 or 0}
+local b7={BackgroundTransparency=bR and b2 or 1}bO.BackgroundColor3=b3()if b4
+then tween(bP,b4,b6)tween(bO,b4,b7)tween(bQ,b4,{Transparency=b5 and 0.25 or 1})
+else bP.Size,bP.Position,bP.BackgroundTransparency=b6.Size,b6.Position,b6.
+BackgroundTransparency bO.BackgroundTransparency=b7.BackgroundTransparency bQ.
+Transparency=b5 and 0.25 or 1 end end local function settle()bS=false bO.
+BackgroundColor3=b3()tween(bP,bZ,{Position=UDim2.new(0,knobX(bR),0.5,0)})tween(
+bP,bY,{Size=UDim2.fromOffset(bJ,bK),BackgroundTransparency=0})tween(bQ,bY,{
+Transparency=1})tween(bO,b_,{BackgroundTransparency=bR and b2 or 1})end
+local function travel()bT+=1 bU=os.clock()settle()end local function set(b4,b5)
+local b6=(b4 and true or false)~=bR bR=b4 and true or false if b6 and bS and _G.
+_nv_haptic then _G._nv_haptic'toggle'end if b5 and b6 and not bV then travel()
+else render(b5 and bC.MOTION or nil)end end local function hookPress(b4)if bW
+then return end bW=b4 b4.InputBegan:Connect(function(b5)if b5.UserInputType==
+Enum.UserInputType.MouseButton1 or b5.UserInputType==Enum.UserInputType.Touch
+then bS=true bT+=1 bV={startX=b5.Position.X,from=bR,moved=false,input=b5}end end
+)end local b4=aO.InputChanged:Connect(function(b4)local b5=bV if not(bS and b5)
+then return end if b4.UserInputType~=Enum.UserInputType.MouseMovement and b4~=b5
+.input then return end local b6=bN.AbsoluteSize.X/bE if b6<=0 then b6=1 end
+local b7=(b4.Position.X-b5.startX)/b6 if not b5.moved then if math.abs(b7)<6
+then return end b5.moved=true b5.blocked=bW and pcall(function()bW.Interactable=
+false end)or false tween(bP,bX,{Size=UDim2.fromOffset(bL,bM),
+BackgroundTransparency=b1})tween(bQ,bX,{Transparency=0.25})end local b8,b9=
+knobX(false),knobX(true)local c=math.clamp(knobX(b5.from)+b7,b8,b9)local ca=(c-
+b8)/math.max(1,b9-b8)tween(bP,b0,{Position=UDim2.new(0,c,0.5,0)})bO.
+BackgroundColor3=b3()tween(bO,b0,{BackgroundTransparency=1-(1-b2)*ca})b5.goal=ca
+>0.5 end)local b5=aO.InputEnded:Connect(function(b5)if not bS then return end if
+b5.UserInputType~=Enum.UserInputType.MouseButton1 and b5.UserInputType~=Enum.
+UserInputType.Touch then return end local b6=bV bV=nil local b7=os.clock()if b6
+and b6.moved then if b6.blocked and bW then task.defer(function()pcall(function(
+)bW.Interactable=true end)end)if b6.goal~=nil and b6.goal~=bR and getconnections
+then for b8,b9 in{bW.MouseButton1Click,bW.Activated}do local c=getconnections(b9
+)if#c>0 then for ca,cb in c do pcall(function()cb:Fire()end)end break end end
+end end if bU<b7 then settle()end return end task.delay(0.25,function()if bU<b7
+and bS then settle()end end)end)bN.Destroying:Connect(function()b4:Disconnect()
+b5:Disconnect()end)set(bA,false)bN.Parent=bz if bN:IsA'GuiButton'then hookPress(
+bN)else local b6,b7=bz,0 while b6 and b7<3 and not b6:IsA'GuiButton'do b6,b7=b6.
+Parent,b7+1 end if b6 and b6:IsA'GuiButton'then hookPress(b6)else bN.ChildAdded:
+Connect(function(b8)if b8:IsA'GuiButton'then hookPress(b8)end end)end end return
+set,bN,bP end function _G._nv_glass(bz,bA,bB)bz.BorderSizePixel=0 local bC=bz:
+FindFirstChildOfClass'UICorner'or ao('UICorner',{Parent=bz})bC.CornerRadius=UDim
+.new(0,bA)local bE=bz if bz:IsA'CanvasGroup'then bz.BackgroundTransparency=1 bE=
+ao('Frame',{Parent=bz,Name='Surface',Size=UDim2.fromScale(1,1),BorderSizePixel=0
+,ZIndex=2})ao('UICorner',{Parent=bE,CornerRadius=UDim.new(0,bA)})end bE.
+BackgroundColor3=Color3.new(1,1,1)bE.BackgroundTransparency=0 local bH=bz:IsA
+'CanvasGroup'and bE or bz local bJ=ao('UIGradient',{Parent=bE,Name='Body',
 Rotation=90,Color=ColorSequence.new(Color3.fromRGB(8,8,9),Color3.fromRGB(26,26,
-28))})local bH=ag('UIStroke',{Parent=bC,Name='Rim',ApplyStrokeMode=Enum.
-ApplyStrokeMode.Border,Color=Color3.new(1,1,1),Thickness=1})pcall(function()bH.
-BorderStrokePosition=Enum.BorderStrokePosition.Inner end)ag('UIGradient',{Parent
-=bH,Rotation=90,Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,
+28))})local bK=ao('UIStroke',{Parent=bH,Name='Rim',ApplyStrokeMode=Enum.
+ApplyStrokeMode.Border,Color=Color3.new(1,1,1),Thickness=1})pcall(function()bK.
+BorderStrokePosition=Enum.BorderStrokePosition.Inner end)ao('UIGradient',{Parent
+=bK,Rotation=90,Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,
 0.84),NumberSequenceKeypoint.new(0.5,0.92),NumberSequenceKeypoint.new(1,0.78)}})
-_G._nv_glassParts[bE]=bH if _G._nv_paintGlass then _G._nv_paintGlass(bE,bH)end
-if not bz then pcall(function()local bJ=ag('UIShadow',{Name='DarkGlow',Color=
+_G._nv_glassParts[bJ]=bK if _G._nv_paintGlass then _G._nv_paintGlass(bJ,bK)end
+if not bB then pcall(function()local bL=ao('UIShadow',{Name='DarkGlow',Color=
 Color3.new(0,0,0),BlurRadius=UDim.new(0,26),Offset=UDim2.fromOffset(0,10),
-Transparency=0.45,ZIndex=-1,Parent=bx})if bx:IsA'CanvasGroup'then local function
-follow()bJ.Transparency=_G._nv_glowT(bJ,0.45+0.55*bx.GroupTransparency)end bx:
-GetPropertyChangedSignal'GroupTransparency':Connect(follow)follow()else bJ.
-Transparency=_G._nv_glowT(bJ,0.45)end end)end return bH end _G._nv_glowT=_G.
-_nv_glowT or function(bx,by)bx:SetAttribute('NvGlowT',by)return by end _G.
-_nv_glass(be,bd/2)do a.l(){_nvL=ac,_safeLoadstring=am}a.m(){}end do a.u(){C=aT,
-ICONS=a9,_globalBg=bt,_globalOv=bu,_isMobile=aO,_nvAny=ad,_nvClear=af,_nvL=ac,
+Transparency=0.45,ZIndex=-1,Parent=bz})if bz:IsA'CanvasGroup'then local function
+follow()bL.Transparency=_G._nv_glowT(bL,0.45+0.55*bz.GroupTransparency)end bz:
+GetPropertyChangedSignal'GroupTransparency':Connect(follow)follow()else bL.
+Transparency=_G._nv_glowT(bL,0.45)end end)end return bK end _G._nv_glowT=_G.
+_nv_glowT or function(bz,bA)bz:SetAttribute('NvGlowT',bA)return bA end _G.
+_nv_glass(bg,bf/2)do a.l(){_nvL=ac,_safeLoadstring=av}a.m(){}end do a.u(){C=aV,
+ICONS=ba,_globalBg=bv,_globalOv=bw,_isMobile=aU,_nvAny=ad,_nvClear=am,_nvL=ac,
 _nv_createTabFrame=_nv_createTabFrame,_nv_ensureTabBuilt=_nv_ensureTabBuilt,
-_tabBuilt=bv,builders=bs,contentArea=bq,contentFrames=br,createInstance=ag,
-hideMusicCover=hideMusicCover,logo=aV,main=bj,players=aA,runService=aE,
-saveSettings=a1,tween=tween,tweenService=ax,userInputService=aG}end do a.v(){
-_isMobile=aO,_nvL=ac,userInputService=aG}end do local bx=
-'Aetheris/interface_hint.txt'_G._nv_openHint=function()local by=false pcall(
+_tabBuilt=bx,builders=bu,contentArea=bs,contentFrames=bt,createInstance=ao,
+hideMusicCover=hideMusicCover,logo=aZ,main=bl,players=aG,runService=aK,
+saveSettings=a4,tween=tween,tweenService=aE,userInputService=aO}end do a.v(){
+_isMobile=aU,_nvL=ac,userInputService=aO}end do local bz=
+'Aetheris/interface_hint.txt'_G._nv_openHint=function()local bA=false pcall(
 function()if type(readfile)~='function'or type(isfile)~='function'or not isfile(
-bx)then return end local bz=readfile(bx)by=type(bz)=='string'and bz~=''end)if by
+bz)then return end local bB=readfile(bz)bA=type(bB)=='string'and bB~=''end)if bA
 then return end ac.notify('Interface','Press '..tostring(ac.sidebarKeybind)..
 ' to open the interface.',5)pcall(function()if type(writefile)~='function'then
 return end if type(isfolder)=='function'and type(makefolder)=='function'and not
-isfolder'Aetheris'then makefolder'Aetheris'end writefile(bx,'1')end)end end aG.
-InputBegan:Connect(function(bx,by)if by then return end if bx.UserInputType~=
-Enum.UserInputType.Keyboard then return end local bz,bA=pcall(function()return
-Enum.KeyCode[ac.sidebarKeybind]end)if bz and bA and bx.KeyCode==bA then if _G.
+isfolder'Aetheris'then makefolder'Aetheris'end writefile(bz,'1')end)end end aO.
+InputBegan:Connect(function(bz,bA)if bA then return end if bz.UserInputType~=
+Enum.UserInputType.Keyboard then return end local bB,bC=pcall(function()return
+Enum.KeyCode[ac.sidebarKeybind]end)if bB and bC and bz.KeyCode==bC then if _G.
 _nvDiscordHoldUi then return end if os.clock()-(_G._nv_toggleAt or 0)<0.35 then
 return end _G._nv_toggleAt=os.clock()if not ac.isOpen then ac.isOpen=true if _G.
 _nv_setWrapVisible then _G._nv_setWrapVisible(true)end if _G._nv_playOpenSound
-then pcall(_G._nv_playOpenSound)end if aO then bh.ImageColor3=aT.ACCENT end else
+then pcall(_G._nv_playOpenSound)end if aU then bj.ImageColor3=aV.ACCENT end else
 ac.isOpen=false if _G._nv_setWrapVisible then _G._nv_setWrapVisible(false)end if
-_G._nv_playOpenSound then pcall(_G._nv_playOpenSound,true)end if aO then bh.
-ImageColor3=Color3.fromRGB(255,255,255)end _G._nv_openHint()end elseif bx.
+_G._nv_playOpenSound then pcall(_G._nv_playOpenSound,true)end if aU then bj.
+ImageColor3=Color3.fromRGB(255,255,255)end _G._nv_openHint()end elseif bz.
 KeyCode==Enum.KeyCode.Escape and ac.isOpen then if _G._nv_collapsePill and _G.
-_nv_collapsePill()then return end if(bk and bk.Visible)then if(bk and bk.Visible
+_nv_collapsePill()then return end if(bm and bm.Visible)then if(bm and bm.Visible
 )then ac.closeHomeOverlay()end else ac.isOpen=false if _G._nv_setWrapVisible
-then _G._nv_setWrapVisible(false)end if aO then bh.ImageColor3=Color3.fromRGB(
-255,255,255)end _G._nv_openHint()end end end)task.spawn(function()local bx=
-'projectreal'local by='Aetheris/discord_invited.txt'if not(isfile and isfile(by)
+then _G._nv_setWrapVisible(false)end if aU then bj.ImageColor3=Color3.fromRGB(
+255,255,255)end _G._nv_openHint()end end end)task.spawn(function()local bz=
+'projectreal'local bA='Aetheris/discord_invited.txt'if not(isfile and isfile(bA)
 )then pcall(function()if not isfolder'Aetheris'then makefolder'Aetheris'end
-writefile(by,'1')local bz=game:GetService'HttpService'local bA=(syn and syn.
-request)or(http and http.request)or http_request or request if bA then bA{Url=
+writefile(bA,'1')local bB=game:GetService'HttpService'local bC=(syn and syn.
+request)or(http and http.request)or http_request or request if bC then bC{Url=
 'http://127.0.0.1:6463/rpc?v=1',Method='POST',Headers={['Content-Type']=
-'application/json',Origin='https://discord.com'},Body=bz:JSONEncode{cmd=
-'INVITE_BROWSER',args={code=bx},nonce=bz:GenerateGUID(false)}}end end)end end)
-local function saveBinds()pcall(function()local bx=game:GetService'HttpService'
+'application/json',Origin='https://discord.com'},Body=bB:JSONEncode{cmd=
+'INVITE_BROWSER',args={code=bz},nonce=bB:GenerateGUID(false)}}end end)end end)
+local function saveBinds()pcall(function()local bz=game:GetService'HttpService'
 if not isfolder'Aetheris'then makefolder'Aetheris'end writefile(
-'Aetheris/binds.json',bx:JSONEncode(ac._nv_binds))end)end ac.chordSame={
+'Aetheris/binds.json',bz:JSONEncode(ac._nv_binds))end)end ac.chordSame={
 LeftShift={'LeftShift','RightShift'},RightShift={'LeftShift','RightShift'},
 LeftControl={'LeftControl','RightControl'},RightControl={'LeftControl',
 'RightControl'},LeftAlt={'LeftAlt','RightAlt'},RightAlt={'LeftAlt','RightAlt'},
 LeftMeta={'LeftMeta','RightMeta','LeftSuper','RightSuper'},RightMeta={'LeftMeta'
 ,'RightMeta','LeftSuper','RightSuper'},LeftSuper={'LeftMeta','RightMeta',
 'LeftSuper','RightSuper'},RightSuper={'LeftMeta','RightMeta','LeftSuper',
-'RightSuper'}}function ac.chordFor(bx)local by=ac._nv_binds for bz,bA in aG:
-GetKeysPressed()do local bB=bA.KeyCode.Name if bB~=bx then for bC,bE in ac.
-chordSame[bB]or{bB}do local bH=by[bE..'+'..bx]or by[bx..'+'..bE]if bH then
-return bH end end end end return nil end function ac.sameKey(bx,by)if bx==by
-then return true end for bz,bA in ac.chordSame[bx]or{}do if bA==by then return
-true end end return false end function ac.keyInChord(bx,by)local bz,bA=tostring(
-bx):match'^(.-)%+(.+)$'return bz~=nil and(ac.sameKey(bz,by)or ac.sameKey(bA,by))
-end function ac.chordMatches(bx,by)local bz,bA=tostring(bx):match'^(.-)%+(.+)$'
-if not bz then return false end local bB if ac.sameKey(bz,by)then bB=bA elseif
-ac.sameKey(bA,by)then bB=bz else return false end for bC,bE in aG:
-GetKeysPressed()do if ac.sameKey(bB,bE.KeyCode.Name)then return true end end
+'RightSuper'}}function ac.chordFor(bz)local bA=ac._nv_binds for bB,bC in aO:
+GetKeysPressed()do local bE=bC.KeyCode.Name if bE~=bz then for bH,bJ in ac.
+chordSame[bE]or{bE}do local bK=bA[bJ..'+'..bz]or bA[bz..'+'..bJ]if bK then
+return bK end end end end return nil end function ac.sameKey(bz,bA)if bz==bA
+then return true end for bB,bC in ac.chordSame[bz]or{}do if bC==bA then return
+true end end return false end function ac.keyInChord(bz,bA)local bB,bC=tostring(
+bz):match'^(.-)%+(.+)$'return bB~=nil and(ac.sameKey(bB,bA)or ac.sameKey(bC,bA))
+end function ac.chordMatches(bz,bA)local bB,bC=tostring(bz):match'^(.-)%+(.+)$'
+if not bB then return false end local bE if ac.sameKey(bB,bA)then bE=bC elseif
+ac.sameKey(bC,bA)then bE=bB else return false end for bH,bJ in aO:
+GetKeysPressed()do if ac.sameKey(bE,bJ.KeyCode.Name)then return true end end
 return false end ac.keyWords={LeftMeta='Cmd',RightMeta='Cmd',LeftSuper='Cmd',
 RightSuper='Cmd',LeftShift='Shift',RightShift='Shift',LeftControl='Ctrl',
 RightControl='Ctrl',LeftAlt='Alt',RightAlt='Alt',Return='Enter'}_G._nv_keyLabel=
-function(bx)local by={}for bz in tostring(bx):gmatch'[^+]+'do by[#by+1]=ac.
-keyWords[bz]or bz end return table.concat(by,' ')end local function saveAutoExec
-()pcall(function()local bx=game:GetService'HttpService'if not isfolder'Aetheris'
-then makefolder'Aetheris'end writefile('Aetheris/autoexecute.json',bx:
-JSONEncode(ac._nv_autoexec))end)end aG.InputBegan:Connect(function(bx,by)if by
-then return end if ac.keybindListening then return end if bx.UserInputType~=Enum
-.UserInputType.Keyboard then return end if aG:GetFocusedTextBox()then return end
-if _G._nv_bindsEnabled==false then return end local bz=bx.KeyCode.Name local bA=
-ac.chordFor(bz)or ac._nv_binds[bz]if not bA then return end task.spawn(function(
-)if type(_G._nvFireBoundCmd)=='function'then pcall(_G._nvFireBoundCmd,bA)elseif
-_G._nv_execCmd then pcall(_G._nv_execCmd,bA,false)end end)end)ac.activeIndex=0
-bq.Visible=false do a.w(){_genv=av,createInstance=ag,sg=ba}end if _G.
+function(bz)local bA={}for bB in tostring(bz):gmatch'[^+]+'do bA[#bA+1]=ac.
+keyWords[bB]or bB end return table.concat(bA,' ')end local function saveAutoExec
+()pcall(function()local bz=game:GetService'HttpService'if not isfolder'Aetheris'
+then makefolder'Aetheris'end writefile('Aetheris/autoexecute.json',bz:
+JSONEncode(ac._nv_autoexec))end)end aO.InputBegan:Connect(function(bz,bA)if bA
+then return end if ac.keybindListening then return end if bz.UserInputType~=Enum
+.UserInputType.Keyboard then return end if aO:GetFocusedTextBox()then return end
+if _G._nv_bindsEnabled==false then return end local bB=bz.KeyCode.Name local bC=
+ac.chordFor(bB)or ac._nv_binds[bB]if not bC then return end task.spawn(function(
+)if type(_G._nvFireBoundCmd)=='function'then pcall(_G._nvFireBoundCmd,bC)elseif
+_G._nv_execCmd then pcall(_G._nv_execCmd,bC,false)end end)end)ac.activeIndex=0
+bs.Visible=false do a.w(){_genv=ax,createInstance=ao,sg=bc}end if _G.
 _nv_ls_setstage then _G._nv_ls_setstage'Loading resources..'elseif _G.
 _nv_ls_status then _G._nv_ls_status.Text='Loading resources..'end _G.
 _nvDiscordHoldUi=false _G._nv_bootHold=true ac.isOpen=false ac._sidebarReady=
-true _G._nv_bootPulse=os.clock()if aO then be.Visible=false end task.wait()do a.
-x(){C=aT,_nvL=ac,createInstance=ag,tweenService=ax}end local function
-_nvMakeSliderSwitch(bx,by,bz,bA)bA=type(bA)=='table'and bA or{}local bB,bC=_G.
-_nv_switch(bx,by,{z=bz or 14,anchor=bA.anchor,position=bA.position,name=
-'SwitchTrack'})local bE=by and true or false return function(bH,bJ)bH=bH and
-true or false if bE==bH then return end bE=bH bB(bH,bJ)end,bC end local function
-makeToggle(bx,by,bz,bA,bB,bC)local bE=ag('Frame',{Parent=bx,
-BackgroundTransparency=1,Position=UDim2.new(0,0,0,by),Size=UDim2.new(1,0,0,36),
-ZIndex=13})ag('TextLabel',{Parent=bE,BackgroundTransparency=1,AnchorPoint=
+true _G._nv_bootPulse=os.clock()if aU then bg.Visible=false end task.wait()do a.
+x(){C=aV,_nvL=ac,createInstance=ao,tweenService=aE}end local function
+_nvMakeSliderSwitch(bz,bA,bB,bC)bC=type(bC)=='table'and bC or{}local bE,bH=_G.
+_nv_switch(bz,bA,{z=bB or 14,anchor=bC.anchor,position=bC.position,name=
+'SwitchTrack'})local bJ=bA and true or false return function(bK,bL)bK=bK and
+true or false if bJ==bK then return end bJ=bK bE(bK,bL)end,bH end local function
+makeToggle(bz,bA,bB,bC,bE,bH)local bJ=ao('Frame',{Parent=bz,
+BackgroundTransparency=1,Position=UDim2.new(0,0,0,bA),Size=UDim2.new(1,0,0,36),
+ZIndex=13})ao('TextLabel',{Parent=bJ,BackgroundTransparency=1,AnchorPoint=
 Vector2.new(0,0.5),Position=UDim2.new(0,14,0.5,0),Size=UDim2.new(0.6,-18,1,0),
-Font=aU,TextSize=13,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.
-TextYAlignment.Center,TextColor3=aT.TEXT,Text=bz,ZIndex=14})local bH=
-_nvMakeSliderSwitch(bE,bA,14)local bJ=ag('TextButton',{Parent=bE,Size=UDim2.new(
-1,0,1,0),BackgroundTransparency=1,Text='',ZIndex=16})local bK=ag('Frame',{Parent
-=bE,BackgroundColor3=aT.DIV,BorderSizePixel=0,AnchorPoint=Vector2.new(0,1),
+Font=aY,TextSize=13,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.
+TextYAlignment.Center,TextColor3=aV.TEXT,Text=bB,ZIndex=14})local bK=
+_nvMakeSliderSwitch(bJ,bC,14)local bL=ao('TextButton',{Parent=bJ,Size=UDim2.new(
+1,0,1,0),BackgroundTransparency=1,Text='',ZIndex=16})local bM=ao('Frame',{Parent
+=bJ,BackgroundColor3=aV.DIV,BorderSizePixel=0,AnchorPoint=Vector2.new(0,1),
 Position=UDim2.new(0,14,1,-1),Size=UDim2.new(1,-28,0,1),Visible=false,
-BackgroundTransparency=0,ZIndex=14})local bL=bA bJ.MouseButton1Click:Connect(
-function()bL=not bL bH(bL,true)if bB then bB(bL)end end)if bB then task.spawn(bB
-,bA)end return bK end function _G._nv_pageHeader(bx,by,bz)local bA=type(av.
-AetherisArtwork)=='table'and av.AetherisArtwork[by]local bB=bA and _G.
-_nv_mountArtwork(bx,by,UDim2.fromOffset(0,0),UDim2.new(1,0,0,128),12)or ag(
-'Frame',{Parent=bx})bB.Name='Header'bB.BackgroundTransparency=1 bB.
-BorderSizePixel=0 bB.Size=UDim2.new(1,0,0,66)bB.ZIndex=12 ag('TextLabel',{Parent
-=bB,Name='Title',BackgroundTransparency=1,Position=UDim2.fromOffset(14,9),Size=
-UDim2.new(1,-28,0,28),Font=Enum.Font.GothamBold,TextSize=23,TextColor3=aT.TEXT,
-TextXAlignment=Enum.TextXAlignment.Left,Text=by,ZIndex=14})local bC=ag(
-'TextLabel',{Parent=bB,Name='Subtitle',BackgroundTransparency=1,Position=UDim2.
+BackgroundTransparency=0,ZIndex=14})local bN=bC bL.MouseButton1Click:Connect(
+function()bN=not bN bK(bN,true)if bE then bE(bN)end end)if bE then task.spawn(bE
+,bC)end return bM end function _G._nv_pageHeader(bz,bA,bB)local bC=type(ax.
+AetherisArtwork)=='table'and ax.AetherisArtwork[bA]local bE=bC and _G.
+_nv_mountArtwork(bz,bA,UDim2.fromOffset(0,0),UDim2.new(1,0,0,128),12)or ao(
+'Frame',{Parent=bz})bE.Name='Header'bE.BackgroundTransparency=1 bE.
+BorderSizePixel=0 bE.Size=UDim2.new(1,0,0,66)bE.ZIndex=12 ao('TextLabel',{Parent
+=bE,Name='Title',BackgroundTransparency=1,Position=UDim2.fromOffset(14,9),Size=
+UDim2.new(1,-28,0,28),Font=Enum.Font.GothamBold,TextSize=23,TextColor3=aV.TEXT,
+TextXAlignment=Enum.TextXAlignment.Left,Text=bA,ZIndex=14})local bH=ao(
+'TextLabel',{Parent=bE,Name='Subtitle',BackgroundTransparency=1,Position=UDim2.
 fromOffset(14,39),Size=UDim2.new(1,-28,0,18),Font=Enum.Font.GothamMedium,
-TextSize=12,TextColor3=aT.SUB,TextXAlignment=Enum.TextXAlignment.Left,Text=bz or
-'',ZIndex=14})return bB,bC end function _G._nv_pressable(bx,by)if not bx:IsA
-'GuiButton'or bx:GetAttribute'NoPress'or bx:GetAttribute'NvPress'or bx:
-FindFirstChildOfClass'UIScale'then return end bx:SetAttribute('NvPress',true)
-local bz,bA local bB=false local function hasText()if bx:IsA'TextButton'and bx.
-Text~=''then return true end for bC,bE in bx:GetDescendants()do if(bE:IsA
-'TextLabel'or bE:IsA'TextButton'or bE:IsA'TextBox')and bE.Name~='NvGlyph'and bE.
-Visible and bE.Text~=''then return true end end return false end bx.
-MouseButton1Down:Connect(function()bB=true if hasText()then if not bA then local
-bC=bx:FindFirstChild'Press'or ag('Folder',{Parent=bx,Name='Press'})bA=ag('Frame'
-,{Parent=bC,Name='PressTint',BackgroundColor3=Color3.new(1,1,1),
+TextSize=12,TextColor3=aV.SUB,TextXAlignment=Enum.TextXAlignment.Left,Text=bB or
+'',ZIndex=14})return bE,bH end function _G._nv_pressable(bz,bA)if not bz:IsA
+'GuiButton'or bz:GetAttribute'NoPress'or bz:GetAttribute'NvPress'or bz:
+FindFirstChildOfClass'UIScale'then return end bz:SetAttribute('NvPress',true)
+local bB,bC local bE=false local function hasText()if bz:IsA'TextButton'and bz.
+Text~=''then return true end for bH,bJ in bz:GetDescendants()do if(bJ:IsA
+'TextLabel'or bJ:IsA'TextButton'or bJ:IsA'TextBox')and bJ.Name~='NvGlyph'and bJ.
+Visible and bJ.Text~=''then return true end end return false end bz.
+MouseButton1Down:Connect(function()bE=true if hasText()then if not bC then local
+bH=bz:FindFirstChild'Press'or ao('Folder',{Parent=bz,Name='Press'})bC=ao('Frame'
+,{Parent=bH,Name='PressTint',BackgroundColor3=Color3.new(1,1,1),
 BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),Active=
-false,ZIndex=bx.ZIndex})bA:SetAttribute('NvNoTone',true)local bE=bx:
-FindFirstChildOfClass'UICorner'if not bE then for bH,bJ in bx:GetChildren()do if
-bJ:IsA'GuiObject'and bJ.Size.X.Scale==1 and bJ.Size.Y.Scale==1 then bE=bJ:
-FindFirstChildOfClass'UICorner'if bE then break end end end end ag('UICorner',{
-Parent=bA,CornerRadius=bE and bE.CornerRadius or UDim.new(0,8)})end tween(bA,
+false,ZIndex=bz.ZIndex})bC:SetAttribute('NvNoTone',true)local bJ=bz:
+FindFirstChildOfClass'UICorner'if not bJ then for bK,bL in bz:GetChildren()do if
+bL:IsA'GuiObject'and bL.Size.X.Scale==1 and bL.Size.Y.Scale==1 then bJ=bL:
+FindFirstChildOfClass'UICorner'if bJ then break end end end end ao('UICorner',{
+Parent=bC,CornerRadius=bJ and bJ.CornerRadius or UDim.new(0,8)})end tween(bC,
 TweenInfo.new(0.08,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
-BackgroundTransparency=0.93})return end bz=bz or ag('UIScale',{Parent=bx,Name=
-'PressScale'})tween(bz,TweenInfo.new(0.08,Enum.EasingStyle.Quad,Enum.
-EasingDirection.Out),{Scale=by or(bx.AbsoluteSize.X>200 and 0.985 or 0.94)})end)
-local function release()if not bB then return end bB=false if bA then tween(bA,
+BackgroundTransparency=0.93})return end bB=bB or ao('UIScale',{Parent=bz,Name=
+'PressScale'})tween(bB,TweenInfo.new(0.08,Enum.EasingStyle.Quad,Enum.
+EasingDirection.Out),{Scale=bA or(bz.AbsoluteSize.X>200 and 0.985 or 0.94)})end)
+local function release()if not bE then return end bE=false if bC then tween(bC,
 TweenInfo.new(0.25,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
-BackgroundTransparency=1})end if bz then tween(bz,TweenInfo.new(0.3,Enum.
-EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1})end end bx.MouseButton1Up:
-Connect(release)bx.MouseLeave:Connect(release)end _G._nv_revealBase=_G.
+BackgroundTransparency=1})end if bB then tween(bB,TweenInfo.new(0.3,Enum.
+EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1})end end bz.MouseButton1Up:
+Connect(release)bz.MouseLeave:Connect(release)end _G._nv_revealBase=_G.
 _nv_revealBase or setmetatable({},{__mode='k'})ac._nvRevealProps={TextLabel=
 'TextTransparency',TextButton='TextTransparency',TextBox='TextTransparency',
 ImageLabel='ImageTransparency',ImageButton='ImageTransparency'}ac._nvSettle=
 TweenInfo.new(0.36,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)function _G.
-_nv_reveal(bx,by,bz)if not(bx and bx.Parent)then return end local bA=_G.
-_nv_revealBase local bB={}local function capture(bC)local bE=bA[bC]if not bE
-then bE={}local bH=_G._nv_fadeRestValue local function now(bJ)return bH and bH(
-bC,bJ)or bC[bJ]end if bC:IsA'GuiObject'then local bJ=now'BackgroundTransparency'
-if bJ<1 then bE.BackgroundTransparency=bJ end local bK=ac._nvRevealProps[bC.
-ClassName]if bK then local bL=now(bK)if bL<1 then bE[bK]=bL end end elseif bC:
-IsA'UIStroke'or bC.Name=='ButtonGlow'then local bJ=now'Transparency'if bJ<1 then
-bE.Transparency=bJ end end if not ad(bE)then return end bA[bC]=bE end for bH in
-bE do bC[bH]=1 end bB[#bB+1]={bC,bE}end capture(bx)for bC,bE in bx:
-GetDescendants()do capture(bE)end local bC=bx if bx:GetAttribute'_nvFade'and bx.
-Parent and bx.Parent:IsA'CanvasGroup'then bC=bx.Parent end local bE=bz and bz~=0
-and bC:IsA'GuiObject'and(bC:GetAttribute'_nvRevealHome'or bC.Position)if bE then
-bC:SetAttribute('_nvRevealHome',bE)bC.Position=bE+UDim2.fromOffset(0,bz)end task
-.delay(by or 0,function()_G._nv_revealing=true for bH,bJ in bB do if bJ[1].
-Parent then pcall(tween,bJ[1],ac._nvSettle,bJ[2])end end _G._nv_revealing=false
-if bE and bC.Parent then tween(bC,ac._nvSettle,{Position=bE})end task.delay(0.4,
-function()for bH,bJ in bB do if bA[bJ[1] ]==bJ[2]then bA[bJ[1] ]=nil end end if
-bE and bC.Parent and bC:GetAttribute'_nvRevealHome'==bE then bC:SetAttribute(
+_nv_reveal(bz,bA,bB)if not(bz and bz.Parent)then return end local bC=_G.
+_nv_revealBase local bE={}local function capture(bH)local bJ=bC[bH]if not bJ
+then bJ={}local bK=_G._nv_fadeRestValue local function now(bL)return bK and bK(
+bH,bL)or bH[bL]end if bH:IsA'GuiObject'then local bL=now'BackgroundTransparency'
+if bL<1 then bJ.BackgroundTransparency=bL end local bM=ac._nvRevealProps[bH.
+ClassName]if bM then local bN=now(bM)if bN<1 then bJ[bM]=bN end end elseif bH:
+IsA'UIStroke'or bH.Name=='ButtonGlow'then local bL=now'Transparency'if bL<1 then
+bJ.Transparency=bL end end if not ad(bJ)then return end bC[bH]=bJ end for bK in
+bJ do bH[bK]=1 end bE[#bE+1]={bH,bJ}end capture(bz)for bH,bJ in bz:
+GetDescendants()do capture(bJ)end local bH=bz if bz:GetAttribute'_nvFade'and bz.
+Parent and bz.Parent:IsA'CanvasGroup'then bH=bz.Parent end local bJ=bB and bB~=0
+and bH:IsA'GuiObject'and(bH:GetAttribute'_nvRevealHome'or bH.Position)if bJ then
+bH:SetAttribute('_nvRevealHome',bJ)bH.Position=bJ+UDim2.fromOffset(0,bB)end task
+.delay(bA or 0,function()_G._nv_revealing=true for bK,bL in bE do if bL[1].
+Parent then pcall(tween,bL[1],ac._nvSettle,bL[2])end end _G._nv_revealing=false
+if bJ and bH.Parent then tween(bH,ac._nvSettle,{Position=bJ})end task.delay(0.4,
+function()for bK,bL in bE do if bC[bL[1] ]==bL[2]then bC[bL[1] ]=nil end end if
+bJ and bH.Parent and bH:GetAttribute'_nvRevealHome'==bJ then bH:SetAttribute(
 '_nvRevealHome',nil)end if _G._nv_applyUiOpacitySoon then _G.
 _nv_applyUiOpacitySoon()end end)end)end ac._nvChrome={Wallpaper=true,
 UtilitySurface=true,WpOverlay=true,PanelOverlay=true,BlueCornerGlow=true,
 ResizeHandle=true,ResizeGrip=true,SurfaceShine=true,Header=false}ac._NV_FADE_PX=
-36 function _G._nv_scrollFade(bx)if not(bx and bx:IsA'ScrollingFrame'and bx.
-Parent)or bx:GetAttribute'_nvFade'then return end local by=bx.ScrollingDirection
-==Enum.ScrollingDirection.X local bz=by and bx.AbsoluteSize.X or bx.AbsoluteSize
-.Y if bz>0 and bz<60 then return end bx:SetAttribute('_nvFade',true)local bA=ag(
-'CanvasGroup',{Name=bx.Name..'Fade',BackgroundTransparency=1,BorderSizePixel=0,
-AnchorPoint=bx.AnchorPoint,Position=bx.Position,Size=bx.Size,ZIndex=bx.ZIndex,
-LayoutOrder=bx.LayoutOrder,Visible=bx.Visible,Parent=bx.Parent})bx.AnchorPoint=
-Vector2.zero bx.Position=UDim2.new()bx.Size=UDim2.fromScale(1,1)bx.Parent=bA
-local bB=ag('UIGradient',{Parent=bA,Rotation=by and 0 or 90})local function
-forward(bC,bE)bx:GetPropertyChangedSignal(bC):Connect(function()if bx[bC]~=bE
-then bA[bC]=bx[bC]bx[bC]=bE end end)end forward('Position',UDim2.new())forward(
-'Size',UDim2.fromScale(1,1))forward('AnchorPoint',Vector2.zero)bx:
-GetPropertyChangedSignal'Visible':Connect(function()bA.Visible=bx.Visible end)bx
-:GetPropertyChangedSignal'ZIndex':Connect(function()bA.ZIndex=bx.ZIndex end)bx.
-AncestryChanged:Connect(function()if bx.Parent==nil then bA:Destroy()elseif bx.
-Parent~=bA then bA.Parent=nil end end)local function update()local bC=by and bx.
-AbsoluteWindowSize.X or bx.AbsoluteWindowSize.Y local bE=by and bx.
-AbsoluteCanvasSize.X or bx.AbsoluteCanvasSize.Y local bH=by and bx.
-CanvasPosition.X or bx.CanvasPosition.Y if bC<=0 then return end local bJ=math.
-max(bH,0)local bK=math.max(bE-bC-bH,0)local bL=math.min(bJ,ac._NV_FADE_PX)/bC
-local bM=math.min(bK,ac._NV_FADE_PX)/bC local bN={NumberSequenceKeypoint.new(0,
-bJ>0.5 and 1 or 0)}if bL>0.002 then bN[#bN+1]=NumberSequenceKeypoint.new(math.
-min(bL,0.45),0)end if bM>0.002 then bN[#bN+1]=NumberSequenceKeypoint.new(math.
-max(1-bM,0.55),0)end bN[#bN+1]=NumberSequenceKeypoint.new(1,bK>0.5 and 1 or 0)bB
-.Transparency=NumberSequence.new(bN)end for bC,bE in{'CanvasPosition',
-'AbsoluteWindowSize','AbsoluteCanvasSize'}do bx:GetPropertyChangedSignal(bE):
-Connect(update)end update()end function _G._nv_scrollView(bx)local by=bx:
-FindFirstChild'_nvOrigin'if not by then by=ag('Frame',{Name='_nvOrigin',
+36 function _G._nv_scrollFade(bz)if not(bz and bz:IsA'ScrollingFrame'and bz.
+Parent)or bz:GetAttribute'_nvFade'then return end local bA=bz.ScrollingDirection
+==Enum.ScrollingDirection.X local bB=bA and bz.AbsoluteSize.X or bz.AbsoluteSize
+.Y if bB>0 and bB<60 then return end bz:SetAttribute('_nvFade',true)local bC=ao(
+'CanvasGroup',{Name=bz.Name..'Fade',BackgroundTransparency=1,BorderSizePixel=0,
+AnchorPoint=bz.AnchorPoint,Position=bz.Position,Size=bz.Size,ZIndex=bz.ZIndex,
+LayoutOrder=bz.LayoutOrder,Visible=bz.Visible,Parent=bz.Parent})bz.AnchorPoint=
+Vector2.zero bz.Position=UDim2.new()bz.Size=UDim2.fromScale(1,1)bz.Parent=bC
+local bE=ao('UIGradient',{Parent=bC,Rotation=bA and 0 or 90})local function
+forward(bH,bJ)bz:GetPropertyChangedSignal(bH):Connect(function()if bz[bH]~=bJ
+then bC[bH]=bz[bH]bz[bH]=bJ end end)end forward('Position',UDim2.new())forward(
+'Size',UDim2.fromScale(1,1))forward('AnchorPoint',Vector2.zero)bz:
+GetPropertyChangedSignal'Visible':Connect(function()bC.Visible=bz.Visible end)bz
+:GetPropertyChangedSignal'ZIndex':Connect(function()bC.ZIndex=bz.ZIndex end)bz.
+AncestryChanged:Connect(function()if bz.Parent==nil then bC:Destroy()elseif bz.
+Parent~=bC then bC.Parent=nil end end)local function update()local bH=bA and bz.
+AbsoluteWindowSize.X or bz.AbsoluteWindowSize.Y local bJ=bA and bz.
+AbsoluteCanvasSize.X or bz.AbsoluteCanvasSize.Y local bK=bA and bz.
+CanvasPosition.X or bz.CanvasPosition.Y if bH<=0 then return end local bL=math.
+max(bK,0)local bM=math.max(bJ-bH-bK,0)local bN=math.min(bL,ac._NV_FADE_PX)/bH
+local bO=math.min(bM,ac._NV_FADE_PX)/bH local bP={NumberSequenceKeypoint.new(0,
+bL>0.5 and 1 or 0)}if bN>0.002 then bP[#bP+1]=NumberSequenceKeypoint.new(math.
+min(bN,0.45),0)end if bO>0.002 then bP[#bP+1]=NumberSequenceKeypoint.new(math.
+max(1-bO,0.55),0)end bP[#bP+1]=NumberSequenceKeypoint.new(1,bM>0.5 and 1 or 0)bE
+.Transparency=NumberSequence.new(bP)end for bH,bJ in{'CanvasPosition',
+'AbsoluteWindowSize','AbsoluteCanvasSize'}do bz:GetPropertyChangedSignal(bJ):
+Connect(update)end update()end function _G._nv_scrollView(bz)local bA=bz:
+FindFirstChild'_nvOrigin'if not bA then bA=ao('Frame',{Name='_nvOrigin',
 BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(),Position=UDim2.new()
-,Parent=bx})end local bz=1 local bA=bx while bA and not bA:IsA'LayerCollector'do
-local bB=bA:FindFirstChildOfClass'UIScale'if bB and bB.Scale>0 then bz*=bB.Scale
-end bA=bA.Parent end local bB=math.max(bx.AbsolutePosition.Y-by.AbsolutePosition
-.Y,0)/bz return bB,bx.AbsoluteWindowSize.Y/bz,bz,by end function _G.
-_nv_onScrollMoved(bx,by)local bz,bA,bB,bC=_G._nv_scrollView(bx)bC:
-GetPropertyChangedSignal'AbsolutePosition':Connect(by)bx:
-GetPropertyChangedSignal'CanvasPosition':Connect(by)bx:GetPropertyChangedSignal
-'AbsoluteWindowSize':Connect(by)end function _G._nv_scrollFadeAll(bx)if not bx
-or bx:GetAttribute'_nvFadeWatch'then return end bx:SetAttribute('_nvFadeWatch',
-true)for by,bB in bx:GetDescendants()do if bB:IsA'ScrollingFrame'then pcall(_G.
-_nv_scrollFade,bB)end end bx.DescendantAdded:Connect(function(by)if by:IsA
-'ScrollingFrame'then task.defer(function()pcall(_G._nv_scrollFade,by)end)end end
-)end function _G._nv_cascade(bx,by)by=by or{}local bB=by.limit or 260
-local function under(bC)local bE=0 local bH,bJ={bC},1 while bJ>0 do local bK=bH[
-bJ]bJ-=1 for bL,bM in bK:GetChildren()do bE+=1 if bE>=bB then return false end
-bJ+=1 bH[bJ]=bM end end return true end local bC={}for bE,bH in bx:GetChildren()
-do if bH:IsA'GuiObject'and bH.Visible and not ac._nvChrome[bH.Name]and under(bH)
-then bC[#bC+1]=bH end end table.sort(bC,function(bE,bH)local bJ,bK=bE.
-AbsolutePosition.Y,bH.AbsolutePosition.Y if math.abs(bJ-bK)>4 then return bJ<bK
-end return bE.AbsolutePosition.X<bH.AbsolutePosition.X end)for bE,bH in bC do _G
-._nv_reveal(bH,(by.delay or 0)+math.min((bE-1)*(by.step or 0.035),0.3),by.rise)
-end end function _G._nv_pageSurface(bx,by)bx.BorderSizePixel=0 bx.
-BackgroundColor3=Color3.new(1,1,1)bx.BackgroundTransparency=0.965 local bB=bx:
-FindFirstChildOfClass'UICorner'or ag('UICorner',{Parent=bx})bB.CornerRadius=UDim
-.new(0,12)local bC=bx:FindFirstChildOfClass'UIGradient'if bC then bC:Destroy()
-end local bE=bx:FindFirstChildOfClass'UIStroke'or ag('UIStroke',{Parent=bx})bE.
-Enabled=true bE.Color=Color3.new(1,1,1)bE.Thickness=1 bE.Transparency=0.94 bE.
-ApplyStrokeMode=Enum.ApplyStrokeMode.Border if by then bx.AutoButtonColor=false
-_G._nv_pressable(bx)bx.MouseEnter:Connect(function()tween(bx,TweenInfo.new(0.14)
-,{BackgroundTransparency=0.92})tween(bE,TweenInfo.new(0.14),{Transparency=0.86})
-end)bx.MouseLeave:Connect(function()tween(bx,TweenInfo.new(0.18),{
-BackgroundTransparency=0.965})tween(bE,TweenInfo.new(0.18),{Transparency=0.94})
-end)end return bE end function _G._nv_pageSearch(bx,by)bx.ClipsDescendants=false
-local bB=_G._nv_pageSurface(bx,false)bx.BackgroundTransparency=0.955 by.
-AnchorPoint=Vector2.new(by.AnchorPoint.X,0.5)by.Position=UDim2.new(by.Position.X
-.Scale,by.Position.X.Offset,0.5,0)by.Size=UDim2.new(by.Size.X.Scale,by.Size.X.
-Offset,0,22)by.TextYAlignment=Enum.TextYAlignment.Center by.BorderSizePixel=0 by
-.MultiLine=false by.TextWrapped=false by.TextScaled=false by.TextTruncate=Enum.
-TextTruncate.None by.ClipsDescendants=true by.Focused:Connect(function()tween(bB
-,TweenInfo.new(0.14),{Transparency=0.7})end)by.FocusLost:Connect(function()
-tween(bB,TweenInfo.new(0.18),{Transparency=0.94})end)end function _G.
-_nv_mountMusicImmersion(bx,by,bB,bC,bE)local bH=bx.Parent and bx.Parent.Parent
-local bJ=bH and bH:FindFirstChild'MusicHeaderArtwork'local bK=bJ and bJ:
-FindFirstChild'Artwork'local bL=bK and bK:FindFirstChild'ArtworkEdgeFade'if not(
-bK and bL)then return end local bM=bJ.Size local bN=bK.ImageTransparency local
-bO=bL.Transparency local bP local bQ=false local bR=ag('TextButton',{Parent=by,
+,Parent=bz})end local bB=1 local bC=bz while bC and not bC:IsA'LayerCollector'do
+local bE=bC:FindFirstChildOfClass'UIScale'if bE and bE.Scale>0 then bB*=bE.Scale
+end bC=bC.Parent end local bE=math.max(bz.AbsolutePosition.Y-bA.AbsolutePosition
+.Y,0)/bB return bE,bz.AbsoluteWindowSize.Y/bB,bB,bA end function _G.
+_nv_onScrollMoved(bz,bA)local bB,bC,bE,bH=_G._nv_scrollView(bz)bH:
+GetPropertyChangedSignal'AbsolutePosition':Connect(bA)bz:
+GetPropertyChangedSignal'CanvasPosition':Connect(bA)bz:GetPropertyChangedSignal
+'AbsoluteWindowSize':Connect(bA)end function _G._nv_scrollFadeAll(bz)if not bz
+or bz:GetAttribute'_nvFadeWatch'then return end bz:SetAttribute('_nvFadeWatch',
+true)for bA,bE in bz:GetDescendants()do if bE:IsA'ScrollingFrame'then pcall(_G.
+_nv_scrollFade,bE)end end bz.DescendantAdded:Connect(function(bA)if bA:IsA
+'ScrollingFrame'then task.defer(function()pcall(_G._nv_scrollFade,bA)end)end end
+)end function _G._nv_cascade(bz,bA)bA=bA or{}local bE=bA.limit or 260
+local function under(bH)local bJ=0 local bK,bL={bH},1 while bL>0 do local bM=bK[
+bL]bL-=1 for bN,bO in bM:GetChildren()do bJ+=1 if bJ>=bE then return false end
+bL+=1 bK[bL]=bO end end return true end local bH={}for bJ,bK in bz:GetChildren()
+do if bK:IsA'GuiObject'and bK.Visible and not ac._nvChrome[bK.Name]and under(bK)
+then bH[#bH+1]=bK end end table.sort(bH,function(bJ,bK)local bL,bM=bJ.
+AbsolutePosition.Y,bK.AbsolutePosition.Y if math.abs(bL-bM)>4 then return bL<bM
+end return bJ.AbsolutePosition.X<bK.AbsolutePosition.X end)for bJ,bK in bH do _G
+._nv_reveal(bK,(bA.delay or 0)+math.min((bJ-1)*(bA.step or 0.035),0.3),bA.rise)
+end end function _G._nv_pageSurface(bz,bA)bz.BorderSizePixel=0 bz.
+BackgroundColor3=Color3.new(1,1,1)bz.BackgroundTransparency=0.965 local bE=bz:
+FindFirstChildOfClass'UICorner'or ao('UICorner',{Parent=bz})bE.CornerRadius=UDim
+.new(0,12)local bH=bz:FindFirstChildOfClass'UIGradient'if bH then bH:Destroy()
+end local bJ=bz:FindFirstChildOfClass'UIStroke'or ao('UIStroke',{Parent=bz})bJ.
+Enabled=true bJ.Color=Color3.new(1,1,1)bJ.Thickness=1 bJ.Transparency=0.94 bJ.
+ApplyStrokeMode=Enum.ApplyStrokeMode.Border if bA then bz.AutoButtonColor=false
+_G._nv_pressable(bz)bz.MouseEnter:Connect(function()tween(bz,TweenInfo.new(0.14)
+,{BackgroundTransparency=0.92})tween(bJ,TweenInfo.new(0.14),{Transparency=0.86})
+end)bz.MouseLeave:Connect(function()tween(bz,TweenInfo.new(0.18),{
+BackgroundTransparency=0.965})tween(bJ,TweenInfo.new(0.18),{Transparency=0.94})
+end)end return bJ end function _G._nv_pageSearch(bz,bA)bz.ClipsDescendants=false
+local bE=_G._nv_pageSurface(bz,false)bz.BackgroundTransparency=0.955 bA.
+AnchorPoint=Vector2.new(bA.AnchorPoint.X,0.5)bA.Position=UDim2.new(bA.Position.X
+.Scale,bA.Position.X.Offset,0.5,0)bA.Size=UDim2.new(bA.Size.X.Scale,bA.Size.X.
+Offset,0,22)bA.TextYAlignment=Enum.TextYAlignment.Center bA.BorderSizePixel=0 bA
+.MultiLine=false bA.TextWrapped=false bA.TextScaled=false bA.TextTruncate=Enum.
+TextTruncate.None bA.ClipsDescendants=true bA.Focused:Connect(function()tween(bE
+,TweenInfo.new(0.14),{Transparency=0.7})end)bA.FocusLost:Connect(function()
+tween(bE,TweenInfo.new(0.18),{Transparency=0.94})end)end function _G.
+_nv_mountMusicImmersion(bz,bA,bE,bH,bJ)local bK=bz.Parent and bz.Parent.Parent
+local bL=bK and bK:FindFirstChild'MusicHeaderArtwork'local bM=bL and bL:
+FindFirstChild'Artwork'local bN=bM and bM:FindFirstChild'ArtworkEdgeFade'if not(
+bM and bN)then return end local bO=bL.Size local bP=bM.ImageTransparency local
+bQ=bN.Transparency local bR local bS=false local bT=ao('TextButton',{Parent=bA,
 Name='ToggleImmersive',Text='',BackgroundTransparency=1,Size=UDim2.fromScale(1,1
-),ZIndex=16,AutoButtonColor=false})local bS=by:FindFirstChildOfClass'UIStroke'
-local function available()local bT=bB.Image return type(bT)=='string'and bT~=''
-and not bE(bT)end local function setActive(bT)bT=bT==true and available()if bT==
-bQ then return end bQ=bT bR:SetAttribute('Immersive',bQ)if bQ then bP=bK.Image
-bJ.Size=UDim2.fromScale(1,1)bK.Image=bB.Image bK.ImageTransparency=0.65 bL.
+),ZIndex=16,AutoButtonColor=false})local bU=bA:FindFirstChildOfClass'UIStroke'
+local function available()local bV=bE.Image return type(bV)=='string'and bV~=''
+and not bJ(bV)end local function setActive(bV)bV=bV==true and available()if bV==
+bS then return end bS=bV bT:SetAttribute('Immersive',bS)if bS then bR=bM.Image
+bL.Size=UDim2.fromScale(1,1)bM.Image=bE.Image bM.ImageTransparency=0.65 bN.
 Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.08),
 NumberSequenceKeypoint.new(0.5,0.18),NumberSequenceKeypoint.new(0.8,0.5),
-NumberSequenceKeypoint.new(1,0.78)}else bJ.Size=bM bK.Image=bP or bK.Image bK.
-ImageTransparency=bN bL.Transparency=bO end if bS then tween(bS,TweenInfo.new(
-0.18),{Transparency=bQ and 0.5 or 0.88})end bC(bQ)end bR.Activated:Connect(
-function()if not bQ and not available()then ac.notify('Music',
+NumberSequenceKeypoint.new(1,0.78)}else bL.Size=bO bM.Image=bR or bM.Image bM.
+ImageTransparency=bP bN.Transparency=bQ end if bU then tween(bU,TweenInfo.new(
+0.18),{Transparency=bS and 0.5 or 0.88})end bH(bS)end bT.Activated:Connect(
+function()if not bS and not available()then ac.notify('Music',
 'Play a track with cover art to use an immersive background.',3)return end
-setActive(not bQ)end)bR.MouseEnter:Connect(function()if bS and available()then
-tween(bS,TweenInfo.new(0.14),{Transparency=0.35})end end)bR.MouseLeave:Connect(
-function()if bS then tween(bS,TweenInfo.new(0.18),{Transparency=bQ and 0.5 or
-0.88})end end)local bT=bB:GetPropertyChangedSignal'Image':Connect(function()bR:
-SetAttribute('ImmersiveAvailable',available())if bQ then if available()then bK.
-Image=bB.Image else setActive(false)end end end)bR:SetAttribute('Immersive',
-false)bR:SetAttribute('ImmersiveAvailable',available())bx.Destroying:Connect(
-function()bT:Disconnect()end)end function _G._nv_makeRfEdgeFade(bx,by)if not bx
-then return end by=by or{}local bB=ag('Frame',{Name=by.name or'EdgeFade',
-BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=(by.shown==
-false)and 1 or 0,BorderSizePixel=0,Active=false})pcall(function()bB.Interactable
-=false end)bB.ZIndex=by.zIndex or 45 bB.AnchorPoint=by.anchor or Vector2.new(1,1
-)bB.Position=by.position or UDim2.fromScale(1,1)bB.Size=by.size or UDim2.new(1,0
-,0,36)bB.Parent=bx if by.radius and by.radius>0 then ag('UICorner',{Parent=bB,
-CornerRadius=UDim.new(0,by.radius)})end ag('UIGradient',{Name='FadeGradient',
-Rotation=by.rotation or 270,Offset=Vector2.new(0,0),Color=ColorSequence.new(aT.
+setActive(not bS)end)bT.MouseEnter:Connect(function()if bU and available()then
+tween(bU,TweenInfo.new(0.14),{Transparency=0.35})end end)bT.MouseLeave:Connect(
+function()if bU then tween(bU,TweenInfo.new(0.18),{Transparency=bS and 0.5 or
+0.88})end end)local bV=bE:GetPropertyChangedSignal'Image':Connect(function()bT:
+SetAttribute('ImmersiveAvailable',available())if bS then if available()then bM.
+Image=bE.Image else setActive(false)end end end)bT:SetAttribute('Immersive',
+false)bT:SetAttribute('ImmersiveAvailable',available())bz.Destroying:Connect(
+function()bV:Disconnect()end)end function _G._nv_makeRfEdgeFade(bz,bA)if not bz
+then return end bA=bA or{}local bE=ao('Frame',{Name=bA.name or'EdgeFade',
+BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=(bA.shown==
+false)and 1 or 0,BorderSizePixel=0,Active=false})pcall(function()bE.Interactable
+=false end)bE.ZIndex=bA.zIndex or 45 bE.AnchorPoint=bA.anchor or Vector2.new(1,1
+)bE.Position=bA.position or UDim2.fromScale(1,1)bE.Size=bA.size or UDim2.new(1,0
+,0,36)bE.Parent=bz if bA.radius and bA.radius>0 then ao('UICorner',{Parent=bE,
+CornerRadius=UDim.new(0,bA.radius)})end ao('UIGradient',{Name='FadeGradient',
+Rotation=bA.rotation or 270,Offset=Vector2.new(0,0),Color=ColorSequence.new(aV.
 PANEL),Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.28),
 NumberSequenceKeypoint.new(0.42,0.62),NumberSequenceKeypoint.new(0.78,0.9),
-NumberSequenceKeypoint.new(1,1)},Parent=bB})pcall(function()local bC=_G.
-_nvEdgeFades if type(bC)~='table'then bC={}_G._nvEdgeFades=bC end bC[#bC+1]=bB
-end)return bB end function _G._nv_bindScrollEdgeFades(bx,by)if not(bx and bx:IsA
+NumberSequenceKeypoint.new(1,1)},Parent=bE})pcall(function()local bH=_G.
+_nvEdgeFades if type(bH)~='table'then bH={}_G._nvEdgeFades=bH end bH[#bH+1]=bE
+end)return bE end function _G._nv_bindScrollEdgeFades(bz,bA)if not(bz and bz:IsA
 'ScrollingFrame')then return end if _G._nv_scrollFade then pcall(_G.
-_nv_scrollFade,bx)return end if bx:GetAttribute'nvEdgeFade'then return end bx:
-SetAttribute('nvEdgeFade',true)by=by or{}local bB=by.host or bx.Parent if not bB
-then return end local bC=tonumber(by.top)or 0 local bE=tonumber(by.height)or 36
-local bH=by.zIndex or 40 local bJ=by.radius if bJ==nil then bJ=14 end local bK=
-TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local bL=_G.
-_nv_makeRfEdgeFade(bB,{name='ScrollTopFade',anchor=Vector2.new(0,0),position=
-UDim2.new(0,0,0,bC),size=UDim2.new(1,0,0,bE),rotation=90,radius=0,zIndex=bH,
-shown=false})local bM if by.bottom~=false then bM=_G._nv_makeRfEdgeFade(bB,{name
+_nv_scrollFade,bz)return end if bz:GetAttribute'nvEdgeFade'then return end bz:
+SetAttribute('nvEdgeFade',true)bA=bA or{}local bE=bA.host or bz.Parent if not bE
+then return end local bH=tonumber(bA.top)or 0 local bJ=tonumber(bA.height)or 36
+local bK=bA.zIndex or 40 local bL=bA.radius if bL==nil then bL=14 end local bM=
+TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local bN=_G.
+_nv_makeRfEdgeFade(bE,{name='ScrollTopFade',anchor=Vector2.new(0,0),position=
+UDim2.new(0,0,0,bH),size=UDim2.new(1,0,0,bJ),rotation=90,radius=0,zIndex=bK,
+shown=false})local bO if bA.bottom~=false then bO=_G._nv_makeRfEdgeFade(bE,{name
 ='ScrollBottomFade',anchor=Vector2.new(1,1),position=UDim2.fromScale(1,1),size=
-UDim2.new(1,0,0,bE),rotation=270,radius=bJ,zIndex=bH,shown=false})end
-local function setFade(bN,bO)if not(bN and bN.Parent)then return end tween(bN,bK
-,{BackgroundTransparency=bO and 0 or 1})end local function sync()pcall(function(
-)local bN=bx.AbsoluteWindowSize.Y local bO=bx.AbsoluteCanvasSize.Y local bP=bx.
-CanvasPosition.Y setFade(bL,bP>3)if bM then setFade(bM,(bO-bN-bP)>3)end end)end
-bx:GetPropertyChangedSignal'CanvasPosition':Connect(sync)bx:
-GetPropertyChangedSignal'AbsoluteCanvasSize':Connect(sync)bx:
+UDim2.new(1,0,0,bJ),rotation=270,radius=bL,zIndex=bK,shown=false})end
+local function setFade(bP,bQ)if not(bP and bP.Parent)then return end tween(bP,bM
+,{BackgroundTransparency=bQ and 0 or 1})end local function sync()pcall(function(
+)local bP=bz.AbsoluteWindowSize.Y local bQ=bz.AbsoluteCanvasSize.Y local bR=bz.
+CanvasPosition.Y setFade(bN,bR>3)if bO then setFade(bO,(bQ-bP-bR)>3)end end)end
+bz:GetPropertyChangedSignal'CanvasPosition':Connect(sync)bz:
+GetPropertyChangedSignal'AbsoluteCanvasSize':Connect(sync)bz:
 GetPropertyChangedSignal'AbsoluteWindowSize':Connect(sync)task.defer(sync)return
-bL,bM end local function makeCard(bx,by,bB)local bC=ag('Frame',{Parent=bx,
-BackgroundColor3=aT.CARD,BackgroundTransparency=0.35,BorderSizePixel=0,
-ClipsDescendants=true,Position=UDim2.new(0,10,0,by),Size=UDim2.new(1,-20,0,bB),
-ZIndex=12})ag('UICorner',{Parent=bC,CornerRadius=UDim.new(0,8)})local bE=ag(
-'UIStroke',{Parent=bC,Color=aT.STROKE,Thickness=1,Transparency=0.55,
-ApplyStrokeMode=Enum.ApplyStrokeMode.Border})pcall(function()bE.LineJoinMode=
-Enum.LineJoinMode.Round end)return bC end local function makeRow(bx,by,bB,bC,bE)
-local bH=ag('Frame',{Parent=bx,BackgroundTransparency=1,Position=UDim2.new(0,0,0
-,by),Size=UDim2.new(1,0,0,36),ZIndex=13})ag('TextLabel',{Parent=bH,
+bN,bO end local function makeCard(bz,bA,bE)local bH=ao('Frame',{Parent=bz,
+BackgroundColor3=aV.CARD,BackgroundTransparency=0.35,BorderSizePixel=0,
+ClipsDescendants=true,Position=UDim2.new(0,10,0,bA),Size=UDim2.new(1,-20,0,bE),
+ZIndex=12})ao('UICorner',{Parent=bH,CornerRadius=UDim.new(0,8)})local bJ=ao(
+'UIStroke',{Parent=bH,Color=aV.STROKE,Thickness=1,Transparency=0.55,
+ApplyStrokeMode=Enum.ApplyStrokeMode.Border})pcall(function()bJ.LineJoinMode=
+Enum.LineJoinMode.Round end)return bH end local function makeRow(bz,bA,bE,bH,bJ)
+local bK=ao('Frame',{Parent=bz,BackgroundTransparency=1,Position=UDim2.new(0,0,0
+,bA),Size=UDim2.new(1,0,0,36),ZIndex=13})ao('TextLabel',{Parent=bK,
 BackgroundTransparency=1,AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,14,
-0.5,0),Size=UDim2.new(0.58,-18,1,0),Font=aU,TextSize=13,TextXAlignment=Enum.
+0.5,0),Size=UDim2.new(0.58,-18,1,0),Font=aY,TextSize=13,TextXAlignment=Enum.
 TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,TextTruncate=Enum.
-TextTruncate.AtEnd,TextColor3=aT.TEXT,Text=bB,ZIndex=14})local bJ=ag('TextLabel'
-,{Parent=bH,BackgroundTransparency=1,AnchorPoint=Vector2.new(1,0.5),Position=
-UDim2.new(1,-14,0.5,0),Size=UDim2.new(0.42,-18,1,0),Font=aU,TextSize=12,
+TextTruncate.AtEnd,TextColor3=aV.TEXT,Text=bE,ZIndex=14})local bL=ao('TextLabel'
+,{Parent=bK,BackgroundTransparency=1,AnchorPoint=Vector2.new(1,0.5),Position=
+UDim2.new(1,-14,0.5,0),Size=UDim2.new(0.42,-18,1,0),Font=aY,TextSize=12,
 TextXAlignment=Enum.TextXAlignment.Right,TextYAlignment=Enum.TextYAlignment.
-Center,TextTruncate=Enum.TextTruncate.AtEnd,TextColor3=aT.DIM,Text=tostring(bC),
-ZIndex=14})if bE then ag('Frame',{Parent=bH,BackgroundColor3=aT.DIV,
+Center,TextTruncate=Enum.TextTruncate.AtEnd,TextColor3=aV.DIM,Text=tostring(bH),
+ZIndex=14})if bJ then ao('Frame',{Parent=bK,BackgroundColor3=aV.DIV,
 BorderSizePixel=0,AnchorPoint=Vector2.new(0,1),BackgroundTransparency=0,Position
 =UDim2.new(0,14,1,0),Size=UDim2.new(1,-28,0,1),ZIndex=14,Visible=false})end
-return bJ end local function makeKeybind(bx,by,bB,bC,bE,bH,bJ)return a.y()({C=aT
-,_nvL=ac,createInstance=ag,font=aU,saveSettings=a1,sfx=a3,tween=tween,
-userInputService=aG},bx,by,bB,bC,bE,bH,bJ)end function ac.makeScroll(bx,by,bB)
-local bC=ag('ScrollingFrame',{Name='Scroll',Position=UDim2.new(0,0,0,by),Size=
-UDim2.new(1,0,1,-by),BackgroundTransparency=1,ScrollBarThickness=0,
-ScrollBarImageColor3=aT.ACCENT,ScrollBarImageTransparency=0.6,BorderSizePixel=0,
-CanvasSize=UDim2.new(0,0,0,0)})pcall(function()bC.AutomaticCanvasSize=Enum.
-AutomaticSize.Y end)bC.ZIndex=11 bC.Parent=bx return bC end ac.sliderRegistry={}
-local bx=ba _G._floatingPanelScales={}local by=setmetatable({},{__mode='k'})_G.
-_nv_placeFloatingPanel=function(bB)return a.z()({_fixedPanels=bw,_nvL=ac,screen=
-bx},bB)end function _G._nv_utilitySurface(bB)bB.BackgroundTransparency=1 local
-bC=bB:FindFirstChildOfClass'UICorner'or ag('UICorner',{Parent=bB})bC.
-CornerRadius=UDim.new(0,20)local bE=bB:FindFirstChild'UtilitySurface'or ag(
-'Frame',{Parent=bB})bE.Name='UtilitySurface'bE.Size=UDim2.fromScale(1,1)bE.
-BackgroundColor3=Color3.new(1,1,1)bE.BackgroundTransparency=0.06 bE.
-BorderSizePixel=0 bE.Active=false bE.ZIndex=bB.ZIndex local bH=bE:
-FindFirstChildOfClass'UICorner'or ag('UICorner',{Parent=bE})bH.CornerRadius=UDim
-.new(0,20)local bJ=bE:FindFirstChildOfClass'UIGradient'or ag('UIGradient',{
-Parent=bE})bE.BackgroundTransparency=0 bJ.Rotation=90 bJ.Color=ColorSequence.
-new(Color3.fromRGB(8,8,9),Color3.fromRGB(26,26,28))bC.CornerRadius=UDim.new(0,28
-)bH.CornerRadius=UDim.new(0,28)local bK=bB:FindFirstChildOfClass'UIStroke'or bE:
-FindFirstChildOfClass'UIStroke'or ag('UIStroke',{Parent=bE})bK.Parent=bE bK.
-ApplyStrokeMode=Enum.ApplyStrokeMode.Border bK.Color=Color3.new(1,1,1)bK.
-Thickness=1 bK.Transparency=0 pcall(function()bK.BorderStrokePosition=Enum.
-BorderStrokePosition.Inner end)local bL=bK:FindFirstChildOfClass'UIGradient'or
-ag('UIGradient',{Parent=bK})bL.Rotation=90 bL.Color=ColorSequence.new(Color3.
-new(1,1,1))bL.Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.84)
+return bL end local function makeKeybind(bz,bA,bE,bH,bJ,bK,bL)return a.y()({C=aV
+,_nvL=ac,createInstance=ao,font=aY,saveSettings=a4,sfx=a5,tween=tween,
+userInputService=aO},bz,bA,bE,bH,bJ,bK,bL)end function ac.makeScroll(bz,bA,bE)
+local bH=ao('ScrollingFrame',{Name='Scroll',Position=UDim2.new(0,0,0,bA),Size=
+UDim2.new(1,0,1,-bA),BackgroundTransparency=1,ScrollBarThickness=0,
+ScrollBarImageColor3=aV.ACCENT,ScrollBarImageTransparency=0.6,BorderSizePixel=0,
+CanvasSize=UDim2.new(0,0,0,0)})pcall(function()bH.AutomaticCanvasSize=Enum.
+AutomaticSize.Y end)bH.ZIndex=11 bH.Parent=bz return bH end ac.sliderRegistry={}
+local bz=bc _G._floatingPanelScales={}local bA=setmetatable({},{__mode='k'})_G.
+_nv_placeFloatingPanel=function(bE)return a.z()({_fixedPanels=by,_nvL=ac,screen=
+bz},bE)end function _G._nv_utilitySurface(bE)bE.BackgroundTransparency=1 local
+bH=bE:FindFirstChildOfClass'UICorner'or ao('UICorner',{Parent=bE})bH.
+CornerRadius=UDim.new(0,20)local bJ=bE:FindFirstChild'UtilitySurface'or ao(
+'Frame',{Parent=bE})bJ.Name='UtilitySurface'bJ.Size=UDim2.fromScale(1,1)bJ.
+BackgroundColor3=Color3.new(1,1,1)bJ.BackgroundTransparency=0.06 bJ.
+BorderSizePixel=0 bJ.Active=false bJ.ZIndex=bE.ZIndex local bK=bJ:
+FindFirstChildOfClass'UICorner'or ao('UICorner',{Parent=bJ})bK.CornerRadius=UDim
+.new(0,20)local bL=bJ:FindFirstChildOfClass'UIGradient'or ao('UIGradient',{
+Parent=bJ})bJ.BackgroundTransparency=0 bL.Rotation=90 bL.Color=ColorSequence.
+new(Color3.fromRGB(8,8,9),Color3.fromRGB(26,26,28))bH.CornerRadius=UDim.new(0,28
+)bK.CornerRadius=UDim.new(0,28)local bM=bE:FindFirstChildOfClass'UIStroke'or bJ:
+FindFirstChildOfClass'UIStroke'or ao('UIStroke',{Parent=bJ})bM.Parent=bJ bM.
+ApplyStrokeMode=Enum.ApplyStrokeMode.Border bM.Color=Color3.new(1,1,1)bM.
+Thickness=1 bM.Transparency=0 pcall(function()bM.BorderStrokePosition=Enum.
+BorderStrokePosition.Inner end)local bN=bM:FindFirstChildOfClass'UIGradient'or
+ao('UIGradient',{Parent=bM})bN.Rotation=90 bN.Color=ColorSequence.new(Color3.
+new(1,1,1))bN.Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.84)
 ,NumberSequenceKeypoint.new(0.5,0.92),NumberSequenceKeypoint.new(1,0.78)}if _G.
-_nv_glassParts then _G._nv_glassParts[bJ]=bK if _G._nv_paintGlass then _G.
-_nv_paintGlass(bJ,bK)end end if not bB:FindFirstChild'DarkGlow'then pcall(
-function()local bM=ag('UIShadow',{Name='DarkGlow',Color=Color3.new(0,0,0),
+_nv_glassParts then _G._nv_glassParts[bL]=bM if _G._nv_paintGlass then _G.
+_nv_paintGlass(bL,bM)end end if not bE:FindFirstChild'DarkGlow'then pcall(
+function()local bO=ao('UIShadow',{Name='DarkGlow',Color=Color3.new(0,0,0),
 BlurRadius=UDim.new(0,30),Offset=UDim2.fromOffset(0,12),Transparency=0.45,ZIndex
-=-1,Parent=bB})bM.Transparency=_G._nv_glowT(bM,0.45)end)end end do a.A(){
-_globalBg=bt,_globalOv=bu,_nvL=ac,createInstance=ag,saveSettings=a1}end function
-_G._nv_utilitySlider(bB,bC,bE,bH,bJ,bK,bL)return a.B()({createInstance=ag},bB,bC
-,bE,bH,bJ,bK,bL)end do a.C(){_nvL=ac}end do a.D(){}end do a.E(){createInstance=
-ag}end do a.F(){_nvL=ac}end do a.G(){_nvL=ac}end function _G.
-_nv_mountInlineMusic(bB,bC,bE,bH,bJ,bK)return a.H()({C=aT,createInstance=ag,
-tween=tween},bB,bC,bE,bH,bJ,bK)end function _G._nv_reanimationLayout(bB,bC)
-return a.J()({C=aT,_nvL=ac,createInstance=ag,tween=tween,userInputService=aG},bB
-,bC)end _G._nv_panelZooms=function(bB)for bC,bE in bB:GetDescendants()do if bE:
-IsA'ScrollingFrame'then local bH,bJ=bE,true while bH and bH~=bB do if not bH:IsA
-'GuiObject'or bH.Size.Y.Scale<=0 then bJ=false break end bH=bH.Parent end if bJ
-and bH==bB then return false end end end return true end _G._nv_panelLimits=
-function(bB,bC)local bE=tonumber(bB:GetAttribute'_nvDesignW')or bB.Size.X.Offset
-local bH=tonumber(bB:GetAttribute'_nvDesignH')or bB.Size.Y.Offset local bJ,bK=
-false for bL,bM in bB:GetDescendants()do if bM:IsA'ScrollingFrame'then local bN,
-bO,bP=bM,true,true while bN and bN~=bB do if not bN:IsA'GuiObject'or bN.Size.Y.
-Scale<=0 then bO=false break end if bN.Size.X.Scale<=0 then bP=false end bN=bN.
-Parent end if bO and bN==bB then bK=bK or bM if bP then local bQ,bR=0,0 for bS,
-bT in bM:GetChildren()do if bT:IsA'GuiObject'then bR+=1 if bT.Size.X.Scale>0
-then bQ+=1 end end end if bR>0 and bQ*2>=bR then bJ=true end end end end end
-local bL=bJ and math.floor(bE*1.5)or bE local bM=math.floor(bH*2.5)if bK and not
-bC then local bN=bB.AbsoluteSize.Y/math.max(1,bB.Size.Y.Offset)if bN<=0 then bN=
-1 end local bO=math.max(0,bK.AbsoluteCanvasSize.Y-bK.AbsoluteSize.Y)/bN bM=math.
-min(bM,math.max(bH,bB.Size.Y.Offset+bO))end return bE,bH,math.max(bE,bL),math.
-max(bH,bM)end _G._nv_playPlacedOpen=function(bB,bC,bE)local bH=tonumber(bE.scale
-)or 1 if bH<=0 then bH=1 end local bJ=math.max(1,tonumber(bE.offsetW)or bB.Size.
-X.Offset)local bK=math.max(1,tonumber(bE.offsetH)or bB.Size.Y.Offset)bB.Size=
-UDim2.fromOffset(bJ,bK)bB:SetAttribute('_nvStretched',true)bB:SetAttribute(
-'_nvPlaceScale',bH)bB:SetAttribute('_nvPlaceHold',true)local bL=bB.AnchorPoint
-local bM=bE.x+bL.X*bE.w local bN=bE.y+bL.Y*bE.h local bO=bE.x+bE.w*0.5 local bP=
-bE.y+bE.h*0.5 bB.AnchorPoint=Vector2.new(0.5,0.5)bB.Position=UDim2.fromOffset(bO
-,bP)bC.Scale=bH*0.8 local bQ={}for bR,bS in bB:GetDescendants()do if(bS:IsA
-'TextLabel'or bS:IsA'TextBox'or(bS:IsA'TextButton'and bS.Text~=''))and not bS.
-TextScaled then local bT=bS:FindFirstChild'PlaceLock'if not(bT and bT:IsA
-'UIScale')then bT=ag('UIScale',{Name='PlaceLock',Parent=bS,Scale=1})end bQ[#bQ+1
-]=bT end end local bR local function applyLocks()local bS=bC.Scale if bS<0.05
-then bS=0.05 end local bT=bH/bS for bU=1,#bQ do local bV=bQ[bU]if bV.Parent and
-math.abs(bV.Scale-bT)>0.0008 then bV.Scale=bT end end end local function
-clearLocks()if bR then bR:Disconnect()bR=nil end for bS=1,#bQ do local bT=bQ[bS]
-if bT.Parent then bT:Destroy()end end end applyLocks()bR=bC:
-GetPropertyChangedSignal'Scale':Connect(applyLocks)bB:SetAttribute('NvFade',true
-)if _G._nv_frameFade then _G._nv_frameFade(bB,1)end local bS=TweenInfo.new(0.5,
-Enum.EasingStyle.Quint,Enum.EasingDirection.Out)tween(bB,bS,{GroupTransparency=0
-})tween(bC,bS,{Scale=bH})local bT=bB:GetAttribute'_nvCloseTok'task.delay(0.52,
-function()if bC.Parent and not bB:GetAttribute'_nvClosing'then bC.Scale=bH end
-applyLocks()clearLocks()bB:SetAttribute('_nvPlaceHold',nil)if not bB.Parent or
-bB:GetAttribute'_nvClosing'then return end if bB:GetAttribute'_nvCloseTok'~=bT
-then return end local bU=bB.AnchorPoint.X~=0.5 or bB.AnchorPoint.Y~=0.5 or math.
-abs(bB.Position.X.Offset-bO)>1 or math.abs(bB.Position.Y.Offset-bP)>1 if bU then
-return end bB.AnchorPoint=bL bB.Position=UDim2.fromOffset(bM,bN)end)end _G.
-_nv_askPlaceWindow=function(bB,bC)return a.K()({_nvL=ac,runService=aE,screen=bx,
-tween=tween,tweenService=ax,userInputService=aG},bB,bC)end(function()return a.L(
-){tween=tween}end)();(function()return a.M(){_nvL=ac,createInstance=ag,tween=
-tween,userInputService=aG}end)()local function makeFloatingPanel(bB,bC,bE,bH)
-return a.N()({C=aT,_fixedPanels=bw,_nvFloatCloseRest=by,_nvL=ac,createInstance=
-ag,runService=aE,screen=bx,tween=tween,userInputService=aG},bB,bC,bE,bH)end
-local function makePanelTitleBar(bB,bC,bE)return a.O()({C=aT,_nvFloatCloseRest=
-by,_nvL=ac,createInstance=ag,tween=tween},bB,bC,bE)end bs[1]=function(bB)return
-a.P()({C=aT,_genv=av,_nvL=ac,createInstance=ag,players=aA,sg=ba,tween=tween},bB)
+=-1,Parent=bE})bO.Transparency=_G._nv_glowT(bO,0.45)end)end end do a.A(){
+_globalBg=bv,_globalOv=bw,_nvL=ac,createInstance=ao,saveSettings=a4}end function
+_G._nv_utilitySlider(bE,bH,bJ,bK,bL,bM,bN)return a.B()({createInstance=ao},bE,bH
+,bJ,bK,bL,bM,bN)end do a.C(){_nvL=ac}end do a.D(){}end do a.E(){createInstance=
+ao}end do a.F(){_nvL=ac}end do a.G(){_nvL=ac}end function _G.
+_nv_mountInlineMusic(bE,bH,bJ,bK,bL,bM)return a.H()({C=aV,createInstance=ao,
+tween=tween},bE,bH,bJ,bK,bL,bM)end function _G._nv_reanimationLayout(bE,bH)
+return a.J()({C=aV,_nvL=ac,createInstance=ao,tween=tween,userInputService=aO},bE
+,bH)end _G._nv_panelZooms=function(bE)for bH,bJ in bE:GetDescendants()do if bJ:
+IsA'ScrollingFrame'then local bK,bL=bJ,true while bK and bK~=bE do if not bK:IsA
+'GuiObject'or bK.Size.Y.Scale<=0 then bL=false break end bK=bK.Parent end if bL
+and bK==bE then return false end end end return true end _G._nv_panelLimits=
+function(bE,bH)local bJ=tonumber(bE:GetAttribute'_nvDesignW')or bE.Size.X.Offset
+local bK=tonumber(bE:GetAttribute'_nvDesignH')or bE.Size.Y.Offset local bL,bM=
+false for bN,bO in bE:GetDescendants()do if bO:IsA'ScrollingFrame'then local bP,
+bQ,bR=bO,true,true while bP and bP~=bE do if not bP:IsA'GuiObject'or bP.Size.Y.
+Scale<=0 then bQ=false break end if bP.Size.X.Scale<=0 then bR=false end bP=bP.
+Parent end if bQ and bP==bE then bM=bM or bO if bR then local bS,bT=0,0 for bU,
+bV in bO:GetChildren()do if bV:IsA'GuiObject'then bT+=1 if bV.Size.X.Scale>0
+then bS+=1 end end end if bT>0 and bS*2>=bT then bL=true end end end end end
+local bN=bL and math.floor(bJ*1.5)or bJ local bO=math.floor(bK*2.5)if bM and not
+bH then local bP=bE.AbsoluteSize.Y/math.max(1,bE.Size.Y.Offset)if bP<=0 then bP=
+1 end local bQ=math.max(0,bM.AbsoluteCanvasSize.Y-bM.AbsoluteSize.Y)/bP bO=math.
+min(bO,math.max(bK,bE.Size.Y.Offset+bQ))end return bJ,bK,math.max(bJ,bN),math.
+max(bK,bO)end _G._nv_playPlacedOpen=function(bE,bH,bJ)local bK=tonumber(bJ.scale
+)or 1 if bK<=0 then bK=1 end local bL=math.max(1,tonumber(bJ.offsetW)or bE.Size.
+X.Offset)local bM=math.max(1,tonumber(bJ.offsetH)or bE.Size.Y.Offset)bE.Size=
+UDim2.fromOffset(bL,bM)bE:SetAttribute('_nvStretched',true)bE:SetAttribute(
+'_nvPlaceScale',bK)bE:SetAttribute('_nvPlaceHold',true)local bN=bE.AnchorPoint
+local bO=bJ.x+bN.X*bJ.w local bP=bJ.y+bN.Y*bJ.h local bQ=bJ.x+bJ.w*0.5 local bR=
+bJ.y+bJ.h*0.5 bE.AnchorPoint=Vector2.new(0.5,0.5)bE.Position=UDim2.fromOffset(bQ
+,bR)bH.Scale=bK*0.8 local bS={}for bT,bU in bE:GetDescendants()do if(bU:IsA
+'TextLabel'or bU:IsA'TextBox'or(bU:IsA'TextButton'and bU.Text~=''))and not bU.
+TextScaled then local bV=bU:FindFirstChild'PlaceLock'if not(bV and bV:IsA
+'UIScale')then bV=ao('UIScale',{Name='PlaceLock',Parent=bU,Scale=1})end bS[#bS+1
+]=bV end end local bT local function applyLocks()local bU=bH.Scale if bU<0.05
+then bU=0.05 end local bV=bK/bU for bW=1,#bS do local bX=bS[bW]if bX.Parent and
+math.abs(bX.Scale-bV)>0.0008 then bX.Scale=bV end end end local function
+clearLocks()if bT then bT:Disconnect()bT=nil end for bU=1,#bS do local bV=bS[bU]
+if bV.Parent then bV:Destroy()end end end applyLocks()bT=bH:
+GetPropertyChangedSignal'Scale':Connect(applyLocks)bE:SetAttribute('NvFade',true
+)if _G._nv_frameFade then _G._nv_frameFade(bE,1)end local bU=TweenInfo.new(0.5,
+Enum.EasingStyle.Quint,Enum.EasingDirection.Out)tween(bE,bU,{GroupTransparency=0
+})tween(bH,bU,{Scale=bK})local bV=bE:GetAttribute'_nvCloseTok'task.delay(0.52,
+function()if bH.Parent and not bE:GetAttribute'_nvClosing'then bH.Scale=bK end
+applyLocks()clearLocks()bE:SetAttribute('_nvPlaceHold',nil)if not bE.Parent or
+bE:GetAttribute'_nvClosing'then return end if bE:GetAttribute'_nvCloseTok'~=bV
+then return end local bW=bE.AnchorPoint.X~=0.5 or bE.AnchorPoint.Y~=0.5 or math.
+abs(bE.Position.X.Offset-bQ)>1 or math.abs(bE.Position.Y.Offset-bR)>1 if bW then
+return end bE.AnchorPoint=bN bE.Position=UDim2.fromOffset(bO,bP)end)end _G.
+_nv_askPlaceWindow=function(bE,bH)return a.K()({_nvL=ac,runService=aK,screen=bz,
+tween=tween,tweenService=aE,userInputService=aO},bE,bH)end(function()return a.L(
+){tween=tween}end)();(function()return a.M(){_nvL=ac,createInstance=ao,tween=
+tween,userInputService=aO}end)()local function makeFloatingPanel(bE,bH,bJ,bK)
+return a.N()({C=aV,_fixedPanels=by,_nvFloatCloseRest=bA,_nvL=ac,createInstance=
+ao,runService=aK,screen=bz,tween=tween,userInputService=aO},bE,bH,bJ,bK)end
+local function makePanelTitleBar(bE,bH,bJ)return a.O()({C=aV,_nvFloatCloseRest=
+bA,_nvL=ac,createInstance=ao,tween=tween},bE,bH,bJ)end bu[1]=function(bE)return
+a.P()({C=aV,_genv=ax,_nvL=ac,createInstance=ao,players=aG,sg=bc,tween=tween},bE)
 end if ac.wrap and(ac.isOpen or ac.wrap.Visible)and ac.wrap:GetAttribute
-'Expanded'then ac.setActiveTab(1,false)end local function getRootPart(bB)if bB
-and bB:FindFirstChildOfClass'Humanoid'then return bB:FindFirstChildOfClass
+'Expanded'then ac.setActiveTab(1,false)end local function getRootPart(bE)if bE
+and bE:FindFirstChildOfClass'Humanoid'then return bE:FindFirstChildOfClass
 'Humanoid'.RootPart end return end _G._nvMove=_G._nvMove or{noclipOn=false,
 noclipConn=nil,noclipCache={},infJumpConn=nil,infJumpStateConn=nil,
 infJumpCharConn=nil,infJumpLandOnly=false,infJumpLastLand=0,FLYING=false,QEfly=
 true,iyflyspeed=1,vehicleflyspeed=1,flyKeyDown=nil,flyKeyUp=nil,_flyControl=nil,
-_flyMouseHeld=false,flyMouseDown=nil,flyMouseUp=nil}local bB=_G._nvMove do bB.
-noclipHold=bB.noclipHold or{}bB.noclipWas=bB.noclipWas or setmetatable({},{
-__mode='k'})local function inChar(bC)local bE=aA.LocalPlayer.Character return bE
-~=nil and bC.Parent~=nil and bC:IsDescendantOf(bE)end local function giveBack(bC
-)if not bB.noclipWas[bC]then return end bB.noclipWas[bC]=nil pcall(function()bC.
-CanCollide=true end)end function bB.noclipStep()if not bB.noclipOn then return
-end for bC,bE in bB.noclipCache do if bE.CanCollide and inChar(bE)then bB.
-noclipWas[bE]=true bE.CanCollide=false end end end function bB.noclipRestore()
-for bC in bB.noclipWas do if inChar(bC)then pcall(function()bC.CanCollide=true
-end)end end table.clear(bB.noclipWas)end function bB.setNoclip(bC,bE)bB.
-noclipHold[bC]=bE and true or nil bB.noclipOn=next(bB.noclipHold)~=nil if bB.
-noclipOn then if not bB.noclipConn then bB.noclipConn=aE.Stepped:Connect(bB.
-noclipStep)end return end if bB.noclipConn then bB.noclipConn:Disconnect()bB.
-noclipConn=nil end bB.noclipRestore()end if bB.noclipConn then bB.noclipConn:
-Disconnect()bB.noclipConn=nil if bB.noclipOn then if next(bB.noclipHold)==nil
-then bB.noclipHold.user=true end bB.noclipConn=aE.Stepped:Connect(bB.noclipStep)
-end end local bC={}local function rebuildNoclipCache(bE)for bH,bJ in bC do bJ:
-Disconnect()end table.clear(bC)bB.noclipCache={}table.clear(bB.noclipWas)if not
-bE then return end for bH,bJ in bE:GetDescendants()do if bJ:IsA'BasePart'then bB
-.noclipCache[#bB.noclipCache+1]=bJ end end bC[1]=bE.DescendantAdded:Connect(
-function(bH)if bH:IsA'BasePart'then bB.noclipCache[#bB.noclipCache+1]=bH end end
-)bC[2]=bE.DescendantRemoving:Connect(function(bH)if not bH:IsA'BasePart'then
-return end giveBack(bH)local bJ=table.find(bB.noclipCache,bH)if bJ then table.
-remove(bB.noclipCache,bJ)end end)end aA.LocalPlayer.CharacterAdded:Connect(
-rebuildNoclipCache)if aA.LocalPlayer.Character then rebuildNoclipCache(aA.
+_flyMouseHeld=false,flyMouseDown=nil,flyMouseUp=nil}local bE=_G._nvMove do bE.
+noclipHold=bE.noclipHold or{}bE.noclipWas=bE.noclipWas or setmetatable({},{
+__mode='k'})local function inChar(bH)local bJ=aG.LocalPlayer.Character return bJ
+~=nil and bH.Parent~=nil and bH:IsDescendantOf(bJ)end local function giveBack(bH
+)if not bE.noclipWas[bH]then return end bE.noclipWas[bH]=nil pcall(function()bH.
+CanCollide=true end)end function bE.noclipStep()if not bE.noclipOn then return
+end for bH,bJ in bE.noclipCache do if bJ.CanCollide and inChar(bJ)then bE.
+noclipWas[bJ]=true bJ.CanCollide=false end end end function bE.noclipRestore()
+for bH in bE.noclipWas do if inChar(bH)then pcall(function()bH.CanCollide=true
+end)end end table.clear(bE.noclipWas)end function bE.setNoclip(bH,bJ)bE.
+noclipHold[bH]=bJ and true or nil bE.noclipOn=next(bE.noclipHold)~=nil if bE.
+noclipOn then if not bE.noclipConn then bE.noclipConn=aK.Stepped:Connect(bE.
+noclipStep)end return end if bE.noclipConn then bE.noclipConn:Disconnect()bE.
+noclipConn=nil end bE.noclipRestore()end if bE.noclipConn then bE.noclipConn:
+Disconnect()bE.noclipConn=nil if bE.noclipOn then if next(bE.noclipHold)==nil
+then bE.noclipHold.user=true end bE.noclipConn=aK.Stepped:Connect(bE.noclipStep)
+end end local bH={}local function rebuildNoclipCache(bJ)for bK,bL in bH do bL:
+Disconnect()end table.clear(bH)bE.noclipCache={}table.clear(bE.noclipWas)if not
+bJ then return end for bK,bL in bJ:GetDescendants()do if bL:IsA'BasePart'then bE
+.noclipCache[#bE.noclipCache+1]=bL end end bH[1]=bJ.DescendantAdded:Connect(
+function(bK)if bK:IsA'BasePart'then bE.noclipCache[#bE.noclipCache+1]=bK end end
+)bH[2]=bJ.DescendantRemoving:Connect(function(bK)if not bK:IsA'BasePart'then
+return end giveBack(bK)local bL=table.find(bE.noclipCache,bK)if bL then table.
+remove(bE.noclipCache,bL)end end)end aG.LocalPlayer.CharacterAdded:Connect(
+rebuildNoclipCache)if aG.LocalPlayer.Character then rebuildNoclipCache(aG.
 LocalPlayer.Character)end end ac.lp.CharacterAdded:Connect(function()task.defer(
-function()if not ba.Parent then _G._nv_stealthParent(ba)end if ac.panelOpen then
+function()if not bc.Parent then _G._nv_stealthParent(bc)end if ac.panelOpen then
 task.wait(0.5)pcall(ac.shiftBackpack,true)end end)end);(function()return a.Q(){
-_isMobile=aO,_mv=bB,_nvL=ac,createInstance=ag,getRootPart=getRootPart,runService
-=aE,userInputService=aG}end)()do a.R(){_nvL=ac,createInstance=ag,getRootPart=
-getRootPart,runService=aE}end do a.S(){_nvL=ac,createInstance=ag,getRootPart=
-getRootPart,runService=aE,userInputService=aG}end ac.invisRunning=false ac.
+_isMobile=aU,_mv=bE,_nvL=ac,createInstance=ao,getRootPart=getRootPart,runService
+=aK,userInputService=aO}end)()do a.R(){_nvL=ac,createInstance=ao,getRootPart=
+getRootPart,runService=aK}end do a.S(){_nvL=ac,createInstance=ao,getRootPart=
+getRootPart,runService=aK,userInputService=aO}end ac.invisRunning=false ac.
 TurnVisible=function()end ac.fakelagActive=false ac.swimming=false ac.swimConn=
-nil ac.swimGrav=nil local bC={}do a.T(){_nvL=ac,runService=aE,userInputService=
-aG}end local bE={target=nil,charConn=nil,camConn=nil}_G._nv_spec=bE bE.lock=
-function()local bH=bE.target if not(bH and bH.Character)then return end
-workspace.CurrentCamera.CameraSubject=bH.Character:FindFirstChildOfClass
-'Humanoid'or bH.Character end bE.stop=function()if bE.charConn then bE.charConn:
-Disconnect()bE.charConn=nil end if bE.camConn then bE.camConn:Disconnect()bE.
-camConn=nil end bE.target=nil pcall(function()workspace.CurrentCamera.
+nil ac.swimGrav=nil local bH={}do a.T(){_nvL=ac,runService=aK,userInputService=
+aO}end local bJ={target=nil,charConn=nil,camConn=nil}_G._nv_spec=bJ bJ.lock=
+function()local bK=bJ.target if not(bK and bK.Character)then return end
+workspace.CurrentCamera.CameraSubject=bK.Character:FindFirstChildOfClass
+'Humanoid'or bK.Character end bJ.stop=function()if bJ.charConn then bJ.charConn:
+Disconnect()bJ.charConn=nil end if bJ.camConn then bJ.camConn:Disconnect()bJ.
+camConn=nil end bJ.target=nil pcall(function()workspace.CurrentCamera.
 CameraSubject=ac.lp.Character and ac.lp.Character:FindFirstChildOfClass
-'Humanoid'or ac.lp.Character end)end bE.retarget=function(bH)pcall(bE.stop)bE.
-target=bH pcall(bE.lock)bE.charConn=bH.CharacterAdded:Connect(function()task.
-wait()pcall(bE.lock)end)bE.camConn=workspace.CurrentCamera:
-GetPropertyChangedSignal'CameraSubject':Connect(function()if bE.target then
-pcall(bE.lock)end end)local bJ=_G._nv_profileRuntime if bJ and bJ.activeArgs and
-bJ.activeArgs.spectate~=nil then bJ:set('spectate',bH.Name)end end local bH={
+'Humanoid'or ac.lp.Character end)end bJ.retarget=function(bK)pcall(bJ.stop)bJ.
+target=bK pcall(bJ.lock)bJ.charConn=bK.CharacterAdded:Connect(function()task.
+wait()pcall(bJ.lock)end)bJ.camConn=workspace.CurrentCamera:
+GetPropertyChangedSignal'CameraSubject':Connect(function()if bJ.target then
+pcall(bJ.lock)end end)local bL=_G._nv_profileRuntime if bL and bL.activeArgs and
+bL.activeArgs.spectate~=nil then bL:set('spectate',bK.Name)end end local bK={
 flingActive=false,flingDiedConn=nil,afConn=nil,ftpOn=false,ftpConn=nil,
 carpetLoop=nil,carpetDied=nil,carpetTrack=nil,carpetAnim=nil,stalkConn=nil,
 stalkTarget=nil,stareConn=nil,stareNearConn=nil,headstandConn=nil,headstandDied=
 nil,headstandJumpConn=nil,headstandParts={},antiAfkConn=nil,antiAfkStored={},
 annoyActive=false,loopWsConn=nil,loopWsCharConn=nil,loopWsVal=nil,loopJpConn=nil
-,loopJpCharConn=nil,loopJpVal=nil,shaderBaseline={},shaderEnabled=false}local bJ
+,loopJpCharConn=nil,loopJpVal=nil,shaderBaseline={},shaderEnabled=false}local bL
 ={}ac.sitWalkOriginals=nil ac.spasmTrack=nil ac.spasmAnim=nil ac.walktoActive=
-false local bK=game:GetService'TeleportService'_G._nv_serverCtx=_G._nv_serverCtx
+false local bM=game:GetService'TeleportService'_G._nv_serverCtx=_G._nv_serverCtx
 or{}_G._nv_serverCtx.pid=game.PlaceId _G._nv_serverCtx.jid=game.JobId
-local function stopOrbit()if bJ[1]then bJ[1]:Disconnect()bJ[1]=nil end if bJ[2]
-then bJ[2]:Disconnect()bJ[2]=nil end if bJ[3]then bJ[3]:Disconnect()bJ[3]=nil
-end if bJ[4]then bJ[4]:Disconnect()bJ[4]=nil end ac.orbitTarget=nil end bH.
-fbActive=false bH.fbTarget=nil bH.fbHead=nil bH.fbHeartConn=nil bH.FB_FOLLOW=-
-0.7 bH.FB_HEIGHT=0.8 bH.FB_SPEED=0.1 bH.FB_DIST=1.9 bH.fbDisableAnims=function(
-bL)if not bL then return end pcall(function()local bM=bL:FindFirstChild'Animate'
-if bM then bM.Disabled=true end end)pcall(function()local bM=bL:
-FindFirstChildOfClass'Humanoid'if bM then for bN,bO in bM:
-GetPlayingAnimationTracks()do bO:Stop()bO:Destroy()end bM.PlatformStand=true bM.
-AutoRotate=false bM:ChangeState(Enum.HumanoidStateType.Physics)end end)workspace
-.Gravity=0 end bH.fbEnableAnims=function(bL)if not bL then return end pcall(
-function()local bM=bL:FindFirstChild'Animate'if bM then bM.Disabled=false end
-end)pcall(function()local bM=bL:FindFirstChildOfClass'Humanoid'if bM then bM.
-PlatformStand=false bM.AutoRotate=true bM:ChangeState(Enum.HumanoidStateType.
-GettingUp)end end)workspace.Gravity=192.2 end bH.fbFindNearest=function()local
-bL,bM=(math.huge)for bN,bO in aA:GetPlayers()do if bO~=ac.lp and bO.Character
-and bO.Character:FindFirstChild'Head'then local bP=getRootPart(ac.lp.Character)
-if bP then local bQ=(bP.Position-bO.Character.Head.Position).Magnitude if bQ<bL
-then bL=bQ bM=bO end end end end if bM then bH.fbTarget=bM return bM.Character.
-Head end return nil end bH.fbEase=function(bL)return-(math.cos(math.pi*bL)-1)/2
-end bH.fbStopAnims=function()if not ac.lp.Character then return end local bL=ac.
-lp.Character:FindFirstChildOfClass'Humanoid'if bL then for bM,bN in bL:
-GetPlayingAnimationTracks()do bN:Stop()end bL.PlatformStand=true bL:ChangeState(
-Enum.HumanoidStateType.Physics)end end bH.fbLoop=function(bL)while bH.fbActive
-do if not bL or not bL:IsDescendantOf(workspace)then if bH.fbTarget and bH.
-fbTarget.Character then bL=bH.fbTarget.Character:WaitForChild'Head'else bL=bH.
-fbFindNearest()if not bL then task.wait(1)end end end bH.fbDisableAnims(ac.lp.
-Character)local bM=getRootPart(ac.lp.Character)if not bM then task.wait(0.1)
-continue end if(bL.Position-bM.Position).Magnitude>10 then bM.CFrame=bL.CFrame*
-CFrame.new(0,bH.FB_HEIGHT,bH.FB_FOLLOW+1)*CFrame.Angles(0,math.rad(180),0)aE.
-RenderStepped:Wait()end local bN=math.max(bH.FB_SPEED,0.01)local bO=bH.FB_DIST
-local bP=bH.FB_HEIGHT local bQ=tick()while(tick()-bQ)<bN and bH.fbActive do
-local bR=bL.CFrame*CFrame.new(0,bP,bH.FB_FOLLOW)*CFrame.Angles(0,math.rad(180),0
-)local bS=bL.CFrame*CFrame.new(0,bP,bH.FB_FOLLOW-bO)*CFrame.Angles(0,math.rad(
-180),0)bM.CFrame=bR:Lerp(bS,bH.fbEase(math.min((tick()-bQ)/bN,1)))aE.
-RenderStepped:Wait()end local bR=tick()while(tick()-bR)<bN and bH.fbActive do
-local bS=bL.CFrame*CFrame.new(0,bP,bH.FB_FOLLOW)*CFrame.Angles(0,math.rad(180),0
-)local bT=bL.CFrame*CFrame.new(0,bP,bH.FB_FOLLOW-bO)*CFrame.Angles(0,math.rad(
-180),0)bM.CFrame=bT:Lerp(bS,bH.fbEase(math.min((tick()-bR)/bN,1)))aE.
-RenderStepped:Wait()end end if not bH.bangActive then bH.fbEnableAnims(ac.lp.
-Character)end end bH.bangActive=false bH.bangTarget=nil bH.bangHeartConn=nil bH.
-BANG_FOLLOW=1.05 bH.BANG_HEIGHT=0.25 bH.BANG_SPEED=0.1 bH.BANG_DIST=1.9 bH.
-bangFindNearest=function()local bL,bM=(math.huge)for bN,bO in aA:GetPlayers()do
-if bO~=ac.lp and bO.Character and getRootPart(bO.Character)then local bP=
-getRootPart(ac.lp.Character)if bP then local bQ=(bP.Position-getRootPart(bO.
-Character).Position).Magnitude if bQ<bL then bL=bQ bM=bO end end end end if bM
-then bH.bangTarget=bM return getRootPart(bM.Character)end return nil end bH.
-stopBang=function()bH.bangActive=false bH.bangTarget=nil pcall(function()if bH.
-bangHeartConn then bH.bangHeartConn:Disconnect()end end)bH.bangHeartConn=nil if
-not bH.fbActive then pcall(bH.fbEnableAnims,ac.lp.Character)end if bH.bangPaint
-then pcall(bH.bangPaint,false)end end bH.bangLoop=function(bL)while bH.
-bangActive do local bM=false pcall(function()bM=bL and bL.Parent and bL:
-IsDescendantOf(workspace)end)if not bM then if bH.bangTarget and bH.bangTarget.
-Character then bL=getRootPart(bH.bangTarget.Character)else bL=bH.
-bangFindNearest()if not bL then task.wait(1)end end end pcall(bH.fbDisableAnims,
-ac.lp.Character)local bN=getRootPart(ac.lp.Character)if not bN or not bL then
-task.wait(0.1)continue end pcall(function()if(bL.Position-bN.Position).Magnitude
->10 then bN.CFrame=bL.CFrame*CFrame.new(0,bH.BANG_HEIGHT,bH.BANG_FOLLOW+1)end
-end)local bO=math.max(bH.BANG_SPEED,0.01)local bP=bH.BANG_DIST local bQ=bH.
-BANG_HEIGHT local bR=bH.BANG_FOLLOW local bS=tick()while(tick()-bS)<bO and bH.
-bangActive do pcall(function()local bT=bL.CFrame*CFrame.new(0,bQ,bR)local bU=bL.
-CFrame*CFrame.new(0,bQ,bR+bP)bN.CFrame=bT:Lerp(bU,bH.fbEase(math.min((tick()-bS)
-/bO,1)))end)aE.RenderStepped:Wait()end local bT=tick()while(tick()-bT)<bO and bH
-.bangActive do pcall(function()local bU=bL.CFrame*CFrame.new(0,bQ,bR)local bV=bL
-.CFrame*CFrame.new(0,bQ,bR+bP)bN.CFrame=bV:Lerp(bU,bH.fbEase(math.min((tick()-bT
-)/bO,1)))end)aE.RenderStepped:Wait()end end if not bH.fbActive then pcall(bH.
+local function stopOrbit()if bL[1]then bL[1]:Disconnect()bL[1]=nil end if bL[2]
+then bL[2]:Disconnect()bL[2]=nil end if bL[3]then bL[3]:Disconnect()bL[3]=nil
+end if bL[4]then bL[4]:Disconnect()bL[4]=nil end ac.orbitTarget=nil end bK.
+fbActive=false bK.fbTarget=nil bK.fbHead=nil bK.fbHeartConn=nil bK.FB_FOLLOW=-
+0.7 bK.FB_HEIGHT=0.8 bK.FB_SPEED=0.1 bK.FB_DIST=1.9 bK.fbDisableAnims=function(
+bN)if not bN then return end pcall(function()local bO=bN:FindFirstChild'Animate'
+if bO then bO.Disabled=true end end)pcall(function()local bO=bN:
+FindFirstChildOfClass'Humanoid'if bO then for bP,bQ in bO:
+GetPlayingAnimationTracks()do bQ:Stop()bQ:Destroy()end bO.PlatformStand=true bO.
+AutoRotate=false bO:ChangeState(Enum.HumanoidStateType.Physics)end end)workspace
+.Gravity=0 end bK.fbEnableAnims=function(bN)if not bN then return end pcall(
+function()local bO=bN:FindFirstChild'Animate'if bO then bO.Disabled=false end
+end)pcall(function()local bO=bN:FindFirstChildOfClass'Humanoid'if bO then bO.
+PlatformStand=false bO.AutoRotate=true bO:ChangeState(Enum.HumanoidStateType.
+GettingUp)end end)workspace.Gravity=192.2 end bK.fbFindNearest=function()local
+bN,bO=(math.huge)for bP,bQ in aG:GetPlayers()do if bQ~=ac.lp and bQ.Character
+and bQ.Character:FindFirstChild'Head'then local bR=getRootPart(ac.lp.Character)
+if bR then local bS=(bR.Position-bQ.Character.Head.Position).Magnitude if bS<bN
+then bN=bS bO=bQ end end end end if bO then bK.fbTarget=bO return bO.Character.
+Head end return nil end bK.fbEase=function(bN)return-(math.cos(math.pi*bN)-1)/2
+end bK.fbStopAnims=function()if not ac.lp.Character then return end local bN=ac.
+lp.Character:FindFirstChildOfClass'Humanoid'if bN then for bO,bP in bN:
+GetPlayingAnimationTracks()do bP:Stop()end bN.PlatformStand=true bN:ChangeState(
+Enum.HumanoidStateType.Physics)end end bK.fbLoop=function(bN)while bK.fbActive
+do if not bN or not bN:IsDescendantOf(workspace)then if bK.fbTarget and bK.
+fbTarget.Character then bN=bK.fbTarget.Character:WaitForChild'Head'else bN=bK.
+fbFindNearest()if not bN then task.wait(1)end end end bK.fbDisableAnims(ac.lp.
+Character)local bO=getRootPart(ac.lp.Character)if not bO then task.wait(0.1)
+continue end if(bN.Position-bO.Position).Magnitude>10 then bO.CFrame=bN.CFrame*
+CFrame.new(0,bK.FB_HEIGHT,bK.FB_FOLLOW+1)*CFrame.Angles(0,math.rad(180),0)aK.
+RenderStepped:Wait()end local bP=math.max(bK.FB_SPEED,0.01)local bQ=bK.FB_DIST
+local bR=bK.FB_HEIGHT local bS=tick()while(tick()-bS)<bP and bK.fbActive do
+local bT=bN.CFrame*CFrame.new(0,bR,bK.FB_FOLLOW)*CFrame.Angles(0,math.rad(180),0
+)local bU=bN.CFrame*CFrame.new(0,bR,bK.FB_FOLLOW-bQ)*CFrame.Angles(0,math.rad(
+180),0)bO.CFrame=bT:Lerp(bU,bK.fbEase(math.min((tick()-bS)/bP,1)))aK.
+RenderStepped:Wait()end local bT=tick()while(tick()-bT)<bP and bK.fbActive do
+local bU=bN.CFrame*CFrame.new(0,bR,bK.FB_FOLLOW)*CFrame.Angles(0,math.rad(180),0
+)local bV=bN.CFrame*CFrame.new(0,bR,bK.FB_FOLLOW-bQ)*CFrame.Angles(0,math.rad(
+180),0)bO.CFrame=bV:Lerp(bU,bK.fbEase(math.min((tick()-bT)/bP,1)))aK.
+RenderStepped:Wait()end end if not bK.bangActive then bK.fbEnableAnims(ac.lp.
+Character)end end bK.bangActive=false bK.bangTarget=nil bK.bangHeartConn=nil bK.
+BANG_FOLLOW=1.05 bK.BANG_HEIGHT=0.25 bK.BANG_SPEED=0.1 bK.BANG_DIST=1.9 bK.
+bangFindNearest=function()local bN,bO=(math.huge)for bP,bQ in aG:GetPlayers()do
+if bQ~=ac.lp and bQ.Character and getRootPart(bQ.Character)then local bR=
+getRootPart(ac.lp.Character)if bR then local bS=(bR.Position-getRootPart(bQ.
+Character).Position).Magnitude if bS<bN then bN=bS bO=bQ end end end end if bO
+then bK.bangTarget=bO return getRootPart(bO.Character)end return nil end bK.
+stopBang=function()bK.bangActive=false bK.bangTarget=nil pcall(function()if bK.
+bangHeartConn then bK.bangHeartConn:Disconnect()end end)bK.bangHeartConn=nil if
+not bK.fbActive then pcall(bK.fbEnableAnims,ac.lp.Character)end if bK.bangPaint
+then pcall(bK.bangPaint,false)end end bK.bangLoop=function(bN)while bK.
+bangActive do local bO=false pcall(function()bO=bN and bN.Parent and bN:
+IsDescendantOf(workspace)end)if not bO then if bK.bangTarget and bK.bangTarget.
+Character then bN=getRootPart(bK.bangTarget.Character)else bN=bK.
+bangFindNearest()if not bN then task.wait(1)end end end pcall(bK.fbDisableAnims,
+ac.lp.Character)local bP=getRootPart(ac.lp.Character)if not bP or not bN then
+task.wait(0.1)continue end pcall(function()if(bN.Position-bP.Position).Magnitude
+>10 then bP.CFrame=bN.CFrame*CFrame.new(0,bK.BANG_HEIGHT,bK.BANG_FOLLOW+1)end
+end)local bQ=math.max(bK.BANG_SPEED,0.01)local bR=bK.BANG_DIST local bS=bK.
+BANG_HEIGHT local bT=bK.BANG_FOLLOW local bU=tick()while(tick()-bU)<bQ and bK.
+bangActive do pcall(function()local bV=bN.CFrame*CFrame.new(0,bS,bT)local bW=bN.
+CFrame*CFrame.new(0,bS,bT+bR)bP.CFrame=bV:Lerp(bW,bK.fbEase(math.min((tick()-bU)
+/bQ,1)))end)aK.RenderStepped:Wait()end local bV=tick()while(tick()-bV)<bQ and bK
+.bangActive do pcall(function()local bW=bN.CFrame*CFrame.new(0,bS,bT)local bX=bN
+.CFrame*CFrame.new(0,bS,bT+bR)bP.CFrame=bX:Lerp(bW,bK.fbEase(math.min((tick()-bV
+)/bQ,1)))end)aK.RenderStepped:Wait()end end if not bK.fbActive then pcall(bK.
 fbEnableAnims,ac.lp.Character)end end _G._nvFB2={active=false,target=nil,head=
 nil,hconn=nil,follow=-0.7,height=0.8,speed=0.1,dist=1.9}_G._nvBG2={active=false,
 target=nil,root=nil,hconn=nil,follow=1.05,height=0.25,speed=0.1,dist=1.9}_G.
-_nvHS2=false _G._nvBP2=false task.spawn(function()local bL=_G._nvFB2 local bM=aE
-local function disableAnims(bN)if not bN then return end pcall(function()local
-bO=bN:FindFirstChild'Animate'if bO then bO.Disabled=true end end)pcall(function(
-)local bO=bN:FindFirstChildOfClass'Humanoid'if not bO then return end for bP,bQ
-in bO:GetPlayingAnimationTracks()do bQ:Stop()bQ:Destroy()end bO.PlatformStand=
-true bO.AutoRotate=false bO:ChangeState(Enum.HumanoidStateType.Physics)end)
-workspace.Gravity=0 end local function enableAnims(bN)if not bN then return end
-pcall(function()local bO=bN:FindFirstChild'Animate'if bO then bO.Disabled=false
-end end)pcall(function()local bO=bN:FindFirstChildOfClass'Humanoid'if not bO
-then return end bO.PlatformStand=false bO.AutoRotate=true bO:ChangeState(Enum.
+_nvHS2=false _G._nvBP2=false task.spawn(function()local bN=_G._nvFB2 local bO=aK
+local function disableAnims(bP)if not bP then return end pcall(function()local
+bQ=bP:FindFirstChild'Animate'if bQ then bQ.Disabled=true end end)pcall(function(
+)local bQ=bP:FindFirstChildOfClass'Humanoid'if not bQ then return end for bR,bS
+in bQ:GetPlayingAnimationTracks()do bS:Stop()bS:Destroy()end bQ.PlatformStand=
+true bQ.AutoRotate=false bQ:ChangeState(Enum.HumanoidStateType.Physics)end)
+workspace.Gravity=0 end local function enableAnims(bP)if not bP then return end
+pcall(function()local bQ=bP:FindFirstChild'Animate'if bQ then bQ.Disabled=false
+end end)pcall(function()local bQ=bP:FindFirstChildOfClass'Humanoid'if not bQ
+then return end bQ.PlatformStand=false bQ.AutoRotate=true bQ:ChangeState(Enum.
 HumanoidStateType.GettingUp)end)workspace.Gravity=192.2 end local function
-findNearest()local bN,bO=(math.huge)for bP,bQ in aA:GetPlayers()do if bQ~=ac.lp
-and bQ.Character and bQ.Character:FindFirstChild'Head'then local bR=getRootPart(
-ac.lp.Character)if bR then local bS=(bR.Position-bQ.Character.Head.Position).
-Magnitude if bS<bN then bN=bS bO=bQ end end end end if bO then bL.target=bO
-return bO.Character.Head end return end local function ease(bN)return-(math.cos(
-math.pi*bN)-1)/2 end local function stopAnims()if not ac.lp.Character then
-return end local bN=ac.lp.Character:FindFirstChildOfClass'Humanoid'if bN then
-for bO,bP in bN:GetPlayingAnimationTracks()do bP:Stop()end bN.PlatformStand=true
-bN:ChangeState(Enum.HumanoidStateType.Physics)end end local function fb2Loop(bN)
-pcall(function()if bL.physConn then bL.physConn:Disconnect()end end)pcall(
-function()if bL.followConn then bL.followConn:Disconnect()end end)bL.physConn=
-nil bL.followConn=nil local bO=true local bP=tick()local bQ bL.physConn=bM.
-Heartbeat:Connect(function()if not bL.active then return end pcall(function()
-local bR=getRootPart(ac.lp.Character)local bS=bL.target and bL.target.Character
-and getRootPart(bL.target.Character)if bS and bR and bR.Parent and typeof(
-sethiddenproperty)=='function'then _G._nv_setRepRoot(bR,bS)end end)end)bL.
-followConn=bM.PreSimulation:Connect(function()if not bL.active then return end
-pcall(function()local bR=bN if not bR or not bR.Parent then if bL.target and bL.
-target.Character then bR=bL.target.Character:FindFirstChild'Head'else bR=
-findNearest()end bN=bR end local bS=getRootPart(ac.lp.Character)if not bS or not
-bR then return end if ac.lp.Character~=bQ then bQ=ac.lp.Character disableAnims(
-bQ)end local bT=math.max(bL.speed,0.01)local bU=bL.height local bV=bL.dist local
-bW=bL.follow local bX=CFrame.Angles(0,math.rad(180),0)if(bR.Position-bS.Position
-).Magnitude>10 then bS.CFrame=bR.CFrame*CFrame.new(0,bU,bW)*bX bP=tick()end
-local bY=math.min((tick()-bP)/bT,1)local bZ=bR.CFrame*CFrame.new(0,bU,bW)*bX
-local b_=bR.CFrame*CFrame.new(0,bU,bW-bV)*bX if bO then bS.CFrame=bZ:Lerp(b_,
-ease(bY))else bS.CFrame=b_:Lerp(bZ,ease(bY))end bS.AssemblyLinearVelocity=
-Vector3.zero bS.AssemblyAngularVelocity=Vector3.zero if bY>=1 then bO=not bO bP=
-tick()end end)end)while bL.active do task.wait()end pcall(function()if bL.
-physConn then bL.physConn:Disconnect()end end)pcall(function()if bL.followConn
-then bL.followConn:Disconnect()end end)bL.physConn=nil bL.followConn=nil pcall(
-function()local bR=getRootPart(ac.lp.Character)if bR and bR.Parent and typeof(
-sethiddenproperty)=='function'then _G._nv_setRepRoot(bR,nil)end end)pcall(
+findNearest()local bP,bQ=(math.huge)for bR,bS in aG:GetPlayers()do if bS~=ac.lp
+and bS.Character and bS.Character:FindFirstChild'Head'then local bT=getRootPart(
+ac.lp.Character)if bT then local bU=(bT.Position-bS.Character.Head.Position).
+Magnitude if bU<bP then bP=bU bQ=bS end end end end if bQ then bN.target=bQ
+return bQ.Character.Head end return end local function ease(bP)return-(math.cos(
+math.pi*bP)-1)/2 end local function stopAnims()if not ac.lp.Character then
+return end local bP=ac.lp.Character:FindFirstChildOfClass'Humanoid'if bP then
+for bQ,bR in bP:GetPlayingAnimationTracks()do bR:Stop()end bP.PlatformStand=true
+bP:ChangeState(Enum.HumanoidStateType.Physics)end end local function fb2Loop(bP)
+pcall(function()if bN.physConn then bN.physConn:Disconnect()end end)pcall(
+function()if bN.followConn then bN.followConn:Disconnect()end end)bN.physConn=
+nil bN.followConn=nil local bQ=true local bR=tick()local bS bN.physConn=bO.
+Heartbeat:Connect(function()if not bN.active then return end pcall(function()
+local bT=getRootPart(ac.lp.Character)local bU=bN.target and bN.target.Character
+and getRootPart(bN.target.Character)if bU and bT and bT.Parent and typeof(
+sethiddenproperty)=='function'then _G._nv_setRepRoot(bT,bU)end end)end)bN.
+followConn=bO.PreSimulation:Connect(function()if not bN.active then return end
+pcall(function()local bT=bP if not bT or not bT.Parent then if bN.target and bN.
+target.Character then bT=bN.target.Character:FindFirstChild'Head'else bT=
+findNearest()end bP=bT end local bU=getRootPart(ac.lp.Character)if not bU or not
+bT then return end if ac.lp.Character~=bS then bS=ac.lp.Character disableAnims(
+bS)end local bV=math.max(bN.speed,0.01)local bW=bN.height local bX=bN.dist local
+bY=bN.follow local bZ=CFrame.Angles(0,math.rad(180),0)if(bT.Position-bU.Position
+).Magnitude>10 then bU.CFrame=bT.CFrame*CFrame.new(0,bW,bY)*bZ bR=tick()end
+local b_=math.min((tick()-bR)/bV,1)local b0=bT.CFrame*CFrame.new(0,bW,bY)*bZ
+local b1=bT.CFrame*CFrame.new(0,bW,bY-bX)*bZ if bQ then bU.CFrame=b0:Lerp(b1,
+ease(b_))else bU.CFrame=b1:Lerp(b0,ease(b_))end bU.AssemblyLinearVelocity=
+Vector3.zero bU.AssemblyAngularVelocity=Vector3.zero if b_>=1 then bQ=not bQ bR=
+tick()end end)end)while bN.active do task.wait()end pcall(function()if bN.
+physConn then bN.physConn:Disconnect()end end)pcall(function()if bN.followConn
+then bN.followConn:Disconnect()end end)bN.physConn=nil bN.followConn=nil pcall(
+function()local bT=getRootPart(ac.lp.Character)if bT and bT.Parent and typeof(
+sethiddenproperty)=='function'then _G._nv_setRepRoot(bT,nil)end end)pcall(
 enableAnims,ac.lp.Character)end _G._nvFB2.enableAnims=enableAnims _G._nvFB2.
 stopAnims=stopAnims _G._nvFB2.findNearest=findNearest _G._nvFB2.loop=fb2Loop end
-)task.spawn(function()local bL=_G._nvBG2 local bM=aE local function disableAnims
-(bN)if not bN then return end pcall(function()local bO=bN:FindFirstChild
-'Animate'if bO then bO.Disabled=true end end)pcall(function()local bO=bN:
-FindFirstChildOfClass'Humanoid'if not bO then return end for bP,bQ in bO:
-GetPlayingAnimationTracks()do bQ:Stop()bQ:Destroy()end bO.PlatformStand=true bO.
-AutoRotate=false bO:ChangeState(Enum.HumanoidStateType.Physics)end)pcall(
-function()workspace.Gravity=0 end)end local function enableAnims(bN)if not bN
-then return end pcall(function()local bO=bN:FindFirstChild'Animate'if bO then bO
-.Disabled=false end end)pcall(function()local bO=bN:FindFirstChildOfClass
-'Humanoid'if not bO then return end bO.PlatformStand=false bO.AutoRotate=true bO
+)task.spawn(function()local bN=_G._nvBG2 local bO=aK local function disableAnims
+(bP)if not bP then return end pcall(function()local bQ=bP:FindFirstChild
+'Animate'if bQ then bQ.Disabled=true end end)pcall(function()local bQ=bP:
+FindFirstChildOfClass'Humanoid'if not bQ then return end for bR,bS in bQ:
+GetPlayingAnimationTracks()do bS:Stop()bS:Destroy()end bQ.PlatformStand=true bQ.
+AutoRotate=false bQ:ChangeState(Enum.HumanoidStateType.Physics)end)pcall(
+function()workspace.Gravity=0 end)end local function enableAnims(bP)if not bP
+then return end pcall(function()local bQ=bP:FindFirstChild'Animate'if bQ then bQ
+.Disabled=false end end)pcall(function()local bQ=bP:FindFirstChildOfClass
+'Humanoid'if not bQ then return end bQ.PlatformStand=false bQ.AutoRotate=true bQ
 :ChangeState(Enum.HumanoidStateType.GettingUp)end)pcall(function()workspace.
-Gravity=192.2 end)end local function findNearest()local bN,bO=(math.huge)pcall(
-function()for bP,bQ in aA:GetPlayers()do if bQ~=ac.lp and bQ.Character and
-getRootPart(bQ.Character)then local bR=getRootPart(ac.lp.Character)if bR then
-local bS=(bR.Position-getRootPart(bQ.Character).Position).Magnitude if bS<bN
-then bN=bS bO=bQ end end end end end)if bO then bL.target=bO return getRootPart(
-bO.Character)end return end local function ease(bN)return-(math.cos(math.pi*bN)-
+Gravity=192.2 end)end local function findNearest()local bP,bQ=(math.huge)pcall(
+function()for bR,bS in aG:GetPlayers()do if bS~=ac.lp and bS.Character and
+getRootPart(bS.Character)then local bT=getRootPart(ac.lp.Character)if bT then
+local bU=(bT.Position-getRootPart(bS.Character).Position).Magnitude if bU<bP
+then bP=bU bQ=bS end end end end end)if bQ then bN.target=bQ return getRootPart(
+bQ.Character)end return end local function ease(bP)return-(math.cos(math.pi*bP)-
 1)/2 end local function stopAnims()pcall(function()if not ac.lp.Character then
-return end local bN=ac.lp.Character:FindFirstChildOfClass'Humanoid'if bN then
-for bO,bP in bN:GetPlayingAnimationTracks()do bP:Stop()end bN.PlatformStand=true
-bN:ChangeState(Enum.HumanoidStateType.Physics)end end)end local function bg2Loop
-(bN)pcall(function()if bL.physConn then bL.physConn:Disconnect()end end)pcall(
-function()if bL.followConn then bL.followConn:Disconnect()end end)bL.physConn=
-nil bL.followConn=nil local bO=true local bP=tick()local bQ bL.physConn=bM.
-Heartbeat:Connect(function()if not bL.active then return end pcall(function()
-local bR=getRootPart(ac.lp.Character)local bS=bL.target and bL.target.Character
-and getRootPart(bL.target.Character)if not bS and bN and bN.Parent then bS=bN
-end if bS and bR and bR.Parent and typeof(sethiddenproperty)=='function'then _G.
-_nv_setRepRoot(bR,bS)end end)end)bL.followConn=bM.PreSimulation:Connect(function
-()if not bL.active then return end pcall(function()local bR=bL.target and bL.
-target.Character and getRootPart(bL.target.Character)if not bR then bR=
-findNearest()end local bS=getRootPart(ac.lp.Character)if not bS or not bR then
-return end if ac.lp.Character~=bQ then bQ=ac.lp.Character disableAnims(bQ)end
-local bT=math.max(bL.speed,0.01)local bU=bL.height local bV=bL.dist local bW=bL.
-follow if(bR.Position-bS.Position).Magnitude>10 then bS.CFrame=bR.CFrame*CFrame.
-new(0,bU,bW)bP=tick()end local bX=math.min((tick()-bP)/bT,1)local bY=bR.CFrame*
-CFrame.new(0,bU,bW)local bZ=bR.CFrame*CFrame.new(0,bU,bW+bV)if bO then bS.CFrame
-=bY:Lerp(bZ,ease(bX))else bS.CFrame=bZ:Lerp(bY,ease(bX))end bS.
-AssemblyLinearVelocity=Vector3.zero bS.AssemblyAngularVelocity=Vector3.zero if
-bX>=1 then bO=not bO bP=tick()end end)end)while bL.active do task.wait()end
-pcall(function()if bL.physConn then bL.physConn:Disconnect()end end)pcall(
-function()if bL.followConn then bL.followConn:Disconnect()end end)bL.physConn=
-nil bL.followConn=nil pcall(function()local bR=getRootPart(ac.lp.Character)if bR
-and bR.Parent and typeof(sethiddenproperty)=='function'then _G._nv_setRepRoot(bR
+return end local bP=ac.lp.Character:FindFirstChildOfClass'Humanoid'if bP then
+for bQ,bR in bP:GetPlayingAnimationTracks()do bR:Stop()end bP.PlatformStand=true
+bP:ChangeState(Enum.HumanoidStateType.Physics)end end)end local function bg2Loop
+(bP)pcall(function()if bN.physConn then bN.physConn:Disconnect()end end)pcall(
+function()if bN.followConn then bN.followConn:Disconnect()end end)bN.physConn=
+nil bN.followConn=nil local bQ=true local bR=tick()local bS bN.physConn=bO.
+Heartbeat:Connect(function()if not bN.active then return end pcall(function()
+local bT=getRootPart(ac.lp.Character)local bU=bN.target and bN.target.Character
+and getRootPart(bN.target.Character)if not bU and bP and bP.Parent then bU=bP
+end if bU and bT and bT.Parent and typeof(sethiddenproperty)=='function'then _G.
+_nv_setRepRoot(bT,bU)end end)end)bN.followConn=bO.PreSimulation:Connect(function
+()if not bN.active then return end pcall(function()local bT=bN.target and bN.
+target.Character and getRootPart(bN.target.Character)if not bT then bT=
+findNearest()end local bU=getRootPart(ac.lp.Character)if not bU or not bT then
+return end if ac.lp.Character~=bS then bS=ac.lp.Character disableAnims(bS)end
+local bV=math.max(bN.speed,0.01)local bW=bN.height local bX=bN.dist local bY=bN.
+follow if(bT.Position-bU.Position).Magnitude>10 then bU.CFrame=bT.CFrame*CFrame.
+new(0,bW,bY)bR=tick()end local bZ=math.min((tick()-bR)/bV,1)local b_=bT.CFrame*
+CFrame.new(0,bW,bY)local b0=bT.CFrame*CFrame.new(0,bW,bY+bX)if bQ then bU.CFrame
+=b_:Lerp(b0,ease(bZ))else bU.CFrame=b0:Lerp(b_,ease(bZ))end bU.
+AssemblyLinearVelocity=Vector3.zero bU.AssemblyAngularVelocity=Vector3.zero if
+bZ>=1 then bQ=not bQ bR=tick()end end)end)while bN.active do task.wait()end
+pcall(function()if bN.physConn then bN.physConn:Disconnect()end end)pcall(
+function()if bN.followConn then bN.followConn:Disconnect()end end)bN.physConn=
+nil bN.followConn=nil pcall(function()local bT=getRootPart(ac.lp.Character)if bT
+and bT.Parent and typeof(sethiddenproperty)=='function'then _G._nv_setRepRoot(bT
 ,nil)end end)pcall(enableAnims,ac.lp.Character)end _G._nvBG2.enableAnims=
 enableAnims _G._nvBG2.stopAnims=stopAnims _G._nvBG2.findNearest=findNearest _G.
-_nvBG2.loop=bg2Loop end);(function()return a.U(){C=aT,_isMobile=aO,_nvL=ac,_nvN=
-_nvN,createInstance=ag,players=aA,screen=bx,sfx=a3,tween=tween}end)();(function(
-)return a.V(){C=aT,_nvL=ac,createInstance=ag,screen=bx,sfx=a3,tween=tween}end)()
-bH._nvDragOwner=nil _G._nv_csRef=bH bH.makePanelDraggable=function(bL,bM,bN,bO,
-bP)return a.W()({_cs=bH,runService=aE,userInputService=aG},bL,bM,bN,bO,bP)end bH
-.fbPanel=nil bH.bangPanel=nil bH.vcbPanel=nil bH.fbpToggleBtn=nil bH.
-bangToggleBtn=nil bH.invisPanel=nil bH.nvPop=(function()return a.X(){C=aT,
-createInstance=ag,tween=tween}end)();(function()return a.Y(){C=aT,_cs=bH,_nvL=ac
-,createInstance=ag,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
-makePanelTitleBar,players=aA,runService=aE}end)();(function()return a.Z(){_cs=bH
-,_nvL=ac,getRootPart=getRootPart,runService=aE}end)();(function()return a._(){C=
-aT,_cs=bH,_isMobile=aO,_nvFloatCloseRest=by,_nvL=ac,createInstance=ag,
+_nvBG2.loop=bg2Loop end);(function()return a.U(){C=aV,_isMobile=aU,_nvL=ac,_nvN=
+_nvN,createInstance=ao,players=aG,screen=bz,sfx=a5,tween=tween}end)();(function(
+)return a.V(){C=aV,_nvL=ac,createInstance=ao,screen=bz,sfx=a5,tween=tween}end)()
+bK._nvDragOwner=nil _G._nv_csRef=bK bK.makePanelDraggable=function(bN,bO,bP,bQ,
+bR)return a.W()({_cs=bK,runService=aK,userInputService=aO},bN,bO,bP,bQ,bR)end bK
+.fbPanel=nil bK.bangPanel=nil bK.vcbPanel=nil bK.fbpToggleBtn=nil bK.
+bangToggleBtn=nil bK.invisPanel=nil bK.nvPop=(function()return a.X(){C=aV,
+createInstance=ao,tween=tween}end)();(function()return a.Y(){C=aV,_cs=bK,_nvL=ac
+,createInstance=ao,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
+makePanelTitleBar,players=aG,runService=aK}end)();(function()return a.Z(){_cs=bK
+,_nvL=ac,getRootPart=getRootPart,runService=aK}end)();(function()return a._(){C=
+aV,_cs=bK,_isMobile=aU,_nvFloatCloseRest=bA,_nvL=ac,createInstance=ao,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,tween=
-tween}end)();(function()return a.aa(){C=aT,_cs=bH,createInstance=ag,
+tween}end)();(function()return a.aa(){C=aV,_cs=bK,createInstance=ao,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,
-userInputService=aG}end)();(function()return a.ab(){C=aT,_cs=bH,_nvL=ac,
-createInstance=ag,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
-makePanelTitleBar,tween=tween}end)();(function()return a.ac(){C=aT,_cs=bH,_nvL=
-ac,_nvN=_nvN,createInstance=ag,makeFloatingPanel=makeFloatingPanel,
-makePanelTitleBar=makePanelTitleBar,players=aA,tween=tween}end)()_G._reanimAPI=
+userInputService=aO}end)();(function()return a.ab(){C=aV,_cs=bK,_nvL=ac,
+createInstance=ao,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
+makePanelTitleBar,tween=tween}end)();(function()return a.ac(){C=aV,_cs=bK,_nvL=
+ac,_nvN=_nvN,createInstance=ao,makeFloatingPanel=makeFloatingPanel,
+makePanelTitleBar=makePanelTitleBar,players=aG,tween=tween}end)()_G._reanimAPI=
 nil _G._reanimLoaded=false _G._reanimPanel=nil _G._reanimSpeedPanel=nil _G.
 _touchFlingPanel=nil _G._espPanel=nil _G._fakelagPanel=nil _G._radarPanel=nil _G
 ._rewindPanel=nil _G._zipPanel=nil _G._shadersPanel=nil _G._ibpPanel=nil do
-local function ensurePanel(bL,bM)if bL=='_reanimPanel'and _G._reanimPanel~=nil
+local function ensurePanel(bN,bO)if bN=='_reanimPanel'and _G._reanimPanel~=nil
 and _G._reanimSpeedPanel==nil then pcall(function()_G._reanimPanel:Destroy()end)
-_G._reanimPanel=nil end if _G[bL]~=nil then return _G[bL]end local bN=bM if
-type(bN)~='function'and type(_G[bM])=='function'then bN=_G[bM]end if type(bN)==
-'function'then local bO,bP=pcall(bN)if not bO then warn(
-'Aetheris: ensurePanel failed:',bL,bP)if bL=='_reanimPanel'then if _G.
+_G._reanimPanel=nil end if _G[bN]~=nil then return _G[bN]end local bP=bO if
+type(bP)~='function'and type(_G[bO])=='function'then bP=_G[bO]end if type(bP)==
+'function'then local bQ,bR=pcall(bP)if not bQ then warn(
+'Aetheris: ensurePanel failed:',bN,bR)if bN=='_reanimPanel'then if _G.
 _reanimPanel then pcall(function()_G._reanimPanel:Destroy()end)end _G.
-_reanimPanel=nil _G._reanimSpeedPanel=nil end end end return _G[bL]end _G.
+_reanimPanel=nil _G._reanimSpeedPanel=nil end end end return _G[bN]end _G.
 _nvEnsurePanel=ensurePanel end _G._nvEffectPanels=_G._nvEffectPanels or{}_G.
 _nvEffectPanelInternal=false _G._nvPanelEnable=_G._nvPanelEnable or{}_G.
-_nvMarkCmdToggle=function(bL,bM)local bN=_G._nv_profileRuntime if not(bN and bN.
-update)then return end if bM then pcall(function()bN:update(bL,{bL})end)else
-local bO=bN.getInverse and bN:getInverse(bL)if bO then pcall(function()bN:
-update(bO,{bO})end)elseif bN.remove then pcall(function()bN:remove(bL)end)end
+_nvMarkCmdToggle=function(bN,bO)local bP=_G._nv_profileRuntime if not(bP and bP.
+update)then return end if bO then pcall(function()bP:update(bN,{bN})end)else
+local bQ=bP.getInverse and bP:getInverse(bN)if bQ then pcall(function()bP:
+update(bQ,{bQ})end)elseif bP.remove then pcall(function()bP:remove(bN)end)end
 end if _G._nv_syncCmdRowToggles then task.defer(_G._nv_syncCmdRowToggles)end end
-_G._nvBindPanelEnable=function(bL,bM,bN,bO)_G._nvPanelEnable=_G._nvPanelEnable
-or{}_G._nvPanelEnable[bL]={ensure=function(bP)local bQ=_G[bN]if type(bQ)~=
-'function'then return end _G._nvEnsurePanel(bM,bQ)local bR=_G[bM]if bR and(bP or
-_G._nv_autoOpenPanels~=false)then bR.Visible=true end end,setOn=function(bP,bQ)
-local bR=_G[bO]if type(bR)=='function'then bR(bP,bQ~=false)end end}end _G.
-_nv_runWithPanelHint=function(bL,bM,...)local bN=_G._nvCmdPanels and _G.
-_nvCmdPanels[bL]if not bN or _G._nv_autoOpenPanels~=false then return bM(...)end
-local bO={icon='settings',onClick=function()pcall(bN)end}local bP=_G.
-_nv_notifySeq or 0 local bQ=_G._nv_featureBrief and _G._nv_featureBrief[bL]local
-bR if type(bQ)=='function'then local bS,bT=pcall(bQ)if bS and type(bT)=='string'
-and bT~=''then bR=bT end end if not bR and type(ac._nv_binds)=='table'then for
-bS,bT in ac._nv_binds do if bT==bL then bR='Toggle with '.._G._nv_keyLabel(bS)
-break end end end _G._nv_notifyAction,_G._nv_notifyBrief=bO,bR local bS=table.
-pack(pcall(bM,...))_G._nv_notifyAction,_G._nv_notifyBrief=nil,nil if bS[1]and bS
-[2]~=false and(_G._nv_notifySeq or 0)==bP and ac.notifEnabled then local bT=bL:
-sub(1,1):upper()..bL:sub(2)_G._nv_notifyAction=bO pcall(ac.notify,bT,bR or
-'Turned on')_G._nv_notifyAction=nil end if not bS[1]then error(bS[2],0)end
-return table.unpack(bS,2,bS.n)end _G._nvApplyPanelEnable=function(bL,bM)bM=bM
-and true or false local bN=_G._nvPanelEnable and _G._nvPanelEnable[bL]if bN then
-if bN.ensure then pcall(bN.ensure)end if bN.setOn then if bM then pcall(_G.
-_nv_runWithPanelHint,bL,bN.setOn,bM,true)else pcall(bN.setOn,bM,true)end end
-return true end local bO=_G._nvEffectPanels and _G._nvEffectPanels[bL]if bO and
-bO.setEnabled then if bM and bO.show and _G._nv_autoOpenPanels~=false then
-pcall(bO.show)end if bM then pcall(_G._nv_runWithPanelHint,bL,bO.setEnabled,bM,
-true)else pcall(bO.setEnabled,bM,true)end return true end return false end _G.
+_G._nvBindPanelEnable=function(bN,bO,bP,bQ)_G._nvPanelEnable=_G._nvPanelEnable
+or{}_G._nvPanelEnable[bN]={ensure=function(bR)local bS=_G[bP]if type(bS)~=
+'function'then return end _G._nvEnsurePanel(bO,bS)local bT=_G[bO]if bT and(bR or
+_G._nv_autoOpenPanels~=false)then bT.Visible=true end end,setOn=function(bR,bS)
+local bT=_G[bQ]if type(bT)=='function'then bT(bR,bS~=false)end end}end _G.
+_nv_runWithPanelHint=function(bN,bO,...)local bP=_G._nvCmdPanels and _G.
+_nvCmdPanels[bN]if not bP or _G._nv_autoOpenPanels~=false then return bO(...)end
+local bQ={icon='settings',onClick=function()pcall(bP)end}local bR=_G.
+_nv_notifySeq or 0 local bS=_G._nv_featureBrief and _G._nv_featureBrief[bN]local
+bT if type(bS)=='function'then local bU,bV=pcall(bS)if bU and type(bV)=='string'
+and bV~=''then bT=bV end end if not bT and type(ac._nv_binds)=='table'then for
+bU,bV in ac._nv_binds do if bV==bN then bT='Toggle with '.._G._nv_keyLabel(bU)
+break end end end _G._nv_notifyAction,_G._nv_notifyBrief=bQ,bT local bU=table.
+pack(pcall(bO,...))_G._nv_notifyAction,_G._nv_notifyBrief=nil,nil if bU[1]and bU
+[2]~=false and(_G._nv_notifySeq or 0)==bR and ac.notifEnabled then local bV=bN:
+sub(1,1):upper()..bN:sub(2)_G._nv_notifyAction=bQ pcall(ac.notify,bV,bT or
+'Turned on')_G._nv_notifyAction=nil end if not bU[1]then error(bU[2],0)end
+return table.unpack(bU,2,bU.n)end _G._nvApplyPanelEnable=function(bN,bO)bO=bO
+and true or false local bP=_G._nvPanelEnable and _G._nvPanelEnable[bN]if bP then
+if bP.ensure then pcall(bP.ensure)end if bP.setOn then if bO then pcall(_G.
+_nv_runWithPanelHint,bN,bP.setOn,bO,true)else pcall(bP.setOn,bO,true)end end
+return true end local bQ=_G._nvEffectPanels and _G._nvEffectPanels[bN]if bQ and
+bQ.setEnabled then if bO and bQ.show and _G._nv_autoOpenPanels~=false then
+pcall(bQ.show)end if bO then pcall(_G._nv_runWithPanelHint,bN,bQ.setEnabled,bO,
+true)else pcall(bQ.setEnabled,bO,true)end return true end return false end _G.
 _nvInlineToggleDeny={antikick=true,texturebp=true,untexturebp=true,tptool=true,
 jerk=true,wear=true,copyemote=true,gravity=true,volume=true,skybox=true,gamepass
 =true,chat=true,ugc=true,ugc2=true,friends=true,automate=true,animbundle=true,
 reanim=true,vcbypasser=true,chatedit=true,serverhop=true,facebang=true,facebang2
 =true,bang=true,bang2=true,player=true,speed=true,jump=true,fov=true,hipheight=
-true,flyspeed=true,time=true,anim=true}_G._nvCmdIsToggle=function(bL)local bM=bL
-if type(bL)=='string'then local bN=_G._nv_profileRuntime bM=bN and bN.find and
-bN:find(bL:lower())end if not bM or type(bM.name)~='string'then return false end
-if _G._nvInlineToggleDeny and _G._nvInlineToggleDeny[bM.name]then return false
-end if bM.name~='unlockcam'and type(bM.name)=='string'and bM.name:sub(1,2)=='un'
-then return false end local bN=type(bM.args)=='string'and bM.args or''if bN:
-find('<p>',1,true)then return false end if bN:find('<t>',1,true)then return
-false end if bN:find('<n>',1,true)and bM.name~='fly'then return false end local
-bO=_G._nv_profileRuntime local bP=bO and bO.getInverse and bO:getInverse(bM.name
-)if type(bP)~='string'or bP==''then return false end local bQ=_G._nvSkipPanel if
-bQ and bQ[bM.name]then if bM.name=='unlockcam'then return true end if not(_G.
-_nvPanelEnable and _G._nvPanelEnable[bM.name])then return false end end return
-true end local bL={}_G._nvToggleCmd=function(bM)if type(bM)~='string'or bM==''
-then return false end bM=bM:lower()if not _G._nvCmdIsToggle(bM)then return false
-end if bL[bM]then return true end bL[bM]=true local bN=_G._nv_profileRuntime
-local bO=bN and bN.getInverse and bN:getInverse(bM)local bP=bN and bN.activeArgs
-and bN.activeArgs[bM]~=nil if bP then if type(_G._nv_execCmd)=='function'then
-pcall(_G._nv_execCmd,bO,false)end if bN and bN.remove then pcall(function()bN:
-remove(bM)end)end else local bQ=type(_G._nvApplyPanelEnable)=='function'and _G.
-_nvApplyPanelEnable(bM,true)if bQ then if bN and bN.update then pcall(function()
-bN:update(bM,{bM})end)end elseif type(_G._nv_execCmd)=='function'then _G.
-_nvEffectPanelInternal=true pcall(_G._nv_execCmd,bM,false)_G.
-_nvEffectPanelInternal=false local bR=_G._nvEffectPanels and _G._nvEffectPanels[
-bM]if bR then if bR.show then pcall(bR.show)end if bR.setEnabled then pcall(bR.
+true,flyspeed=true,time=true,anim=true}_G._nvCmdIsToggle=function(bN)local bO=bN
+if type(bN)=='string'then local bP=_G._nv_profileRuntime bO=bP and bP.find and
+bP:find(bN:lower())end if not bO or type(bO.name)~='string'then return false end
+if _G._nvInlineToggleDeny and _G._nvInlineToggleDeny[bO.name]then return false
+end if bO.name~='unlockcam'and type(bO.name)=='string'and bO.name:sub(1,2)=='un'
+then return false end local bP=type(bO.args)=='string'and bO.args or''if bP:
+find('<p>',1,true)then return false end if bP:find('<t>',1,true)then return
+false end if bP:find('<n>',1,true)and bO.name~='fly'then return false end local
+bQ=_G._nv_profileRuntime local bR=bQ and bQ.getInverse and bQ:getInverse(bO.name
+)if type(bR)~='string'or bR==''then return false end local bS=_G._nvSkipPanel if
+bS and bS[bO.name]then if bO.name=='unlockcam'then return true end if not(_G.
+_nvPanelEnable and _G._nvPanelEnable[bO.name])then return false end end return
+true end local bN={}_G._nvToggleCmd=function(bO)if type(bO)~='string'or bO==''
+then return false end bO=bO:lower()if not _G._nvCmdIsToggle(bO)then return false
+end if bN[bO]then return true end bN[bO]=true local bP=_G._nv_profileRuntime
+local bQ=bP and bP.getInverse and bP:getInverse(bO)local bR=bP and bP.activeArgs
+and bP.activeArgs[bO]~=nil if bR then if type(_G._nv_execCmd)=='function'then
+pcall(_G._nv_execCmd,bQ,false)end if bP and bP.remove then pcall(function()bP:
+remove(bO)end)end else local bS=type(_G._nvApplyPanelEnable)=='function'and _G.
+_nvApplyPanelEnable(bO,true)if bS then if bP and bP.update then pcall(function()
+bP:update(bO,{bO})end)end elseif type(_G._nv_execCmd)=='function'then _G.
+_nvEffectPanelInternal=true pcall(_G._nv_execCmd,bO,false)_G.
+_nvEffectPanelInternal=false local bT=_G._nvEffectPanels and _G._nvEffectPanels[
+bO]if bT then if bT.show then pcall(bT.show)end if bT.setEnabled then pcall(bT.
 setEnabled,true,false)end end end end if _G._nv_syncEffectPanels then task.
 defer(_G._nv_syncEffectPanels)end if _G._nv_syncCmdRowToggles then task.defer(_G
-._nv_syncCmdRowToggles)end bL[bM]=nil return true end _G._nvFireBoundCmd=
-function(bM)if type(bM)~='string'or bM==''then return end local bN=bM:match
-'^(%S+)'or bM if type(_G._nvToggleCmd)=='function'and _G._nvToggleCmd(bN)then
-return end if type(_G._nv_execCmd)=='function'then pcall(_G._nv_execCmd,bM,false
-)end end do a.ad(){C=aT,_cs=bH,_nvL=ac,createInstance=ag,makeFloatingPanel=
+._nv_syncCmdRowToggles)end bN[bO]=nil return true end _G._nvFireBoundCmd=
+function(bO)if type(bO)~='string'or bO==''then return end local bP=bO:match
+'^(%S+)'or bO if type(_G._nvToggleCmd)=='function'and _G._nvToggleCmd(bP)then
+return end if type(_G._nv_execCmd)=='function'then pcall(_G._nv_execCmd,bO,false
+)end end do a.ad(){C=aV,_cs=bK,_nvL=ac,createInstance=ao,makeFloatingPanel=
 makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,tween=tween}end(function()
-return a.ai(){_nvAny=ad,_nvL=ac,_safeLoadstring=am,createInstance=ag}end)()
-_initReanimPanel=function()return a.aj(){C=aT,_cs=bH,_nvAny=ad,_nvL=ac,
+return a.ai(){_nvAny=ad,_nvL=ac,_safeLoadstring=av,createInstance=ao}end)()
+_initReanimPanel=function()return a.aj(){C=aV,_cs=bK,_nvAny=ad,_nvL=ac,
 _nvMakeSliderSwitch=_nvMakeSliderSwitch,_nv_accentColorSequence=
-_nv_accentColorSequence,_safeLoadstring=am,createInstance=ag,font=aU,
+_nv_accentColorSequence,_safeLoadstring=av,createInstance=ao,font=aY,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,
-runService=aE,sfx=a3,tween=tween,tweenService=ax,userInputService=aG}end _G.
-_initReanimPanel=_initReanimPanel _G._nv_popKit=(function()return a.ak(){C=aT,
-createInstance=ag,tween=tween}end)()a.am(){_nvL=ac,_safeHttpGet=ao,
-_safeLoadstring=am}a.an(){C=aT,_cs=bH,_nvL=ac,_safeHttpGet=ao,createInstance=ag,
+runService=aK,sfx=a5,tween=tween,tweenService=aE,userInputService=aO}end _G.
+_initReanimPanel=_initReanimPanel _G._nv_popKit=(function()return a.ak(){C=aV,
+createInstance=ao,tween=tween}end)()a.am(){_nvL=ac,_safeHttpGet=aw,
+_safeLoadstring=av}a.an(){C=aV,_cs=bK,_nvL=ac,_safeHttpGet=aw,createInstance=ao,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar}
-_initTouchFlingPanel=function()return a.ao(){_cs=bH,_nvL=ac,bgWallpaper=bi,
+_initTouchFlingPanel=function()return a.ao(){_cs=bK,_nvL=ac,bgWallpaper=bk,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=
-aA,runService=aE}end _G._initTouchFlingPanel=_initTouchFlingPanel if _G.
+aG,runService=aK}end _G._initTouchFlingPanel=_initTouchFlingPanel if _G.
 _nvBindPanelEnable then _G._nvBindPanelEnable('touchfling','_touchFlingPanel',
 '_initTouchFlingPanel','_nvTouchFlingSetEnable')end _initAsseatPanel=function()
-return a.ap(){_cs=bH,_nvL=ac,createInstance=ag,getRootPart=getRootPart,
+return a.ap(){_cs=bK,_nvL=ac,createInstance=ao,getRootPart=getRootPart,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=
-aA,runService=aE,userInputService=aG}end _G._initAsseatPanel=_initAsseatPanel _G
+aG,runService=aK,userInputService=aO}end _G._initAsseatPanel=_initAsseatPanel _G
 ._nvPanelEnable=_G._nvPanelEnable or{}_G._nvPanelEnable.asseat={ensure=function(
 )_G._nvEnsurePanel('_asseatPanel',_G._initAsseatPanel or _initAsseatPanel)if _G.
-_asseatPanel then _G._asseatPanel.Visible=true end end,setOn=function(bM,bN)
-local bO=_G._nvAsseat if bO and bO.setToggle then bO.setToggle(bM,bN~=false)end
-end}_initAsseat2Panel=function()return a.aq(){_cs=bH,_nvL=ac,createInstance=ag,
+_asseatPanel then _G._asseatPanel.Visible=true end end,setOn=function(bO,bP)
+local bQ=_G._nvAsseat if bQ and bQ.setToggle then bQ.setToggle(bO,bP~=false)end
+end}_initAsseat2Panel=function()return a.aq(){_cs=bK,_nvL=ac,createInstance=ao,
 getRootPart=getRootPart,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
-makePanelTitleBar,players=aA,runService=aE,userInputService=aG}end _G.
+makePanelTitleBar,players=aG,runService=aK,userInputService=aO}end _G.
 _initAsseat2Panel=_initAsseat2Panel _G._nvPanelEnable=_G._nvPanelEnable or{}_G.
 _nvPanelEnable.asseat2={ensure=function()_G._nvEnsurePanel('_asseat2Panel',_G.
 _initAsseat2Panel or _initAsseat2Panel)if _G._asseat2Panel then _G._asseat2Panel
-.Visible=true end end,setOn=function(bM,bN)local bO=_G._nvAsseat2 if bO and bO.
-setToggle then bO.setToggle(bM,bN~=false)end end}_initFlyPanel=function()return
-a.ar(){_cs=bH,_isMobile=aO,_mv=bB,_nvL=ac,makeFloatingPanel=makeFloatingPanel,
+.Visible=true end end,setOn=function(bO,bP)local bQ=_G._nvAsseat2 if bQ and bQ.
+setToggle then bQ.setToggle(bO,bP~=false)end end}_initFlyPanel=function()return
+a.ar(){_cs=bK,_isMobile=aU,_mv=bE,_nvL=ac,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar}end _G._initFlyPanel=_initFlyPanel _G.
 _nvPanelEnable=_G._nvPanelEnable or{}_G._nvPanelEnable.superfly={ensure=function
 ()_G._nvEnsurePanel('_flyPanel',_G._initFlyPanel or _initFlyPanel)if _G.
-_flyPanel then _G._flyPanel.Visible=true end end,setOn=function(bM,bN)if _G.
-_flyToggleSet then _G._flyToggleSet(bM,bN~=false)end end}_initRaknetPanel=
-function()return a.as(){_cs=bH,_nvL=ac,makeFloatingPanel=makeFloatingPanel,
+_flyPanel then _G._flyPanel.Visible=true end end,setOn=function(bO,bP)if _G.
+_flyToggleSet then _G._flyToggleSet(bO,bP~=false)end end}_initRaknetPanel=
+function()return a.as(){_cs=bK,_nvL=ac,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar}end _G._initRaknetPanel=_initRaknetPanel if
 _G._nvBindPanelEnable then _G._nvBindPanelEnable('raknet','_raknetPanel',
 '_initRaknetPanel','_nvRaknetSetEnable')end _G._timestopConns={}
-_initTimestopPanel=function()return a.at(){_cs=bH,_nvL=ac,makeFloatingPanel=
-makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=aA}end _G.
+_initTimestopPanel=function()return a.at(){_cs=bK,_nvL=ac,makeFloatingPanel=
+makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=aG}end _G.
 _initTimestopPanel=_initTimestopPanel if _G._nvBindPanelEnable then _G.
 _nvBindPanelEnable('timestop','_timestopPanel','_initTimestopPanel',
-'_nvTimestopSetEnable')end _initZipPanel=function()return a.au(){C=aT,_cs=bH,
-_nvL=ac,createInstance=ag,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
-makePanelTitleBar,userInputService=aG}end _G._initZipPanel=_initZipPanel _G.
+'_nvTimestopSetEnable')end _initZipPanel=function()return a.au(){C=aV,_cs=bK,
+_nvL=ac,createInstance=ao,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
+makePanelTitleBar,userInputService=aO}end _G._initZipPanel=_initZipPanel _G.
 _nvEspTeam=_G._nvEspTeam or{useTeamColor=false,hidden={}}_G._nvEspTeamHidden=
-function(bM)local bN=_G._nvEspTeam if not(bN and bM)then return false end local
-bO=bM.Team if not bO then return bN.hidden.__none==true end return bN.hidden[bO.
-Name]==true end _G._nvEspColor=function(bM,bN)local bO=_G._nvEspTeam if bO and
-bO.useTeamColor and bM then local bP,bQ=pcall(function()return bM.TeamColor.
-Color end)if bP and typeof(bQ)=='Color3'then return bQ end local bR=bM.Team if
-bR then bP,bQ=pcall(function()return bR.TeamColor.Color end)if bP and typeof(bQ)
-=='Color3'then return bQ end end end return bN or aT.ACCENT end _G.
+function(bO)local bP=_G._nvEspTeam if not(bP and bO)then return false end local
+bQ=bO.Team if not bQ then return bP.hidden.__none==true end return bP.hidden[bQ.
+Name]==true end _G._nvEspColor=function(bO,bP)local bQ=_G._nvEspTeam if bQ and
+bQ.useTeamColor and bO then local bR,bS=pcall(function()return bO.TeamColor.
+Color end)if bR and typeof(bS)=='Color3'then return bS end local bT=bO.Team if
+bT then bR,bS=pcall(function()return bT.TeamColor.Color end)if bR and typeof(bS)
+=='Color3'then return bS end end end return bP or aV.ACCENT end _G.
 _nvEspTeamPing=function()if _G._visRefresh then pcall(_G._visRefresh)end end _G.
-_nvMakeTeamHideDropdown=function(bM,bN,bO,bP)return a.av()({C=aT,createInstance=
-ag,tween=tween},bM,bN,bO,bP)end _G._nvMakeSelectDropdown=function(bM,bN,bO,bP)
-return a.aw()({C=aT,createInstance=ag,tween=tween},bM,bN,bO,bP)end _initEspPanel
-=function()return a.ax(){_cs=bH,_nvL=ac,makeFloatingPanel=makeFloatingPanel,
+_nvMakeTeamHideDropdown=function(bO,bP,bQ,bR)return a.av()({C=aV,createInstance=
+ao,tween=tween},bO,bP,bQ,bR)end _G._nvMakeSelectDropdown=function(bO,bP,bQ,bR)
+return a.aw()({C=aV,createInstance=ao,tween=tween},bO,bP,bQ,bR)end _initEspPanel
+=function()return a.ax(){_cs=bK,_nvL=ac,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar,tween=tween}end _G._initEspPanel=
 _initEspPanel if _G._nvBindPanelEnable then _G._nvBindPanelEnable('esp',
 '_espPanel','_initEspPanel','_nvEspSetEnable')end _G._aimbotPanel=nil
-_initAimbotPanel=function()return a.ay(){C=aT,_cs=bH,_nvL=ac,createInstance=ag,
+_initAimbotPanel=function()return a.ay(){C=aV,_cs=bK,_nvL=ac,createInstance=ao,
 makeFloatingPanel=makeFloatingPanel,makeKeybind=makeKeybind,makePanelTitleBar=
-makePanelTitleBar,players=aA,runService=aE,screen=bx,tween=tween,
-userInputService=aG}end _G._initAimbotPanel=_initAimbotPanel do a.az(){_cs=bH,
-_nvL=ac,createInstance=ag,screen=bx,tween=tween}end if _G._nvBindPanelEnable
+makePanelTitleBar,players=aG,runService=aK,screen=bz,tween=tween,
+userInputService=aO}end _G._initAimbotPanel=_initAimbotPanel do a.az(){_cs=bK,
+_nvL=ac,createInstance=ao,screen=bz,tween=tween}end if _G._nvBindPanelEnable
 then _G._nvBindPanelEnable('aimbot','_aimbotPanel','_initAimbotPanel',
-'_nvAimbotSetEnable')end _G._nv_popC=(function()return a.aA(){C=aT,
-createInstance=ag,tween=tween}end)()_initUGCPanel=function()return a.aB(){C=aT,
-_cs=bH,_nvL=ac,createInstance=ag,makeFloatingPanel=makeFloatingPanel,
+'_nvAimbotSetEnable')end _G._nv_popC=(function()return a.aA(){C=aV,
+createInstance=ao,tween=tween}end)()_initUGCPanel=function()return a.aB(){C=aV,
+_cs=bK,_nvL=ac,createInstance=ao,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar}end _G._initUGCPanel=_initUGCPanel
-_initFriendsPanel=function()return a.aC(){C=aT,_cs=bH,_genv=av,_nvL=ac,
-createInstance=ag,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
-makePanelTitleBar,players=aA,tween=tween}end _G._initFriendsPanel=
-_initFriendsPanel _initAutomatePanel=function()return a.aD(){C=aT,_cs=bH,_nvL=ac
-,createInstance=ag,getRootPart=getRootPart,makeFloatingPanel=makeFloatingPanel,
-makePanelTitleBar=makePanelTitleBar,runService=aE}end _G._initAutomatePanel=
-_initAutomatePanel _initAnimBundlePanel=function()return a.aE(){C=aT,_cs=bH,_nvL
-=ac,createInstance=ag,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
+_initFriendsPanel=function()return a.aC(){C=aV,_cs=bK,_genv=ax,_nvL=ac,
+createInstance=ao,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
+makePanelTitleBar,players=aG,tween=tween}end _G._initFriendsPanel=
+_initFriendsPanel _initAutomatePanel=function()return a.aD(){C=aV,_cs=bK,_nvL=ac
+,createInstance=ao,getRootPart=getRootPart,makeFloatingPanel=makeFloatingPanel,
+makePanelTitleBar=makePanelTitleBar,runService=aK}end _G._initAutomatePanel=
+_initAutomatePanel _initAnimBundlePanel=function()return a.aE(){C=aV,_cs=bK,_nvL
+=ac,createInstance=ao,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
 makePanelTitleBar,tween=tween}end _G._initAnimBundlePanel=_initAnimBundlePanel
-_initFakelagPanel=function()return a.aF(){_cs=bH,_nvL=ac,bgWallpaper=bi,
+_initFakelagPanel=function()return a.aF(){_cs=bK,_nvL=ac,bgWallpaper=bk,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar}end _G.
 _initFakelagPanel=_initFakelagPanel if _G._nvBindPanelEnable then _G.
 _nvBindPanelEnable('fakelag','_fakelagPanel','_initFakelagPanel',
-'_nvFakelagSetEnable')end _initRadarPanel=function()return a.aG(){C=aT,_cs=bH,
-_nvL=ac,createInstance=ag,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
-makePanelTitleBar,players=aA,runService=aE,screen=bx}end _G._initRadarPanel=
+'_nvFakelagSetEnable')end _initRadarPanel=function()return a.aG(){C=aV,_cs=bK,
+_nvL=ac,createInstance=ao,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
+makePanelTitleBar,players=aG,runService=aK,screen=bz}end _G._initRadarPanel=
 _initRadarPanel if _G._nvBindPanelEnable then _G._nvBindPanelEnable('radar',
 '_radarPanel','_initRadarPanel','_nvRadarSetEnable')end local function
-_initSpotifyPanel()return a.aH(){C=aT,_cs=bH,_nvL=ac,createInstance=ag,
+_initSpotifyPanel()return a.aH(){C=aV,_cs=bK,_nvL=ac,createInstance=ao,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar}end _G.
-_initSpotifyPanel=_initSpotifyPanel _G._nv_openSpotify=function()local bM=_G.
-_nvEnsurePanel and _G._nvEnsurePanel('_spotifyPanel','_initSpotifyPanel')if bM
-then if _G._nv_spotifyPanelRefresh then pcall(_G._nv_spotifyPanelRefresh)end bM.
-Visible=true end end local function _initPlayerPanel()return a.aI(){C=aT,_cs=bH,
-_nvL=ac,createInstance=ag,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
-makePanelTitleBar,runService=aE,tween=tween,userInputService=aG}end _G.
-_initPlayerPanel=_initPlayerPanel _G._nv_openPlayer=function(bM)local bN=_G.
-_nvEnsurePanel and _G._nvEnsurePanel('_playerPanel','_initPlayerPanel')if not bN
-then return end local bO=bN:GetAttribute'_nvClosing'==true if bM==nil then bM=
-not bN.Visible or bO end if bM then if not bN.Visible then bN.Visible=true end
-return end if not bN.Visible or bO then return end local bP=_G._nv_panelClosers
-and _G._nv_panelClosers[bN]if bP then bP()else bN.Visible=false end end
-_initRewindPanel=function()return a.aJ(){C=aT,_cs=bH,_nvL=ac,createInstance=ag,
+_initSpotifyPanel=_initSpotifyPanel _G._nv_openSpotify=function()local bO=_G.
+_nvEnsurePanel and _G._nvEnsurePanel('_spotifyPanel','_initSpotifyPanel')if bO
+then if _G._nv_spotifyPanelRefresh then pcall(_G._nv_spotifyPanelRefresh)end bO.
+Visible=true end end local function _initPlayerPanel()return a.aI(){C=aV,_cs=bK,
+_nvL=ac,createInstance=ao,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
+makePanelTitleBar,runService=aK,tween=tween,userInputService=aO}end _G.
+_initPlayerPanel=_initPlayerPanel _G._nv_openPlayer=function(bO)local bP=_G.
+_nvEnsurePanel and _G._nvEnsurePanel('_playerPanel','_initPlayerPanel')if not bP
+then return end local bQ=bP:GetAttribute'_nvClosing'==true if bO==nil then bO=
+not bP.Visible or bQ end if bO then if not bP.Visible then bP.Visible=true end
+return end if not bP.Visible or bQ then return end local bR=_G._nv_panelClosers
+and _G._nv_panelClosers[bP]if bR then bR()else bP.Visible=false end end
+_initRewindPanel=function()return a.aJ(){C=aV,_cs=bK,_nvL=ac,createInstance=ao,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,
-runService=aE,tween=tween,userInputService=aG}end _G._initRewindPanel=
+runService=aK,tween=tween,userInputService=aO}end _G._initRewindPanel=
 _initRewindPanel if _G._nvBindPanelEnable then _G._nvBindPanelEnable('rewind',
-'_rewindPanel','_initRewindPanel','_nvRewindSetEnable')end(function()local bM={
-'click_the_player','input','map','picture_to_avatar','vr'}local bN=ac.lp:
-WaitForChild'PlayerGui'local bO=ac.coreGui:FindFirstChild'NovMicUpStorage'if not
-bO then bO=ag('Folder',{Name='NovMicUpStorage',Parent=ac.coreGui})end for bP,bQ
-in bN:GetChildren()do if bQ:IsA'Folder'and table.find(bM,bQ.Name)then if not bO:
-FindFirstChild(bQ.Name)then bQ:Clone().Parent=bO end end end bN.ChildAdded:
-Connect(function(bP)if bP:IsA'Folder'and table.find(bM,bP.Name)then if not bO:
-FindFirstChild(bP.Name)then bP:Clone().Parent=bO end end end)bN.ChildRemoved:
-Connect(function(bP)if bP:IsA'Folder'and table.find(bM,bP.Name)then local bQ=bO:
-FindFirstChild(bP.Name)if bQ then bQ:Clone().Parent=bN end end end)end)()bs[2]=
-function(bM)return a.a2()({C=aT,_cs=bH,_isMobile=aO,_mv=bB,_nvClear=af,_nvL=ac,
+'_rewindPanel','_initRewindPanel','_nvRewindSetEnable')end(function()local bO={
+'click_the_player','input','map','picture_to_avatar','vr'}local bP=ac.lp:
+WaitForChild'PlayerGui'local bQ=ac.coreGui:FindFirstChild'NovMicUpStorage'if not
+bQ then bQ=ao('Folder',{Name='NovMicUpStorage',Parent=ac.coreGui})end for bR,bS
+in bP:GetChildren()do if bS:IsA'Folder'and table.find(bO,bS.Name)then if not bQ:
+FindFirstChild(bS.Name)then bS:Clone().Parent=bQ end end end bP.ChildAdded:
+Connect(function(bR)if bR:IsA'Folder'and table.find(bO,bR.Name)then if not bQ:
+FindFirstChild(bR.Name)then bR:Clone().Parent=bQ end end end)bP.ChildRemoved:
+Connect(function(bR)if bR:IsA'Folder'and table.find(bO,bR.Name)then local bS=bQ:
+FindFirstChild(bR.Name)if bS then bS:Clone().Parent=bP end end end)end)()bu[2]=
+function(bO)return a.a2()({C=aV,_cs=bK,_isMobile=aU,_mv=bE,_nvClear=am,_nvL=ac,
 _nvMakeSliderSwitch=_nvMakeSliderSwitch,_nvN=_nvN,_nv_env=_nv_env,
-_nv_profileStore=a0,_nv_safety=aZ,_orbs=bJ,_request=aw,_safeHttpGet=ao,
-_safeLoadstring=am,createInstance=ag,font=aU,getRootPart=getRootPart,hiddenMap=
-bC,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,mouse
-=aK,players=aA,runService=aE,saveAutoExec=saveAutoExec,saveBinds=saveBinds,
-saveSettings=a1,screen=bx,sfx=a3,sg=ba,spec=bE,startSpatialShield=
+_nv_profileStore=a3,_nv_safety=a0,_orbs=bL,_request=aA,_safeHttpGet=aw,
+_safeLoadstring=av,createInstance=ao,font=aY,getRootPart=getRootPart,hiddenMap=
+bH,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,mouse
+=aT,players=aG,runService=aK,saveAutoExec=saveAutoExec,saveBinds=saveBinds,
+saveSettings=a4,screen=bz,sfx=a5,sg=bc,spec=bJ,startSpatialShield=
 startSpatialShield,stopOrbit=stopOrbit,stopSpatialShield=stopSpatialShield,
-teleportService=bK,tween=tween,tweenService=ax,userInputService=aG},bM)end bs[3]
-=(function()return a.a3(){C=aT,_nvL=ac,createInstance=ag,getRootPart=getRootPart
-,players=aA,runService=aE,tween=tween,userInputService=aG}end)()bs[4]=function(
-bM)return a.a4()({C=aT,_cs=bH,_nvL=ac,_request=aw,createInstance=ag,font=aU,
-hideMusicCover=hideMusicCover,musicIslandCover=bm,runService=aE,tween=tween,
-userInputService=aG},bM)end(function()return a.a5(){C=aT,_nvClear=af,_nvL=ac,
-logo=aV,main=bj,screen=bx,tabWindows=aY,tween=tween}end)()function
-buildSettingsPrefixRow(bM)local bN=ag('Frame',{Parent=bM,BackgroundTransparency=
-1,Position=UDim2.new(0,0,0,0),Size=UDim2.new(1,0,0,36),ZIndex=13})ag('TextLabel'
-,{Parent=bN,BackgroundTransparency=1,AnchorPoint=Vector2.new(0,0.5),Position=
-UDim2.new(0,14,0.5,0),Size=UDim2.new(0.55,-18,1,0),Font=aU,TextSize=13,
-TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aT.TEXT,Text='Prefix',ZIndex=
-14})local bO=ag('Frame',{Parent=bN,AnchorPoint=Vector2.new(1,0.5),Position=UDim2
-.new(1,-14,0.5,0),Size=UDim2.new(0,52,0,24),BackgroundColor3=aT.CARD,
+teleportService=bM,tween=tween,tweenService=aE,userInputService=aO},bO)end bu[3]
+=(function()return a.a3(){C=aV,_nvL=ac,createInstance=ao,getRootPart=getRootPart
+,players=aG,runService=aK,tween=tween,userInputService=aO}end)()bu[4]=function(
+bO)return a.a4()({C=aV,_cs=bK,_nvL=ac,_request=aA,createInstance=ao,font=aY,
+hideMusicCover=hideMusicCover,musicIslandCover=bo,runService=aK,tween=tween,
+userInputService=aO},bO)end(function()return a.a5(){C=aV,_nvClear=am,_nvL=ac,
+logo=aZ,main=bl,screen=bz,tabWindows=a_,tween=tween}end)()function
+buildSettingsPrefixRow(bO)local bP=ao('Frame',{Parent=bO,BackgroundTransparency=
+1,Position=UDim2.new(0,0,0,0),Size=UDim2.new(1,0,0,36),ZIndex=13})ao('TextLabel'
+,{Parent=bP,BackgroundTransparency=1,AnchorPoint=Vector2.new(0,0.5),Position=
+UDim2.new(0,14,0.5,0),Size=UDim2.new(0.55,-18,1,0),Font=aY,TextSize=13,
+TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aV.TEXT,Text='Prefix',ZIndex=
+14})local bQ=ao('Frame',{Parent=bP,AnchorPoint=Vector2.new(1,0.5),Position=UDim2
+.new(1,-14,0.5,0),Size=UDim2.new(0,52,0,24),BackgroundColor3=aV.CARD,
 BackgroundTransparency=0.55,BorderSizePixel=0,ZIndex=14,ClipsDescendants=true})
-ag('UICorner',{Parent=bO,CornerRadius=UDim.new(0,10)})local bP=ag('UIStroke',{
-Parent=bO,Color=aT.STROKE,Thickness=1,Transparency=0.3})local bQ=ag('TextBox',{
-Parent=bO,BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),Font=aU,TextSize=13,
-TextXAlignment=Enum.TextXAlignment.Center,TextColor3=aT.SUB,PlaceholderColor3=aT
+ao('UICorner',{Parent=bQ,CornerRadius=UDim.new(0,10)})local bR=ao('UIStroke',{
+Parent=bQ,Color=aV.STROKE,Thickness=1,Transparency=0.3})local bS=ao('TextBox',{
+Parent=bQ,BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),Font=aY,TextSize=13,
+TextXAlignment=Enum.TextXAlignment.Center,TextColor3=aV.SUB,PlaceholderColor3=aV
 .DIM,PlaceholderText=';',Text=ac.commandPrefix,ClearTextOnFocus=true,MultiLine=
-false,ZIndex=15})bQ.Focused:Connect(function()tween(bP,TweenInfo.new(0.15),{
-Color=aT.ACCENT,Transparency=0})tween(bQ,TweenInfo.new(0.15),{TextColor3=aT.TEXT
-})end)bQ.FocusLost:Connect(function()tween(bP,TweenInfo.new(0.15),{Color=aT.
-STROKE,Transparency=0.3})tween(bQ,TweenInfo.new(0.15),{TextColor3=aT.SUB})end)bQ
-:GetPropertyChangedSignal'Text':Connect(function()local bR=bQ.Text if#bR==0 then
-return end local bS=bR:sub(-1)if bS:match'[%p]'then if bQ.Text~=bS then bQ.Text=
-bS end ac.commandPrefix=bS _G._nv_commandPrefix=bS a1()else bQ.Text=ac.
-commandPrefix end end)ag('Frame',{Parent=bN,BackgroundColor3=aT.DIV,
+false,ZIndex=15})bS.Focused:Connect(function()tween(bR,TweenInfo.new(0.15),{
+Color=aV.ACCENT,Transparency=0})tween(bS,TweenInfo.new(0.15),{TextColor3=aV.TEXT
+})end)bS.FocusLost:Connect(function()tween(bR,TweenInfo.new(0.15),{Color=aV.
+STROKE,Transparency=0.3})tween(bS,TweenInfo.new(0.15),{TextColor3=aV.SUB})end)bS
+:GetPropertyChangedSignal'Text':Connect(function()local bT=bS.Text if#bT==0 then
+return end local bU=bT:sub(-1)if bU:match'[%p]'then if bS.Text~=bU then bS.Text=
+bU end ac.commandPrefix=bU _G._nv_commandPrefix=bU a4()else bS.Text=ac.
+commandPrefix end end)ao('Frame',{Parent=bP,BackgroundColor3=aV.DIV,
 BorderSizePixel=0,AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,14,1,-1),
 Size=UDim2.new(1,-28,0,1),Visible=false,BackgroundTransparency=0,ZIndex=14})end
-function buildSettingsSoundThemeRows(bM,bN)bN=tonumber(bN)or 0 local bO=makeRow(
-bM,288+bN,'Theme',(ac.currentThemeName=='Modern')and'Modern'or'Fluent',false)
-local bP=ag('TextButton',{Parent=bO.Parent,BackgroundTransparency=1,Size=UDim2.
-new(1,0,1,0),Text='',ZIndex=15})bP.MouseButton1Click:Connect(function()local bQ=
-(ac.currentThemeName=='Modern')and'Fluent'or'Modern'pcall(ac.applyTheme,bQ)bO.
-Text=bQ pcall(function()if not isfolder'Aetheris'then makefolder'Aetheris'end
-writefile('Aetheris/theme.txt',bQ)end)a1()if a3.scroll then a3.scroll()end end)
-end function buildSettingsAkWallpaperSections(bM,bN)return a.a6()({C=aT,_nvL=ac,
-createInstance=ag,font=aU,makeCard=makeCard,makeRow=makeRow,sfx=a3},bM,bN)end bs
-[5]=function(bM)return a.a7()({C=aT,_genv=av,_nvL=ac,createInstance=ag,tween=
-tween},bM)end bs[6]=function(bM)return a.a8()({C=aT,_isMobile=aO,_nvL=ac,_nv_env
-=_nv_env,_nv_safety=aZ,createInstance=ag,font=aU,hookWebhooks=hookWebhooks,
-makeCard=makeCard,makeKeybind=makeKeybind,makeToggle=makeToggle,saveSettings=a1,
-spamGuard=a5,startSpatialShield=startSpatialShield,stopSpatialShield=
-stopSpatialShield,tween=tween},bM)end _lighting=game:GetService'Lighting';(
-function()return a.a9(){_nvL=ac,createInstance=ag,runService=aE,tweenService=ax,
-userInputService=aG}end)();(function()local bM={}local function _dispatchChat(bN
-)local bO=(type(_G._nv_commandPrefix)=='string'and _G._nv_commandPrefix~='')and
-_G._nv_commandPrefix or ac.commandPrefix if bN:sub(1,#bO)~=bO then return end
-local bP=bN:sub(#bO+1):match'^%s*(.-)%s*$'if not bP or bP==''then return end if
-_G._nv_execCmd then _G._nv_execCmd(bP,true)else table.insert(bM,bP)end end task.
-spawn(function()while not _G._nv_execCmd do task.wait(0.5)end for bN,bO in bM do
-pcall(_G._nv_execCmd,bO,true)end bM={}end)local bN=false pcall(function()local
-bO=game:GetService'TextChatService'if bO.ChatVersion==Enum.ChatVersion.
-TextChatService then bO.SendingMessage:Connect(function(bP)_dispatchChat(bP.Text
-or'')end)bN=true end end)if not bN then ac.lp.Chatted:Connect(_dispatchChat)end
-end)()pcall(function()local bM if isfile and isfile'Aetheris/theme.txt'then bM=
-readfile'Aetheris/theme.txt':match'^%s*(.-)%s*$'end if bM=='Dark'then bM=
-'Fluent'end local bN=false pcall(function()bN=isfile and isfile
-'Aetheris/theme_default_modern.txt'end)if not bN then bM='Modern'pcall(function(
+function buildSettingsSoundThemeRows(bO,bP)bP=tonumber(bP)or 0 local bQ=makeRow(
+bO,288+bP,'Theme',(ac.currentThemeName=='Modern')and'Modern'or'Fluent',false)
+local bR=ao('TextButton',{Parent=bQ.Parent,BackgroundTransparency=1,Size=UDim2.
+new(1,0,1,0),Text='',ZIndex=15})bR.MouseButton1Click:Connect(function()local bS=
+(ac.currentThemeName=='Modern')and'Fluent'or'Modern'pcall(ac.applyTheme,bS)bQ.
+Text=bS pcall(function()if not isfolder'Aetheris'then makefolder'Aetheris'end
+writefile('Aetheris/theme.txt',bS)end)a4()if a5.scroll then a5.scroll()end end)
+end function buildSettingsAkWallpaperSections(bO,bP)return a.a6()({C=aV,_nvL=ac,
+createInstance=ao,font=aY,makeCard=makeCard,makeRow=makeRow,sfx=a5},bO,bP)end bu
+[5]=function(bO)return a.a7()({C=aV,_genv=ax,_nvL=ac,createInstance=ao,tween=
+tween},bO)end bu[6]=function(bO)return a.a8()({C=aV,_isMobile=aU,_nvL=ac,_nv_env
+=_nv_env,_nv_safety=a0,createInstance=ao,font=aY,hookWebhooks=hookWebhooks,
+makeCard=makeCard,makeKeybind=makeKeybind,makeToggle=makeToggle,saveSettings=a4,
+spamGuard=a7,startSpatialShield=startSpatialShield,stopSpatialShield=
+stopSpatialShield,tween=tween},bO)end _lighting=game:GetService'Lighting';(
+function()return a.a9(){_nvL=ac,createInstance=ao,runService=aK,tweenService=aE,
+userInputService=aO}end)();(function()local bO={}local function _dispatchChat(bP
+)local bQ=(type(_G._nv_commandPrefix)=='string'and _G._nv_commandPrefix~='')and
+_G._nv_commandPrefix or ac.commandPrefix if bP:sub(1,#bQ)~=bQ then return end
+local bR=bP:sub(#bQ+1):match'^%s*(.-)%s*$'if not bR or bR==''then return end if
+_G._nv_execCmd then _G._nv_execCmd(bR,true)else table.insert(bO,bR)end end task.
+spawn(function()while not _G._nv_execCmd do task.wait(0.5)end for bP,bQ in bO do
+pcall(_G._nv_execCmd,bQ,true)end bO={}end)local bP=false pcall(function()local
+bQ=game:GetService'TextChatService'if bQ.ChatVersion==Enum.ChatVersion.
+TextChatService then bQ.SendingMessage:Connect(function(bR)_dispatchChat(bR.Text
+or'')end)bP=true end end)if not bP then ac.lp.Chatted:Connect(_dispatchChat)end
+end)()pcall(function()local bO if isfile and isfile'Aetheris/theme.txt'then bO=
+readfile'Aetheris/theme.txt':match'^%s*(.-)%s*$'end if bO=='Dark'then bO=
+'Fluent'end local bP=false pcall(function()bP=isfile and isfile
+'Aetheris/theme_default_modern.txt'end)if not bP then bO='Modern'pcall(function(
 )if type(makefolder)=='function'and not isfolder'Aetheris'then makefolder
 'Aetheris'end if type(writefile)=='function'then writefile('Aetheris/theme.txt',
-'Modern')writefile('Aetheris/theme_default_modern.txt','1')end end)elseif bM~=
-'Fluent'and bM~='Modern'then bM='Modern'end ac.currentThemeName=bM _G.
-_nvThemeName=bM end)pcall(ac.applyTheme,ac.currentThemeName)_G._nvAfterBoot(
-function()local bM='discord.gg/projectreal'if type(ac.xnotify)~='function'then
+'Modern')writefile('Aetheris/theme_default_modern.txt','1')end end)elseif bO~=
+'Fluent'and bO~='Modern'then bO='Modern'end ac.currentThemeName=bO _G.
+_nvThemeName=bO end)pcall(ac.applyTheme,ac.currentThemeName)_G._nvAfterBoot(
+function()local bO='discord.gg/projectreal'if type(ac.xnotify)~='function'then
 return end task.wait(_G._nvBoot.firstRun and 5.5 or 9.5)ac.xnotify(
-'Join the Discord','Click to copy '..bM,{persistKey='discord_invite',onClick=
-function()local bN=setclipboard or toclipboard if bN then pcall(bN,bM)end end,
-clickedText='Copied to clipboard!'})end)local function runIntro(bM)return a.ba(
-)({C=aT,_isMobile=aO,_nvL=ac,_nv_version=a_,createInstance=ag,players=aA,
-saveSettings=a1,sg=ba,tween=tween,userInputService=aG},bM)end _G._nv_replayIntro
+'Join the Discord','Click to copy '..bO,{persistKey='discord_invite',onClick=
+function()local bP=setclipboard or toclipboard if bP then pcall(bP,bO)end end,
+clickedText='Copied to clipboard!'})end)local function runIntro(bO)return a.ba(
+)({C=aV,_isMobile=aU,_nvL=ac,_nv_version=a1,createInstance=ao,players=aG,
+saveSettings=a4,sg=bc,tween=tween,userInputService=aO},bO)end _G._nv_replayIntro
 =function()if _G._nv_introOpen then return end task.spawn(runIntro,true)end ac.
-BOOT_SOUND='rbxassetid://6958727243'function ac.bootFx()local bM=Instance.new
-'Sound'bM.Name='AetherisBoot'bM.SoundId=ac.BOOT_SOUND bM.Volume=1 bM.Parent=game
-:GetService'SoundService'bM:Play()game:GetService'Debris':AddItem(bM,8)local bN=
-workspace.CurrentCamera if not bN then return end local bO=bN.FieldOfView local
-bP=TweenInfo.new(0.7,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local bQ=
-TweenInfo.new(1.2,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut)local bR
-local function stop()ac.bootZoomStop=nil if bR then pcall(bR.Cancel,bR)end end
-ac.bootZoomStop=stop bR=tween(bN,bP,{FieldOfView=math.max(20,bO-22)})task.delay(
-0.9,function()if ac.bootZoomStop~=stop then return end if bN.Parent then bR=
-tween(bN,bQ,{FieldOfView=bO})end task.delay(1.2,function()if ac.bootZoomStop==
-stop then ac.bootZoomStop=nil end end)end)end task.spawn(function()local bM=os.
-clock()while not _G._nv_bootDone and os.clock()-bM<20 do task.wait(0.05)end
+BOOT_SOUND='rbxassetid://6958727243'function ac.bootFx()local bO=Instance.new
+'Sound'bO.Name='AetherisBoot'bO.SoundId=ac.BOOT_SOUND bO.Volume=1 bO.Parent=game
+:GetService'SoundService'bO:Play()game:GetService'Debris':AddItem(bO,8)local bP=
+workspace.CurrentCamera if not bP then return end local bQ=bP.FieldOfView local
+bR=TweenInfo.new(0.7,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local bS=
+TweenInfo.new(1.2,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut)local bT
+local function stop()ac.bootZoomStop=nil if bT then pcall(bT.Cancel,bT)end end
+ac.bootZoomStop=stop bT=tween(bP,bR,{FieldOfView=math.max(20,bQ-22)})task.delay(
+0.9,function()if ac.bootZoomStop~=stop then return end if bP.Parent then bT=
+tween(bP,bS,{FieldOfView=bQ})end task.delay(1.2,function()if ac.bootZoomStop==
+stop then ac.bootZoomStop=nil end end)end)end task.spawn(function()local bO=os.
+clock()while not _G._nv_bootDone and os.clock()-bO<20 do task.wait(0.05)end
 pcall(ac.bootFx)pcall(function()if _G._nv_ls_fade then _G._nv_ls_fade()end end)
-runIntro()end);(function()return a.bb(){C=aT,_nvL=ac,builders=bs,contentFrames=
-br,createInstance=ag,font=aU,makeCard=makeCard,players=aA,runService=aE,tween=
-tween}end)()_G._nv_autoexecRun=function(bM)local bN=_G._nv_windows if bN and bN.
-runQuiet then return bN.runQuiet(function()return _G._nv_execCmd(bM,false)end)
-end return _G._nv_execCmd(bM,false)end _G._nvAfterBoot(1.2,function()if#ac.
-_nv_autoexec==0 then return end local bM=0 while not _G._nv_execCmd and bM<400
-do bM=bM+1 task.wait(0.05)end if not _G._nv_execCmd then return end local bN=
-table.clone(ac._nv_autoexec)local bO=_G._nv_islandAutoexec and _G.
-_nv_islandAutoexec(bN)or nil for bP,bQ in bN do if bO then bO.run(bP,bQ)else
-pcall(_G._nv_autoexecRun,bQ)end task.wait(0.08)end if bO then bO.finish()end end
-)do(function()return a.bc(){C=aT,_cs=bH,_nvL=ac,createInstance=ag,tween=tween}
-end)()end end do(function()return a.bd(){C=aT,_genv=av,_nvL=ac,createInstance=ag
-,tween=tween}end)()end do(function()return a.be(){C=aT,_isMobile=aO,_nvL=ac,
-_nv_env=_nv_env,_nv_safety=aZ,createInstance=ag,hookWebhooks=hookWebhooks,
-players=aA,saveSettings=a1,spamGuard=a5,startSpatialShield=startSpatialShield,
+runIntro()end);(function()return a.bb(){C=aV,_nvL=ac,builders=bu,contentFrames=
+bt,createInstance=ao,font=aY,makeCard=makeCard,players=aG,runService=aK,tween=
+tween}end)()_G._nv_autoexecRun=function(bO)local bP=_G._nv_windows if bP and bP.
+runQuiet then return bP.runQuiet(function()return _G._nv_execCmd(bO,false)end)
+end return _G._nv_execCmd(bO,false)end _G._nvAfterBoot(1.2,function()if#ac.
+_nv_autoexec==0 then return end local bO=0 while not _G._nv_execCmd and bO<400
+do bO=bO+1 task.wait(0.05)end if not _G._nv_execCmd then return end local bP=
+table.clone(ac._nv_autoexec)local bQ=_G._nv_islandAutoexec and _G.
+_nv_islandAutoexec(bP)or nil for bR,bS in bP do if bQ then bQ.run(bR,bS)else
+pcall(_G._nv_autoexecRun,bS)end task.wait(0.08)end if bQ then bQ.finish()end end
+)do(function()return a.bc(){C=aV,_cs=bK,_nvL=ac,createInstance=ao,tween=tween}
+end)()end end do(function()return a.bd(){C=aV,_genv=ax,_nvL=ac,createInstance=ao
+,tween=tween}end)()end do(function()return a.be(){C=aV,_isMobile=aU,_nvL=ac,
+_nv_env=_nv_env,_nv_safety=a0,createInstance=ao,hookWebhooks=hookWebhooks,
+players=aG,saveSettings=a4,spamGuard=a7,startSpatialShield=startSpatialShield,
 stopSpatialShield=stopSpatialShield,tween=tween}end)()end do(function()return a.
-bf(){C=aT,_nvL=ac,createInstance=ag,players=aA,tween=tween}end)()end do(function
-()return a.bg(){C=aT,_nvL=ac,createInstance=ag,tween=tween}end)()end do(function
+bf(){C=aV,_nvL=ac,createInstance=ao,players=aG,tween=tween}end)()end do(function
+()return a.bg(){C=aV,_nvL=ac,createInstance=ao,tween=tween}end)()end do(function
 ()return a.bh(){}end)()end pcall(function()a.bi(){_nvL=ac}end)pcall(function()a.
-bj(){_nvL=ac}end)do(function()return a.bw(){_nvL=ac,createInstance=ag,tween=
-tween}end)()end do(function()return a.bx(){_nvL=ac,createInstance=ag}end)()end
-do(function()return a.by(){_nvAny=ad,_nvL=ac,createInstance=ag,saveSettings=a1}
-end)()end do a.bz(){C=aT,_fab=be,_fabIcon=bh,_genv=av,_isMobile=aO,_nvL=ac,
+bj(){_nvL=ac}end)do(function()return a.bw(){_nvL=ac,createInstance=ao,tween=
+tween}end)()end do(function()return a.bx(){_nvL=ac,createInstance=ao}end)()end
+do(function()return a.by(){_nvAny=ad,_nvL=ac,createInstance=ao,saveSettings=a4}
+end)()end do a.bz(){C=aV,_fab=bg,_fabIcon=bj,_genv=ax,_isMobile=aU,_nvL=ac,
 _nv_createTabFrame=_nv_createTabFrame,_nv_ensureTabBuilt=_nv_ensureTabBuilt,
-contentFrames=br,createInstance=ag}end end)(...)
+contentFrames=bt,createInstance=ao}end end)(...)
