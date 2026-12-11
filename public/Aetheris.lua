@@ -18575,51 +18575,107 @@ end)az('copyplaceid',"Copy this game's place id",'',{'placeid'},function()copy(
 _nv_themePack then aO,aP=_G._nv_themePack(table.concat(aN,' ',2))end ae.notify(
 'Themes',aP)end)az('themereload','Load the themes in Aetheris/themes again','',{
 'reloadthemes'},function()local aN=_G._nv_themeScan and _G._nv_themeScan()or 0
-ae.notify('Themes',aN..' loaded from Aetheris/themes')end)end end function a.aQ(
-):typeof(__modImpl())local aa=a.cache.aQ if not aa then aa={c=__modImpl()}a.
-cache.aQ=aa end return aa.c end end do local function __modImpl()return function
-(aa)local ac=aa._nvL local ad=aa.reg local ae=game:GetService'Lighting'local af=
-game:GetService'Players'local ag=game:GetService'RunService'local am=0.003 local
-ao={on=false,saved={},queue={},head=1,token=0}local av={'ParticleEmitter',
-'Trail','Beam','Fire','Smoke','Sparkles'}local function isCharacterPart(aw)local
-ax=aw:FindFirstAncestorWhichIsA'Model'while ax do if af:GetPlayerFromCharacter(
-ax)then return true end ax=ax:FindFirstAncestorWhichIsA'Model'end return false
-end local function set(aw,ax,ay)local az,aA=pcall(function()return aw[ax]end)if
-not az or aA==ay then return end local aB=ao.saved[aw]if not aB then aB={}ao.
-saved[aw]=aB end if aB[ax]==nil then aB[ax]=aA end pcall(function()aw[ax]=ay end
-)end local function lower(aw)if aw:IsA'BasePart'then set(aw,'CastShadow',false)
-if not isCharacterPart(aw)then set(aw,'Material',Enum.Material.Plastic)set(aw,
-'Reflectance',0)end return end if aw:IsA'Decal'then if not isCharacterPart(aw)
-then set(aw,'Transparency',1)end return end for ax,ay in av do if aw:IsA(ay)then
-set(aw,'Enabled',false)return end end if aw:IsA'ForceField'or aw:IsA'Explosion'
-then set(aw,'Visible',false)elseif aw:IsA'Clouds'then set(aw,'Enabled',false)end
-end local function lowerWorld()set(ae,'GlobalShadows',false)set(ae,
-'EnvironmentDiffuseScale',0)set(ae,'EnvironmentSpecularScale',0)set(ae,
-'FogStart',9e9)set(ae,'FogEnd',9e9)for aw,ax in ae:GetDescendants()do if ax:IsA
-'PostEffect'and ax.Name:sub(1,3)~='_NV'then set(ax,'Enabled',false)end end local
-aw=workspace:FindFirstChildWhichIsA'Terrain'if aw then set(aw,'WaterWaveSize',0)
-set(aw,'WaterWaveSpeed',0)set(aw,'WaterReflectance',0)set(aw,'WaterTransparency'
-,1)set(aw,'Decoration',false)end pcall(function()local ax=settings().Rendering
-ao.quality=ax.QualityLevel ax.QualityLevel=Enum.QualityLevel.Level01 end)end
-local aw aw=function(ax)if ao.draining then return end ao.draining=true task.
-spawn(function()while ao.token==ax and ao.head<=#ao.queue do local ay=os.clock()
-while ao.head<=#ao.queue and os.clock()-ay<am do pcall(lower,ao.queue[ao.head])
-ao.head+=1 end if ao.head<=#ao.queue then ag.Heartbeat:Wait()end end ao.draining
-=false if ao.token==ax then ao.queue,ao.head={},1 elseif ao.on and ao.head<=#ao.
-queue then aw(ao.token)end end)end local function start()if ao.on then return
-end ao.on=true ao.token+=1 local ax=ao.token lowerWorld()ao.queue,ao.head=
-workspace:GetDescendants(),1 ao.added=workspace.DescendantAdded:Connect(function
-(ay)ao.queue[#ao.queue+1]=ay aw(ax)end)aw(ax)end local function stop()if not ao.
-on then return end ao.on=false ao.token+=1 if ao.added then ao.added:Disconnect(
-)ao.added=nil end ao.queue,ao.head={},1 local ax=ao.saved ao.saved={}if ao.
-quality then pcall(function()settings().Rendering.QualityLevel=ao.quality end)ao
-.quality=nil end task.spawn(function()local ay=os.clock()for az,aA in ax do if
-ao.on then local aB=ao.saved[az]or{}for aC,aD in aA do aB[aC]=aD end ao.saved[az
-]=aB elseif az.Parent then for aB,aC in aA do pcall(function()az[aB]=aC end)end
-end if os.clock()-ay>am then ag.Heartbeat:Wait()ay=os.clock()end end end)end ad(
-'antilag','Lower graphics for more FPS, undo with unantilag','',{'boostfps',
-'lowgraphics'},function()start()ac.notify('Low Graphics','On')end)ad('unantilag'
-,'Restore graphics after antilag','',{'uantilag'},function()stop()ac.notify(
+ae.notify('Themes',aN..' loaded from Aetheris/themes')end)az('grant',
+'Grant temporary Plus access to a user','<@user|userid> <duration>',{
+'giveaccess'},function(aN)local aO=aa._nvL local aP=aa.players local aQ=aN[2]
+local aR=aN[3]if not aQ or not aR then aO.notify('Grant',
+'Usage: grant <@user|userid> <duration>')aO.notify('Grant',
+'Duration: 30s, 5m, 2h, 1d, 7d, 1mo, 1y, etc.')return end local aS=false if _G.
+_nv_plus and _G._nv_plus.paywall then local aT=_G._nv_plus.paywall.
+isWhitelisted()aS=aT end if not aS then aO.notify('Grant',
+'Access denied: You are not authorized to use this command')return end local aT
+local aU='Unknown'if aQ:sub(1,1)=='@'then local aV=aQ:sub(2)local aW=aP:
+FindFirstChild(aV)if aW and aW:IsA'Player'then aT=aW.UserId aU=aW.DisplayName..
+' (@'..aW.Name..')'else aO.notify('Grant','Player @'..aV..' not found in game')
+return end elseif aQ:match'^%d+$'then aT=tonumber(aQ)local aV,aW=pcall(function(
+)return aP:GetNameFromUserIdAsync(aT)end)if aV and aW then aU=aW..' (ID: '..aT..
+')'else aU='UserId: '..aT end else aO.notify('Grant','Use @username or UserId')
+return end if _G._nv_plus and _G._nv_plus.grantAccess then local aV,aW=_G.
+_nv_plus.grantAccess(aT,aR,aP.LocalPlayer.Name)if aV then aO.notify('Grant',
+'Granted '..aW:gsub('granted_','')..' access to '..aU)else aO.notify('Grant',
+'Failed: '..tostring(aW))end else aO.notify('Grant','Grant system not available'
+)end end)az('revoke','Revoke temporary Plus access from a user','<@user|userid>'
+,{'removeaccess'},function(aN)local aO=aa._nvL local aP=aa.players local aQ=aN[2
+]if not aQ then aO.notify('Revoke','Usage: revoke <@user|userid>')return end
+local aR=false if _G._nv_plus and _G._nv_plus.paywall then local aS=_G._nv_plus.
+paywall.isWhitelisted()aR=aS end if not aR then aO.notify('Revoke',
+'Access denied')return end local aS local aT='Unknown'if aQ:sub(1,1)=='@'then
+local aU=aQ:sub(2)local aV=aP:FindFirstChild(aU)if aV and aV:IsA'Player'then aS=
+aV.UserId aT=aV.DisplayName..' (@'..aV.Name..')'else aO.notify('Revoke',
+'Player @'..aU..' not found')return end elseif aQ:match'^%d+$'then aS=tonumber(
+aQ)local aU,aV=pcall(function()return aP:GetNameFromUserIdAsync(aS)end)if aU and
+aV then aT=aV..' (ID: '..aS..')'else aT='UserId: '..aS end else aO.notify(
+'Revoke','Use @username or UserId')return end if _G._nv_plus and _G._nv_plus.
+revokeAccess then local aU,aV=_G._nv_plus.revokeAccess(aS)if aU then aO.notify(
+'Revoke','Revoked access from '..aT)else aO.notify('Revoke','Failed: '..
+tostring(aV))end else aO.notify('Revoke','Revoke system not available')end end)
+az('listgrants','List all active temporary Plus grants','',{'grants',
+'listaccess'},function()local aN=aa._nvL local aO=aa.players local aP=false if
+_G._nv_plus and _G._nv_plus.paywall then local aQ=_G._nv_plus.paywall.
+isWhitelisted()aP=aQ end if not aP then aN.notify('Grants','Access denied')
+return end if _G._nv_plus and _G._nv_plus.listTempAccess then local aQ=_G.
+_nv_plus.listTempAccess()if#aQ==0 then aN.notify('Grants',
+'No active temporary grants')return end local aR='Active grants:'for aS,aT in
+ipairs(aQ)do local aU=math.floor(aT.remaining)local aV=''if aU>=86400 then aV=
+math.floor(aU/86400)..'d'elseif aU>=3600 then aV=math.floor(aU/3600)..'h'elseif
+aU>=60 then aV=math.floor(aU/60)..'m'else aV=aU..'s'end aR=aR..'\n  UserId: '..
+aT.userId..' | '..aV..' left | by '..aT.grantedBy end aN.notify('Grants',aR)else
+aN.notify('Grants','List system not available')end end)az('resetuserhwid',
+"Reset a user's HWID lock",'<userid>',{'resetid'},function(aN)local aO=aa._nvL
+local aP=aN[2]if not aP then aO.notify('ResetHWID',
+'Usage: resetuserhwid <userid>')return end local aQ=false if _G._nv_plus and _G.
+_nv_plus.paywall then local aR=_G._nv_plus.paywall.isWhitelisted()aQ=aR end if
+not aQ then aO.notify('ResetHWID','Access denied')return end if not aP:match
+'^%d+$'then aO.notify('ResetHWID','Must provide UserId')return end local aR=
+tonumber(aP)if _G._nv_plus and _G._nv_plus.resetHWID then local aS,aT=_G.
+_nv_plus.resetHWID(aR)if aS then aO.notify('ResetHWID',
+'HWID lock reset for UserId: '..aR)else aO.notify('ResetHWID','Failed: '..
+tostring(aT))end else aO.notify('ResetHWID','Reset system not available')end end
+)end end function a.aQ():typeof(__modImpl())local aa=a.cache.aQ if not aa then
+aa={c=__modImpl()}a.cache.aQ=aa end return aa.c end end do local function
+__modImpl()return function(aa)local ac=aa._nvL local ad=aa.reg local ae=game:
+GetService'Lighting'local af=game:GetService'Players'local ag=game:GetService
+'RunService'local am=0.003 local ao={on=false,saved={},queue={},head=1,token=0}
+local av={'ParticleEmitter','Trail','Beam','Fire','Smoke','Sparkles'}
+local function isCharacterPart(aw)local ax=aw:FindFirstAncestorWhichIsA'Model'
+while ax do if af:GetPlayerFromCharacter(ax)then return true end ax=ax:
+FindFirstAncestorWhichIsA'Model'end return false end local function set(aw,ax,ay
+)local az,aA=pcall(function()return aw[ax]end)if not az or aA==ay then return
+end local aB=ao.saved[aw]if not aB then aB={}ao.saved[aw]=aB end if aB[ax]==nil
+then aB[ax]=aA end pcall(function()aw[ax]=ay end)end local function lower(aw)if
+aw:IsA'BasePart'then set(aw,'CastShadow',false)if not isCharacterPart(aw)then
+set(aw,'Material',Enum.Material.Plastic)set(aw,'Reflectance',0)end return end if
+aw:IsA'Decal'then if not isCharacterPart(aw)then set(aw,'Transparency',1)end
+return end for ax,ay in av do if aw:IsA(ay)then set(aw,'Enabled',false)return
+end end if aw:IsA'ForceField'or aw:IsA'Explosion'then set(aw,'Visible',false)
+elseif aw:IsA'Clouds'then set(aw,'Enabled',false)end end local function
+lowerWorld()set(ae,'GlobalShadows',false)set(ae,'EnvironmentDiffuseScale',0)set(
+ae,'EnvironmentSpecularScale',0)set(ae,'FogStart',9e9)set(ae,'FogEnd',9e9)for aw
+,ax in ae:GetDescendants()do if ax:IsA'PostEffect'and ax.Name:sub(1,3)~='_NV'
+then set(ax,'Enabled',false)end end local aw=workspace:FindFirstChildWhichIsA
+'Terrain'if aw then set(aw,'WaterWaveSize',0)set(aw,'WaterWaveSpeed',0)set(aw,
+'WaterReflectance',0)set(aw,'WaterTransparency',1)set(aw,'Decoration',false)end
+pcall(function()local ax=settings().Rendering ao.quality=ax.QualityLevel ax.
+QualityLevel=Enum.QualityLevel.Level01 end)end local aw aw=function(ax)if ao.
+draining then return end ao.draining=true task.spawn(function()while ao.token==
+ax and ao.head<=#ao.queue do local ay=os.clock()while ao.head<=#ao.queue and os.
+clock()-ay<am do pcall(lower,ao.queue[ao.head])ao.head+=1 end if ao.head<=#ao.
+queue then ag.Heartbeat:Wait()end end ao.draining=false if ao.token==ax then ao.
+queue,ao.head={},1 elseif ao.on and ao.head<=#ao.queue then aw(ao.token)end end)
+end local function start()if ao.on then return end ao.on=true ao.token+=1 local
+ax=ao.token lowerWorld()ao.queue,ao.head=workspace:GetDescendants(),1 ao.added=
+workspace.DescendantAdded:Connect(function(ay)ao.queue[#ao.queue+1]=ay aw(ax)end
+)aw(ax)end local function stop()if not ao.on then return end ao.on=false ao.
+token+=1 if ao.added then ao.added:Disconnect()ao.added=nil end ao.queue,ao.head
+={},1 local ax=ao.saved ao.saved={}if ao.quality then pcall(function()settings()
+.Rendering.QualityLevel=ao.quality end)ao.quality=nil end task.spawn(function()
+local ay=os.clock()for az,aA in ax do if ao.on then local aB=ao.saved[az]or{}for
+aC,aD in aA do aB[aC]=aD end ao.saved[az]=aB elseif az.Parent then for aB,aC in
+aA do pcall(function()az[aB]=aC end)end end if os.clock()-ay>am then ag.
+Heartbeat:Wait()ay=os.clock()end end end)end ad('antilag',
+'Lower graphics for more FPS, undo with unantilag','',{'boostfps','lowgraphics'}
+,function()start()ac.notify('Low Graphics','On')end)ad('unantilag',
+'Restore graphics after antilag','',{'uantilag'},function()stop()ac.notify(
 'Low Graphics','Off')end)local ax=_G._nv_stageGui if ax then ax.Destroying:
 Connect(stop)end end end function a.aR():typeof(__modImpl())local aa=a.cache.aR
 if not aa then aa={c=__modImpl()}a.cache.aR=aa end return aa.c end end do
