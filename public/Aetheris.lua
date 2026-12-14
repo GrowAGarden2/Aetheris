@@ -196,6 +196,18 @@ local _aeL_module_ui_updateLog
 local _aeL_module_ui_widgets
 local _aeL_module_ui_windows
 
+-- Forward declarations for helper functions (must be before module definitions)
+local _aeL_require_feature
+local _aeL_require_command
+local _aeL_require_ui
+local _aeL_require_islandKind
+local _aeL_require_tab
+local _aeL_require_deck
+local _aeL_require_panel
+local _aeL_require_core
+local _aeL_requirePlayerModule
+local _aeL_requireModuleScript
+
 -- Module: commands/admin
 local function _aeL_module_commands_admin()
 --[[
@@ -10371,9 +10383,9 @@ local tween = env.tween
 	reg("discord",        "Copy Discord invite",         "",    function()
 		pcall(function()
 			local cb = setclipboard or toclipboard
-			if cb then cb("discord.gg/prismsoftworks") end
+			if cb then cb("discord.gg/aetheris") end
 		end)
-		_aeL.notify("Discord", "Copied discord.gg/prismsoftworks")
+		_aeL.notify("Discord", "Copied discord.gg/aetheris")
 	end)
 
 	reg("xnotify",        "Persistent notification (click X to dismiss)", "<t>", {"xn"}, function(a)
@@ -18041,7 +18053,7 @@ local wrapSg = env.wrapSg
   {"Cmds", "apps", Color3.fromRGB(13, 40, 51), Color3.fromRGB(64, 186, 255), function() _aeL.setActiveTab(2, true) end},
   {"Scripts", "code", Color3.fromRGB(38, 28, 62), Color3.fromRGB(168, 120, 255), function() _aeL.setActiveTab(5, true) end},
   {"Discord", "discord", Color3.fromRGB(14, 46, 40), Color3.fromRGB(56, 224, 186), function()
-   pcall(function() (setclipboard or toclipboard)("https://discord.gg/prismsoftworks") end)
+   pcall(function() (setclipboard or toclipboard)("https://discord.gg/aetheris") end)
    if _aeL.notify then _aeL.notify("Discord", "Invite link copied", 4) end
   end},
  }
@@ -56255,8 +56267,8 @@ local tween = env.tween
  commandBadge.Font=Enum.Font.GothamBold;commandBadge.TextXAlignment=Enum.TextXAlignment.Right
  action('Discord','Prism Softworks','discord',.6,.4,function()
   local copy=type(setclipboard)=='function' and setclipboard or(type(toclipboard)=='function' and toclipboard)
-  local ok=copy and pcall(copy,'https://discord.gg/prismsoftworks')
-  _aeL.notify('Discord',ok and 'Invite copied to clipboard.' or 'Join at discord.gg/prismsoftworks',5)
+  local ok=copy and pcall(copy,'https://discord.gg/aetheris')
+  _aeL.notify('Discord',ok and 'Invite copied to clipboard.' or 'Join at discord.gg/aetheris',5)
  end)
  local function info(name,id,x,interactive)
   local item = createInstance(interactive and 'TextButton' or 'Frame', {
@@ -80061,7 +80073,7 @@ return function(Cards, env)
     local folder = mods and mods:FindFirstChild("VoiceChat")
     local mod = folder and folder:FindFirstChild("VoiceChatServiceManager")
     if not mod then return nil end
-    return _aeL_require_feature(mod)
+    return _aeL._requireModuleScript(mod)
    end,
   }
  end
@@ -88431,7 +88443,7 @@ local createInstance = env.createInstance
  local tweenService = game:GetService("TweenService")
  local textService = game:GetService("TextService")
  local hs = game:GetService("HttpService")
- local DISCORD, INVITE = "https://discord.gg/prismsoftworks", "prismsoftworks"
+ local DISCORD, INVITE = "https://discord.gg/aetheris", "prismsoftworks"
  local PURCHASE = "https://raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase"
  local STATE_FILE = "Aetheris/promo.txt"
  local DUR, HC, HE = 6.5, 74, 118
@@ -94802,7 +94814,6 @@ local _aeL_feature_modules = {
     ["webhookLogger"] = _aeL_module_features_webhookLogger,
     ["worldTools"] = _aeL_module_features_worldTools,
 }
-local function _aeL_require_feature(name) local func = _aeL_feature_modules[name] if func then return func() end return nil end
 
 -- Command module lookup
 local _aeL_command_modules = {
@@ -94831,7 +94842,6 @@ local _aeL_command_modules = {
     ["visuals"] = _aeL_module_commands_visuals,
     ["world"] = _aeL_module_commands_world,
 }
-local function _aeL_require_command(name) local func = _aeL_command_modules[name] if func then return func() end return nil end
 
 -- UI module lookup
 local _aeL_ui_modules = {
@@ -94883,7 +94893,6 @@ local _aeL_ui_modules = {
     ["widgets"] = _aeL_module_ui_widgets,
     ["windows"] = _aeL_module_ui_windows,
 }
-local function _aeL_require_ui(name) local func = _aeL_ui_modules[name] if func then return func() end return nil end
 
 -- IslandKind module lookup
 local _aeL_islandKind_modules = {
@@ -94897,7 +94906,6 @@ local _aeL_islandKind_modules = {
     ["value"] = _aeL_module_ui_islandKinds_value,
     ["voice"] = _aeL_module_ui_islandKinds_voice,
 }
-local function _aeL_require_islandKind(name) local func = _aeL_islandKind_modules[name] if func then return func() end return nil end
 
 -- Tab module lookup
 local _aeL_tab_modules = {
@@ -94910,7 +94918,6 @@ local _aeL_tab_modules = {
     ["settings"] = _aeL_module_tabs_settings,
     ["settingsWallpaper"] = _aeL_module_tabs_settingsWallpaper,
 }
-local function _aeL_require_tab(name) local func = _aeL_tab_modules[name] if func then return func() end return nil end
 
 -- Deck module lookup
 local _aeL_deck_modules = {
@@ -94922,7 +94929,6 @@ local _aeL_deck_modules = {
     ["scripts"] = _aeL_module_decks_scripts,
     ["settings"] = _aeL_module_decks_settings,
 }
-local function _aeL_require_deck(name) local func = _aeL_deck_modules[name] if func then return func() end return nil end
 
 -- Panel module lookup
 local _aeL_panel_modules = {
@@ -94954,7 +94960,6 @@ local _aeL_panel_modules = {
     ["vcBypass"] = _aeL_module_panels_vcBypass,
     ["zip"] = _aeL_module_panels_zip,
 }
-local function _aeL_require_panel(name) local func = _aeL_panel_modules[name] if func then return func() end return nil end
 
 -- Core module lookup
 local _aeL_core_modules = {
@@ -94973,22 +94978,57 @@ local _aeL_core_modules = {
     ["socketThrottle"] = _aeL_module_core_socketThrottle,
     ["suggestRank"] = _aeL_module_core_suggestRank,
 }
-local function _aeL_require_core(name) local func = _aeL_core_modules[name] if func then return func() end return nil end
 
--- Helper functions for dynamic requires
-local function _aeL_requirePlayerModule()
+-- Helper: feature module require
+function _aeL_require_feature(name) local func = _aeL_feature_modules[name] if func then return func() end return nil end
+
+-- Helper: command module require
+function _aeL_require_command(name) local func = _aeL_command_modules[name] if func then return func() end return nil end
+
+-- Helper: UI module require
+function _aeL_require_ui(name) local func = _aeL_ui_modules[name] if func then return func() end return nil end
+
+-- Helper: IslandKind module require
+function _aeL_require_islandKind(name) local func = _aeL_islandKind_modules[name] if func then return func() end return nil end
+
+-- Helper: tab module require
+function _aeL_require_tab(name) local func = _aeL_tab_modules[name] if func then return func() end return nil end
+
+-- Helper: deck module require
+function _aeL_require_deck(name) local func = _aeL_deck_modules[name] if func then return func() end return nil end
+
+-- Helper: panel module require
+function _aeL_require_panel(name) local func = _aeL_panel_modules[name] if func then return func() end return nil end
+
+-- Helper: core module require
+function _aeL_require_core(name) local func = _aeL_core_modules[name] if func then return func() end return nil end
+
+-- Helper: PlayerModule require
+function _aeL_requirePlayerModule()
     local lp = game:GetService("Players").LocalPlayer
     if not lp then lp = game:GetService("Players").PlayerAdded:Wait() end
     local pm = lp:WaitForChild("PlayerScripts", 2):WaitForChild("PlayerModule")
     return require(pm)
 end
 
--- Entry point (Aetheris's init with requires inlined)
+-- Helper: ModuleScript instance require (for Roblox built-in ModuleScripts)
+function _aeL_requireModuleScript(mod)
+    if typeof(mod) == "Instance" and mod:IsA("ModuleScript") then
+        return require(mod)
+    end
+    return nil
+end
+
+-- Entry point (Aetheris's init with all helpers available via upvalue)
+(function(...)
 (function(...)
 
 local _aeShared = nil
 pcall(function() if type(getgenv) == "function" then _aeShared = getgenv() end end)
-if rawget(_G, "_ae_session") or (type(_aeShared) == "table" and rawget(_aeShared, "_ae_session")) then
+local _activeSession = function(v)
+	return v == "starting" or v == "running"
+end
+if _activeSession(rawget(_G, "_ae_session")) or (type(_aeShared) == "table" and _activeSession(rawget(_aeShared, "_ae_session"))) then
 	pcall(function()
 		game:GetService("StarterGui"):SetCore("SendNotification", {Title = "Aetheris", Text = "Already running in this session", Duration = 3})
 	end)
@@ -95004,18 +95044,6 @@ end
 
 local _initOk, _initErr = pcall(function()
 	local _aeL = {bootAt = os.clock()}
-
--- Helper functions for dynamic requires (added to local _aeL table like Aetheris)
-function _aeL._requirePlayerModule() return _aeL_requirePlayerModule() end
-function _aeL._require_feature(name) return _aeL_require_feature(name) end
-function _aeL._require_command(name) return _aeL_require_command(name) end
-function _aeL._require_ui(name) return _aeL_require_ui(name) end
-function _aeL._require_islandKind(name) return _aeL_require_islandKind(name) end
-function _aeL._require_tab(name) return _aeL_require_tab(name) end
-function _aeL._require_deck(name) return _aeL_require_deck(name) end
-function _aeL._require_panel(name) return _aeL_require_panel(name) end
-function _aeL._require_core(name) return _aeL_require_core(name) end
-
 function _aeL.discard(obj)
 	if typeof(obj) ~= "Instance" then return end
 	pcall(function()
@@ -95179,7 +95207,6 @@ end
 
 do
 	_aeL_module_core_socketThrottle()({
-	_aeL = _aeL,
 		_genv = _genv,
 		_aeN = _aeN,
 	})
@@ -96433,7 +96460,6 @@ function _G._aeFitText(label, maxSize, minSize)
 end
 do
 	_aeL_module_ui_fades()({
-	_aeL = _aeL,
 		_aeAny = _aeAny,
 		runService = runService,
 		tweenService = tweenService,
@@ -96531,7 +96557,6 @@ end
 
 do
 	_aeL_module_ui_microKit()({
-	_aeL = _aeL,
 		C = C,
 		createInstance = createInstance,
 		tween = tween,
@@ -96540,7 +96565,6 @@ end
 
 do
 	_aeL_module_ui_glassSlider()({
-	_aeL = _aeL,
 		createInstance = createInstance,
 		tween = tween,
 		userInputService = userInputService,
@@ -96580,7 +96604,6 @@ local sg = createInstance("ScreenGui", { Name = "GlassCommandBar", ResetOnSpawn 
 _G._ae_stealthParent(sg)
 if not pcall(function()
 	_aeL_module_ui_haptics()({
-	_aeL = _aeL,
 		container = sg,
 		userInputService = userInputService,
 	})
@@ -97114,13 +97137,11 @@ local _fixedPanels = {}
 _G._ae_glassParts = setmetatable({}, {__mode = "k"})
 do
 	_aeL_module_ui_glass()({
-	_aeL = _aeL,
 		createInstance = createInstance,
 	})
 end
 do
 	_aeL_module_ui_themePresets()({
-	_aeL = _aeL,
 		C = C,
 		createInstance = createInstance,
 		tween = tween,
@@ -97355,8 +97376,7 @@ do
 		_aeL = _aeL,
 		_safeLoadstring = _safeLoadstring,
 	})
-	_aeL_module_ui_commandIcons()({
-	_aeL = _aeL,})
+	_aeL_module_ui_commandIcons()({})
 end
 
 
@@ -97572,7 +97592,6 @@ contentArea.Visible = false
 
 do
  _aeL_module_features_artwork()({
-	_aeL = _aeL,
  	_genv = _genv,
  	createInstance = createInstance,
  	sg = sg,
@@ -98293,7 +98312,6 @@ end
 
 function _G._ae_utilitySlider(parent,label,initial,minimum,maximum,onChange,formatValue)
 return _aeL_module_ui_slider()({
-	_aeL = _aeL,
 	createInstance = createInstance,
 }, parent, label, initial, minimum, maximum, onChange, formatValue)
 end
@@ -98305,13 +98323,11 @@ do
 end
 
 do
-	_aeL_module_features_lyrics()({
-	_aeL = _aeL,})
+	_aeL_module_features_lyrics()({})
 end
 
 do
 	_aeL_module_ui_lyricFlow()({
-	_aeL = _aeL,
 		createInstance = createInstance,
 	})
 end
@@ -98330,7 +98346,6 @@ end
 
 function _G._ae_mountInlineMusic(panel,library,nowPlaying,header,subtitle,onOpen)
 return _aeL_module_ui_inlineMusic()({
-	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -98479,7 +98494,6 @@ end
 
 ;(function()
 return _aeL_module_ui_windows()({
-	_aeL = _aeL,
 	tween = tween,
 })
 end)()
@@ -99231,7 +99245,6 @@ _cs._aeDragOwner = nil
 _G._ae_csRef = _cs
 _cs.makePanelDraggable = function(pnl, bar, onMove, onDragStart, onDragEnd)
 return _aeL_module_ui_panelDrag()({
-	_aeL = _aeL,
 	_cs = _cs,
 	runService = runService,
 	userInputService = userInputService,
@@ -99247,7 +99260,6 @@ _cs.invisPanel = nil
 
 _cs.aePop = (function()
 return _aeL_module_ui_aePop()({
-	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -99292,7 +99304,6 @@ end)()
 
 ;(function()
 return _aeL_module_panels_invisible()({
-	_aeL = _aeL,
 	C = C,
 	_cs = _cs,
 	createInstance = createInstance,
@@ -99603,7 +99614,6 @@ _G._initReanimPanel = _initReanimPanel
 
 _G._ae_popKit = (function()
 return _aeL_module_ui_popKit()({
-	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -99787,7 +99797,6 @@ end
 
 _G._aeMakeTeamHideDropdown = function(parent, yOff, zBase, onHeight)
 return _aeL_module_ui_teamDropdown()({
-	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -99796,7 +99805,6 @@ end
 
 _G._aeMakeSelectDropdown = function(parent, yOff, zBase, opts)
 return _aeL_module_ui_selectDropdown()({
-	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -99851,7 +99859,6 @@ end
 
 _G._ae_popC = (function()
 return _aeL_module_ui_panelKit()({
-	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -100355,7 +100362,7 @@ pcall(function()
 end)
 pcall(_aeL.applyTheme, _aeL.currentThemeName)
 _G._aeAfterBoot(function()
-	local DISCORD = "discord.gg/prismsoftworks"
+	local DISCORD = "discord.gg/aetheris"
 
 	if type(_aeL.xnotify) ~= "function" then return end
 	task.wait(_G._aeBoot.firstRun and 5.5 or 9.5)
@@ -100527,8 +100534,7 @@ end)() end
 
 
 do (function()
-return _aeL_module_features_coverColor()({
-	_aeL = _aeL,})
+return _aeL_module_features_coverColor()({})
 end)() end
 
 pcall(function()
@@ -100592,4 +100598,6 @@ if not _initOk then
 	end)
 	return
 end
+end)(...)
+
 end)(...)
