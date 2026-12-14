@@ -234,6 +234,32 @@ local _aeL_core = {
 }
 local function _aeL_require_core(name) return _aeL_core[name] and _aeL_core[name]() end
 
+-- Helper functions for dynamic requires
+local function _aeL_requirePlayerModule()
+    local lp = game:GetService("Players").LocalPlayer
+    if not lp then lp = game:GetService("Players").LocalPlayerAdded:Wait() end
+    local pm = lp:WaitForChild("PlayerScripts", 2):WaitForChild("PlayerModule")
+    return require(pm)
+end
+local _aeL_helpers = {
+    _requirePlayerModule = _aeL_requirePlayerModule,
+    _require_feature = _aeL_require_feature,
+    _require_command = _aeL_require_command,
+    _require_ui = _aeL_require_ui,
+    _require_islandKind = _aeL_require_islandKind,
+    _require_tab = _aeL_require_tab,
+    _require_deck = _aeL_require_deck,
+    _require_panel = _aeL_require_panel,
+    _require_core = _aeL_require_core,
+}
+
+-- Global _aeL table
+local _aeL = setmetatable({}, {
+    __index = function(t, k)
+        return _aeL_helpers[k]
+    end
+})
+
 -- Module: commands/admin
 local function _aeL_commands_admin()
 --[[
@@ -94800,21 +94826,6 @@ _G._ae_session = true
 if type(_nvShared) == "table" then _nvShared._ae_session = true end
 
 local _aeL = {bootAt = os.clock()}
--- Helper functions for dynamic requires (injected into local _aeL table)
-local function _aeL_requirePlayerModule()
-    local pm = _aeL.lp:WaitForChild("PlayerScripts", 2):WaitForChild("PlayerModule")
-    return require(pm)
-end
-_aeL._requirePlayerModule = function() return _aeL_requirePlayerModule() end
-_aeL._require_feature = _aeL_require_feature
-_aeL._require_command = _aeL_require_command
-_aeL._require_ui = _aeL_require_ui
-_aeL._require_islandKind = _aeL_require_islandKind
-_aeL._require_tab = _aeL_require_tab
-_aeL._require_deck = _aeL_require_deck
-_aeL._require_panel = _aeL_require_panel
-_aeL._require_core = _aeL_require_core
-
 function _aeL.discard(obj)
 	if typeof(obj) ~= "Instance" then return end
 	pcall(function()
