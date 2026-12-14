@@ -1,107 +1,4963 @@
 --[[
-    Aetheris - Single File Bundle
-    Built with darklua + custom bundler
+    Aetheris - True Single File Bundle (no require)
+    All modules inlined as local functions
 ]]
 
--- Module cache
-local _aeL_modules = {}
-
--- Custom require that loads from embedded modules
-local function _aeL_require(path)
-    -- Normalize path
-    path = path:gsub("^%./", "")
-    path = path:gsub("%%.luau$", "")
-    
-    -- Check cache first
-    if _aeL_modules[path] then
-        return _aeL_modules[path]
-    end
-    
-    -- Try exact match
-    if modules[path] then
-        local fn, err = load(modules[path], "=" .. path, "t", _G)
-        if not fn then
-            error("Failed to load module " .. path .. ": " .. err)
-        end
-        local result = fn()
-        _aeL_modules[path] = result
-        return result
-    end
-    
-    -- Try with ./ prefix
-    local altPath = "./" .. path
-    if modules[altPath] then
-        local fn, err = load(modules[altPath], "=" .. altPath, "t", _G)
-        if not fn then
-            error("Failed to load module " .. altPath .. ": " .. err)
-        end
-        local result = fn()
-        _aeL_modules[path] = result
-        return result
-    end
-    
-    -- Fallback to standard require
-    return require(path)
-end
-
--- Inject custom require into _G for modules that use global require
-_G.require = _aeL_require
-
--- Module definitions (embedded as strings)
-local modules = {
-    ["commands/admin"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players local f=\n\ne.LocalPlayer\n\nc(\"kick\",\"Kick player\",{\"player\",\"reason?\"},{\"k\"},function(g)\nif#g==0 then\nd(\"Kick\",\"Usage: ;kick <player> [reason]\")\nreturn\nend\nd(\"Kick\",\"Kicking: \"..g[1]..\" - \"..(g[2]or\"No reason\"))\nend)\n\nc(\"ban\",\"Ban player\",{\"player\",\"reason?\"},{\"b\"},function(g)\nif#g==0 then\nd(\"Ban\",\"Usage: ;ban <player> [reason]\")\nreturn\nend\nd(\"Ban\",\"Banning: \"..g[1]..\" - \"..(g[2]or\"No reason\"))\nend)\n\nc(\"mute\",\"Mute player\",{\"player\",\"duration?\"},{\"m\"},function(g)\nif#g==0 then\nd(\"Mute\",\"Usage: ;mute <player> [duration]\")\nreturn\nend\nd(\"Mute\",\"Muting: \"..g[1]..\" for \"..(g[2]or\"permanent\"))\nend)\n\nc(\"announce\",\"Server announcement\",{\"message...\"},{\"ann\",\"a\"},function(g)\nif#g==0 then\nd(\"Announce\",\"Usage: ;announce <message>\")\nreturn\nend\nlocal h=table.concat(g,\" \")\nd(\"Announcement\",h)\nend)\n\nc(\"vote\",\"Start a vote\",{\"question\",\"options...\"},{\"v\"},function(g)\nif#g<3 then\nd(\"Vote\",\"Usage: ;vote <question> <option1> <option2> ...\")\nreturn\nend\nd(\"Vote\",g[1]..\" | Options: \"..table.concat(g,\", \",2))\nend)\n\nc(\"permissions\",\"Manage permissions\",{\"player\",\"level\"},{\"perms\",\"perm\"},function(g)\nif#g<2 then\nd(\"Permissions\",\"Usage: ;permissions <player> <level>\")\nreturn\nend\nd(\"Permissions\",\"Set \"..g[1]..\" to level \"..g[2])\nend)\nend\n\nreturn a",
-    ["commands/chat"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players local f=\nb.runService local g=\nb.httpService local h=\n\ne.LocalPlayer\n\n\nc(\"say\",\"Send a message in chat\",{\"message...\"},{\"s\",\"chat\"},function(i)\nlocal j=table.concat(i,\" \")\nif j~=\"\"then\nlocal k=game:GetService\"TextChatService\"\nif k.ChatVersion==Enum.ChatVersion.TextChatService then\nlocal l=k:WaitForChild\"TextChannels\":WaitForChild\"RBXGeneral\"\nl:SendAsync(j)\nelse\ngame:GetService\"ReplicatedStorage\".DefaultChatSystemChatEvents.SayMessageRequest:FireServer(j,\"All\")\nend\nelse\nd(\"Chat\",\"Usage: ;say <message>\")\nend\nend)\n\n\nc(\"whisper\",\"Send a private message\",{\"player\",\"message...\"},{\"w\",\"pm\",\"msg\"},function(i)\nif#i<2 then\nd(\"Whisper\",\"Usage: ;whisper <player> <message>\")\nreturn\nend\nlocal j=i[1]\nlocal k=table.concat(i,\" \",2)\n\nlocal l=e:FindFirstChild(j)\nif l then\nlocal m=game:GetService\"TextChatService\"\nif m.ChatVersion==Enum.ChatVersion.TextChatService then\n\nlocal n=m:WaitForChild\"TextChannels\":FindFirstChild(\"RBXWhisper_\"..l.UserId)\nif not n then\nn=Instance.new\"TextChannel\"\nn.Name=\"RBXWhisper_\"..l.UserId\nn.Parent=m:WaitForChild\"TextChannels\"\nend\nn:SendAsync(k)\nelse\ngame:GetService\"ReplicatedStorage\".DefaultChatSystemChatEvents.SayMessageRequest:FireServer(\"/w \"..j..\" \"..k,\"All\")\nend\nelse\nd(\"Whisper\",\"Player not found: \"..j)\nend\nend)\n\n\nc(\"spam\",\"Spam a message\",{\"count\",\"delay\",\"message...\"},{\"spamchat\"},function(i)\nif#i<3 then\nd(\"Spam\",\"Usage: ;spam <count> <delay> <message>\")\nreturn\nend\nlocal j=tonumber(i[1])or 1\nlocal k=tonumber(i[2])or 1\nlocal l=table.concat(i,\" \",3)\n\nj=math.clamp(j,1,50)\nk=math.clamp(k,0.5,10)\n\ntask.spawn(function()\nfor m=1,j do\nlocal n=game:GetService\"TextChatService\"\nif n.ChatVersion==Enum.ChatVersion.TextChatService then\nlocal o=n:WaitForChild\"TextChannels\":WaitForChild\"RBXGeneral\"\no:SendAsync(l)\nelse\ngame:GetService\"ReplicatedStorage\".DefaultChatSystemChatEvents.SayMessageRequest:FireServer(l,\"All\")\nend\ntask.wait(k)\nend\nend)\n\nd(\"Spam\",\"Spamming: \"..l..\" (\"..j..\"x)\")\nend)\n\n\nc(\"fakechat\",\"Create fake chat message\",{\"player\",\"message...\"},{\"fakemsg\",\"fake\"},function(i)\nif#i<2 then\nd(\"Fake Chat\",\"Usage: ;fakechat <player> <message>\")\nreturn\nend\n\nd(\"Fake Chat\",\"Fake chat from \"..i[1]..\": \"..table.concat(i,\" \",2))\nend)\n\n\nc(\"autoreply\",\"Toggle auto-reply\",{\"message?\"},{\"autoreply\",\"ar\"},function(i)\n\nd(\"Auto Reply\",\"Auto-reply \"..(#i>0 and\"set to: \"..table.concat(i,\" \")or\"toggled\"))\nend)\n\n\nc(\"emoji\",\"Send emoji\",{\"emoji_name\"},{\"emote\",\"e\"},function(i)\nlocal j={\nhappy=\"😀\",sad=\"😢\",angry=\"😠\",love=\"❤️\",\ncool=\"😎\",fire=\"🔥\",gg=\"👍\",rip=\"💀\"\n}\nlocal k=j[i[1]:lower()]or i[1]\nb._aeL.notify(\"Emoji\",k)\n\nlocal l=game:GetService\"TextChatService\"\nif l.ChatVersion==Enum.ChatVersion.TextChatService then\nlocal m=l:WaitForChild\"TextChannels\":WaitForChild\"RBXGeneral\"\nm:SendAsync(k)\nend\nend)\n\n\nc(\"ascii\",\"Send ASCII art\",{\"art_name\"},{\"asciiart\"},function(i)\nlocal j={\nshrug=\"¯\\\\_(ツ)_/¯\",\ntableflip=\"(╯°□°）╯︵ ┻━┻\",\nunflip=\"┬─┬ノ( º _ ºノ)\",\nlenny=\"( ͡° ͜ʖ ͡°)\",\nkirby=\"<(^_^)>\",\nbear=\"ʕ•ᴥ•ʔ\"\n}\nlocal k=j[i[1]:lower()]or j.shrug\nlocal l=game:GetService\"TextChatService\"\nif l.ChatVersion==Enum.ChatVersion.TextChatService then\nlocal m=l:WaitForChild\"TextChannels\":WaitForChild\"RBXGeneral\"\nm:SendAsync(k)\nend\nend)\n\n\nc(\"chatspy\",\"Toggle chat spy\",{},{\"spy\",\"cs\"},function()\nd(\"Chat Spy\",\"Chat spy toggled (logs all chat messages)\")\nend)\nend\n\nreturn a",
-    ["commands/exploit2"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players local f=\nb.runService local g=\nb.httpService\n\nlocal h=e.LocalPlayer\n\nc(\"dex\",\"Open DEX Explorer\",{},{\"explorer\",\"de\"},function()\nd(\"DEX\",\"Loading DEX Explorer...\")\nloadstring(game:HttpGet\"https://raw.githubusercontent.com/infyiff/backup/main/dex.lua\")()\nend)\n\nc(\"rcspy\",\"Open Remote Spy\",{},{\"remotespy\",\"rs\"},function()\nd(\"Remote Spy\",\"Loading Remote Spy...\")\nloadstring(game:HttpGet\"https://raw.githubusercontent.com/infyiff/backup/main/remotespy.lua\")()\nend)\n\nc(\"hydroxide\",\"Open Hydroxide\",{},{\"hydro\",\"hydra\"},function()\nd(\"Hydroxide\",\"Loading Hydroxide...\")\nloadstring(game:HttpGet\"https://raw.githubusercontent.com/HydroxideDev/Hydroxide/main/init.lua\")()\nend)\n\nc(\"loopbring\",\"Loop bring player\",{\"player\"},{\"lb\",\"lbring\"},function(i)\nif#i==0 then\nd(\"Loop Bring\",\"Usage: ;loopbring <player>\")\nreturn\nend\nd(\"Loop Bring\",\"Loop bringing: \"..i[1])\nend)\n\nc(\"loopkill\",\"Loop kill player\",{\"player\"},{\"lk\",\"lkill\"},function(i)\nif#i==0 then\nd(\"Loop Kill\",\"Usage: ;loopkill <player>\")\nreturn\nend\nd(\"Loop Kill\",\"Loop killing: \"..i[1])\nend)\n\nc(\"void\",\"Void player\",{\"player\"},{\"v\",\"voidp\"},function(i)\nif#i==0 then\nd(\"Void\",\"Usage: ;void <player>\")\nreturn\nend\nd(\"Void\",\"Voiding: \"..i[1])\nend)\n\nc(\"fling\",\"Fling player\",{\"player\"},{\"fl\"},function(i)\nif#i==0 then\nd(\"Fling\",\"Usage: ;fling <player>\")\nreturn\nend\nd(\"Fling\",\"Flinging: \"..i[1])\nend)\n\nc(\"orbit\",\"Orbit player\",{\"player\",\"distance?\"},{\"orb\"},function(i)\nif#i==0 then\nd(\"Orbit\",\"Usage: ;orbit <player> [distance]\")\nreturn\nend\nd(\"Orbit\",\"Orbiting: \"..i[1])\nend)\n\nc(\"teleport\",\"Teleport to player\",{\"player\"},{\"tp\",\"t\"},function(i)\nif#i==0 then\nd(\"Teleport\",\"Usage: ;teleport <player>\")\nreturn\nend\nlocal j=e:FindFirstChild(i[1])\nif j and j.Character and j.Character:FindFirstChild\"HumanoidRootPart\"then\nlocal k=h.Character\nif k and k:FindFirstChild\"HumanoidRootPart\"then\nk.HumanoidRootPart.CFrame=j.Character.HumanoidRootPart.CFrame+Vector3.new(0,5,0)\nd(\"Teleport\",\"Teleported to \"..i[1])\nend\nelse\nd(\"Teleport\",\"Player not found: \"..i[1])\nend\nend)\n\nc(\"bring\",\"Bring player to you\",{\"player\"},{\"br\"},function(i)\nif#i==0 then\nd(\"Bring\",\"Usage: ;bring <player>\")\nreturn\nend\nd(\"Bring\",\"Bringing: \"..i[1])\nend)\n\nc(\"view\",\"Spectate player\",{\"player\"},{\"spectate\",\"spec\",\"v\"},function(i)\nif#i==0 then\nd(\"View\",\"Usage: ;view <player>\")\nreturn\nend\nlocal j=e:FindFirstChild(i[1])\nif j and j.Character then\ngame.Workspace.CurrentCamera.CameraSubject=j.Character.Humanoid\nd(\"View\",\"Spectating: \"..i[1])\nelse\nd(\"View\",\"Player not found: \"..i[1])\nend\nend)\nend\n\nreturn a",
-    ["commands/fun2"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players\nlocal f=b.runService\n\nlocal g=e.LocalPlayer\n\nc(\"dances\",\"Play dance animation\",{\"dance_id?\"},{\"dance\",\"d\"},function(h)\nlocal i=g.Character\nif i then\nlocal j=i:FindFirstChildOfClass\"Humanoid\"\nif j then\nlocal k=Instance.new\"Animation\"\nk.AnimationId=\"rbxassetid://\"..(h[1]or\"507771019\")\nlocal l=j:LoadAnimation(k)\nl:Play()\nd(\"Dance\",\"Playing dance\")\nend\nend\nend)\n\nc(\"emotes\",\"Play emote\",{\"emote_name\"},{\"emote\",\"e\"},function(h)\nlocal i={\nwave=507770239,\npoint=507770453,\ncheer=507770677,\nlaugh=507770818,\ndance1=507771019,\ndance2=507771955,\ndance3=507772104,\n}\nlocal j=i[h[1]:lower()]or tonumber(h[1])or 507770239\nlocal k=g.Character\nif k then\nlocal l=k:FindFirstChildOfClass\"Humanoid\"\nif l then\nlocal m=Instance.new\"Animation\"\nm.AnimationId=\"rbxassetid://\"..j\nlocal n=l:LoadAnimation(m)\nn:Play()\nd(\"Emote\",\"Playing: \"..h[1])\nend\nend\nend)\n\nc(\"spin\",\"Spin character\",{\"speed?\"},{\"sp\"},function(h)\nlocal i=tonumber(h[1])or 20\nlocal j=g.Character\nif j and j:FindFirstChild\"HumanoidRootPart\"then\nlocal k=Instance.new\"BodyAngularVelocity\"\nk.Name=\"SpinVelocity\"\nk.AngularVelocity=Vector3.new(0,i,0)\nk.MaxTorque=Vector3.new(0,math.huge,0)\nk.Parent=j.HumanoidRootPart\nd(\"Spin\",\"Spinning at speed \"..i)\nend\nend)\n\nc(\"rocket\",\"Launch into sky\",{\"height?\"},{\"rk\"},function(h)\nlocal i=tonumber(h[1])or 200\nlocal j=g.Character\nif j and j:FindFirstChild\"HumanoidRootPart\"then\nlocal k=Instance.new\"BodyVelocity\"\nk.Name=\"RocketVelocity\"\nk.Velocity=Vector3.new(0,i,0)\nk.MaxForce=Vector3.new(0,math.huge,0)\nk.Parent=j.HumanoidRootPart\ngame:GetService\"Debris\":AddItem(k,2)\nd(\"Rocket\",\"Launching to height \"..i)\nend\nend)\n\nc(\"size\",\"Change character size\",{\"scale\"},{\"s\"},function(h)\nlocal i=tonumber(h[1])or 1\nlocal j=g.Character\nif j then\nfor k,l in pairs(j:GetDescendants())do\nif l:IsA\"BasePart\"then\nl.Size=l.Size*i\nend\nend\nif j:FindFirstChild\"Humanoid\"then\nj.Humanoid.HipHeight=j.Humanoid.HipHeight*i\nend\nd(\"Size\",\"Scale set to \"..i)\nend\nend)\n\nc(\"color\",\"Change character color\",{\"r\",\"g\",\"b\"},{\"c\",\"clr\"},function(h)\nif#h<3 then\nd(\"Color\",\"Usage: ;color <r> <g> <b>\")\nreturn\nend\nlocal i=Color3.fromRGB(tonumber(h[1]),tonumber(h[2]),tonumber(h[3]))\nlocal j=g.Character\nif j then\nfor k,l in pairs(j:GetDescendants())do\nif l:IsA\"BasePart\"and l.Name~=\"HumanoidRootPart\"then\nl.Color=i\nend\nend\nd(\"Color\",\"Changed to RGB(\"..h[1]..\",\"..h[2]..\",\"..h[3]..\")\")\nend\nend)\n\nc(\"rainbow\",\"Rainbow character\",{},{\"rb\"},function()\nlocal h=g.Character\nif h then\nlocal i\ni=f.Heartbeat:Connect(function()\nif not h.Parent then i:Disconnect()return end\nlocal j=(tick()*0.5)%1\nlocal k=Color3.fromHSV(j,1,1)\nfor l,m in pairs(h:GetDescendants())do\nif m:IsA\"BasePart\"and m.Name~=\"HumanoidRootPart\"then\nm.Color=k\nend\nend\nend)\nd(\"Rainbow\",\"Rainbow mode enabled\")\nend\nend)\n\nc(\"particles\",\"Add particles\",{\"particle_type?\"},{\"part\",\"pt\"},function(h)\nlocal i=g.Character\nif i and i:FindFirstChild\"HumanoidRootPart\"then\nlocal j=Instance.new\"ParticleEmitter\"\nj.Texture=\"rbxassetid://241604788\"\nj.Rate=50\nj.Lifetime=NumberRange.new(1)\nj.Speed=NumberRange.new(5)\nj.Parent=i.HumanoidRootPart\nd(\"Particles\",\"Added particles\")\nend\nend)\n\nc(\"fire\",\"Add fire effect\",{},{\"f\"},function()\nlocal h=g.Character\nif h and h:FindFirstChild\"HumanoidRootPart\"then\nlocal i=Instance.new\"Fire\"\ni.Size=5\ni.Heat=10\ni.Parent=h.HumanoidRootPart\nd(\"Fire\",\"Fire effect added\")\nend\nend)\n\nc(\"sparkles\",\"Add sparkles\",{},{\"spk\"},function()\nlocal h=g.Character\nif h and h:FindFirstChild\"HumanoidRootPart\"then\nlocal i=Instance.new\"Sparkles\"\ni.Parent=h.HumanoidRootPart\nd(\"Sparkles\",\"Sparkles added\")\nend\nend)\nend\n\nreturn a",
-    ["commands/gameutils"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players local f=\nb.httpService\nlocal g=game:GetService\"TeleportService\"\n\nlocal h=e.LocalPlayer\n\nc(\"rejoin\",\"Rejoin current server\",{},{\"rj\",\"re\"},function()\ng:Teleport(game.PlaceId,h)\nd(\"Rejoin\",\"Rejoining...\")\nend)\n\nc(\"serverhop\",\"Hop to different server\",{\"type?\"},{\"sh\",\"hop\"},function(i)\nlocal j=i[1]or\"random\"\nd(\"Server Hop\",\"Searching for \"..j..\" server...\")\n\nend)\n\nc(\"jobid\",\"Copy current JobId\",{},{\"jid\",\"job\"},function()\nlocal i=game.JobId\nif setclipboard then\nsetclipboard(i)\nd(\"JobId\",\"Copied: \"..i)\nelse\nd(\"JobId\",\"JobId: \"..i)\nend\nend)\n\nc(\"waypoints\",\"Manage waypoints\",{\"action\",\"name?\"},{\"wp\",\"waypoint\"},function(i)\nlocal j=i[1]\nlocal k=i[2]or\"default\"\nd(\"Waypoints\",\"Action: \"..j..\" | Name: \"..k)\nend)\n\nc(\"dumpremotes\",\"Dump RemoteEvents/Functions\",{},{\"dumpr\",\"dr\"},function()\nd(\"Dump Remotes\",\"Dumping remotes...\")\nlocal i={}\nfor j,k in pairs(game:GetDescendants())do\nif k:IsA\"RemoteEvent\"or k:IsA\"RemoteFunction\"then\ntable.insert(i,k:GetFullName()..\" (\"..k.ClassName..\")\")\nend\nend\nif setclipboard then\nsetclipboard(table.concat(i,\"\\n\"))\nend\nd(\"Dump Remotes\",\"Found \"..#i..\" remotes (copied to clipboard)\")\nend)\n\nc(\"antikick\",\"Anti-kick protection\",{\"on/off\"},{\"ak\"},function(i)\nif i[1]==\"off\"or i[1]==\"false\"then\nd(\"Anti-Kick\",\"Disabled\")\nelse\nd(\"Anti-Kick\",\"Enabled\")\nend\nend)\nend\n\nreturn a",
-    ["commands/tools"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players\n\nlocal f=e.LocalPlayer\n\nc(\"givetool\",\"Give yourself a tool\",{\"tool_name/asset_id\"},{\"give\",\"gt\"},function(g)\nif#g==0 then\nd(\"Give Tool\",\"Usage: ;givetool <tool_name/asset_id>\")\nreturn\nend\nlocal h=table.concat(g,\" \")\nd(\"Give Tool\",\"Giving tool: \"..h)\n\nend)\n\nc(\"dupetool\",\"Duplicate held tool\",{},{\"duplicate\",\"dt\"},function()\nlocal g=f.Character\nif g then\nlocal h=g:FindFirstChildOfClass\"Tool\"\nif h then\nlocal i=h:Clone()\ni.Parent=f.Backpack\nd(\"Dupe Tool\",\"Duplicated: \"..h.Name)\nelse\nd(\"Dupe Tool\",\"No tool equipped\")\nend\nend\nend)\n\nc(\"toolgrip\",\"Change tool grip\",{\"x\",\"y\",\"z\"},{\"grip\",\"tg\"},function(g)\nif#g<3 then\nd(\"Tool Grip\",\"Usage: ;toolgrip <x> <y> <z>\")\nreturn\nend\nlocal h=f.Character\nif h then\nlocal i=h:FindFirstChildOfClass\"Tool\"\nif i then\ni.GripPos=Vector3.new(tonumber(g[1]),tonumber(g[2]),tonumber(g[3]))\nd(\"Tool Grip\",\"Grip changed\")\nend\nend\nend)\n\nc(\"nohandle\",\"Remove tool handle\",{},{\"nh\",\"noh\"},function()\nlocal g=f.Character\nif g then\nlocal h=g:FindFirstChildOfClass\"Tool\"\nif h then\nlocal i=h:FindFirstChild\"Handle\"\nif i then i:Destroy()end\nd(\"No Handle\",\"Handle removed\")\nend\nend\nend)\n\nc(\"equipall\",\"Equip all tools\",{},{\"ea\"},function()\nfor g,h in pairs(f.Backpack:GetChildren())do\nif h:IsA\"Tool\"then\nh.Parent=f.Character\nend\nend\nd(\"Equip All\",\"Equipped all tools\")\nend)\n\nc(\"toolsize\",\"Change tool size\",{\"size\"},{\"tsize\"},function(g)\nlocal h=tonumber(g[1])or 1\nlocal i=f.Character\nif i then\nlocal j=i:FindFirstChildOfClass\"Tool\"\nif j then\nfor k,l in pairs(j:GetDescendants())do\nif l:IsA\"BasePart\"then\nl.Size=l.Size*h\nend\nend\nd(\"Tool Size\",\"Size set to \"..h)\nend\nend\nend)\n\nc(\"toolcolor\",\"Change tool color\",{\"r\",\"g\",\"b\"},{\"tcolor\",\"tc\"},function(g)\nif#g<3 then\nd(\"Tool Color\",\"Usage: ;toolcolor <r> <g> <b>\")\nreturn\nend\nlocal h=Color3.fromRGB(tonumber(g[1]),tonumber(g[2]),tonumber(g[3]))\nlocal i=f.Character\nif i then\nlocal j=i:FindFirstChildOfClass\"Tool\"\nif j then\nfor k,l in pairs(j:GetDescendants())do\nif l:IsA\"BasePart\"then\nl.Color=h\nend\nend\nd(\"Tool Color\",\"Color changed\")\nend\nend\nend)\n\nc(\"toolreach\",\"Change tool reach\",{\"reach\"},{\"treach\",\"reach\"},function(g)\nlocal h=tonumber(g[1])or 10\nlocal i=f.Character\nif i then\nlocal j=i:FindFirstChildOfClass\"Tool\"\nif j then\nj.GripPos=Vector3.new(0,0,-h)\nd(\"Tool Reach\",\"Reach set to \"..h)\nend\nend\nend)\n\nc(\"givegear\",\"Give gear by asset ID\",{\"asset_id\"},{\"gear\",\"gg\"},function(g)\nif#g==0 then\nd(\"Give Gear\",\"Usage: ;givegear <asset_id>\")\nreturn\nend\nlocal h=tonumber(g[1])\nif h then\ngame:GetService\"InsertService\":LoadAsset(h):Destroy()\nd(\"Give Gear\",\"Loading gear: \"..h)\nend\nend)\nend\n\nreturn a",
-    ["commands/visuals"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify local e=\nb.players local f=\nb.runService\nlocal g=game:GetService\"Lighting\"\n\nc(\"fullbright\",\"Toggle fullbright\",{},{\"fb\",\"fullbrightness\"},function()\nif g.Brightness==2 then\ng.Brightness=1\ng.ClockTime=14\ng.FogEnd=100000\nd(\"Fullbright\",\"Disabled\")\nelse\ng.Brightness=2\ng.ClockTime=14\ng.FogEnd=100000\ng.Ambient=Color3.fromRGB(255,255,255)\nd(\"Fullbright\",\"Enabled\")\nend\nend)\n\nc(\"fog\",\"Toggle fog\",{\"on/off\"},{\"f\"},function(h)\nif h[1]==\"off\"or h[1]==\"false\"then\ng.FogEnd=100000\nd(\"Fog\",\"Disabled\")\nelse\ng.FogEnd=500\nd(\"Fog\",\"Enabled\")\nend\nend)\n\nc(\"sky\",\"Set custom sky\",{\"skybox_id?\"},{\"skybox\"},function(h)\nlocal i=g:FindFirstChildOfClass\"Sky\"or Instance.new(\"Sky\",g)\nif h[1]then\nlocal j=\"rbxassetid://\"..h[1]\ni.SkyboxBk=j\ni.SkyboxDn=j\ni.SkyboxFt=j\ni.SkyboxLf=j\ni.SkyboxRt=j\ni.SkyboxUp=j\nd(\"Sky\",\"Skybox set to: \"..h[1])\nelse\ni:Destroy()\nd(\"Sky\",\"Custom sky removed\")\nend\nend)\n\nc(\"shadows\",\"Toggle shadows\",{\"on/off\"},{\"sh\"},function(h)\nif h[1]==\"off\"or h[1]==\"false\"then\ng.GlobalShadows=false\nd(\"Shadows\",\"Disabled\")\nelse\ng.GlobalShadows=true\nd(\"Shadows\",\"Enabled\")\nend\nend)\n\nc(\"time\",\"Set time of day\",{\"time\"},{\"t\"},function(h)\nlocal i=tonumber(h[1])or 14\ng.ClockTime=i\nd(\"Time\",\"Set to \"..i..\":00\")\nend)\n\nc(\"fov\",\"Set field of view\",{\"fov\"},{\"fov\"},function(h)\nlocal i=tonumber(h[1])or 70\ngame.Workspace.CurrentCamera.FieldOfView=i\nd(\"FOV\",\"Set to \"..i)\nend)\n\nc(\"camera\",\"Camera settings\",{\"setting\",\"value?\"},{\"cam\"},function(h)\nlocal i=game.Workspace.CurrentCamera\nif h[1]==\"offset\"and h[2]then\nlocal j=tonumber(h[2])\ni.CFrame=i.CFrame*CFrame.new(0,0,j)\nelseif h[1]==\"reset\"then\ni.CameraSubject=localPlayer.Character.Humanoid\nend\nd(\"Camera\",\"Setting: \"..h[1])\nend)\n\nc(\"xray\",\"Toggle xray\",{\"on/off\"},{\"x\"},function(h)\nif h[1]==\"off\"or h[1]==\"false\"then\nfor i,j in pairs(workspace:GetDescendants())do\nif j:IsA\"BasePart\"and j.Transparency>0.5 then\nj.Transparency=0\nend\nend\nd(\"X-Ray\",\"Disabled\")\nelse\nfor i,j in pairs(workspace:GetDescendants())do\nif j:IsA\"BasePart\"and j.Name~=\"HumanoidRootPart\"then\nj.Transparency=0.7\nend\nend\nd(\"X-Ray\",\"Enabled\")\nend\nend)\nend\n\nreturn a",
-    ["core/commandSystem"] = "\n\n\n\nlocal a={}\na.__index=a\n\nfunction a.new()\nlocal b=setmetatable({},a)\nb.registry={\ncommands={},\naliases={},\ncategories={},\ncooldowns={},\nprefix=\";\"\n}\nreturn b\nend\n\nfunction a.setPrefix(b,c)\nb.registry.prefix=c\n_G._ae_commandPrefix=c\nend\n\nfunction a.getPrefix(b)\nreturn b.registry.prefix\nend\n\nlocal function normalizeName(b)\nreturn b:lower():gsub(\"[^%w]\",\"\")\nend\n\nfunction a.register(b,c,d,e,f,g,h)\nc=normalizeName(c)\n\nif b.registry.commands[c]then\nwarn(\"[CommandSystem] Command already exists: \"..c)\nreturn false\nend\n\nlocal i={\nname=c,\ndescription=d or\"No description\",\nargs=e or{},\naliases=f or{},\ncallback=g,\ncategory=h or\"general\",\ncooldown=0,\nlastUsed=0\n}\n\nb.registry.commands[c]=i\nb.registry.categories[h]=b.registry.categories[h]or{}\ntable.insert(b.registry.categories[h],c)\n\n\nfor j,k in ipairs(f or{})do\nk=normalizeName(k)\nb.registry.aliases[k]=c\nend\n\nreturn true\nend\n\nfunction a.unregister(b,c)\nc=normalizeName(c)\nlocal d=b.registry.commands[c]\nif d then\nfor e,f in ipairs(d.aliases)do\nb.registry.aliases[f]=nil\nend\nif b.registry.categories[d.category]then\nfor e,f in ipairs(b.registry.categories[d.category])do\nif f==c then\ntable.remove(b.registry.categories[d.category],e)\nbreak\nend\nend\nend\nb.registry.commands[c]=nil\nreturn true\nend\nreturn false\nend\n\nfunction a.execute(b,c)\nif not c or c==\"\"then return false end\n\nlocal d=b.registry.prefix\nif not c:sub(1,#d)==d then\nreturn false,\"Not a command\"\nend\n\nlocal e=c:sub(#d+1)\nlocal f=e:split\" \"\nlocal g=normalizeName(f[1])\nlocal h={}\n\nfor i=2,#f do\ntable.insert(h,f[i])\nend\n\n\nlocal i=b.registry.aliases[g]or g\nlocal j=b.registry.commands[i]\n\nif not j then\nreturn false,\"Unknown command: \"..g\nend\n\n\nlocal k=tick()\nif k-j.lastUsed<j.cooldown then\nreturn false,\"Command on cooldown\"\nend\nj.lastUsed=k\n\n\nlocal l,m=pcall(j.callback,h)\nif not l then\nwarn(\"[CommandSystem] Command error: \"..tostring(m))\nreturn false,\"Error: \"..tostring(m)\nend\n\nreturn true,m\nend\n\nfunction a.executeCommand(b,c)\nreturn b:execute(b.registry.prefix..c)\nend\n\nfunction a.getCompletions(b,c)\nc=c:lower()\nif c:sub(1,#b.registry.prefix)==b.registry.prefix then\nc=c:sub(#b.registry.prefix+1)\nend\n\nlocal d={}\n\nfor e,f in pairs(b.registry.commands)do\nif e:sub(1,#c)==c then\ntable.insert(d,{\nname=b.registry.prefix..e,\ndescription=f.description,\ncategory=f.category,\nargs=f.args\n})\nend\nend\n\nfor e,f in pairs(b.registry.aliases)do\nif e:sub(1,#c)==c then\nlocal g=b.registry.commands[f]\nif g then\ntable.insert(d,{\nname=b.registry.prefix..e,\ndescription=g.description..\" (alias)\",\ncategory=g.category,\nargs=g.args\n})\nend\nend\nend\n\ntable.sort(d,function(e,f)return e.name<f.name end)\nreturn d\nend\n\nfunction a.getAllCommands(b)\nlocal c={}\nfor d,e in pairs(b.registry.commands)do\ntable.insert(c,{\nname=b.registry.prefix..d,\ndescription=e.description,\ncategory=e.category,\nargs=e.args,\naliases=e.aliases\n})\nend\ntable.sort(c,function(d,e)\nif d.category~=e.category then\nreturn d.category<e.category\nend\nreturn d.name<e.name\nend)\nreturn c\nend\n\nfunction a.setCooldown(b,c,d)\nc=normalizeName(c)\nlocal e=b.registry.commands[c]or b.registry.commands[b.registry.aliases[c] ]\nif e then\ne.cooldown=d\nend\nend\n\nfunction a.getCommand(b,c)\nc=normalizeName(c)\nreturn b.registry.commands[c]or b.registry.commands[b.registry.aliases[c] ]\nend\n\n\nfunction a.reg(b,c,d,e,f,g)\nreturn a:register(b,c,d,e,f,g)\nend\n\nfunction a.toggle(b,c,d,e,f,g)\nreturn a:register(c,d,e,f,function(h)\ng(h)\nend,b)\nend\n\nreturn a",
-    ["core/eventBus"] = "\n\n\n\nlocal a={}\na.__index=a\n\nfunction a.new()\nlocal b=setmetatable({},a)\nb.listeners={}\nb.onceListeners={}\nb.running=false\nreturn b\nend\n\nfunction a.on(b,c,d,e)\ne=e or 0\nif not b.listeners[c]then\nb.listeners[c]={}\nend\n\ntable.insert(b.listeners[c],{\ncallback=d,\npriority=e\n})\n\n\ntable.sort(b.listeners[c],function(f,g)\nreturn f.priority>g.priority\nend)\n\nreturn function()b:off(c,d)end\nend\n\nfunction a.once(b,c,d,e)\nlocal function wrapper(...)\nb:off(c,wrapper)\nd(...)\nend\nreturn b:on(c,wrapper,e)\nend\n\nfunction a.off(b,c,d)\nif not b.listeners[c]then return end\n\nfor e,f in ipairs(b.listeners[c])do\nif f.callback==d then\ntable.remove(b.listeners[c],e)\nbreak\nend\nend\nend\n\nfunction a.fire(b,c,...)\nif not b.listeners[c]then return end\n\nlocal d={...}\nfor e,f in ipairs(b.listeners[c])do\nlocal g,h=pcall(f.callback,unpack(d))\nif not g then\nwarn(\"[EventBus] Error in \"..c..\": \"..tostring(h))\nend\nif h==false then\nbreak\nend\nend\nend\n\nfunction a.fireAsync(b,c,...)\ntask.spawn(function()\nb:fire(c,...)\nend)\nend\n\nfunction a.waitFor(b,c,d)\nd=d or 5\nlocal e=coroutine.running()\nlocal f\n\nf=b:once(c,function(...)\nif f then\nf()\nf=nil\nend\ntask.spawn(e,...)\nend)\n\nif d>0 then\ntask.delay(d,function()\nif f then\nf()\nf=nil\ntask.spawn(e,nil,\"timeout\")\nend\nend)\nend\n\nreturn coroutine.yield()\nend\n\nfunction a.promise(b,c,d)\nreturn function()\nreturn b:waitFor(c,d)\nend\nend\n\nfunction a.start(b)\nb.running=true\nend\n\nfunction a.stop(b)\nb.running=false\nb.listeners={}\nb.onceListeners={}\nend\n\nfunction a.clear(b,c)\nif c then\nb.listeners[c]=nil\nelse\nb.listeners={}\nend\nend\n\nfunction a.getListeners(b,c)\nreturn b.listeners[c]or{}\nend\n\nreturn a",
-    ["core/moduleManager"] = "\n\n\n\nlocal a={}\na.__index=a\n\nfunction a.new()\nlocal b=setmetatable({},a)\nb.modules={}\nb.loadOrder={}\nb.dependencies={}\nb.loading={}\nreturn b\nend\n\nfunction a.register(b,c,d,e)\nb.modules[c]=d\nb.dependencies[c]=e or{}\ntable.insert(b.loadOrder,c)\nreturn b\nend\n\nfunction a.get(b,c)\nreturn b.modules[c]\nend\n\nfunction a.loadAll(b)\nlocal c={}\nlocal function load(d)\nif c[d]then return b.modules[d]end\nif b.loading[d]then\nerror(\"Circular dependency detected: \"..d)\nend\n\nb.loading[d]=true\n\n\nfor e,f in ipairs(b.dependencies[d]or{})do\nload(f)\nend\n\nlocal e=b.modules[d]\nif type(e)==\"function\"then\ne=e(b)\nb.modules[d]=e\nend\n\nc[d]=true\nb.loading[d]=nil\nreturn e\nend\n\nfor d,e in ipairs(b.loadOrder)do\nload(e)\nend\n\nreturn b\nend\n\nfunction a.reload(b,c)\nif b.modules[c]then\nlocal d=b.dependencies[c]or{}\nfor e,f in ipairs(d)do\nb:reload(f)\nend\n\n\nlocal e,f=pcall(function()\nreturn require(script.Parent.Parent.features[c])\nend)\n\nif e then\nb.modules[c]=f\nprint(\"[ModuleManager] Reloaded: \"..c)\nelse\nwarn(\"[ModuleManager] Failed to reload \"..c..\": \"..tostring(f))\nend\nend\nend\n\nfunction a.unload(b,c)\nif b.modules[c]then\nlocal d=b.modules[c]\nif type(d)==\"table\"and d.cleanup then\nd.cleanup()\nend\nb.modules[c]=nil\nprint(\"[ModuleManager] Unloaded: \"..c)\nend\nend\n\nreturn a",
-    ["core/settingsManager"] = "\n\n\n\n\nlocal a=game:GetService\"HttpService\"\n\n\nlocal function hasReadFile()\nreturn type(readfile)==\"function\"\nend\n\nlocal function hasWriteFile()\nreturn type(writefile)==\"function\"\nend\n\nlocal function hasMakeFolder()\nreturn type(makefolder)==\"function\"\nend\n\nlocal function hasIsFolder()\nreturn type(isfolder)==\"function\"\nend\n\n\n\n\n\nlocal b={}\nb.__index=b\n\nlocal c=\"Aetheris_Settings.json\"\nlocal d={\nversion=1,\nprofiles={\ndefault={}\n},\nactiveProfile=\"default\",\ncategories={}\n}\n\n\nlocal e={}\n\nfunction b.new()\nlocal f=setmetatable({},b)\nf.data=f:load()\nf:ensureStructure()\nreturn f\nend\n\nfunction b.load(f)\n\nif hasReadFile()then\nlocal g,h=pcall(function()\nreturn readfile(c)\nend)\n\nif g and h then\nlocal i,j=pcall(function()\nreturn a:JSONDecode(h)\nend)\nif i and j then\nreturn f:migrate(j)\nend\nend\nend\n\n\nif e[c]then\nlocal g,h=pcall(function()\nreturn a:JSONDecode(e[c])\nend)\nif g and h then\nreturn f:migrate(h)\nend\nend\n\nreturn table.clone(d)\nend\n\nfunction b.save(f)\nlocal g,h=pcall(function()\nreturn a:JSONEncode(f.data)\nend)\n\nif g then\n\nif hasWriteFile()then\npcall(function()\n\nif hasMakeFolder()and hasIsFolder()then\nlocal i=c:match\"(.+)/[^/]+$\"\nif i and not isfolder(i)then\nmakefolder(i)\nend\nend\nwritefile(c,h)\nend)\nend\n\n\ne[c]=h\nend\nend\n\nfunction b.migrate(f,g)\n\nif not g.version then\ng.version=1\ng.profiles={default=g}\ng.activeProfile=\"default\"\ng.categories={}\nend\n\nif g.version<2 then\n\ng.categories=g.categories or{}\ng.version=2\nend\n\nreturn g\nend\n\nfunction b.ensureStructure(f)\nf.data.profiles=f.data.profiles or{default={}}\nf.data.activeProfile=f.data.activeProfile or\"default\"\nf.data.categories=f.data.categories or{}\nf:save()\nend\n\nfunction b.getProfile(f)\nreturn f.data.profiles[f.data.activeProfile]or{}\nend\n\nfunction b.getCategory(f,g)\nlocal h=f:getProfile()\nreturn h[g]or{}\nend\n\nfunction b.setCategory(f,g,h)\nlocal i=f:getProfile()\ni[g]=h\nf:save()\nend\n\nfunction b.get(f,g,h)\nlocal i=f:getProfile()\nlocal j=g:split\".\"\nlocal k=i\n\nfor l,m in ipairs(j)do\nif type(k)==\"table\"and k[m]~=nil then\nk=k[m]\nelse\nreturn h\nend\nend\n\nreturn k\nend\n\nfunction b.set(f,g,h)\nlocal i=f:getProfile()\nlocal j=g:split\".\"\nlocal k=i\n\nfor l=1,#j-1 do\nlocal m=j[l]\nif type(k[m])~=\"table\"then\nk[m]={}\nend\nk=k[m]\nend\n\nk[j[#j] ]=h\nf:save()\nend\n\nfunction b.createProfile(f,g)\nif not f.data.profiles[g]then\nf.data.profiles[g]={}\nf:save()\nreturn true\nend\nreturn false\nend\n\nfunction b.switchProfile(f,g)\nif f.data.profiles[g]then\nf.data.activeProfile=g\nf:save()\nreturn true\nend\nreturn false\nend\n\nfunction b.deleteProfile(f,g)\nif g~=\"default\"and f.data.profiles[g]then\nf.data.profiles[g]=nil\nif f.data.activeProfile==g then\nf.data.activeProfile=\"default\"\nend\nf:save()\nreturn true\nend\nreturn false\nend\n\nfunction b.getProfiles(f)\nlocal g={}\nfor h,i in pairs(f.data.profiles)do\ntable.insert(g,h)\nend\nreturn g\nend\n\nfunction b.export(f)\nreturn a:JSONEncode(f.data)\nend\n\nfunction b.import(f,g)\nlocal h,i=pcall(function()\nreturn a:JSONDecode(g)\nend)\n\nif h and i then\nf.data=f:migrate(i)\nf:save()\nreturn true\nend\nreturn false\nend\n\nfunction b.reset(f)\nf.data=table.clone(d)\nf:save()\nend\n\nreturn b",
-    ["features/aimbot"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"aimbot\",\"Toggle aimbot\",{\"on/off?\"},{\"aim\"},function(e)\nif e[1]==\"off\"or e[1]==\"false\"then\nd(\"Aimbot\",\"Disabled\")\nelse\nd(\"Aimbot\",\"Enabled\")\nend\nend)\n\nc(\"aimbottoggle\",\"Toggle aimbot mode\",{\"mode\"},{\"aimmode\"},function(e)\nd(\"Aimbot\",\"Mode: \"..(e[1]or\"legit\"))\nend)\n\nc(\"aimbotfov\",\"Set aimbot FOV\",{\"fov\"},{\"aimfov\"},function(e)\nd(\"Aimbot\",\"FOV: \"..(e[1]or\"100\"))\nend)\nend\n\nreturn a",
-    ["features/animationPlayer"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players\n\nlocal f=e.LocalPlayer\nlocal g\n\nc(\"animplayer\",\"Play animation by ID\",{\"animation_id\"},{\"anim\",\"playanim\"},function(h)\nif#h==0 then\nd(\"Animation Player\",\"Usage: ;animplayer <animation_id>\")\nreturn\nend\nlocal i=f.Character\nif i then\nlocal j=i:FindFirstChildOfClass\"Humanoid\"\nif j then\nif g then g:Stop()end\nlocal k=Instance.new\"Animation\"\nk.AnimationId=\"rbxassetid://\"..h[1]\ng=j:LoadAnimation(k)\ng:Play()\nd(\"Animation Player\",\"Playing: \"..h[1])\nend\nend\nend)\n\nc(\"animstop\",\"Stop current animation\",{},{\"animstop\",\"stopanim\"},function()\nif g then\ng:Stop()\ng=nil\nd(\"Animation Player\",\"Stopped\")\nend\nend)\nend\n\nreturn a",
-    ["features/animationSuite"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"animationsuite\",\"Open animation suite\",{},{\"asuite\",\"anims\"},function()\nd(\"Animation Suite\",\"Animation suite opened\")\nend)\nend\n\nreturn a",
-    ["features/antiAFK"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.runService\nlocal f=b.players\nlocal g=game:GetService\"VirtualInputManager\"\n\nlocal h=f.LocalPlayer\nlocal i=false\nlocal j=\"move\"\nlocal k=60\nlocal l\n\nlocal function startAntiAFK()\nif l then l:Disconnect()end\n\ni=true\n\nif j==\"move\"then\n\nl=e.Heartbeat:Connect(function()\nif not i then return end\ng:SendKeyEvent(true,Enum.KeyCode.W,false,game)\ntask.wait(0.1)\ng:SendKeyEvent(false,Enum.KeyCode.W,false,game)\ntask.wait(k-0.1)\nend)\nelseif j==\"jump\"then\nl=e.Heartbeat:Connect(function()\nif not i then return end\nlocal m=h.Character\nif m and m:FindFirstChildOfClass\"Humanoid\"then\nm.Humanoid.Jump=true\nend\ntask.wait(k)\nend)\nelseif j==\"camera\"then\nl=e.Heartbeat:Connect(function()\nif not i then return end\nlocal m=workspace.CurrentCamera\nif m then\nm.CFrame=m.CFrame*CFrame.Angles(0,math.rad(0.1),0)\nend\ntask.wait(k)\nend)\nelseif j==\"chat\"then\nl=e.Heartbeat:Connect(function()\nif not i then return end\n\nlocal m=game:GetService\"TextChatService\"\nif m.ChatVersion==Enum.ChatVersion.TextChatService then\nlocal n=m:WaitForChild\"TextChannels\":WaitForChild\"RBXGeneral\"\nn:SendAsync\" \"\nend\ntask.wait(k)\nend)\nend\nend\n\nlocal function stopAntiAFK()\ni=false\nif l then\nl:Disconnect()\nl=nil\nend\nend\n\nc(\"antiafk\",\"Toggle anti-AFK\",{\"on/off?\"},{\"afk\",\"noafk\"},function(m)\nif m[1]==\"off\"or m[1]==\"false\"then\nstopAntiAFK()\nd(\"Anti-AFK\",\"Disabled\")\nelseif m[1]==\"on\"or m[1]==\"true\"then\nstartAntiAFK()\nd(\"Anti-AFK\",\"Enabled (Mode: \"..j..\")\")\nelse\ni=not i\nif i then\nstartAntiAFK()\nd(\"Anti-AFK\",\"Enabled (Mode: \"..j..\")\")\nelse\nstopAntiAFK()\nd(\"Anti-AFK\",\"Disabled\")\nend\nend\nend)\n\nc(\"antiafkmode\",\"Set anti-AFK mode\",{\"mode\"},{\"afkmode\"},function(m)\nlocal n={move=true,jump=true,camera=true,chat=true}\nif m[1]and n[m[1]:lower()]then\nj=m[1]:lower()\nif i then\nstopAntiAFK()\nstartAntiAFK()\nend\nd(\"Anti-AFK\",\"Mode set to: \"..j)\nelse\nd(\"Anti-AFK\",\"Modes: move, jump, camera, chat\")\nend\nend)\n\nc(\"antiafkinterval\",\"Set anti-AFK interval\",{\"seconds\"},{\"afkinterval\",\"afkint\"},function(m)\nlocal n=tonumber(m[1])\nif n and n>=10 and n<=300 then\nk=n\nif i then\nstopAntiAFK()\nstartAntiAFK()\nend\nd(\"Anti-AFK\",\"Interval set to: \"..n..\"s\")\nelse\nd(\"Anti-AFK\",\"Interval must be 10-300 seconds\")\nend\nend)\nend\n\nreturn a",
-    ["features/antiCheatDetector"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"anticheat\",\"Scan for anti-cheat\",{},{\"ac\",\"acscan\"},function()\nd(\"Anti-Cheat Detector\",\"Scanning...\")\nend)\n\nc(\"acscan\",\"Full anti-cheat scan\",{},{\"acfull\"},function()\nd(\"Anti-Cheat Detector\",\"Full scan started\")\nend)\n\nc(\"aclist\",\"List known anti-cheats\",{},{\"acknown\"},function()\nd(\"Anti-Cheat Detector\",\"Known: Byfron, Hyperion, etc.\")\nend)\nend\n\nreturn a",
-    ["features/assetLogger"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify local e=\nb.httpService\n\nc(\"assetlog\",\"Log all assets\",{},{\"alog\",\"assets\"},function()\nd(\"Asset Logger\",\"Logging assets...\")\nend)\n\nc(\"assetlogclear\",\"Clear asset log\",{},{\"alogclear\"},function()\nd(\"Asset Logger\",\"Log cleared\")\nend)\n\nc(\"assetlogscan\",\"Scan for new assets\",{},{\"alogscan\"},function()\nd(\"Asset Logger\",\"Scanning...\")\nend)\nend\n\nreturn a",
-    ["features/autoClicker"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=game:GetService\"VirtualInputManager\"\nlocal f=b.runService local g=\nb.userInputService\n\nlocal h=false\nlocal i=0.1\nlocal j\n\nc(\"autoclicker\",\"Toggle auto clicker\",{\"on/off?\"},{\"ac\",\"clicker\"},function(k)\nif k[1]==\"off\"or k[1]==\"false\"then\nh=false\nif j then j:Disconnect()end\nd(\"Auto Clicker\",\"Disabled\")\nelseif k[1]==\"on\"or k[1]==\"true\"then\nh=true\nd(\"Auto Clicker\",\"Enabled\")\nelse\nh=not h\nd(\"Auto Clicker\",h and\"Enabled\"or\"Disabled\")\nend\n\nif h then\nj=f.Heartbeat:Connect(function()\nif not h then return end\ne:SendMouseButtonEvent(0,0,0,true,game,0)\ntask.wait(i)\ne:SendMouseButtonEvent(0,0,0,false,game,0)\ntask.wait(i)\nend)\nelseif j then\nj:Disconnect()\nend\nend)\nend\n\nreturn a",
-    ["features/autoExecManager"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"autoexec\",\"Open auto-exec manager\",{},{\"aexec\",\"autoexec\"},function()\nd(\"Auto Exec Manager\",\"Auto-exec manager opened\")\nend)\nend\n\nreturn a",
-    ["features/autoMessage"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify local e=\nb.players local f=\nb.httpService\n\nlocal g={}\nlocal h=false\n\nc(\"automessage\",\"Toggle auto-message\",{\"on/off?\"},{\"am\",\"automsg\"},function(i)\nif i[1]==\"off\"or i[1]==\"false\"then\nh=false\nd(\"Auto Message\",\"Disabled\")\nelseif i[1]==\"on\"or i[1]==\"true\"then\nh=true\nd(\"Auto Message\",\"Enabled\")\nelse\nh=not h\nd(\"Auto Message\",h and\"Enabled\"or\"Disabled\")\nend\nend)\n\nc(\"amadd\",\"Add auto-message trigger\",{\"trigger\",\"response...\"},{\"amaddtrigger\"},function(i)\nif#i<2 then\nd(\"Auto Message\",\"Usage: ;amadd <trigger> <response>\")\nreturn\nend\ng[i[1]:lower()]=table.concat(i,\" \",2)\nd(\"Auto Message\",\"Added trigger: \"..i[1])\nend)\n\nc(\"amlist\",\"List auto-message triggers\",{},{\"amtriggers\"},function()\nif next(g)==nil then\nd(\"Auto Message\",\"No triggers set\")\nreturn\nend\nlocal i=\"Auto Message Triggers:\\n\"\nfor j,k in pairs(g)do\ni=i..j..\" -> \"..k..\"\\n\"\nend\nd(\"Auto Message\",i)\nend)\n\n\nlocal i=game:GetService\"TextChatService\"\nif i.ChatVersion==Enum.ChatVersion.TextChatService then\ni.MessageReceived:Connect(function(j)\nif not h then return end\nlocal k=j.Text:lower()\nfor l,m in pairs(g)do\nif k:find(l,1,true)then\ntask.wait(0.5)\nlocal n=i:WaitForChild\"TextChannels\":WaitForChild\"RBXGeneral\"\nn:SendAsync(m)\nbreak\nend\nend\nend)\nend\nend\n\nreturn a",
-    ["features/chatLogger"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players local f=\nb.httpService\n\nlocal g={}\nlocal h=true\n\nc(\"chatlogger\",\"Toggle chat logger\",{\"on/off?\"},{\"clog\",\"chatlog\"},function(i)\nif i[1]==\"off\"or i[1]==\"false\"then\nh=false\nd(\"Chat Logger\",\"Disabled\")\nelseif i[1]==\"on\"or i[1]==\"true\"then\nh=true\nd(\"Chat Logger\",\"Enabled\")\nelse\nh=not h\nd(\"Chat Logger\",h and\"Enabled\"or\"Disabled\")\nend\nend)\n\nc(\"chatspy\",\"Spy on all chat\",{},{\"spy\"},function()\nd(\"Chat Spy\",\"Chat spy toggled\")\nend)\n\n\nlocal i=game:GetService\"TextChatService\"\nif i.ChatVersion==Enum.ChatVersion.TextChatService then\ni.MessageReceived:Connect(function(j)\nif not h then return end\ntable.insert(g,{\ntime=os.date\"%H:%M:%S\",\nplayer=j.TextSource and e:GetPlayerByUserId(j.TextSource.UserId)and j.TextSource.UserId or\"Unknown\",\nmessage=j.Text\n})\nif#g>1000 then table.remove(g,1)end\nend)\nend\nend\n\nreturn a",
-    ["features/combatTools"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players local f=\nb.runService local g=\n\ne.LocalPlayer\nlocal h=false\n\nc(\"combattools\",\"Combat tools menu\",{},{\"combat\"},function()\nd(\"Combat Tools\",\"Combat menu opened\")\nend)\n\nc(\"killaura\",\"Toggle kill aura\",{\"on/off?\"},{\"ka\",\"killaura\"},function(i)\nh=not h\nd(\"Combat Tools\",\"Kill Aura: \"..(h and\"On\"or\"Off\"))\nend)\n\nc(\"hitbox\",\"Toggle hitbox expander\",{\"on/off?\"},{\"hb\",\"hitbox\"},function(i)\nd(\"Combat Tools\",\"Hitbox: \"..(i[1]or\"toggle\"))\nend)\n\nc(\"autoparry\",\"Toggle auto parry\",{\"on/off?\"},{\"ap\",\"parry\"},function(i)\nd(\"Combat Tools\",\"Auto Parry: \"..(i[1]or\"toggle\"))\nend)\nend\n\nreturn a",
-    ["features/commandPalette"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.userInputService\nlocal f=b.createInstance\nlocal g=b.C or _G.C\nlocal h=b.tween or _G.tween\nlocal i=b.makeFloatingPanel or _G.makeFloatingPanel\n\nlocal j=false\nlocal k\n\nc(\"cmdpalette\",\"Open command palette\",{},{\"palette\",\"cp\",\"commands\"},function()\nif j and k then\nk:Destroy()\nj=false\nreturn\nend\n\nj=true\n\nif not i then\nd(\"Command Palette\",\"UI not ready\")\nj=false\nreturn\nend\n\nk=i{\ntitle=\"Command Palette (Ctrl+Shift+P)\",\nsize=Vector2.new(500,400),\nposition=UDim2.new(0.5,-250,0.3,0),\n_aeL=_G._aeL\n}\n\nif not k then\nj=false\nreturn\nend\n\nlocal l=k.Content\n\n\nlocal m=f(\"TextBox\",{\nName=\"SearchBox\",\nSize=UDim2.new(1,-20,0,40),\nPosition=UDim2.new(0,10,0,10),\nBackgroundColor3=g.InputBackground,\nBorderSizePixel=0,\nPlaceholderText=\"Search commands... (type to filter)\",\nText=\"\",\nTextColor3=g.Text,\nPlaceholderColor3=g.TextDim,\nTextSize=16,\nFont=Enum.Font.Gotham,\nTextXAlignment=Enum.TextXAlignment.Left,\nClearTextOnFocus=false,\nParent=l\n})\nf(\"UICorner\",{CornerRadius=UDim.new(0,8),Parent=m})\nf(\"UIPadding\",{PaddingLeft=UDim.new(0,15),Parent=m})\n\n\nlocal n=f(\"ScrollingFrame\",{\nName=\"ResultsFrame\",\nSize=UDim2.new(1,-20,1,-70),\nPosition=UDim2.new(0,10,0,60),\nBackgroundTransparency=1,\nBorderSizePixel=0,\nScrollBarThickness=6,\nScrollBarImageColor3=g.ScrollBar,\nCanvasSize=UDim2.new(0,0,0,0),\nParent=l\n})\n\nf(\"UIListLayout\",{\nPadding=UDim.new(0,5),\nParent=n\n})\n\n\nlocal o={}\nif _G.reg and _G.reg.getAllCommands then\no=_G.reg.getAllCommands()\nend\n\nlocal function createCommandEntry(p)\nlocal q=f(\"TextButton\",{\nName=\"Entry_\"..p.name,\nSize=UDim2.new(1,0,0,50),\nBackgroundColor3=g.BackgroundSecondary,\nBorderSizePixel=0,\nText=\"\",\nAutoButtonColor=false,\nParent=n\n})\nf(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=q})\n\nf(\"TextLabel\",{\nSize=UDim2.new(1,-20,0,25),\nPosition=UDim2.new(0,15,0,5),\nBackgroundTransparency=1,\nText=p.name,\nTextColor3=g.Text,\nTextSize=15,\nFont=Enum.Font.GothamBold,\nTextXAlignment=Enum.TextXAlignment.Left,\nParent=q\n})\n\nf(\"TextLabel\",{\nSize=UDim2.new(1,-20,0,20),\nPosition=UDim2.new(0,15,0,28),\nBackgroundTransparency=1,\nText=p.description,\nTextColor3=g.TextMuted,\nTextSize=12,\nFont=Enum.Font.Gotham,\nTextXAlignment=Enum.TextXAlignment.Left,\nTextTruncate=Enum.TextTruncate.AtEnd,\nParent=q\n})\n\nif p.category then\nlocal r=f(\"TextLabel\",{\nSize=UDim2.new(0,80,0,20),\nPosition=UDim2.new(1,-90,0,5),\nBackgroundColor3=g.Accent,\nBorderSizePixel=0,\nText=p.category:upper(),\nTextColor3=g.Text,\nTextSize=10,\nFont=Enum.Font.GothamBold,\nTextXAlignment=Enum.TextXAlignment.Center,\nParent=q\n})\nf(\"UICorner\",{CornerRadius=UDim.new(0,4),Parent=r})\nend\n\nq.MouseButton1Click:Connect(function()\nif _G.reg and _G.reg.executeCommand then\n_G.reg.executeCommand(p.name)\nend\nk:Destroy()\nj=false\nend)\n\nq.MouseEnter:Connect(function()\nh(q,{BackgroundColor3=g.Hover},0.1)\nend)\nq.MouseLeave:Connect(function()\nh(q,{BackgroundColor3=g.BackgroundSecondary},0.1)\nend)\n\nreturn q\nend\n\nlocal function updateResults(p)\n\nfor q,r in pairs(n:GetChildren())do\nif r:IsA\"TextButton\"then r:Destroy()end\nend\n\np=p:lower()\nlocal q=0\n\nfor r,s in ipairs(o)do\nif p==\"\"or\ns.name:lower():find(p,1,true)or\ns.description:lower():find(p,1,true)or\n(s.category and s.category:lower():find(p,1,true))then\ncreateCommandEntry(s)\nq=q+1\nend\nend\n\n\nn.CanvasSize=UDim2.new(0,0,0,q*55)\nend\n\nm:GetPropertyChangedSignal\"Text\":Connect(function()\nupdateResults(m.Text)\nend)\n\nm:CaptureFocus()\nupdateResults\"\"\n\n\nlocal p\np=e.InputBegan:Connect(function(q,r)\nif q.KeyCode==Enum.KeyCode.Escape and j then\nk:Destroy()\nj=false\np:Disconnect()\nend\nend)\n\nk.OnClose=function()\nj=false\nif p then p:Disconnect()end\nend\nend)\n\n\ne.InputBegan:Connect(function(l,m)\nif not m and l.KeyCode==Enum.KeyCode.P and\ne:IsKeyDown(Enum.KeyCode.LeftControl)and\ne:IsKeyDown(Enum.KeyCode.LeftShift)then\nif _G.reg and _G.reg.executeCommand then\n_G.reg.executeCommand\"cmdpalette\"\nend\nend\nend)\nend\n\nreturn a",
-    ["features/enhancedESP"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"enhancedesp\",\"Toggle enhanced ESP\",{\"on/off?\"},{\"eesp\",\"enhanced\"},function(e)\nif e[1]==\"off\"or e[1]==\"false\"then\nd(\"Enhanced ESP\",\"Disabled\")\nelse\nd(\"Enhanced ESP\",\"Enabled\")\nend\nend)\n\nc(\"esptoggle\",\"Toggle ESP type\",{\"type\"},{\"esptype\"},function(e)\nd(\"Enhanced ESP\",\"Type: \"..(e[1]or\"chams\"))\nend)\n\nc(\"espcolor\",\"Set ESP color\",{\"r\",\"g\",\"b\"},{\"espcol\"},function(e)\nif#e>=3 then\nd(\"Enhanced ESP\",\"Color set\")\nend\nend)\nend\n\nreturn a",
-    ["features/gameAnalyzer"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"gameanalyzer\",\"Analyze current game\",{},{\"ganalyze\",\"analyze\"},function()\nd(\"Game Analyzer\",\"Analyzing game...\")\nend)\nend\n\nreturn a",
-    ["features/gameScripts"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"gamescripts\",\"Open game scripts panel\",{},{\"gscripts\",\"gamepanel\"},function()\nd(\"Game Scripts\",\"Game scripts panel opened\")\nend)\nend\n\nreturn a",
-    ["features/itemESP"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify local e=\nb.runService local f=\nb.players\n\nlocal g=false\nlocal h={}\n\nc(\"itemesp\",\"Toggle item ESP\",{\"on/off?\"},{\"iesp\",\"item\"},function(i)\nif i[1]==\"off\"or i[1]==\"false\"then\ng=false\nfor j,k in pairs(h)do k:Destroy()end\nh={}\nd(\"Item ESP\",\"Disabled\")\nelseif i[1]==\"on\"or i[1]==\"true\"then\ng=true\nd(\"Item ESP\",\"Enabled\")\nelse\ng=not g\nif not g then\nfor j,k in pairs(h)do k:Destroy()end\nh={}\nend\nd(\"Item ESP\",g and\"Enabled\"or\"Disabled\")\nend\nend)\nend\n\nreturn a",
-    ["features/macroRecorder"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify local e=\nb.runService local f=\nb.userInputService\n\nlocal g=false\nlocal h={}\nlocal i=false\n\nc(\"macro\",\"Toggle macro recorder\",{\"record/play/stop\"},{\"macro\",\"mr\"},function(j)\nlocal k=j[1]or\"toggle\"\n\nif k==\"record\"then\ng=true\nh={}\nd(\"Macro Recorder\",\"Recording started...\")\nelseif k==\"play\"then\nif#h==0 then\nd(\"Macro Recorder\",\"No macro recorded\")\nreturn\nend\ni=true\nd(\"Macro Recorder\",\"Playing macro...\")\ntask.spawn(function()\nfor l,m in ipairs(h)do\nif not i then break end\ntask.wait(m.delay)\n\nend\ni=false\nd(\"Macro Recorder\",\"Playback finished\")\nend)\nelseif k==\"stop\"then\ng=false\ni=false\nd(\"Macro Recorder\",\"Stopped\")\nelse\ng=not g\nif g then\nh={}\nd(\"Macro Recorder\",\"Recording started...\")\nelse\nd(\"Macro Recorder\",\"Recording stopped. \"..#h..\" actions recorded\")\nend\nend\nend)\nend\n\nreturn a",
-    ["features/movement"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players local f=\nb.runService\n\nlocal g=e.LocalPlayer\nlocal h=false\nlocal i=false\nlocal j=false\nlocal k=16\n\nc(\"movement\",\"Movement settings\",{},{\"move\"},function()\nd(\"Movement\",\"Movement menu opened\")\nend)\n\nc(\"bhop\",\"Toggle bunny hop\",{\"on/off?\"},{\"bunnyhop\"},function(l)\nj=not j\nd(\"Movement\",\"Bunny hop: \"..(j and\"On\"or\"Off\"))\nend)\n\nc(\"fly\",\"Toggle fly\",{\"on/off?\"},{\"f\"},function(l)\nh=not h\nd(\"Movement\",\"Fly: \"..(h and\"On\"or\"Off\"))\nif h then\ntask.spawn(function()\nwhile h and g.Character do\nlocal m=g.Character\nlocal n=m and m:FindFirstChild\"HumanoidRootPart\"\nif n then\nn.Velocity=Vector3.new(0,0,0)\nlocal o=Vector3.new()\nif game:GetService\"UserInputService\":IsKeyDown(Enum.KeyCode.W)then o=o+workspace.CurrentCamera.CFrame.LookVector end\nif game:GetService\"UserInputService\":IsKeyDown(Enum.KeyCode.S)then o=o-workspace.CurrentCamera.CFrame.LookVector end\nif game:GetService\"UserInputService\":IsKeyDown(Enum.KeyCode.A)then o=o-workspace.CurrentCamera.CFrame.RightVector end\nif game:GetService\"UserInputService\":IsKeyDown(Enum.KeyCode.D)then o=o+workspace.CurrentCamera.CFrame.RightVector end\nif game:GetService\"UserInputService\":IsKeyDown(Enum.KeyCode.Space)then o=o+Vector3.new(0,1,0)end\nif game:GetService\"UserInputService\":IsKeyDown(Enum.KeyCode.LeftShift)then o=o-Vector3.new(0,1,0)end\nif o.Magnitude>0 then\nn.CFrame=n.CFrame+o.Unit*2\nend\nend\ntask.wait()\nend\nend)\nend\nend)\n\nc(\"noclip\",\"Toggle noclip\",{\"on/off?\"},{\"nc\"},function(l)\ni=not i\nd(\"Movement\",\"Noclip: \"..(i and\"On\"or\"Off\"))\nend)\n\nc(\"speed\",\"Set walk speed\",{\"speed\"},{\"sp\",\"ws\"},function(l)\nk=tonumber(l[1])or 16\nlocal m=g.Character\nlocal n=m and m:FindFirstChildOfClass\"Humanoid\"\nif n then n.WalkSpeed=k end\nd(\"Movement\",\"Speed: \"..k)\nend)\nend\n\nreturn a",
-    ["features/networkProfiler"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=game:GetService\"Stats\"local f=\nb.runService\n\nc(\"netprofiler\",\"Show network profiler\",{},{\"netprof\",\"netprofiler\"},function()\nlocal g=e.Network.ServerStatsItem[\"Data Ping\"]:GetValue()\nlocal h=e.Network.ServerStatsItem[\"Data Sent\"]:GetValue()\nlocal i=e.Network.ServerStatsItem[\"Data Received\"]:GetValue()\nd(\"Network Profiler\",\"Ping: \"..math.floor(g)..\"ms\\nSent: \"..math.floor(h)..\" B/s\\nReceived: \"..math.floor(i)..\" B/s\")\nend)\n\nc(\"netprof\",\"Quick network stats\",{},{\"np\"},function()\nlocal g=e.Network.ServerStatsItem[\"Data Ping\"]:GetValue()\nd(\"Network\",\"Ping: \"..math.floor(g)..\"ms\")\nend)\nend\n\nreturn a",
-    ["features/notificationCenter"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"notifications\",\"Open notification center\",{},{\"notif\",\"nc\",\"notifcenter\"},function()\nd(\"Notifications\",\"Notification center opened\")\nend)\n\nc(\"notify\",\"Send test notification\",{\"title\",\"message...\"},{\"testnotif\"},function(e)\nif#e<2 then\nd(\"Test\",\"Usage: ;notify <title> <message>\")\nreturn\nend\nd(e[1],table.concat(e,\" \",2))\nend)\nend\n\nreturn a",
-    ["features/performanceOptimizer"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=game:GetService\"Lighting\"\nlocal f=workspace:FindFirstChildOfClass\"Terrain\"\n\nc(\"perf\",\"Toggle performance optimizer\",{\"on/off?\"},{\"performance\",\"optimizer\"},function(g)\nif g[1]==\"off\"or g[1]==\"false\"then\nd(\"Performance\",\"Restoring quality...\")\nelse\nd(\"Performance\",\"Optimizing...\")\ne.GlobalShadows=false\ne.FogEnd=100000\nif f then\nf.WaterWaveSize=0\nf.WaterWaveSpeed=0\nf.WaterReflectance=0\nf.WaterTransparency=1\nend\nfor h,i in pairs(workspace:GetDescendants())do\nif i:IsA\"ParticleEmitter\"or i:IsA\"Trail\"or i:IsA\"Smoke\"or i:IsA\"Fire\"then\ni.Enabled=false\nend\nend\nsettings().Rendering.QualityLevel=Enum.QualityLevel.Level01\nend\nend)\n\nc(\"perfenable\",\"Enable performance mode\",{},{\"perfon\"},function()\nd(\"Performance\",\"Performance mode enabled\")\nend)\n\nc(\"perflowgraphics\",\"Set low graphics\",{},{\"lowgfx\",\"lg\"},function()\nsettings().Rendering.QualityLevel=Enum.QualityLevel.Level01\nd(\"Performance\",\"Low graphics enabled\")\nend)\nend\n\nreturn a",
-    ["features/playerTools"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players local f=\n\ne.LocalPlayer\n\nc(\"playertools\",\"Player tools menu\",{},{\"ptools\",\"ptools\"},function()\nd(\"Player Tools\",\"Player tools menu opened\")\nend)\n\nc(\"godmode\",\"Toggle god mode\",{\"on/off?\"},{\"god\",\"gm\"},function(g)\nd(\"Player Tools\",\"God Mode: \"..(g[1]or\"toggle\"))\nend)\n\nc(\"noclip\",\"Toggle noclip\",{\"on/off?\"},{\"nc\"},function(g)\nd(\"Player Tools\",\"Noclip: \"..(g[1]or\"toggle\"))\nend)\n\nc(\"invisible\",\"Toggle invisible\",{\"on/off?\"},{\"invis\",\"inv\"},function(g)\nd(\"Player Tools\",\"Invisible: \"..(g[1]or\"toggle\"))\nend)\n\nc(\"nofalldamage\",\"Toggle no fall damage\",{\"on/off?\"},{\"nfd\",\"nofall\"},function(g)\nd(\"Player Tools\",\"No Fall Damage: \"..(g[1]or\"toggle\"))\nend)\nend\n\nreturn a",
-    ["features/playerTracker"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify local e=\nb.players\n\nc(\"playertracker\",\"Toggle player tracker\",{\"on/off?\"},{\"pt\",\"tracker\"},function(f)\nif f[1]==\"off\"or f[1]==\"false\"then\nd(\"Player Tracker\",\"Disabled\")\nelse\nd(\"Player Tracker\",\"Enabled\")\nend\nend)\n\nc(\"ptrefresh\",\"Refresh player list\",{},{\"ptr\"},function()\nd(\"Player Tracker\",\"Refreshed\")\nend)\nend\n\nreturn a",
-    ["features/remoteSpy"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"remotespy\",\"Toggle remote spy\",{\"on/off?\"},{\"rs\",\"spyremotes\"},function(e)\nif e[1]==\"off\"or e[1]==\"false\"then\nd(\"Remote Spy\",\"Disabled\")\nelse\nd(\"Remote Spy\",\"Enabled\")\nend\nend)\n\nc(\"rsclear\",\"Clear remote spy log\",{},{\"rsc\"},function()\nd(\"Remote Spy\",\"Log cleared\")\nend)\nend\n\nreturn a",
-    ["features/remoteSpyAdvanced"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"remotespy\",\"Open advanced remote spy\",{},{\"rsa\",\"remotespy2\"},function()\nd(\"Remote Spy Advanced\",\"Advanced remote spy opened\")\nend)\nend\n\nreturn a",
-    ["features/scriptHub"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"scripthub\",\"Open script hub\",{},{\"shub\",\"scripts\"},function()\nd(\"Script Hub\",\"Script hub opened\")\nend)\nend\n\nreturn a",
-    ["features/serverHop"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players\ngame:GetService\"TeleportService\"local f=\nb.httpService local g=\n\ne.LocalPlayer\n\nc(\"serverhop\",\"Hop to different server\",{\"type?\"},{\"sh\",\"hop\"},function(h)\nlocal i=h[1]or\"random\"\nd(\"Server Hop\",\"Searching for \"..i..\" server...\")\nend)\n\nc(\"shsearch\",\"Search for specific server\",{\"player_count?\"},{\"shs\"},function(h)\nd(\"Server Hop\",\"Searching...\")\nend)\nend\n\nreturn a",
-    ["features/serverStats"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players\nlocal f=b.runService\nlocal g=game:GetService\"Stats\"\n\nc(\"serverstats\",\"Show server stats\",{},{\"sstats\",\"serverinfo\"},function()\nlocal h=\"Server Stats:\\n\"\nh=h..\"PlaceId: \"..game.PlaceId..\"\\n\"\nh=h..\"JobId: \"..game.JobId..\"\\n\"\nh=h..\"Players: \"..#e:GetPlayers()..\"/\"..e.MaxPlayers..\"\\n\"\nh=h..\"FPS: \"..math.floor(1/f.RenderStepped:Wait())..\"\\n\"\nh=h..\"Ping: \"..math.floor(g.Network.ServerStatsItem[\"Data Ping\"]:GetValue())..\"ms\"\nd(\"Server Stats\",h)\nend)\nend\n\nreturn a",
-    ["features/settingsManager"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"settings\",\"Open settings panel\",{},{\"set\",\"config\",\"options\"},function()\nd(\"Settings\",\"Opening settings panel...\")\n\nend)\n\nc(\"prefix\",\"Change command prefix\",{\"new_prefix\"},{\"changeprefix\",\"setprefix\"},function(e)\nif#e==0 then\nd(\"Prefix\",\"Current prefix: \"..(_G._ae_commandPrefix or\";\"))\nreturn\nend\nlocal f=e[1]\nif#f==1 then\n_G._ae_commandPrefix=f\nif _G.reg and _G.reg.setPrefix then\n_G.reg.setPrefix(f)\nend\nd(\"Prefix\",\"Changed to: \"..f)\nelse\nd(\"Prefix\",\"Prefix must be a single character\")\nend\nend)\nend\n\nreturn a",
-    ["features/teleportHistory"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=b.players local f=\nb.httpService\n\nlocal g=e.LocalPlayer\nlocal h={}\n\nc(\"tp\",\"Teleport to saved position\",{\"name\"},{\"teleport\"},function(i)\nif#i==0 then\nd(\"Teleport\",\"Usage: ;tp <name>\")\nreturn\nend\nlocal j=h[i[1] ]\nif j and g.Character and g.Character:FindFirstChild\"HumanoidRootPart\"then\ng.Character.HumanoidRootPart.CFrame=CFrame.new(j.x,j.y,j.z)\nd(\"Teleport\",\"Teleported to: \"..i[1])\nelse\nd(\"Teleport\",\"Position not found: \"..i[1])\nend\nend)\n\nc(\"tpadd\",\"Save current position\",{\"name\"},{\"tpsave\",\"tpaddpos\"},function(i)\nif#i==0 then\nd(\"TP Add\",\"Usage: ;tpadd <name>\")\nreturn\nend\nif g.Character and g.Character:FindFirstChild\"HumanoidRootPart\"then\nlocal j=g.Character.HumanoidRootPart.Position\nh[i[1] ]={x=j.X,y=j.Y,z=j.Z}\nd(\"TP Add\",\"Saved position: \"..i[1])\nend\nend)\n\nc(\"tpremove\",\"Remove saved position\",{\"name\"},{\"tpdel\",\"tpremove\"},function(i)\nif#i==0 then\nd(\"TP Remove\",\"Usage: ;tpremove <name>\")\nreturn\nend\nif h[i[1] ]then\nh[i[1] ]=nil\nd(\"TP Remove\",\"Removed: \"..i[1])\nelse\nd(\"TP Remove\",\"Not found: \"..i[1])\nend\nend)\n\nc(\"tplist\",\"List saved positions\",{},{\"tps\"},function()\nif next(h)==nil then\nd(\"TP List\",\"No saved positions\")\nreturn\nend\nlocal i=\"Saved Positions:\\n\"\nfor j,k in pairs(h)do\ni=i..j..\" -> (\"..math.floor(k.x)..\", \"..math.floor(k.y)..\", \"..math.floor(k.z)..\")\\n\"\nend\nd(\"TP List\",i)\nend)\nend\n\nreturn a",
-    ["features/themeEditor"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"themeeditor\",\"Open theme editor\",{},{\"theme\",\"themes\"},function()\nd(\"Theme Editor\",\"Theme editor opened\")\nend)\nend\n\nreturn a",
-    ["features/visuals"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"visuals\",\"Visuals menu\",{},{\"vis\",\"visual\"},function()\nd(\"Visuals\",\"Visuals menu opened\")\nend)\n\nc(\"chams\",\"Toggle chams\",{\"on/off?\"},{\"ch\"},function(e)\nd(\"Visuals\",\"Chams: \"..(e[1]or\"toggle\"))\nend)\n\nc(\"freecam\",\"Toggle freecam\",{\"on/off?\"},{\"fc\",\"freecam\"},function(e)\nd(\"Visuals\",\"Freecam: \"..(e[1]or\"toggle\"))\nend)\nend\n\nreturn a",
-    ["features/voiceCommands"] = "\n\n\n\n\n\n\n\n\n\n\n\nlocal a={}\n\n\nlocal b=game:GetService\"Players\"\ngame:GetService\"RunService\"\nlocal c=game:GetService\"HttpService\"\ngame:GetService\"SoundService\"\ngame:GetService\"TextChatService\"\ngame:GetService\"VirtualInputManager\"\ngame:GetService\"TweenService\"\n\n\nlocal d=b.LocalPlayer\nd:WaitForChild\"PlayerGui\"\n\n\nlocal e={\nwakeWords={\"hey aetheris\",\"aetheris\",\"hey bot\",\"bot\"},\ncommandPrefix=\";\",\nttsEnabled=true,\nttsProvider=\"elevenlabs\",\nttsVoice=\"rachel\",\nttsModel=\"eleven_multilingual_v2\",\nttsStability=0.5,\nttsSimilarityBoost=0.75,\nvolume=0.8,\npitch=1.0,\nlanguage=\"en\",\nautoListen=false,\npushToTalkKey=Enum.KeyCode.V,\ndiscordIntegration=false,\ndiscordToken=\"\",\ndiscordChannelId=\"\",\napiKeys={\nelevenlabs=\"\",\nopenai=\"\",\nazure={key=\"\",region=\"\"}\n},\ncommandCooldown=1.0,\nmaxCommandLength=200,\nlogCommands=true,\n}\n\n\nlocal f={\nisListening=false,\nlastCommandTime=0,\ncommandHistory={},\nttsQueue={},\nisSpeaking=false,\ncurrentSound=nil,\nrecognitionActive=false,\nwakeWordDetected=false,\nsettingsPanel=nil,\n}\n\n\nlocal g={}\n\n\nfunction g.elevenlabs(h,i)\nlocal j=e.apiKeys.elevenlabs\nif not j or j==\"\"then\nreturn nil,\"ElevenLabs API key not configured\"\nend\n\nlocal k=i.voice or\"21m00Tcm4TlvDq8ikWAM\"\nlocal l=i.model or e.ttsModel\nlocal m=i.stability or e.ttsStability\nlocal n=i.similarityBoost or e.ttsSimilarityBoost\n\nlocal o=string.format(\"https://api.elevenlabs.io/v1/text-to-speech/%s\",k)\n\nlocal p={\ntext=h,\nmodel_id=l,\nvoice_settings={\nstability=m,\nsimilarity_boost=n,\nstyle=i.style or 0,\nuse_speaker_boost=true\n}\n}\n\nlocal q={\n[\"xi-api-key\"]=j,\n[\"Content-Type\"]=\"application/json\",Accept=\n\"audio/mpeg\"\n}\n\nlocal r,s=pcall(function()\nreturn request{\nUrl=o,\nMethod=\"POST\",\nHeaders=q,\nBody=c:JSONEncode(p),\nResponseType=\"ArrayBuffer\"\n}\nend)\n\nif r and s.Success then\nreturn s.Body,nil\nelse\nreturn nil,s and s.StatusMessage or\"Request failed\"\nend\nend\n\n\nfunction g.openai(h,i)\nlocal j=e.apiKeys.openai\nif not j or j==\"\"then\nreturn nil,\"OpenAI API key not configured\"\nend\n\nlocal k=i.voice or\"alloy\"\nlocal l=i.model or\"tts-1\"\n\nlocal m=\"https://api.openai.com/v1/audio/speech\"\n\nlocal n={\nmodel=l,\ninput=h,\nvoice=k,\nresponse_format=\"mp3\",\nspeed=i.speed or 1.0\n}\n\nlocal o={Authorization=\n\"Bearer \"..j,\n[\"Content-Type\"]=\"application/json\"\n}\n\nlocal p,q=pcall(function()\nreturn request{\nUrl=m,\nMethod=\"POST\",\nHeaders=o,\nBody=c:JSONEncode(n),\nResponseType=\"ArrayBuffer\"\n}\nend)\n\nif p and q.Success then\nreturn q.Body,nil\nelse\nreturn nil,q and q.StatusMessage or\"Request failed\"\nend\nend\n\n\nfunction g.azure(h,i)\nlocal j=e.apiKeys.azure.key\nlocal k=e.apiKeys.azure.region\nif not j or j==\"\"or not k or k==\"\"then\nreturn nil,\"Azure TTS not configured (key and region required)\"\nend\n\nlocal l=i.voice or\"en-US-JennyNeural\"\nlocal m=i.style or\"friendly\"\n\nlocal n=string.format(\"https://%s.tts.speech.microsoft.com/cognitiveservices/v1\",k)\n\nlocal o=string.format([[\n\t\t<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"%s\">\n\t\t\t<voice name=\"%s\">\n\t\t\t\t<mstts:express-as style=\"%s\">%s</mstts:express-as>\n\t\t\t</voice>\n\t\t</speak>\n\t]],e.language,l,m,h)\n\nlocal p={\n[\"Ocp-Apim-Subscription-Key\"]=j,\n[\"Content-Type\"]=\"application/ssml+xml\",\n[\"X-Microsoft-OutputFormat\"]=\"audio-16khz-128kbitrate-mono-mp3\",\n[\"User-Agent\"]=\"Aetheris\"\n}\n\nlocal q,r=pcall(function()\nreturn request{\nUrl=n,\nMethod=\"POST\",\nHeaders=p,\nBody=o,\nResponseType=\"ArrayBuffer\"\n}\nend)\n\nif q and r.Success then\nreturn r.Body,nil\nelse\nreturn nil,r and r.StatusMessage or\"Request failed\"\nend\nend\n\n\nfunction g.roblox(h,i)\n\n\n\nreturn nil,\"Roblox built-in TTS not available for arbitrary text\"\nend\n\n\nlocal function playAudioInGame(h,i)\ni=i or{}\nlocal j=i.volume or e.volume\nlocal k=i.pitch or e.pitch\nlocal l=i.parent or workspace\n\n\nlocal m=Instance.new\"Sound\"\nm.Name=\"AetherisTTS_\"..c:GenerateGUID(false):sub(1,8)\nm.SoundId=\"rbxassetid://0\"\nm.Volume=j\nm.Pitch=k\nm.Parent=l\nm.RollOffMode=Enum.RollOffMode.Linear\nm.MaxDistance=i.maxDistance or 100\nm.EmitterSize=i.emitterSize or 5\n\n\n\n\n\n\n\n\nlocal n=Instance.new\"AudioPlayer\"\nn.AssetId=\"\"\nn.Volume=j\nn.Looped=false\nn.Parent=m\n\nlocal o=Instance.new\"AudioEmitter\"\no.Parent=m\n\nlocal p=Instance.new\"Wire\"\np.SourceInstance=n\np.TargetInstance=o\np.Parent=m\n\n\n\n\n\nf.currentSound=m\nf.isSpeaking=true\n\nm.Ended:Connect(function()\nf.isSpeaking=false\nf.currentSound=nil\nm:Destroy()\nend)\n\nm:Play()\nreturn m\nend\n\n\n\n\n\n\n\n\n\nlocal function processTTSQueue()\nif#f.ttsQueue==0 or f.isSpeaking then\nreturn\nend\n\nlocal h=table.remove(f.ttsQueue,1)\nlocal i=h.text\nlocal j=h.options or{}\nlocal k=h.callback\n\n\nlocal l=g[e.ttsProvider]\nif not l then\nwarn(\"[VoiceCommands] Unknown TTS provider: \"..e.ttsProvider)\nif k then k(false,\"Unknown provider\")end\nreturn\nend\n\n_aenotify(\"TTS\",\"Generating speech: \"..i:sub(1,50)..\"...\")\n\nlocal m,n=l(i,j)\n\nif m then\n\nlocal o=playAudioInGame(m,j)\nif k then k(true,o)end\nelse\nwarn(\"[VoiceCommands] TTS generation failed: \"..(n or\"Unknown error\"))\n_aenotify(\"TTS Error\",\"Failed to generate speech: \"..(n or\"Unknown\"))\nif k then k(false,n)end\nend\n\n\ntask.delay(0.5,processTTSQueue)\nend\n\n\nfunction a.speak(h,i)\nif not e.ttsEnabled then\nreturn false,\"TTS disabled\"\nend\n\nif#h>e.maxCommandLength then\nh=h:sub(1,e.maxCommandLength)..\"...\"\nend\n\ntable.insert(f.ttsQueue,{\ntext=h,\noptions=i,\ncallback=i.callback\n})\n\nif not f.isSpeaking then\ntask.spawn(processTTSQueue)\nend\n\nreturn true\nend\n\n\nfunction a.stopSpeaking()\nif f.currentSound then\nf.currentSound:Stop()\nf.currentSound:Destroy()\nf.currentSound=nil\nend\nf.isSpeaking=false\nf.ttsQueue={}\nend\n\n\nfunction a.setTTSProvider(h,i)\nif g[h]then\ne.ttsProvider=h\nif i then\nfor j,k in pairs(i)do\ne[j]=k\nend\nend\n_aenotify(\"TTS\",\"Provider changed to: \"..h)\nreturn true\nelse\nreturn false,\"Unknown provider: \"..h\nend\nend\n\n\nfunction a.setAPIKey(h,i,j)\nif h==\"elevenlabs\"then\ne.apiKeys.elevenlabs=i\nelseif h==\"openai\"then\ne.apiKeys.openai=i\nelseif h==\"azure\"then\ne.apiKeys.azure.key=i\nif j then e.apiKeys.azure.region=j end\nend\n_aenotify(\"TTS\",\"API key updated for: \"..h)\nend\n\n\nlocal h={\n\n[\"go forward\"]=\";walkforward\",\n[\"move forward\"]=\";walkforward\",\n[\"walk forward\"]=\";walkforward\",\n[\"go back\"]=\";walkbackward\",\n[\"move back\"]=\";walkbackward\",\n[\"walk backward\"]=\";walkbackward\",\n[\"turn left\"]=\";turnleft\",\n[\"turn right\"]=\";turnright\",\n[\"stop moving\"]=\";stopmove\",stop=\n\";stopmove\",jump=\n\";jump\",fly=\n\";fly\",\n[\"stop flying\"]=\";unfly\",noclip=\n\";noclip\",clip=\n\";clip\",\n[\"speed up\"]=\";speed 50\",\n[\"slow down\"]=\";speed 16\",\n[\"normal speed\"]=\";speed 16\",teleport=\n\";tp\",\n[\"tp to\"]=\";tp\",attack=\n\n\n\";killaura on\",\n[\"stop attacking\"]=\";killaura off\",\n[\"kill aura\"]=\";killaura on\",\n[\"auto attack\"]=\";killaura on\",aimbot=\n\";aimbot on\",\n[\"aim bot\"]=\";aimbot on\",\n[\"disable aimbot\"]=\";aimbot off\",hitbox=\n\";hitbox on\",\n[\"expand hitbox\"]=\";hitbox on\",\n[\"auto parry\"]=\";autoparry on\",\n\n\n[\"esp on\"]=\";espon\",\n[\"esp off\"]=\";espoff\",\n[\"chams on\"]=\";chamson\",\n[\"chams off\"]=\";chamsoff\",fullbright=\n\";fullbright\",\n[\"no fog\"]=\";nofog\",\n[\"fog off\"]=\";nofog\",\n[\"xray on\"]=\";xray on\",\n[\"xray off\"]=\";xray off\",\n[\"tracers on\"]=\";tracerson\",\n[\"tracers off\"]=\";tracersoff\",\n[\"skeleton esp\"]=\";skeleton on\",\n[\"health bars\"]=\";healthbars on\",\n\n\n[\"god mode\"]=\";godmode\",invincible=\n\";godmode\",invisible=\n\";invisible\",visible=\n\";visible\",\n[\"no fall damage\"]=\";nofalldamage\",\n[\"inf jump\"]=\";infjump\",\n[\"infinite jump\"]=\";infjump\",sit=\n\";sit\",\n[\"lay down\"]=\";lay\",dance=\n\";dance\",emote=\n\";emote\",\n\n\n[\"give tool\"]=\";givetool\",\n[\"duplicate tool\"]=\";dupetool\",\n[\"tool grip\"]=\";toolgrip\",\n[\"no handle\"]=\";nohandle\",\n[\"equip all\"]=\";equipall\",\n[\"tool size\"]=\";toolsize\",\n[\"tool color\"]=\";toolcolor\",\n[\"tool reach\"]=\";toolreach\",\n\n\n[\"time day\"]=\";time 14\",\n[\"time night\"]=\";time 0\",\n[\"time morning\"]=\";time 6\",\n[\"time evening\"]=\";time 18\",\n[\"custom sky\"]=\";sky\",\n[\"remove sky\"]=\";nosky\",\n[\"gravity normal\"]=\";gravity 196.2\",\n[\"low gravity\"]=\";gravity 50\",\n[\"no gravity\"]=\";gravity 0\",rejoin=\n\n\n\";rejoin\",\n[\"server hop\"]=\";serverhop\",\n[\"low server\"]=\";serverhop low\",\n[\"high server\"]=\";serverhop high\",\n[\"job id\"]=\";jobid\",\n[\"copy job id\"]=\";copyjobid\",\n[\"waypoint add\"]=\";wpadd\",\n[\"waypoint remove\"]=\";wpremove\",\n[\"waypoint list\"]=\";wplist\",\n[\"waypoint tp\"]=\";wptp\",\n[\"dump remotes\"]=\";dumpremotes\",\n[\"anti kick\"]=\";antikick\",\n\n\n[\"infinite yield\"]=\";iy\",cmdx=\n\";cmdx\",dex=\n\";dex\",hydroxide=\n\";hydroxide\",orca=\n\";orca\",\n[\"simple spy\"]=\";simplespy\",\n[\"unnamed esp\"]=\";unnamedesp\",\n\n\n[\"blox fruits\"]=\";gamebloxfruits\",\n[\"pet sim\"]=\";gamepetsim\",\n[\"adopt me\"]=\";gameadoptme\",mm2=\n\";gamemm2\",arsenal=\n\";gamearsenal\",\n[\"phantom forces\"]=\";gamephantomforces\",bedwars=\n\";gamebedwars\",doors=\n\";gamedoors\",brookhaven=\n\";gamebrookhaven\",\n[\"tower of hell\"]=\";gametowerofhell\",speak=\n\n\n\";say\",say=\n\";say\",talk=\n\";say\",\n[\"voice on\"]=\";voiceon\",\n[\"voice off\"]=\";voiceoff\",\n[\"tts on\"]=\";ttson\",\n[\"tts off\"]=\";ttsoff\",\n[\"change voice\"]=\";voice\",\n[\"set voice\"]=\";voice\",\n[\"volume up\"]=\";voicevol up\",\n[\"volume down\"]=\";voicevol down\",\n[\"mute voice\"]=\";voicevol 0\",\n[\"unmute voice\"]=\";voicevol 80\",settings=\n\n\n\";settings\",commands=\n\";cmdpalette\",help=\n\";cmdpalette\",prefix=\n\";prefix\",toggle=\n\";toggle\",spin=\n\n\n\";spin\",rocket=\n\";rocket\",\n[\"size up\"]=\";size 2\",\n[\"size down\"]=\";size 0.5\",\n[\"normal size\"]=\";size 1\",rainbow=\n\";rainbow\",particles=\n\";particles\",fire=\n\";fire\",sparkles=\n\";sparkles\",kick=\n\n\n\";kick\",ban=\n\";ban\",mute=\n\";mute\",announce=\n\";announce\",vote=\n\";vote\",\n}\n\n\nlocal function fuzzyMatch(i)\ni=i:lower():gsub(\"[%,%.%!%?]\",\"\"):gsub(\"%s+\",\" \"):gsub(\"^%s+\",\"\"):gsub(\"%s+$\",\"\")\n\n\nif h[i]then\nreturn h[i]\nend\n\n\nfor j,k in pairs(h)do\nif i:find(j,1,true)then\nreturn k\nend\nend\n\n\nlocal j=i:split\" \"\nfor k,l in pairs(h)do\nlocal m=k:split\" \"\nlocal n=0\nfor o,p in ipairs(m)do\nfor q,r in ipairs(j)do\nif r==p or r:find(p)or p:find(r)then\nn=n+1\nbreak\nend\nend\nend\nif n>=#m*0.7 then\nreturn l\nend\nend\n\nreturn nil\nend\n\n\nlocal function executeVoiceCommand(i)\nlocal j=tick()\nif j-f.lastCommandTime<e.commandCooldown then\nreturn false,\"Command cooldown\"\nend\nf.lastCommandTime=j\n\n\nlocal k=false\nfor l,m in ipairs(e.wakeWords)do\nif i:lower():find(m,1,true)then\nk=true\n\ni=i:lower():gsub(m,\"\"):gsub(\"^%s+\",\"\")\nbreak\nend\nend\n\nif not k and not f.wakeWordDetected then\nreturn false,\"No wake word detected\"\nend\n\nf.wakeWordDetected=false\n\n\nlocal l=fuzzyMatch(i)\n\nif l then\n\nif _G.reg and _G.reg.executeCommand then\n_G.reg.executeCommand(l)\nelse\n\nlocal m=game:GetService\"TextChatService\"\nif m.ChatVersion==Enum.ChatVersion.TextChatService then\nlocal n=m:WaitForChild\"TextChannels\":WaitForChild\"RBXGeneral\"\nn:SendAsync(l)\nelse\n\ngame:GetService\"ReplicatedStorage\".DefaultChatSystemChatEvents.SayMessageRequest:FireServer(l,\"All\")\nend\nend\n\nif e.logCommands then\ntable.insert(f.commandHistory,{\ntime=os.date\"%H:%M:%S\",\ninput=i,\ncommand=l\n})\nif#f.commandHistory>50 then\ntable.remove(f.commandHistory,1)\nend\nend\n\n_aenotify(\"Voice Command\",\"Executed: \"..l)\nreturn true,l\nelse\n\nif e.ttsEnabled then\na.speak(i)\nend\nreturn false,\"No command matched (spoken as TTS)\"\nend\nend\n\n\n\nfunction a.simulateVoiceInput(i)\nif not f.isListening then\nreturn false,\"Not listening\"\nend\nreturn executeVoiceCommand(i)\nend\n\n\nfunction a.toggleListening()\nf.isListening=not f.isListening\nif f.isListening then\n_aenotify(\"Voice Commands\",\"Listening... Say a wake word: \"..table.concat(e.wakeWords,\", \"))\n\na.startSimulatedListening()\nelse\n_aenotify(\"Voice Commands\",\"Stopped listening\")\na.stopSimulatedListening()\nend\nreturn f.isListening\nend\n\n\nlocal i\nfunction a.startSimulatedListening()\n\n\n\n\n\n\n\n\n_aenotify(\"Voice Commands\",\"Simulated listening active. Use ;voicecmd <text> to test\")\nend\n\nfunction a.stopSimulatedListening()\nif i then\ni:Disconnect()\ni=nil\nend\nend\n\n\nfunction a.registerCommands(j,k)\n\nj(\"voice\",\"Toggle voice command listening\",{},{\"vc\",\"voicecmd\"},function()\na.toggleListening()\nend)\n\nj(\"voicelisten\",\"Start voice command listening\",{},{\"vlisten\",\"vcstart\"},function()\nif not f.isListening then\na.toggleListening()\nend\nend)\n\nj(\"voicestop\",\"Stop voice command listening\",{},{\"vstop\",\"vcstop\"},function()\nif f.isListening then\na.toggleListening()\nend\nend)\n\nj(\"voiceawake\",\"Set wake words\",{\"word1\",\"word2...\"},{\"vwake\",\"wake\"},function(l)\nif#l>0 then\ne.wakeWords=l\n_aenotify(\"Voice Commands\",\"Wake words updated: \"..table.concat(l,\", \"))\nelse\n_aenotify(\"Voice Commands\",\"Current wake words: \"..table.concat(e.wakeWords,\", \"))\nend\nend)\n\n\nj(\"tts\",\"Speak text using TTS\",{\"text\"},{\"say\",\"speak\",\"talk\"},function(l)\nlocal m=table.concat(l,\" \")\nif m~=\"\"then\na.speak(m)\nelse\n_aenotify(\"TTS\",\"Usage: ;tts <text>\")\nend\nend)\n\nj(\"ttson\",\"Enable TTS\",{},{},function()\ne.ttsEnabled=true\n_aenotify(\"TTS\",\"Text-to-Speech enabled\")\nend)\n\nj(\"ttsoff\",\"Disable TTS\",{},{},function()\ne.ttsEnabled=false\na.stopSpeaking()\n_aenotify(\"TTS\",\"Text-to-Speech disabled\")\nend)\n\nj(\"voice\",\"Set TTS voice\",{\"voice_name\"},{\"vvoice\",\"ttsvoice\"},function(l)\nif#l>0 then\ne.ttsVoice=l[1]\n_aenotify(\"TTS\",\"Voice set to: \"..l[1])\nelse\n_aenotify(\"TTS\",\"Current voice: \"..e.ttsVoice..\"\\nAvailable: rachel, adam, antoni, arnold, bella, domi, elli, josh, sam\")\nend\nend)\n\nj(\"voicevol\",\"Set TTS volume\",{\"0-100\"},{\"vvol\",\"ttsvol\"},function(l)\nlocal m=tonumber(l[1])\nif m and m>=0 and m<=100 then\ne.volume=m/100\n_aenotify(\"TTS\",\"Volume set to: \"..m..\"%\")\nelse\n_aenotify(\"TTS\",\"Volume: \"..math.floor(e.volume*100)..\"%\")\nend\nend)\n\nj(\"voiceprovider\",\"Set TTS provider\",{\"provider\"},{\"vprov\",\"ttsprovider\"},function(l)\nif#l>0 then\nlocal m,n=a.setTTSProvider(l[1])\nif not m then\n_aenotify(\"TTS\",\"Error: \"..n)\nend\nelse\n_aenotify(\"TTS\",\"Current provider: \"..e.ttsProvider..\"\\nAvailable: elevenlabs, openai, azure\")\nend\nend)\n\nj(\"voicekey\",\"Set TTS API key\",{\"provider\",\"key\",\"region?\"},{\"vkey\",\"ttskey\"},function(l)\nif#l>=2 then\nlocal m=l[1]\nlocal n=l[2]\nlocal o=l[3]\na.setAPIKey(m,n,o)\nelse\n_aenotify(\"TTS\",\"Usage: ;voicekey <provider> <key> [region]\")\nend\nend)\n\nj(\"voicecmd\",\"Test voice command (simulated)\",{\"text...\"},{\"vtest\",\"vsim\"},function(l)\nlocal m=table.concat(l,\" \")\nif m~=\"\"then\na.simulateVoiceInput(m)\nelse\n_aenotify(\"Voice Commands\",\"Usage: ;voicecmd <text>\")\nend\nend)\n\nj(\"voicehistory\",\"Show voice command history\",{},{\"vhist\",\"vchistory\"},function()\nif#f.commandHistory==0 then\n_aenotify(\"Voice Commands\",\"No command history\")\nreturn\nend\nlocal l=\"Voice Command History:\\n\"\nfor m,n in ipairs(f.commandHistory)do\nl=l..string.format(\"%d. [%s] \\\"%s\\\" -> %s\\n\",m,n.time,n.input:sub(1,40),n.command)\nend\n_aenotify(\"Voice Commands\",l)\nend)\n\nj(\"voiceclear\",\"Clear voice command history\",{},{\"vclear\"},function()\nf.commandHistory={}\n_aenotify(\"Voice Commands\",\"History cleared\")\nend)\n\nj(\"voicelog\",\"Toggle command logging\",{},{\"vlog\"},function()\ne.logCommands=not e.logCommands\n_aenotify(\"Voice Commands\",\"Logging \"..(e.logCommands and\"enabled\"or\"disabled\"))\nend)\n\n\nj(\"voicesettings\",\"Open voice commands settings\",{},{\"vset\",\"vsettings\"},function()\na.openSettingsPanel()\nend)\nend\n\n\nfunction a.openSettingsPanel()\nif f.settingsPanel then\nf.settingsPanel:Destroy()\nf.settingsPanel=nil\nreturn\nend\n\nlocal j=a._makeFloatingPanel local k=\na._makePanelTitleBar\nlocal l=a._C local m=\na._tween\nlocal n=a._createInstance\n\nif not j then\n_aenotify(\"Voice Commands\",\"UI framework not available\")\nreturn\nend\n\nlocal o=j{\ntitle=\"Voice Commands & TTS\",\nsize=Vector2.new(450,550),\nposition=UDim2.new(0.5,-225,0.5,-275),\n_aeL=_G._aeL\n}\n\nf.settingsPanel=o\n\nlocal p=o.Content\n\n\nlocal q=n(\"Frame\",{\nName=\"ProviderSection\",\nSize=UDim2.new(1,-20,0,120),\nPosition=UDim2.new(0,10,0,10),\nBackgroundTransparency=1,\nParent=p\n})\n\nn(\"TextLabel\",{\nName=\"ProviderLabel\",\nSize=UDim2.new(1,0,0,25),\nBackgroundTransparency=1,\nText=\"TTS Provider\",\nTextColor3=l.Text,\nTextSize=16,\nFont=Enum.Font.GothamBold,\nTextXAlignment=Enum.TextXAlignment.Left,\nParent=q\n})\n\nlocal r={\"elevenlabs\",\"openai\",\"azure\",\"roblox\"}\nlocal s={}\n\nfor t,u in ipairs(r)do\nlocal v=n(\"TextButton\",{\nName=\"Provider_\"..u,\nSize=UDim2.new(0.23,0,0,35),\nPosition=UDim2.new((t-1)*0.25,5,0,35),\nBackgroundColor3=e.ttsProvider==u and l.Accent or l.Background,\nBorderSizePixel=0,\nText=u:upper(),\nTextColor3=e.ttsProvider==u and l.Text or l.TextMuted,\nTextSize=12,\nFont=Enum.Font.GothamSemibold,\nParent=q\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=v})\n\nv.MouseButton1Click:Connect(function()\na.setTTSProvider(u)\nfor w,x in pairs(s)do\nx.BackgroundColor3=w==u and l.Accent or l.Background\nx.TextColor3=w==u and l.Text or l.TextMuted\nend\nend)\ns[u]=v\nend\n\n\nlocal t=n(\"Frame\",{\nName=\"APIKeyFrame\",\nSize=UDim2.new(1,0,0,40),\nPosition=UDim2.new(0,0,0,80),\nBackgroundTransparency=1,\nParent=q\n})\n\nn(\"TextLabel\",{\nSize=UDim2.new(0,80,1,0),\nBackgroundTransparency=1,\nText=\"API Key:\",\nTextColor3=l.TextMuted,\nTextSize=13,\nFont=Enum.Font.Gotham,\nTextXAlignment=Enum.TextXAlignment.Left,\nParent=t\n})\n\nlocal u=n(\"TextBox\",{\nName=\"APIKeyBox\",\nSize=UDim2.new(1,-90,1,-10),\nPosition=UDim2.new(0,90,0,5),\nBackgroundColor3=l.InputBackground,\nBorderSizePixel=0,\nText=e.apiKeys[e.ttsProvider]or\"\",\nTextColor3=l.Text,\nPlaceholderText=\"Enter API key...\",\nTextSize=13,\nFont=Enum.Font.Gotham,\nTextXAlignment=Enum.TextXAlignment.Left,\nClearTextOnFocus=false,\nParent=t\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,4),Parent=u})\n\nu.FocusLost:Connect(function()\na.setAPIKey(e.ttsProvider,u.Text)\nend)\n\n\nlocal v=n(\"Frame\",{\nName=\"VoiceSection\",\nSize=UDim2.new(1,-20,0,100),\nPosition=UDim2.new(0,10,0,140),\nBackgroundTransparency=1,\nParent=p\n})\n\nn(\"TextLabel\",{\nSize=UDim2.new(1,0,0,25),\nBackgroundTransparency=1,\nText=\"Voice Selection\",\nTextColor3=l.Text,\nTextSize=16,\nFont=Enum.Font.GothamBold,\nTextXAlignment=Enum.TextXAlignment.Left,\nParent=v\n})\n\nlocal w={\nelevenlabs={\"rachel\",\"adam\",\"antoni\",\"arnold\",\"bella\",\"domi\",\"elli\",\"josh\",\"sam\",\"freya\",\"grace\",\"liam\",\"mia\",\"nicole\",\"thomas\"},\nopenai={\"alloy\",\"echo\",\"fable\",\"onyx\",\"nova\",\"shimmer\"},\nazure={\"en-US-JennyNeural\",\"en-US-GuyNeural\",\"en-US-AriaNeural\",\"en-US-DavisNeural\",\"en-US-JaneNeural\",\"en-US-JasonNeural\",\"en-US-NancyNeural\",\"en-US-TonyNeural\"},\n}\n\nlocal x=w[e.ttsProvider]or w.elevenlabs\n\nlocal y=n(\"TextButton\",{\nName=\"VoiceDropdown\",\nSize=UDim2.new(1,0,0,35),\nPosition=UDim2.new(0,0,0,35),\nBackgroundColor3=l.InputBackground,\nBorderSizePixel=0,\nText=\"Voice: \"..e.ttsVoice..\" ▼\",\nTextColor3=l.Text,\nTextSize=13,\nFont=Enum.Font.Gotham,\nTextXAlignment=Enum.TextXAlignment.Left,\nParent=v\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=y})\n\nlocal z=n(\"Frame\",{\nName=\"VoiceList\",\nSize=UDim2.new(1,0,0,#x*30),\nPosition=UDim2.new(0,0,0,75),\nBackgroundColor3=l.Background,\nBorderSizePixel=0,\nVisible=false,\nZIndex=10,\nParent=v\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=z})\n\nfor A,B in ipairs(x)do\nlocal C=n(\"TextButton\",{\nSize=UDim2.new(1,-10,0,28),\nPosition=UDim2.new(0,5,0,(A-1)*30+2),\nBackgroundTransparency=1,\nText=B,\nTextColor3=l.Text,\nTextSize=13,\nFont=Enum.Font.Gotham,\nTextXAlignment=Enum.TextXAlignment.Left,\nZIndex=10,\nParent=z\n})\nC.MouseButton1Click:Connect(function()\ne.ttsVoice=B\ny.Text=\"Voice: \"..B..\" ▼\"\nz.Visible=false\n_aenotify(\"TTS\",\"Voice changed to: \"..B)\nend)\nend\n\ny.MouseButton1Click:Connect(function()\nz.Visible=not z.Visible\nend)\n\n\nlocal A=n(\"Frame\",{\nName=\"VolumeSection\",\nSize=UDim2.new(1,-20,0,80),\nPosition=UDim2.new(0,10,0,250),\nBackgroundTransparency=1,\nParent=p\n})\n\nlocal B=n(\"TextLabel\",{\nSize=UDim2.new(1,0,0,25),\nBackgroundTransparency=1,\nText=\"Volume: \"..math.floor(e.volume*100)..\"%\",\nTextColor3=l.Text,\nTextSize=16,\nFont=Enum.Font.GothamBold,\nTextXAlignment=Enum.TextXAlignment.Left,\nParent=A\n})\n\nlocal C=n(\"Frame\",{\nName=\"VolumeSlider\",\nSize=UDim2.new(1,0,0,20),\nPosition=UDim2.new(0,0,0,35),\nBackgroundColor3=l.InputBackground,\nBorderSizePixel=0,\nParent=A\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,10),Parent=C})\n\nlocal D=n(\"Frame\",{\nName=\"VolumeFill\",\nSize=UDim2.new(e.volume,0,1,0),\nBackgroundColor3=l.Accent,\nBorderSizePixel=0,\nParent=C\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,10),Parent=D})\n\nlocal E=n(\"Frame\",{\nName=\"VolumeKnob\",\nSize=UDim2.new(0,20,0,20),\nPosition=UDim2.new(e.volume,-10,0.5,-10),\nBackgroundColor3=l.Text,\nBorderSizePixel=0,\nParent=C\n})\nn(\"UICorner\",{CornerRadius=UDim.new(1,0),Parent=E})\n\nlocal F=false\n\nC.InputBegan:Connect(function(G)\nif G.UserInputType==Enum.UserInputType.MouseButton1 then\nF=true\nend\nend)\n\nC.InputEnded:Connect(function(G)\nif G.UserInputType==Enum.UserInputType.MouseButton1 then\nF=false\nend\nend)\n\ngame:GetService\"UserInputService\".InputChanged:Connect(function(G)\nif F and G.UserInputType==Enum.UserInputType.MouseMovement then\nlocal H=game:GetService\"UserInputService\":GetMouseLocation()\nlocal I=C.AbsolutePosition\nlocal J=C.AbsoluteSize\nlocal K=math.clamp((H.X-I.X)/J.X,0,1)\ne.volume=K\nD.Size=UDim2.new(K,0,1,0)\nE.Position=UDim2.new(K,-10,0.5,-10)\nB.Text=\"Volume: \"..math.floor(K*100)..\"%\"\nend\nend)\n\n\nlocal G=n(\"Frame\",{\nName=\"WakeSection\",\nSize=UDim2.new(1,-20,0,100),\nPosition=UDim2.new(0,10,0,340),\nBackgroundTransparency=1,\nParent=p\n})\n\nn(\"TextLabel\",{\nSize=UDim2.new(1,0,0,25),\nBackgroundTransparency=1,\nText=\"Wake Words\",\nTextColor3=l.Text,\nTextSize=16,\nFont=Enum.Font.GothamBold,\nTextXAlignment=Enum.TextXAlignment.Left,\nParent=G\n})\n\nlocal H=n(\"TextLabel\",{\nName=\"WakeList\",\nSize=UDim2.new(1,0,0,20),\nPosition=UDim2.new(0,0,0,30),\nBackgroundTransparency=1,\nText=\"Current: \"..table.concat(e.wakeWords,\", \"),\nTextColor3=l.TextMuted,\nTextSize=13,\nFont=Enum.Font.Gotham,\nTextXAlignment=Enum.TextXAlignment.Left,\nParent=G\n})\n\nlocal I=n(\"TextBox\",{\nName=\"WakeInput\",\nSize=UDim2.new(1,-100,0,30),\nPosition=UDim2.new(0,0,0,55),\nBackgroundColor3=l.InputBackground,\nBorderSizePixel=0,\nText=\"\",\nPlaceholderText=\"Add wake word (comma separated)...\",\nTextColor3=l.Text,\nTextSize=13,\nFont=Enum.Font.Gotham,\nTextXAlignment=Enum.TextXAlignment.Left,\nClearTextOnFocus=true,\nParent=G\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=I})\n\nlocal J=n(\"TextButton\",{\nName=\"WakeAddBtn\",\nSize=UDim2.new(0,90,0,30),\nPosition=UDim2.new(1,-90,0,55),\nBackgroundColor3=l.Accent,\nBorderSizePixel=0,\nText=\"Add\",\nTextColor3=l.Text,\nTextSize=13,\nFont=Enum.Font.GothamSemibold,\nParent=G\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=J})\n\nJ.MouseButton1Click:Connect(function()\nlocal K=I.Text\nif K~=\"\"then\nlocal L={}\nfor M in K:gmatch\"[^,]+\"do\nM=M:gsub(\"^%s+\",\"\"):gsub(\"%s+$\",\"\"):lower()\nif M~=\"\"and not table.find(e.wakeWords,M)then\ntable.insert(e.wakeWords,M)\ntable.insert(L,M)\nend\nend\nH.Text=\"Current: \"..table.concat(e.wakeWords,\", \")\nI.Text=\"\"\nif#L>0 then\n_aenotify(\"Voice Commands\",\"Added wake words: \"..table.concat(L,\", \"))\nend\nend\nend)\n\n\nlocal K=n(\"Frame\",{\nName=\"TestSection\",\nSize=UDim2.new(1,-20,0,100),\nPosition=UDim2.new(0,10,0,450),\nBackgroundTransparency=1,\nParent=p\n})\n\nn(\"TextLabel\",{\nSize=UDim2.new(1,0,0,25),\nBackgroundTransparency=1,\nText=\"Test TTS\",\nTextColor3=l.Text,\nTextSize=16,\nFont=Enum.Font.GothamBold,\nTextXAlignment=Enum.TextXAlignment.Left,\nParent=K\n})\n\nlocal L=n(\"TextBox\",{\nName=\"TestInput\",\nSize=UDim2.new(1,-100,0,35),\nPosition=UDim2.new(0,0,0,35),\nBackgroundColor3=l.InputBackground,\nBorderSizePixel=0,\nText=\"Hello! This is Aetheris speaking.\",\nTextColor3=l.Text,\nPlaceholderText=\"Enter text to speak...\",\nTextSize=13,\nFont=Enum.Font.Gotham,\nTextXAlignment=Enum.TextXAlignment.Left,\nClearTextOnFocus=false,\nParent=K\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=L})\n\nlocal M=n(\"TextButton\",{\nName=\"TestBtn\",\nSize=UDim2.new(0,90,0,35),\nPosition=UDim2.new(1,-90,0,35),\nBackgroundColor3=l.Accent,\nBorderSizePixel=0,\nText=\"Speak\",\nTextColor3=l.Text,\nTextSize=13,\nFont=Enum.Font.GothamSemibold,\nParent=K\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=M})\n\nM.MouseButton1Click:Connect(function()\nlocal N=L.Text\nif N~=\"\"then\na.speak(N)\nend\nend)\n\nlocal N=n(\"TextButton\",{\nName=\"StopBtn\",\nSize=UDim2.new(0.5,-5,0,30),\nPosition=UDim2.new(0,0,0,75),\nBackgroundColor3=l.Danger,\nBorderSizePixel=0,\nText=\"Stop Speaking\",\nTextColor3=l.Text,\nTextSize=13,\nFont=Enum.Font.GothamSemibold,\nParent=K\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=N})\n\nN.MouseButton1Click:Connect(function()\na.stopSpeaking()\nend)\n\nlocal O=n(\"TextButton\",{\nName=\"ListenBtn\",\nSize=UDim2.new(0.5,-5,0,30),\nPosition=UDim2.new(0.5,5,0,75),\nBackgroundColor3=f.isListening and l.Success or l.Accent,\nBorderSizePixel=0,\nText=f.isListening and\"Stop Listening\"or\"Start Listening\",\nTextColor3=l.Text,\nTextSize=13,\nFont=Enum.Font.GothamSemibold,\nParent=K\n})\nn(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=O})\n\nO.MouseButton1Click:Connect(function()\na.toggleListening()\nO.Text=f.isListening and\"Stop Listening\"or\"Start Listening\"\nO.BackgroundColor3=f.isListening and l.Success or l.Accent\nend)\n\n\no.OnClose=function()\nf.settingsPanel=nil\nend\nend\n\n\nfunction a.init(j)\n_G._aeL=j._aeL\n_aenotify=j.notify or function(l,m)print(\"[\"..l..\"] \"..m)end\n\n\na._makeFloatingPanel=j.makeFloatingPanel or _G.makeFloatingPanel\na._makePanelTitleBar=j.makePanelTitleBar or _G.makePanelTitleBar\na._C=j.C or _G.C\na._tween=j.tween or _G.tween\na._createInstance=j.createInstance or _G.createInstance\n\n\nlocal l=j.settings or{}\ne.ttsEnabled=l.ttsEnabled~=false\ne.ttsProvider=l.ttsProvider or e.ttsProvider\ne.ttsVoice=l.ttsVoice or e.ttsVoice\ne.volume=l.ttsVolume or e.volume\ne.wakeWords=l.wakeWords or e.wakeWords\ne.apiKeys=l.apiKeys or e.apiKeys\ne.logCommands=l.logCommands~=false\n\n\nif j.reg then\na.registerCommands(j.reg,j._aeL)\nend\n\n\nif j.saveSetting then\nj.saveSetting(\"ttsEnabled\",e.ttsEnabled)\nj.saveSetting(\"ttsProvider\",e.ttsProvider)\nj.saveSetting(\"ttsVoice\",e.ttsVoice)\nj.saveSetting(\"ttsVolume\",e.volume)\nj.saveSetting(\"wakeWords\",e.wakeWords)\nj.saveSetting(\"apiKeys\",e.apiKeys)\nj.saveSetting(\"logCommands\",e.logCommands)\nend\n\n_aenotify(\"Voice Commands\",\"Loaded with \"..e.ttsProvider..\" TTS provider\")\n\nreturn a\nend\n\n\nfunction a.cleanup()\na.stopSpeaking()\na.stopSimulatedListening()\nif f.settingsPanel then\nf.settingsPanel:Destroy()\nf.settingsPanel=nil\nend\nend\n\nreturn a",
-    ["features/webhookLogger"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\n\nc(\"webhook\",\"Configure webhook logger\",{\"url\"},{\"wh\",\"webhook\"},function(e)\nif#e==0 then\nd(\"Webhook Logger\",\"Usage: ;webhook <discord_webhook_url>\")\nreturn\nend\nd(\"Webhook Logger\",\"Webhook configured\")\nend)\nend\n\nreturn a",
-    ["features/worldTools"] = "\n\n\n\nlocal a={}\n\nfunction a.init(b)\nlocal c=b.reg\nlocal d=b.notify\nlocal e=game:GetService\"Lighting\"\n\nc(\"worldtools\",\"World tools menu\",{},{\"world\",\"wt\"},function()\nd(\"World Tools\",\"World menu opened\")\nend)\n\nc(\"fullbright\",\"Toggle fullbright\",{\"on/off?\"},{\"fb\"},function(f)\nif f[1]==\"off\"or f[1]==\"false\"then\ne.Brightness=1\ne.ClockTime=14\nd(\"World Tools\",\"Fullbright: Off\")\nelse\ne.Brightness=2\ne.ClockTime=14\ne.FogEnd=100000\ne.Ambient=Color3.fromRGB(255,255,255)\nd(\"World Tools\",\"Fullbright: On\")\nend\nend)\n\nc(\"nofog\",\"Toggle fog\",{\"on/off?\"},{\"nf\"},function(f)\nif f[1]==\"off\"or f[1]==\"false\"then\ne.FogEnd=100000\nd(\"World Tools\",\"Fog: Off\")\nelse\ne.FogEnd=500\nd(\"World Tools\",\"Fog: On\")\nend\nend)\nend\n\nreturn a",
-    ["init"] = "\n\n\n\n\n\nlocal a=require\"./core/moduleManager\"\nlocal b=require\"./core/settingsManager\"\nlocal c=require\"./core/commandSystem\"\nlocal d=require\"./core/eventBus\"\n\n\nlocal e=a.new()\nlocal f=b.new()\nlocal g=c.new()\nlocal h=d.new()\n\n\nlocal i={\nmoduleManager=e,\nsettingsManager=f,\ncommandSystem=g,\neventBus=h,\nnotify=function(i,j)\nh:fire(\"notification\",{title=i,text=j})\nend,\nsaveSetting=function(i,j)\nf:set(i,j)\nend,\ngetSetting=function(i,j)\nreturn f:get(i,j)\nend,\n}\n\n\n\n_G._aeL=i\n\n\n\n_nvL=i\nNVL=i\nnvL=i\nnvl=i\n\n\n_G._nvL=i\n_G.NVL=i\n_G.nvL=i\n_G.nvl=i\n\n\nif shared then\nshared._aeL=i\nshared._nvL=i\nshared.NVL=i\nshared.nvL=i\nshared.nvl=i\nend\n\n\nlocal function getGlobalEnv()\nlocal j,k=pcall(getgenv)\nif j and type(k)==\"table\"then\nreturn k\nend\nreturn _G\nend\n\nlocal j=getGlobalEnv()\nj._aeL=i\nj._nvL=i\nj.NVL=i\nj.nvL=i\nj.nvl=i\n\n\nprint(\"[Aetheris] Aliases set: _nvL=\"..tostring(_nvL~=nil)..\" NVL=\"..tostring(NVL~=nil)..\" nvL=\"..tostring(nvL~=nil)..\" nvl=\"..tostring(nvl~=nil))\n\n\ni._nvL=_nvL\ni.NVL=NVL\ni.nvL=nvL\ni.nvl=nvl\n\n\n_G._ae_commandPrefix=\";\"\n_G.reg=g.registry\n\n\n_G.makeFloatingPanel=nil\n_G.makePanelTitleBar=nil\n_G.C=nil\n_G.tween=nil\n_G.createInstance=nil\n\n\nlocal function createEarlyNotify()\nreturn function(k,l)\n\nh:fire(\"notification\",{title=k,text=l})\n\nprint(\"[\"..k..\"] \"..l)\nend\nend\n\ni.notify=createEarlyNotify()\n\n\nlocal function loadFeature(k,l)\nlocal m,n=pcall(function()\nreturn require(\"./features/\"..k)\nend)\n\nif m and n and n.init then\nlocal o=setmetatable({\n_aeL=i,\nnotify=i.notify,\nsaveSetting=i.saveSetting,\nreg=g.registry,\nsettings=f:getCategory(k)or{},\nplayers=game:GetService\"Players\",\nrunService=game:GetService\"RunService\",\nhttpService=game:GetService\"HttpService\",\ntweenService=game:GetService\"TweenService\",\nuserInputService=game:GetService\"UserInputService\",\nreplicatedStorage=game:GetService\"ReplicatedStorage\",\nworkspace=workspace,\ncreateInstance=function(o,p)\nlocal q=Instance.new(o)\nfor r,s in pairs(p or{})do\nq[r]=s\nend\nreturn q\nend,\n},{__index=_G})\n\nn.init(o)\nprint(\"[Aetheris] Loaded feature: \"..k)\nelse\nwarn(\"[Aetheris] Failed to load feature: \"..k..\" - \"..tostring(n))\nend\nend\n\n\nlocal k={\n\"autoMessage\",\n\"teleportHistory\",\n\"itemESP\",\n\"serverStats\",\n\"autoClicker\",\n\"chatLogger\",\n\"antiAFK\",\n\"playerTracker\",\n\"serverHop\",\n\"assetLogger\",\n\"networkProfiler\",\n\"remoteSpy\",\n\"animationPlayer\",\n\"commandPalette\",\n\"settingsManager\",\n\"macroRecorder\",\n\"voiceCommands\",\n\"performanceOptimizer\",\n\"aimbot\",\n\"enhancedESP\",\n\"movement\",\n\"combatTools\",\n\"worldTools\",\n\"visuals\",\n\"playerTools\",\n\"scriptHub\",\n\"animationSuite\",\n\"gameAnalyzer\",\n\"gameScripts\",\n\"themeEditor\",\n\"remoteSpyAdvanced\",\n\"autoExecManager\",\n\"webhookLogger\",\n\"notificationCenter\",\n\"antiCheatDetector\",\n}\n\nfor l,m in ipairs(k)do\nloadFeature(m,i)\nend\n\n\nlocal function loadCommands()\nlocal l={\n\"chat\",\n\"tools\",\n\"exploit2\",\n\"admin\",\n\"visuals\",\n\"fun2\",\n\"gameutils\",\n}\n\nfor m,n in ipairs(l)do\nlocal o,p=pcall(function()\nreturn require(\"./commands/\"..n)\nend)\n\nif o and p and p.init then\np.init{\n_aeL=i,\nnotify=i.notify,\nreg=g.registry,\nplayers=game:GetService\"Players\",\nrunService=game:GetService\"RunService\",\nhttpService=game:GetService\"HttpService\",\n}\nprint(\"[Aetheris] Loaded command module: \"..n)\nelse\nwarn(\"[Aetheris] Failed to load command module: \"..n..\" - \"..tostring(p))\nend\nend\nend\n\nloadCommands()\n\n\nlocal function initUI()\nlocal l,m=pcall(function()\nreturn require\"./ui/main\"\nend)\n\nif l and m and m.init then\nm.init(i)\nprint\"[Aetheris] UI initialized\"\nelse\nwarn(\"[Aetheris] UI initialization failed: \"..tostring(m))\nend\nend\n\n\n\ninitUI()\n\n\nh:start()\n\n\ni.notify(\"Aetheris\",\"Loaded successfully! Prefix: ;\")\n\n\ngame:GetService\"RunService\".Heartbeat:Connect(function()\n\nend)\n\n\n\nlocal function useAliases()\n\nreturn _nvL,NVL,nvL,nvl\nend\n\nlocal l,m,n,o=useAliases()\n\n\n\nreturn i,l,m,n,o",
-    ["tabs/commands"] = "\n\n\n\n\nlocal function loadCommandModule(a,b)\nlocal c,d=pcall(function()\nreturn require(\"../commands/\"..a)\nend)\n\nif c and d and d.init then\nd.init(b)\nprint(\"[Aetheris] Loaded command module: \"..a)\nelse\nwarn(\"[Aetheris] Failed to load command module: \"..a..\" - \"..tostring(d))\nend\nend\n\nreturn function(a)\nlocal b={\n\"chat\",\n\"tools\",\n\"exploit2\",\n\"admin\",\n\"visuals\",\n\"fun2\",\n\"gameutils\",\n}\n\nfor c,d in ipairs(b)do\nloadCommandModule(d,a)\nend\nend",
-    ["ui/main"] = "\n\n\n\nlocal a=game:GetService\"TweenService\"\nlocal b=game:GetService\"UserInputService\"\ngame:GetService\"RunService\"\n\nlocal c={}\n\n\nc.C={\nBackground=Color3.fromRGB(25,25,35),\nBackgroundSecondary=Color3.fromRGB(35,35,45),\nBackgroundTertiary=Color3.fromRGB(45,45,55),\nAccent=Color3.fromRGB(0,170,255),\nAccentSecondary=Color3.fromRGB(255,100,100),\nSuccess=Color3.fromRGB(0,200,100),\nWarning=Color3.fromRGB(255,200,0),\nDanger=Color3.fromRGB(255,80,80),\nText=Color3.fromRGB(255,255,255),\nTextMuted=Color3.fromRGB(160,160,180),\nTextDim=Color3.fromRGB(100,100,120),\nBorder=Color3.fromRGB(60,60,80),\nBorderActive=Color3.fromRGB(0,170,255),\nInputBackground=Color3.fromRGB(30,30,40),\nScrollBar=Color3.fromRGB(80,80,100),\nHover=Color3.fromRGB(50,50,65),\nPressed=Color3.fromRGB(40,40,55),\n}\n\n\nc.tween=function(d,e,f,g,h)\nf=f or 0.2\ng=g or Enum.EasingStyle.Quad\nh=h or Enum.EasingDirection.Out\n\nlocal i=TweenInfo.new(f,g,h)\nlocal j=a:Create(d,i,e)\nj:Play()\nreturn j\nend\n\n\nc.createInstance=function(d,e)\nlocal f=Instance.new(d)\nfor g,h in pairs(e or{})do\nf[g]=h\nend\nreturn f\nend\n\n\nc.makeDraggable=function(d,e)\ne=e or d\n\nlocal f=false\nlocal g\nlocal h\n\ne.InputBegan:Connect(function(i)\nif i.UserInputType==Enum.UserInputType.MouseButton1 then\nf=true\ng=i.Position\nh=d.Position\nend\nend)\n\ne.InputEnded:Connect(function(i)\nif i.UserInputType==Enum.UserInputType.MouseButton1 then\nf=false\nend\nend)\n\nb.InputChanged:Connect(function(i)\nif f and i.UserInputType==Enum.UserInputType.MouseMovement then\nlocal j=i.Position-g\nd.Position=UDim2.new(\nh.X.Scale,\nh.X.Offset+j.X,\nh.Y.Scale,\nh.Y.Offset+j.Y\n)\nend\nend)\nend\n\n\nc.makeFloatingPanel=function(d)\nd=d or{}\n\nlocal e=c.createInstance(\"ScreenGui\",{\nName=d.title and(d.title:gsub(\"%s+\",\"\")..\"Panel\")or\"FloatingPanel\",\nResetOnSpawn=false,\nZIndexBehavior=Enum.ZIndexBehavior.Sibling,\nDisplayOrder=d.displayOrder or 10,\nParent=game:GetService\"Players\".LocalPlayer:WaitForChild\"PlayerGui\"\n})\n\nlocal f=c.createInstance(\"Frame\",{\nName=\"MainFrame\",\nSize=d.size or UDim2.new(0,400,0,300),\nPosition=d.position or UDim2.new(0.5,-200,0.5,-150),\nBackgroundColor3=c.C.Background,\nBorderSizePixel=0,\nClipsDescendants=true,\nParent=e\n})\n\nc.createInstance(\"UICorner\",{CornerRadius=UDim.new(0,8),Parent=f})\nc.createInstance(\"UIStroke\",{\nColor=c.C.Border,\nThickness=1,\nParent=f\n})\n\n\nlocal g=c.createInstance(\"ImageLabel\",{\nName=\"Shadow\",\nSize=UDim2.new(1,20,1,20),\nPosition=UDim2.new(0,-10,0,-10),\nBackgroundTransparency=1,\nImage=\"rbxassetid://1316045217\",\nImageColor3=Color3.fromRGB(0,0,0),\nImageTransparency=0.5,\nScaleType=Enum.ScaleType.Slice,\nSliceCenter=Rect.new(10,10,118,118),\nZIndex=-1,\nParent=f\n})\n\n\nlocal h=c.createInstance(\"Frame\",{\nName=\"Content\",\nSize=UDim2.new(1,0,1,-40),\nPosition=UDim2.new(0,0,0,40),\nBackgroundTransparency=1,\nParent=f\n})\n\n\nlocal i=c.makePanelTitleBar{\ntitle=d.title or\"Panel\",\nparent=f,\nonClose=function()\nc.tween(f,{Size=UDim2.new(0,0,0,0),Position=UDim2.new(0.5,0,0.5,0)},0.2)\ntask.delay(0.2,function()\ne:Destroy()\nif d.onClose then d.onClose()end\nend)\nend,\nonMinimize=d.onMinimize\n}\n\n\nc.makeDraggable(f,i)\n\n\nlocal j={\nScreenGui=e,\nMainFrame=f,\nContent=h,\nTitleBar=i,\nShadow=g,\nOnClose=d.onClose\n}\n\nfunction j.Destroy(k)\ne:Destroy()\nend\n\nfunction j.SetTitle(k,l)\ni.Title.Text=l\nend\n\nfunction j.SetSize(k,l)\nf.Size=l\nend\n\nfunction j.SetPosition(k,l)\nf.Position=l\nend\n\nreturn j\nend\n\n\nc.makePanelTitleBar=function(d)\nd=d or{}\n\nlocal e=d.parent\nlocal f=c.createInstance(\"Frame\",{\nName=\"TitleBar\",\nSize=UDim2.new(1,0,0,40),\nBackgroundColor3=c.C.BackgroundSecondary,\nBorderSizePixel=0,\nParent=e\n})\n\nc.createInstance(\"UICorner\",{CornerRadius=UDim.new(0,8),Parent=f})\n\nc.createInstance(\"Frame\",{\nSize=UDim2.new(1,0,0,8),\nPosition=UDim2.new(0,0,1,-8),\nBackgroundColor3=c.C.BackgroundSecondary,\nBorderSizePixel=0,\nParent=f\n})\n\nc.createInstance(\"TextLabel\",{\nName=\"Title\",\nSize=UDim2.new(1,-100,1,0),\nPosition=UDim2.new(0,15,0,0),\nBackgroundTransparency=1,\nText=d.title or\"Panel\",\nTextColor3=c.C.Text,\nTextSize=16,\nFont=Enum.Font.GothamBold,\nTextXAlignment=Enum.TextXAlignment.Left,\nParent=f\n})\n\n\nlocal g=c.createInstance(\"Frame\",{\nName=\"Buttons\",\nSize=UDim2.new(0,80,1,0),\nPosition=UDim2.new(1,-80,0,0),\nBackgroundTransparency=1,\nParent=f\n})\n\nc.createInstance(\"UIListLayout\",{\nFillDirection=Enum.FillDirection.Horizontal,\nHorizontalAlignment=Enum.HorizontalAlignment.Right,\nPadding=UDim.new(0,5),\nParent=g\n})\n\n\nif d.onMinimize~=false then\nlocal h=c.createInstance(\"TextButton\",{\nName=\"MinimizeBtn\",\nSize=UDim2.new(0,30,0,30),\nBackgroundColor3=c.C.BackgroundTertiary,\nBorderSizePixel=0,\nText=\"—\",\nTextColor3=c.C.Text,\nTextSize=18,\nFont=Enum.Font.GothamBold,\nParent=g\n})\nc.createInstance(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=h})\n\nlocal i=false\nlocal j=e.Size\n\nh.MouseButton1Click:Connect(function()\ni=not i\nif i then\nj=e.Size\nc.tween(e,{Size=UDim2.new(j.X.Scale,j.X.Offset,0,40)},0.2)\nh.Text=\"+\"\nelse\nc.tween(e,{Size=j},0.2)\nh.Text=\"—\"\nend\nif d.onMinimize then d.onMinimize(i)end\nend)\n\n\nh.MouseEnter:Connect(function()\nc.tween(h,{BackgroundColor3=c.C.Hover},0.1)\nend)\nh.MouseLeave:Connect(function()\nc.tween(h,{BackgroundColor3=c.C.BackgroundTertiary},0.1)\nend)\nend\n\n\nlocal h=c.createInstance(\"TextButton\",{\nName=\"CloseBtn\",\nSize=UDim2.new(0,30,0,30),\nBackgroundColor3=c.C.Danger,\nBorderSizePixel=0,\nText=\"×\",\nTextColor3=c.C.Text,\nTextSize=20,\nFont=Enum.Font.GothamBold,\nParent=g\n})\nc.createInstance(\"UICorner\",{CornerRadius=UDim.new(0,6),Parent=h})\n\nh.MouseButton1Click:Connect(function()\nif d.onClose then d.onClose()end\nend)\n\nh.MouseEnter:Connect(function()\nc.tween(h,{BackgroundColor3=Color3.fromRGB(255,100,100)},0.1)\nend)\nh.MouseLeave:Connect(function()\nc.tween(h,{BackgroundColor3=c.C.Danger},0.1)\nend)\n\nreturn f\nend\n\n\nc.notifications={}\n\nc.notify=function(d,e,f,g)\nf=f or 4\ng=g or\"info\"\n\nlocal h=game:GetService\"Players\".LocalPlayer:WaitForChild\"PlayerGui\":FindFirstChild\"AetherisNotifications\"\nif not h then\nh=c.createInstance(\"ScreenGui\",{\nName=\"AetherisNotifications\",\nResetOnSpawn=false,\nZIndexBehavior=Enum.ZIndexBehavior.Sibling,\nDisplayOrder=100,\nParent=game:GetService\"Players\".LocalPlayer:WaitForChild\"PlayerGui\"\n})\nend\n\nlocal i=h:FindFirstChild\"Container\"\nif not i then\ni=c.createInstance(\"Frame\",{\nName=\"Container\",\nSize=UDim2.new(0,350,1,-20),\nPosition=UDim2.new(1,-360,0,10),\nBackgroundTransparency=1,\nParent=h\n})\n\nc.createInstance(\"UIListLayout\",{\nVerticalAlignment=Enum.VerticalAlignment.Bottom,\nPadding=UDim.new(0,10),\nParent=i\n})\nend\n\nlocal j={\ninfo=c.C.Accent,\nsuccess=c.C.Success,\nwarning=c.C.Warning,\nerror=c.C.Danger\n}\n\nlocal k=c.createInstance(\"Frame\",{\nName=\"Notification_\"..#c.notifications+1,\nSize=UDim2.new(1,0,0,0),\nBackgroundColor3=c.C.Background,\nBorderSizePixel=0,\nClipsDescendants=true,\nParent=i\n})\n\nc.createInstance(\"UICorner\",{CornerRadius=UDim.new(0,8),Parent=k})\nc.createInstance(\"UIStroke\",{Color=j[g],Thickness=2,Parent=k})\n\n\nc.createInstance(\"Frame\",{\nName=\"Bar\",\nSize=UDim2.new(0,4,1,0),\nBackgroundColor3=j[g],\nBorderSizePixel=0,\nParent=k\n})\n\n\nlocal l=c.createInstance(\"Frame\",{\nName=\"Content\",\nSize=UDim2.new(1,-20,1,-10),\nPosition=UDim2.new(0,15,0,5),\nBackgroundTransparency=1,\nParent=k\n})\n\nc.createInstance(\"UIListLayout\",{\nPadding=UDim.new(0,4),\nParent=l\n})\n\nlocal m=c.createInstance(\"TextLabel\",{\nName=\"Title\",\nSize=UDim2.new(1,0,0,20),\nBackgroundTransparency=1,\nText=d,\nTextColor3=c.C.Text,\nTextSize=14,\nFont=Enum.Font.GothamBold,\nTextXAlignment=Enum.TextXAlignment.Left,\nTextWrapped=true,\nParent=l\n})\n\nlocal n=c.createInstance(\"TextLabel\",{\nName=\"Text\",\nSize=UDim2.new(1,0,0,0),\nBackgroundTransparency=1,\nText=e,\nTextColor3=c.C.TextMuted,\nTextSize=13,\nFont=Enum.Font.Gotham,\nTextXAlignment=Enum.TextXAlignment.Left,\nTextWrapped=true,\nParent=l\n})\n\n\nlocal function updateSize()\nlocal o=n.TextBounds.Y\nlocal p=m.TextBounds.Y\nlocal q=p+o+20\nk.Size=UDim2.new(1,0,0,q)\nend\n\nn:GetPropertyChangedSignal\"TextBounds\":Connect(updateSize)\nm:GetPropertyChangedSignal\"TextBounds\":Connect(updateSize)\ntask.defer(updateSize)\n\n\nk.Position=UDim2.new(1,0,1,0)\nc.tween(k,{Position=UDim2.new(0,0,1,0)},0.3,Enum.EasingStyle.Back)\n\n\ntask.delay(f,function()\nif k.Parent then\nc.tween(k,{Position=UDim2.new(1,0,1,0)},0.2)\ntask.delay(0.2,function()\nif k.Parent then k:Destroy()end\nend)\nend\nend)\n\n\nk.InputBegan:Connect(function(o)\nif o.UserInputType==Enum.UserInputType.MouseButton1 then\nc.tween(k,{Position=UDim2.new(1,0,1,0)},0.2)\ntask.delay(0.2,function()\nif k.Parent then k:Destroy()end\nend)\nend\nend)\n\ntable.insert(c.notifications,k)\nend\n\n\nfunction c.init(d)\n\nd._aeL.notify=c.notify\n\n\n_G._aeL=d._aeL\n_G._nvL=d._aeL\n_G.NVL=d._aeL\n_G.nvL=d._aeL\n_G.nvl=d._aeL\n\n\nif shared then\nshared._aeL=d._aeL\nshared._nvL=d._aeL\nshared.NVL=d._aeL\nshared.nvL=d._aeL\nshared.nvl=d._aeL\nend\n\n\nlocal function getGlobalEnv()\nlocal e,f=pcall(getgenv)\nif e and type(f)==\"table\"then\nreturn f\nend\nreturn _G\nend\nlocal e=getGlobalEnv()\ne._aeL=d._aeL\ne._nvL=d._aeL\ne.NVL=d._aeL\ne.nvL=d._aeL\ne.nvl=d._aeL\n\n_G.makeFloatingPanel=c.makeFloatingPanel\n_G.makePanelTitleBar=c.makePanelTitleBar\n_G.C=c.C\n_G.tween=c.tween\n_G.createInstance=c.createInstance\nend\n\nreturn c",
-
+-- Module lookup tables
+local _aeL_feature_modules = {
+    ["aimbot"] = _aeL_module_features_aimbot,
+    ["animationPlayer"] = _aeL_module_features_animationPlayer,
+    ["animationSuite"] = _aeL_module_features_animationSuite,
+    ["antiAFK"] = _aeL_module_features_antiAFK,
+    ["antiCheatDetector"] = _aeL_module_features_antiCheatDetector,
+    ["assetLogger"] = _aeL_module_features_assetLogger,
+    ["autoClicker"] = _aeL_module_features_autoClicker,
+    ["autoExecManager"] = _aeL_module_features_autoExecManager,
+    ["autoMessage"] = _aeL_module_features_autoMessage,
+    ["chatLogger"] = _aeL_module_features_chatLogger,
+    ["combatTools"] = _aeL_module_features_combatTools,
+    ["commandPalette"] = _aeL_module_features_commandPalette,
+    ["enhancedESP"] = _aeL_module_features_enhancedESP,
+    ["gameAnalyzer"] = _aeL_module_features_gameAnalyzer,
+    ["gameScripts"] = _aeL_module_features_gameScripts,
+    ["itemESP"] = _aeL_module_features_itemESP,
+    ["macroRecorder"] = _aeL_module_features_macroRecorder,
+    ["movement"] = _aeL_module_features_movement,
+    ["networkProfiler"] = _aeL_module_features_networkProfiler,
+    ["notificationCenter"] = _aeL_module_features_notificationCenter,
+    ["performanceOptimizer"] = _aeL_module_features_performanceOptimizer,
+    ["playerTools"] = _aeL_module_features_playerTools,
+    ["playerTracker"] = _aeL_module_features_playerTracker,
+    ["remoteSpy"] = _aeL_module_features_remoteSpy,
+    ["remoteSpyAdvanced"] = _aeL_module_features_remoteSpyAdvanced,
+    ["scriptHub"] = _aeL_module_features_scriptHub,
+    ["serverHop"] = _aeL_module_features_serverHop,
+    ["serverStats"] = _aeL_module_features_serverStats,
+    ["settingsManager"] = _aeL_module_features_settingsManager,
+    ["teleportHistory"] = _aeL_module_features_teleportHistory,
+    ["themeEditor"] = _aeL_module_features_themeEditor,
+    ["visuals"] = _aeL_module_features_visuals,
+    ["voiceCommands"] = _aeL_module_features_voiceCommands,
+    ["webhookLogger"] = _aeL_module_features_webhookLogger,
+    ["worldTools"] = _aeL_module_features_worldTools,
 }
 
--- Entry point
+local _aeL_command_modules = {
+    ["admin"] = _aeL_module_commands_admin,
+    ["chat"] = _aeL_module_commands_chat,
+    ["exploit2"] = _aeL_module_commands_exploit2,
+    ["fun2"] = _aeL_module_commands_fun2,
+    ["gameutils"] = _aeL_module_commands_gameutils,
+    ["tools"] = _aeL_module_commands_tools,
+    ["visuals"] = _aeL_module_commands_visuals,
+}
+
+-- Dynamic require helpers
+local function _aeL_require_feature(name)
+    local func = _aeL_feature_modules[name]
+    if func then return func() end
+    return nil
+end
+
+local function _aeL_require_command(name)
+    local func = _aeL_command_modules[name]
+    if func then return func() end
+    return nil
+end
+
+-- Module: commands/admin
+local function _aeL_module_commands_admin()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players local f=
+
+e.LocalPlayer
+
+c("kick","Kick player",{"player","reason?"},{"k"},function(g)
+if#g==0 then
+d("Kick","Usage: ;kick <player> [reason]")
+return
+end
+d("Kick","Kicking: "..g[1].." - "..(g[2]or"No reason"))
+end)
+
+c("ban","Ban player",{"player","reason?"},{"b"},function(g)
+if#g==0 then
+d("Ban","Usage: ;ban <player> [reason]")
+return
+end
+d("Ban","Banning: "..g[1].." - "..(g[2]or"No reason"))
+end)
+
+c("mute","Mute player",{"player","duration?"},{"m"},function(g)
+if#g==0 then
+d("Mute","Usage: ;mute <player> [duration]")
+return
+end
+d("Mute","Muting: "..g[1].." for "..(g[2]or"permanent"))
+end)
+
+c("announce","Server announcement",{"message..."},{"ann","a"},function(g)
+if#g==0 then
+d("Announce","Usage: ;announce <message>")
+return
+end
+local h=table.concat(g," ")
+d("Announcement",h)
+end)
+
+c("vote","Start a vote",{"question","options..."},{"v"},function(g)
+if#g<3 then
+d("Vote","Usage: ;vote <question> <option1> <option2> ...")
+return
+end
+d("Vote",g[1].." | Options: "..table.concat(g,", ",2))
+end)
+
+c("permissions","Manage permissions",{"player","level"},{"perms","perm"},function(g)
+if#g<2 then
+d("Permissions","Usage: ;permissions <player> <level>")
+return
+end
+d("Permissions","Set "..g[1].." to level "..g[2])
+end)
+end
+
+return a
+end
+
+-- Module: commands/chat
+local function _aeL_module_commands_chat()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players local f=
+b.runService local g=
+b.httpService local h=
+
+e.LocalPlayer
+
+
+c("say","Send a message in chat",{"message..."},{"s","chat"},function(i)
+local j=table.concat(i," ")
+if j~=""then
+local k=game:GetService"TextChatService"
+if k.ChatVersion==Enum.ChatVersion.TextChatService then
+local l=k:WaitForChild"TextChannels":WaitForChild"RBXGeneral"
+l:SendAsync(j)
+else
+game:GetService"ReplicatedStorage".DefaultChatSystemChatEvents.SayMessageRequest:FireServer(j,"All")
+end
+else
+d("Chat","Usage: ;say <message>")
+end
+end)
+
+
+c("whisper","Send a private message",{"player","message..."},{"w","pm","msg"},function(i)
+if#i<2 then
+d("Whisper","Usage: ;whisper <player> <message>")
+return
+end
+local j=i[1]
+local k=table.concat(i," ",2)
+
+local l=e:FindFirstChild(j)
+if l then
+local m=game:GetService"TextChatService"
+if m.ChatVersion==Enum.ChatVersion.TextChatService then
+
+local n=m:WaitForChild"TextChannels":FindFirstChild("RBXWhisper_"..l.UserId)
+if not n then
+n=Instance.new"TextChannel"
+n.Name="RBXWhisper_"..l.UserId
+n.Parent=m:WaitForChild"TextChannels"
+end
+n:SendAsync(k)
+else
+game:GetService"ReplicatedStorage".DefaultChatSystemChatEvents.SayMessageRequest:FireServer("/w "..j.." "..k,"All")
+end
+else
+d("Whisper","Player not found: "..j)
+end
+end)
+
+
+c("spam","Spam a message",{"count","delay","message..."},{"spamchat"},function(i)
+if#i<3 then
+d("Spam","Usage: ;spam <count> <delay> <message>")
+return
+end
+local j=tonumber(i[1])or 1
+local k=tonumber(i[2])or 1
+local l=table.concat(i," ",3)
+
+j=math.clamp(j,1,50)
+k=math.clamp(k,0.5,10)
+
+task.spawn(function()
+for m=1,j do
+local n=game:GetService"TextChatService"
+if n.ChatVersion==Enum.ChatVersion.TextChatService then
+local o=n:WaitForChild"TextChannels":WaitForChild"RBXGeneral"
+o:SendAsync(l)
+else
+game:GetService"ReplicatedStorage".DefaultChatSystemChatEvents.SayMessageRequest:FireServer(l,"All")
+end
+task.wait(k)
+end
+end)
+
+d("Spam","Spamming: "..l.." ("..j.."x)")
+end)
+
+
+c("fakechat","Create fake chat message",{"player","message..."},{"fakemsg","fake"},function(i)
+if#i<2 then
+d("Fake Chat","Usage: ;fakechat <player> <message>")
+return
+end
+
+d("Fake Chat","Fake chat from "..i[1]..": "..table.concat(i," ",2))
+end)
+
+
+c("autoreply","Toggle auto-reply",{"message?"},{"autoreply","ar"},function(i)
+
+d("Auto Reply","Auto-reply "..(#i>0 and"set to: "..table.concat(i," ")or"toggled"))
+end)
+
+
+c("emoji","Send emoji",{"emoji_name"},{"emote","e"},function(i)
+local j={
+happy="😀",sad="😢",angry="😠",love="❤️",
+cool="😎",fire="🔥",gg="👍",rip="💀"
+}
+local k=j[i[1]:lower()]or i[1]
+b._aeL.notify("Emoji",k)
+
+local l=game:GetService"TextChatService"
+if l.ChatVersion==Enum.ChatVersion.TextChatService then
+local m=l:WaitForChild"TextChannels":WaitForChild"RBXGeneral"
+m:SendAsync(k)
+end
+end)
+
+
+c("ascii","Send ASCII art",{"art_name"},{"asciiart"},function(i)
+local j={
+shrug="¯\\_(ツ)_/¯",
+tableflip="(╯°□°）╯︵ ┻━┻",
+unflip="┬─┬ノ( º _ ºノ)",
+lenny="( ͡° ͜ʖ ͡°)",
+kirby="<(^_^)>",
+bear="ʕ•ᴥ•ʔ"
+}
+local k=j[i[1]:lower()]or j.shrug
+local l=game:GetService"TextChatService"
+if l.ChatVersion==Enum.ChatVersion.TextChatService then
+local m=l:WaitForChild"TextChannels":WaitForChild"RBXGeneral"
+m:SendAsync(k)
+end
+end)
+
+
+c("chatspy","Toggle chat spy",{},{"spy","cs"},function()
+d("Chat Spy","Chat spy toggled (logs all chat messages)")
+end)
+end
+
+return a
+end
+
+-- Module: commands/exploit2
+local function _aeL_module_commands_exploit2()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players local f=
+b.runService local g=
+b.httpService
+
+local h=e.LocalPlayer
+
+c("dex","Open DEX Explorer",{},{"explorer","de"},function()
+d("DEX","Loading DEX Explorer...")
+loadstring(game:HttpGet"https://raw.githubusercontent.com/infyiff/backup/main/dex.lua")()
+end)
+
+c("rcspy","Open Remote Spy",{},{"remotespy","rs"},function()
+d("Remote Spy","Loading Remote Spy...")
+loadstring(game:HttpGet"https://raw.githubusercontent.com/infyiff/backup/main/remotespy.lua")()
+end)
+
+c("hydroxide","Open Hydroxide",{},{"hydro","hydra"},function()
+d("Hydroxide","Loading Hydroxide...")
+loadstring(game:HttpGet"https://raw.githubusercontent.com/HydroxideDev/Hydroxide/main/init.lua")()
+end)
+
+c("loopbring","Loop bring player",{"player"},{"lb","lbring"},function(i)
+if#i==0 then
+d("Loop Bring","Usage: ;loopbring <player>")
+return
+end
+d("Loop Bring","Loop bringing: "..i[1])
+end)
+
+c("loopkill","Loop kill player",{"player"},{"lk","lkill"},function(i)
+if#i==0 then
+d("Loop Kill","Usage: ;loopkill <player>")
+return
+end
+d("Loop Kill","Loop killing: "..i[1])
+end)
+
+c("void","Void player",{"player"},{"v","voidp"},function(i)
+if#i==0 then
+d("Void","Usage: ;void <player>")
+return
+end
+d("Void","Voiding: "..i[1])
+end)
+
+c("fling","Fling player",{"player"},{"fl"},function(i)
+if#i==0 then
+d("Fling","Usage: ;fling <player>")
+return
+end
+d("Fling","Flinging: "..i[1])
+end)
+
+c("orbit","Orbit player",{"player","distance?"},{"orb"},function(i)
+if#i==0 then
+d("Orbit","Usage: ;orbit <player> [distance]")
+return
+end
+d("Orbit","Orbiting: "..i[1])
+end)
+
+c("teleport","Teleport to player",{"player"},{"tp","t"},function(i)
+if#i==0 then
+d("Teleport","Usage: ;teleport <player>")
+return
+end
+local j=e:FindFirstChild(i[1])
+if j and j.Character and j.Character:FindFirstChild"HumanoidRootPart"then
+local k=h.Character
+if k and k:FindFirstChild"HumanoidRootPart"then
+k.HumanoidRootPart.CFrame=j.Character.HumanoidRootPart.CFrame+Vector3.new(0,5,0)
+d("Teleport","Teleported to "..i[1])
+end
+else
+d("Teleport","Player not found: "..i[1])
+end
+end)
+
+c("bring","Bring player to you",{"player"},{"br"},function(i)
+if#i==0 then
+d("Bring","Usage: ;bring <player>")
+return
+end
+d("Bring","Bringing: "..i[1])
+end)
+
+c("view","Spectate player",{"player"},{"spectate","spec","v"},function(i)
+if#i==0 then
+d("View","Usage: ;view <player>")
+return
+end
+local j=e:FindFirstChild(i[1])
+if j and j.Character then
+game.Workspace.CurrentCamera.CameraSubject=j.Character.Humanoid
+d("View","Spectating: "..i[1])
+else
+d("View","Player not found: "..i[1])
+end
+end)
+end
+
+return a
+end
+
+-- Module: commands/fun2
+local function _aeL_module_commands_fun2()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players
+local f=b.runService
+
+local g=e.LocalPlayer
+
+c("dances","Play dance animation",{"dance_id?"},{"dance","d"},function(h)
+local i=g.Character
+if i then
+local j=i:FindFirstChildOfClass"Humanoid"
+if j then
+local k=Instance.new"Animation"
+k.AnimationId="rbxassetid://"..(h[1]or"507771019")
+local l=j:LoadAnimation(k)
+l:Play()
+d("Dance","Playing dance")
+end
+end
+end)
+
+c("emotes","Play emote",{"emote_name"},{"emote","e"},function(h)
+local i={
+wave=507770239,
+point=507770453,
+cheer=507770677,
+laugh=507770818,
+dance1=507771019,
+dance2=507771955,
+dance3=507772104,
+}
+local j=i[h[1]:lower()]or tonumber(h[1])or 507770239
+local k=g.Character
+if k then
+local l=k:FindFirstChildOfClass"Humanoid"
+if l then
+local m=Instance.new"Animation"
+m.AnimationId="rbxassetid://"..j
+local n=l:LoadAnimation(m)
+n:Play()
+d("Emote","Playing: "..h[1])
+end
+end
+end)
+
+c("spin","Spin character",{"speed?"},{"sp"},function(h)
+local i=tonumber(h[1])or 20
+local j=g.Character
+if j and j:FindFirstChild"HumanoidRootPart"then
+local k=Instance.new"BodyAngularVelocity"
+k.Name="SpinVelocity"
+k.AngularVelocity=Vector3.new(0,i,0)
+k.MaxTorque=Vector3.new(0,math.huge,0)
+k.Parent=j.HumanoidRootPart
+d("Spin","Spinning at speed "..i)
+end
+end)
+
+c("rocket","Launch into sky",{"height?"},{"rk"},function(h)
+local i=tonumber(h[1])or 200
+local j=g.Character
+if j and j:FindFirstChild"HumanoidRootPart"then
+local k=Instance.new"BodyVelocity"
+k.Name="RocketVelocity"
+k.Velocity=Vector3.new(0,i,0)
+k.MaxForce=Vector3.new(0,math.huge,0)
+k.Parent=j.HumanoidRootPart
+game:GetService"Debris":AddItem(k,2)
+d("Rocket","Launching to height "..i)
+end
+end)
+
+c("size","Change character size",{"scale"},{"s"},function(h)
+local i=tonumber(h[1])or 1
+local j=g.Character
+if j then
+for k,l in pairs(j:GetDescendants())do
+if l:IsA"BasePart"then
+l.Size=l.Size*i
+end
+end
+if j:FindFirstChild"Humanoid"then
+j.Humanoid.HipHeight=j.Humanoid.HipHeight*i
+end
+d("Size","Scale set to "..i)
+end
+end)
+
+c("color","Change character color",{"r","g","b"},{"c","clr"},function(h)
+if#h<3 then
+d("Color","Usage: ;color <r> <g> <b>")
+return
+end
+local i=Color3.fromRGB(tonumber(h[1]),tonumber(h[2]),tonumber(h[3]))
+local j=g.Character
+if j then
+for k,l in pairs(j:GetDescendants())do
+if l:IsA"BasePart"and l.Name~="HumanoidRootPart"then
+l.Color=i
+end
+end
+d("Color","Changed to RGB("..h[1]..","..h[2]..","..h[3]..")")
+end
+end)
+
+c("rainbow","Rainbow character",{},{"rb"},function()
+local h=g.Character
+if h then
+local i
+i=f.Heartbeat:Connect(function()
+if not h.Parent then i:Disconnect()return end
+local j=(tick()*0.5)%1
+local k=Color3.fromHSV(j,1,1)
+for l,m in pairs(h:GetDescendants())do
+if m:IsA"BasePart"and m.Name~="HumanoidRootPart"then
+m.Color=k
+end
+end
+end)
+d("Rainbow","Rainbow mode enabled")
+end
+end)
+
+c("particles","Add particles",{"particle_type?"},{"part","pt"},function(h)
+local i=g.Character
+if i and i:FindFirstChild"HumanoidRootPart"then
+local j=Instance.new"ParticleEmitter"
+j.Texture="rbxassetid://241604788"
+j.Rate=50
+j.Lifetime=NumberRange.new(1)
+j.Speed=NumberRange.new(5)
+j.Parent=i.HumanoidRootPart
+d("Particles","Added particles")
+end
+end)
+
+c("fire","Add fire effect",{},{"f"},function()
+local h=g.Character
+if h and h:FindFirstChild"HumanoidRootPart"then
+local i=Instance.new"Fire"
+i.Size=5
+i.Heat=10
+i.Parent=h.HumanoidRootPart
+d("Fire","Fire effect added")
+end
+end)
+
+c("sparkles","Add sparkles",{},{"spk"},function()
+local h=g.Character
+if h and h:FindFirstChild"HumanoidRootPart"then
+local i=Instance.new"Sparkles"
+i.Parent=h.HumanoidRootPart
+d("Sparkles","Sparkles added")
+end
+end)
+end
+
+return a
+end
+
+-- Module: commands/gameutils
+local function _aeL_module_commands_gameutils()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players local f=
+b.httpService
+local g=game:GetService"TeleportService"
+
+local h=e.LocalPlayer
+
+c("rejoin","Rejoin current server",{},{"rj","re"},function()
+g:Teleport(game.PlaceId,h)
+d("Rejoin","Rejoining...")
+end)
+
+c("serverhop","Hop to different server",{"type?"},{"sh","hop"},function(i)
+local j=i[1]or"random"
+d("Server Hop","Searching for "..j.." server...")
+
+end)
+
+c("jobid","Copy current JobId",{},{"jid","job"},function()
+local i=game.JobId
+if setclipboard then
+setclipboard(i)
+d("JobId","Copied: "..i)
+else
+d("JobId","JobId: "..i)
+end
+end)
+
+c("waypoints","Manage waypoints",{"action","name?"},{"wp","waypoint"},function(i)
+local j=i[1]
+local k=i[2]or"default"
+d("Waypoints","Action: "..j.." | Name: "..k)
+end)
+
+c("dumpremotes","Dump RemoteEvents/Functions",{},{"dumpr","dr"},function()
+d("Dump Remotes","Dumping remotes...")
+local i={}
+for j,k in pairs(game:GetDescendants())do
+if k:IsA"RemoteEvent"or k:IsA"RemoteFunction"then
+table.insert(i,k:GetFullName().." ("..k.ClassName..")")
+end
+end
+if setclipboard then
+setclipboard(table.concat(i,"\n"))
+end
+d("Dump Remotes","Found "..#i.." remotes (copied to clipboard)")
+end)
+
+c("antikick","Anti-kick protection",{"on/off"},{"ak"},function(i)
+if i[1]=="off"or i[1]=="false"then
+d("Anti-Kick","Disabled")
+else
+d("Anti-Kick","Enabled")
+end
+end)
+end
+
+return a
+end
+
+-- Module: commands/tools
+local function _aeL_module_commands_tools()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players
+
+local f=e.LocalPlayer
+
+c("givetool","Give yourself a tool",{"tool_name/asset_id"},{"give","gt"},function(g)
+if#g==0 then
+d("Give Tool","Usage: ;givetool <tool_name/asset_id>")
+return
+end
+local h=table.concat(g," ")
+d("Give Tool","Giving tool: "..h)
+
+end)
+
+c("dupetool","Duplicate held tool",{},{"duplicate","dt"},function()
+local g=f.Character
+if g then
+local h=g:FindFirstChildOfClass"Tool"
+if h then
+local i=h:Clone()
+i.Parent=f.Backpack
+d("Dupe Tool","Duplicated: "..h.Name)
+else
+d("Dupe Tool","No tool equipped")
+end
+end
+end)
+
+c("toolgrip","Change tool grip",{"x","y","z"},{"grip","tg"},function(g)
+if#g<3 then
+d("Tool Grip","Usage: ;toolgrip <x> <y> <z>")
+return
+end
+local h=f.Character
+if h then
+local i=h:FindFirstChildOfClass"Tool"
+if i then
+i.GripPos=Vector3.new(tonumber(g[1]),tonumber(g[2]),tonumber(g[3]))
+d("Tool Grip","Grip changed")
+end
+end
+end)
+
+c("nohandle","Remove tool handle",{},{"nh","noh"},function()
+local g=f.Character
+if g then
+local h=g:FindFirstChildOfClass"Tool"
+if h then
+local i=h:FindFirstChild"Handle"
+if i then i:Destroy()end
+d("No Handle","Handle removed")
+end
+end
+end)
+
+c("equipall","Equip all tools",{},{"ea"},function()
+for g,h in pairs(f.Backpack:GetChildren())do
+if h:IsA"Tool"then
+h.Parent=f.Character
+end
+end
+d("Equip All","Equipped all tools")
+end)
+
+c("toolsize","Change tool size",{"size"},{"tsize"},function(g)
+local h=tonumber(g[1])or 1
+local i=f.Character
+if i then
+local j=i:FindFirstChildOfClass"Tool"
+if j then
+for k,l in pairs(j:GetDescendants())do
+if l:IsA"BasePart"then
+l.Size=l.Size*h
+end
+end
+d("Tool Size","Size set to "..h)
+end
+end
+end)
+
+c("toolcolor","Change tool color",{"r","g","b"},{"tcolor","tc"},function(g)
+if#g<3 then
+d("Tool Color","Usage: ;toolcolor <r> <g> <b>")
+return
+end
+local h=Color3.fromRGB(tonumber(g[1]),tonumber(g[2]),tonumber(g[3]))
+local i=f.Character
+if i then
+local j=i:FindFirstChildOfClass"Tool"
+if j then
+for k,l in pairs(j:GetDescendants())do
+if l:IsA"BasePart"then
+l.Color=h
+end
+end
+d("Tool Color","Color changed")
+end
+end
+end)
+
+c("toolreach","Change tool reach",{"reach"},{"treach","reach"},function(g)
+local h=tonumber(g[1])or 10
+local i=f.Character
+if i then
+local j=i:FindFirstChildOfClass"Tool"
+if j then
+j.GripPos=Vector3.new(0,0,-h)
+d("Tool Reach","Reach set to "..h)
+end
+end
+end)
+
+c("givegear","Give gear by asset ID",{"asset_id"},{"gear","gg"},function(g)
+if#g==0 then
+d("Give Gear","Usage: ;givegear <asset_id>")
+return
+end
+local h=tonumber(g[1])
+if h then
+game:GetService"InsertService":LoadAsset(h):Destroy()
+d("Give Gear","Loading gear: "..h)
+end
+end)
+end
+
+return a
+end
+
+-- Module: commands/visuals
+local function _aeL_module_commands_visuals()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify local e=
+b.players local f=
+b.runService
+local g=game:GetService"Lighting"
+
+c("fullbright","Toggle fullbright",{},{"fb","fullbrightness"},function()
+if g.Brightness==2 then
+g.Brightness=1
+g.ClockTime=14
+g.FogEnd=100000
+d("Fullbright","Disabled")
+else
+g.Brightness=2
+g.ClockTime=14
+g.FogEnd=100000
+g.Ambient=Color3.fromRGB(255,255,255)
+d("Fullbright","Enabled")
+end
+end)
+
+c("fog","Toggle fog",{"on/off"},{"f"},function(h)
+if h[1]=="off"or h[1]=="false"then
+g.FogEnd=100000
+d("Fog","Disabled")
+else
+g.FogEnd=500
+d("Fog","Enabled")
+end
+end)
+
+c("sky","Set custom sky",{"skybox_id?"},{"skybox"},function(h)
+local i=g:FindFirstChildOfClass"Sky"or Instance.new("Sky",g)
+if h[1]then
+local j="rbxassetid://"..h[1]
+i.SkyboxBk=j
+i.SkyboxDn=j
+i.SkyboxFt=j
+i.SkyboxLf=j
+i.SkyboxRt=j
+i.SkyboxUp=j
+d("Sky","Skybox set to: "..h[1])
+else
+i:Destroy()
+d("Sky","Custom sky removed")
+end
+end)
+
+c("shadows","Toggle shadows",{"on/off"},{"sh"},function(h)
+if h[1]=="off"or h[1]=="false"then
+g.GlobalShadows=false
+d("Shadows","Disabled")
+else
+g.GlobalShadows=true
+d("Shadows","Enabled")
+end
+end)
+
+c("time","Set time of day",{"time"},{"t"},function(h)
+local i=tonumber(h[1])or 14
+g.ClockTime=i
+d("Time","Set to "..i..":00")
+end)
+
+c("fov","Set field of view",{"fov"},{"fov"},function(h)
+local i=tonumber(h[1])or 70
+game.Workspace.CurrentCamera.FieldOfView=i
+d("FOV","Set to "..i)
+end)
+
+c("camera","Camera settings",{"setting","value?"},{"cam"},function(h)
+local i=game.Workspace.CurrentCamera
+if h[1]=="offset"and h[2]then
+local j=tonumber(h[2])
+i.CFrame=i.CFrame*CFrame.new(0,0,j)
+elseif h[1]=="reset"then
+i.CameraSubject=localPlayer.Character.Humanoid
+end
+d("Camera","Setting: "..h[1])
+end)
+
+c("xray","Toggle xray",{"on/off"},{"x"},function(h)
+if h[1]=="off"or h[1]=="false"then
+for i,j in pairs(workspace:GetDescendants())do
+if j:IsA"BasePart"and j.Transparency>0.5 then
+j.Transparency=0
+end
+end
+d("X-Ray","Disabled")
+else
+for i,j in pairs(workspace:GetDescendants())do
+if j:IsA"BasePart"and j.Name~="HumanoidRootPart"then
+j.Transparency=0.7
+end
+end
+d("X-Ray","Enabled")
+end
+end)
+end
+
+return a
+end
+
+-- Module: core/commandSystem
+local function _aeL_module_core_commandSystem()
+
+
+
+
+local a={}
+a.__index=a
+
+function a.new()
+local b=setmetatable({},a)
+b.registry={
+commands={},
+aliases={},
+categories={},
+cooldowns={},
+prefix=";"
+}
+return b
+end
+
+function a.setPrefix(b,c)
+b.registry.prefix=c
+_G._ae_commandPrefix=c
+end
+
+function a.getPrefix(b)
+return b.registry.prefix
+end
+
+local function normalizeName(b)
+return b:lower():gsub("[^%w]","")
+end
+
+function a.register(b,c,d,e,f,g,h)
+c=normalizeName(c)
+
+if b.registry.commands[c]then
+warn("[CommandSystem] Command already exists: "..c)
+return false
+end
+
+local i={
+name=c,
+description=d or"No description",
+args=e or{},
+aliases=f or{},
+callback=g,
+category=h or"general",
+cooldown=0,
+lastUsed=0
+}
+
+b.registry.commands[c]=i
+b.registry.categories[h]=b.registry.categories[h]or{}
+table.insert(b.registry.categories[h],c)
+
+
+for j,k in ipairs(f or{})do
+k=normalizeName(k)
+b.registry.aliases[k]=c
+end
+
+return true
+end
+
+function a.unregister(b,c)
+c=normalizeName(c)
+local d=b.registry.commands[c]
+if d then
+for e,f in ipairs(d.aliases)do
+b.registry.aliases[f]=nil
+end
+if b.registry.categories[d.category]then
+for e,f in ipairs(b.registry.categories[d.category])do
+if f==c then
+table.remove(b.registry.categories[d.category],e)
+break
+end
+end
+end
+b.registry.commands[c]=nil
+return true
+end
+return false
+end
+
+function a.execute(b,c)
+if not c or c==""then return false end
+
+local d=b.registry.prefix
+if not c:sub(1,#d)==d then
+return false,"Not a command"
+end
+
+local e=c:sub(#d+1)
+local f=e:split" "
+local g=normalizeName(f[1])
+local h={}
+
+for i=2,#f do
+table.insert(h,f[i])
+end
+
+
+local i=b.registry.aliases[g]or g
+local j=b.registry.commands[i]
+
+if not j then
+return false,"Unknown command: "..g
+end
+
+
+local k=tick()
+if k-j.lastUsed<j.cooldown then
+return false,"Command on cooldown"
+end
+j.lastUsed=k
+
+
+local l,m=pcall(j.callback,h)
+if not l then
+warn("[CommandSystem] Command error: "..tostring(m))
+return false,"Error: "..tostring(m)
+end
+
+return true,m
+end
+
+function a.executeCommand(b,c)
+return b:execute(b.registry.prefix..c)
+end
+
+function a.getCompletions(b,c)
+c=c:lower()
+if c:sub(1,#b.registry.prefix)==b.registry.prefix then
+c=c:sub(#b.registry.prefix+1)
+end
+
+local d={}
+
+for e,f in pairs(b.registry.commands)do
+if e:sub(1,#c)==c then
+table.insert(d,{
+name=b.registry.prefix..e,
+description=f.description,
+category=f.category,
+args=f.args
+})
+end
+end
+
+for e,f in pairs(b.registry.aliases)do
+if e:sub(1,#c)==c then
+local g=b.registry.commands[f]
+if g then
+table.insert(d,{
+name=b.registry.prefix..e,
+description=g.description.." (alias)",
+category=g.category,
+args=g.args
+})
+end
+end
+end
+
+table.sort(d,function(e,f)return e.name<f.name end)
+return d
+end
+
+function a.getAllCommands(b)
+local c={}
+for d,e in pairs(b.registry.commands)do
+table.insert(c,{
+name=b.registry.prefix..d,
+description=e.description,
+category=e.category,
+args=e.args,
+aliases=e.aliases
+})
+end
+table.sort(c,function(d,e)
+if d.category~=e.category then
+return d.category<e.category
+end
+return d.name<e.name
+end)
+return c
+end
+
+function a.setCooldown(b,c,d)
+c=normalizeName(c)
+local e=b.registry.commands[c]or b.registry.commands[b.registry.aliases[c] ]
+if e then
+e.cooldown=d
+end
+end
+
+function a.getCommand(b,c)
+c=normalizeName(c)
+return b.registry.commands[c]or b.registry.commands[b.registry.aliases[c] ]
+end
+
+
+function a.reg(b,c,d,e,f,g)
+return a:register(b,c,d,e,f,g)
+end
+
+function a.toggle(b,c,d,e,f,g)
+return a:register(c,d,e,f,function(h)
+g(h)
+end,b)
+end
+
+return a
+end
+
+-- Module: core/eventBus
+local function _aeL_module_core_eventBus()
+
+
+
+
+local a={}
+a.__index=a
+
+function a.new()
+local b=setmetatable({},a)
+b.listeners={}
+b.onceListeners={}
+b.running=false
+return b
+end
+
+function a.on(b,c,d,e)
+e=e or 0
+if not b.listeners[c]then
+b.listeners[c]={}
+end
+
+table.insert(b.listeners[c],{
+callback=d,
+priority=e
+})
+
+
+table.sort(b.listeners[c],function(f,g)
+return f.priority>g.priority
+end)
+
+return function()b:off(c,d)end
+end
+
+function a.once(b,c,d,e)
+local function wrapper(...)
+b:off(c,wrapper)
+d(...)
+end
+return b:on(c,wrapper,e)
+end
+
+function a.off(b,c,d)
+if not b.listeners[c]then return end
+
+for e,f in ipairs(b.listeners[c])do
+if f.callback==d then
+table.remove(b.listeners[c],e)
+break
+end
+end
+end
+
+function a.fire(b,c,...)
+if not b.listeners[c]then return end
+
+local d={...}
+for e,f in ipairs(b.listeners[c])do
+local g,h=pcall(f.callback,unpack(d))
+if not g then
+warn("[EventBus] Error in "..c..": "..tostring(h))
+end
+if h==false then
+break
+end
+end
+end
+
+function a.fireAsync(b,c,...)
+task.spawn(function()
+b:fire(c,...)
+end)
+end
+
+function a.waitFor(b,c,d)
+d=d or 5
+local e=coroutine.running()
+local f
+
+f=b:once(c,function(...)
+if f then
+f()
+f=nil
+end
+task.spawn(e,...)
+end)
+
+if d>0 then
+task.delay(d,function()
+if f then
+f()
+f=nil
+task.spawn(e,nil,"timeout")
+end
+end)
+end
+
+return coroutine.yield()
+end
+
+function a.promise(b,c,d)
+return function()
+return b:waitFor(c,d)
+end
+end
+
+function a.start(b)
+b.running=true
+end
+
+function a.stop(b)
+b.running=false
+b.listeners={}
+b.onceListeners={}
+end
+
+function a.clear(b,c)
+if c then
+b.listeners[c]=nil
+else
+b.listeners={}
+end
+end
+
+function a.getListeners(b,c)
+return b.listeners[c]or{}
+end
+
+return a
+end
+
+-- Module: core/moduleManager
+local function _aeL_module_core_moduleManager()
+
+
+
+
+local a={}
+a.__index=a
+
+function a.new()
+local b=setmetatable({},a)
+b.modules={}
+b.loadOrder={}
+b.dependencies={}
+b.loading={}
+return b
+end
+
+function a.register(b,c,d,e)
+b.modules[c]=d
+b.dependencies[c]=e or{}
+table.insert(b.loadOrder,c)
+return b
+end
+
+function a.get(b,c)
+return b.modules[c]
+end
+
+function a.loadAll(b)
+local c={}
+local function load(d)
+if c[d]then return b.modules[d]end
+if b.loading[d]then
+error("Circular dependency detected: "..d)
+end
+
+b.loading[d]=true
+
+
+for e,f in ipairs(b.dependencies[d]or{})do
+load(f)
+end
+
+local e=b.modules[d]
+if type(e)=="function"then
+e=e(b)
+b.modules[d]=e
+end
+
+c[d]=true
+b.loading[d]=nil
+return e
+end
+
+for d,e in ipairs(b.loadOrder)do
+load(e)
+end
+
+return b
+end
+
+function a.reload(b,c)
+if b.modules[c]then
+local d=b.dependencies[c]or{}
+for e,f in ipairs(d)do
+b:reload(f)
+end
+
+
+local e,f=pcall(function()
+-- ModuleManager reload: features inlined
+end)
+
+if e then
+b.modules[c]=f
+print("[ModuleManager] Reloaded: "..c)
+else
+warn("[ModuleManager] Failed to reload "..c..": "..tostring(f))
+end
+end
+end
+
+function a.unload(b,c)
+if b.modules[c]then
+local d=b.modules[c]
+if type(d)=="table"and d.cleanup then
+d.cleanup()
+end
+b.modules[c]=nil
+print("[ModuleManager] Unloaded: "..c)
+end
+end
+
+return a
+end
+
+-- Module: core/settingsManager
+local function _aeL_module_core_settingsManager()
+
+
+
+
+
+local a=game:GetService"HttpService"
+
+
+local function hasReadFile()
+return type(readfile)=="function"
+end
+
+local function hasWriteFile()
+return type(writefile)=="function"
+end
+
+local function hasMakeFolder()
+return type(makefolder)=="function"
+end
+
+local function hasIsFolder()
+return type(isfolder)=="function"
+end
+
+
+
+
+
+local b={}
+b.__index=b
+
+local c="Aetheris_Settings.json"
+local d={
+version=1,
+profiles={
+default={}
+},
+activeProfile="default",
+categories={}
+}
+
+
+local e={}
+
+function b.new()
+local f=setmetatable({},b)
+f.data=f:load()
+f:ensureStructure()
+return f
+end
+
+function b.load(f)
+
+if hasReadFile()then
+local g,h=pcall(function()
+return readfile(c)
+end)
+
+if g and h then
+local i,j=pcall(function()
+return a:JSONDecode(h)
+end)
+if i and j then
+return f:migrate(j)
+end
+end
+end
+
+
+if e[c]then
+local g,h=pcall(function()
+return a:JSONDecode(e[c])
+end)
+if g and h then
+return f:migrate(h)
+end
+end
+
+return table.clone(d)
+end
+
+function b.save(f)
+local g,h=pcall(function()
+return a:JSONEncode(f.data)
+end)
+
+if g then
+
+if hasWriteFile()then
+pcall(function()
+
+if hasMakeFolder()and hasIsFolder()then
+local i=c:match"(.+)/[^/]+$"
+if i and not isfolder(i)then
+makefolder(i)
+end
+end
+writefile(c,h)
+end)
+end
+
+
+e[c]=h
+end
+end
+
+function b.migrate(f,g)
+
+if not g.version then
+g.version=1
+g.profiles={default=g}
+g.activeProfile="default"
+g.categories={}
+end
+
+if g.version<2 then
+
+g.categories=g.categories or{}
+g.version=2
+end
+
+return g
+end
+
+function b.ensureStructure(f)
+f.data.profiles=f.data.profiles or{default={}}
+f.data.activeProfile=f.data.activeProfile or"default"
+f.data.categories=f.data.categories or{}
+f:save()
+end
+
+function b.getProfile(f)
+return f.data.profiles[f.data.activeProfile]or{}
+end
+
+function b.getCategory(f,g)
+local h=f:getProfile()
+return h[g]or{}
+end
+
+function b.setCategory(f,g,h)
+local i=f:getProfile()
+i[g]=h
+f:save()
+end
+
+function b.get(f,g,h)
+local i=f:getProfile()
+local j=g:split"."
+local k=i
+
+for l,m in ipairs(j)do
+if type(k)=="table"and k[m]~=nil then
+k=k[m]
+else
+return h
+end
+end
+
+return k
+end
+
+function b.set(f,g,h)
+local i=f:getProfile()
+local j=g:split"."
+local k=i
+
+for l=1,#j-1 do
+local m=j[l]
+if type(k[m])~="table"then
+k[m]={}
+end
+k=k[m]
+end
+
+k[j[#j] ]=h
+f:save()
+end
+
+function b.createProfile(f,g)
+if not f.data.profiles[g]then
+f.data.profiles[g]={}
+f:save()
+return true
+end
+return false
+end
+
+function b.switchProfile(f,g)
+if f.data.profiles[g]then
+f.data.activeProfile=g
+f:save()
+return true
+end
+return false
+end
+
+function b.deleteProfile(f,g)
+if g~="default"and f.data.profiles[g]then
+f.data.profiles[g]=nil
+if f.data.activeProfile==g then
+f.data.activeProfile="default"
+end
+f:save()
+return true
+end
+return false
+end
+
+function b.getProfiles(f)
+local g={}
+for h,i in pairs(f.data.profiles)do
+table.insert(g,h)
+end
+return g
+end
+
+function b.export(f)
+return a:JSONEncode(f.data)
+end
+
+function b.import(f,g)
+local h,i=pcall(function()
+return a:JSONDecode(g)
+end)
+
+if h and i then
+f.data=f:migrate(i)
+f:save()
+return true
+end
+return false
+end
+
+function b.reset(f)
+f.data=table.clone(d)
+f:save()
+end
+
+return b
+end
+
+-- Module: features/aimbot
+local function _aeL_module_features_aimbot()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("aimbot","Toggle aimbot",{"on/off?"},{"aim"},function(e)
+if e[1]=="off"or e[1]=="false"then
+d("Aimbot","Disabled")
+else
+d("Aimbot","Enabled")
+end
+end)
+
+c("aimbottoggle","Toggle aimbot mode",{"mode"},{"aimmode"},function(e)
+d("Aimbot","Mode: "..(e[1]or"legit"))
+end)
+
+c("aimbotfov","Set aimbot FOV",{"fov"},{"aimfov"},function(e)
+d("Aimbot","FOV: "..(e[1]or"100"))
+end)
+end
+
+return a
+end
+
+-- Module: features/animationPlayer
+local function _aeL_module_features_animationPlayer()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players
+
+local f=e.LocalPlayer
+local g
+
+c("animplayer","Play animation by ID",{"animation_id"},{"anim","playanim"},function(h)
+if#h==0 then
+d("Animation Player","Usage: ;animplayer <animation_id>")
+return
+end
+local i=f.Character
+if i then
+local j=i:FindFirstChildOfClass"Humanoid"
+if j then
+if g then g:Stop()end
+local k=Instance.new"Animation"
+k.AnimationId="rbxassetid://"..h[1]
+g=j:LoadAnimation(k)
+g:Play()
+d("Animation Player","Playing: "..h[1])
+end
+end
+end)
+
+c("animstop","Stop current animation",{},{"animstop","stopanim"},function()
+if g then
+g:Stop()
+g=nil
+d("Animation Player","Stopped")
+end
+end)
+end
+
+return a
+end
+
+-- Module: features/animationSuite
+local function _aeL_module_features_animationSuite()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("animationsuite","Open animation suite",{},{"asuite","anims"},function()
+d("Animation Suite","Animation suite opened")
+end)
+end
+
+return a
+end
+
+-- Module: features/antiAFK
+local function _aeL_module_features_antiAFK()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.runService
+local f=b.players
+local g=game:GetService"VirtualInputManager"
+
+local h=f.LocalPlayer
+local i=false
+local j="move"
+local k=60
+local l
+
+local function startAntiAFK()
+if l then l:Disconnect()end
+
+i=true
+
+if j=="move"then
+
+l=e.Heartbeat:Connect(function()
+if not i then return end
+g:SendKeyEvent(true,Enum.KeyCode.W,false,game)
+task.wait(0.1)
+g:SendKeyEvent(false,Enum.KeyCode.W,false,game)
+task.wait(k-0.1)
+end)
+elseif j=="jump"then
+l=e.Heartbeat:Connect(function()
+if not i then return end
+local m=h.Character
+if m and m:FindFirstChildOfClass"Humanoid"then
+m.Humanoid.Jump=true
+end
+task.wait(k)
+end)
+elseif j=="camera"then
+l=e.Heartbeat:Connect(function()
+if not i then return end
+local m=workspace.CurrentCamera
+if m then
+m.CFrame=m.CFrame*CFrame.Angles(0,math.rad(0.1),0)
+end
+task.wait(k)
+end)
+elseif j=="chat"then
+l=e.Heartbeat:Connect(function()
+if not i then return end
+
+local m=game:GetService"TextChatService"
+if m.ChatVersion==Enum.ChatVersion.TextChatService then
+local n=m:WaitForChild"TextChannels":WaitForChild"RBXGeneral"
+n:SendAsync" "
+end
+task.wait(k)
+end)
+end
+end
+
+local function stopAntiAFK()
+i=false
+if l then
+l:Disconnect()
+l=nil
+end
+end
+
+c("antiafk","Toggle anti-AFK",{"on/off?"},{"afk","noafk"},function(m)
+if m[1]=="off"or m[1]=="false"then
+stopAntiAFK()
+d("Anti-AFK","Disabled")
+elseif m[1]=="on"or m[1]=="true"then
+startAntiAFK()
+d("Anti-AFK","Enabled (Mode: "..j..")")
+else
+i=not i
+if i then
+startAntiAFK()
+d("Anti-AFK","Enabled (Mode: "..j..")")
+else
+stopAntiAFK()
+d("Anti-AFK","Disabled")
+end
+end
+end)
+
+c("antiafkmode","Set anti-AFK mode",{"mode"},{"afkmode"},function(m)
+local n={move=true,jump=true,camera=true,chat=true}
+if m[1]and n[m[1]:lower()]then
+j=m[1]:lower()
+if i then
+stopAntiAFK()
+startAntiAFK()
+end
+d("Anti-AFK","Mode set to: "..j)
+else
+d("Anti-AFK","Modes: move, jump, camera, chat")
+end
+end)
+
+c("antiafkinterval","Set anti-AFK interval",{"seconds"},{"afkinterval","afkint"},function(m)
+local n=tonumber(m[1])
+if n and n>=10 and n<=300 then
+k=n
+if i then
+stopAntiAFK()
+startAntiAFK()
+end
+d("Anti-AFK","Interval set to: "..n.."s")
+else
+d("Anti-AFK","Interval must be 10-300 seconds")
+end
+end)
+end
+
+return a
+end
+
+-- Module: features/antiCheatDetector
+local function _aeL_module_features_antiCheatDetector()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("anticheat","Scan for anti-cheat",{},{"ac","acscan"},function()
+d("Anti-Cheat Detector","Scanning...")
+end)
+
+c("acscan","Full anti-cheat scan",{},{"acfull"},function()
+d("Anti-Cheat Detector","Full scan started")
+end)
+
+c("aclist","List known anti-cheats",{},{"acknown"},function()
+d("Anti-Cheat Detector","Known: Byfron, Hyperion, etc.")
+end)
+end
+
+return a
+end
+
+-- Module: features/assetLogger
+local function _aeL_module_features_assetLogger()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify local e=
+b.httpService
+
+c("assetlog","Log all assets",{},{"alog","assets"},function()
+d("Asset Logger","Logging assets...")
+end)
+
+c("assetlogclear","Clear asset log",{},{"alogclear"},function()
+d("Asset Logger","Log cleared")
+end)
+
+c("assetlogscan","Scan for new assets",{},{"alogscan"},function()
+d("Asset Logger","Scanning...")
+end)
+end
+
+return a
+end
+
+-- Module: features/autoClicker
+local function _aeL_module_features_autoClicker()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=game:GetService"VirtualInputManager"
+local f=b.runService local g=
+b.userInputService
+
+local h=false
+local i=0.1
+local j
+
+c("autoclicker","Toggle auto clicker",{"on/off?"},{"ac","clicker"},function(k)
+if k[1]=="off"or k[1]=="false"then
+h=false
+if j then j:Disconnect()end
+d("Auto Clicker","Disabled")
+elseif k[1]=="on"or k[1]=="true"then
+h=true
+d("Auto Clicker","Enabled")
+else
+h=not h
+d("Auto Clicker",h and"Enabled"or"Disabled")
+end
+
+if h then
+j=f.Heartbeat:Connect(function()
+if not h then return end
+e:SendMouseButtonEvent(0,0,0,true,game,0)
+task.wait(i)
+e:SendMouseButtonEvent(0,0,0,false,game,0)
+task.wait(i)
+end)
+elseif j then
+j:Disconnect()
+end
+end)
+end
+
+return a
+end
+
+-- Module: features/autoExecManager
+local function _aeL_module_features_autoExecManager()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("autoexec","Open auto-exec manager",{},{"aexec","autoexec"},function()
+d("Auto Exec Manager","Auto-exec manager opened")
+end)
+end
+
+return a
+end
+
+-- Module: features/autoMessage
+local function _aeL_module_features_autoMessage()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify local e=
+b.players local f=
+b.httpService
+
+local g={}
+local h=false
+
+c("automessage","Toggle auto-message",{"on/off?"},{"am","automsg"},function(i)
+if i[1]=="off"or i[1]=="false"then
+h=false
+d("Auto Message","Disabled")
+elseif i[1]=="on"or i[1]=="true"then
+h=true
+d("Auto Message","Enabled")
+else
+h=not h
+d("Auto Message",h and"Enabled"or"Disabled")
+end
+end)
+
+c("amadd","Add auto-message trigger",{"trigger","response..."},{"amaddtrigger"},function(i)
+if#i<2 then
+d("Auto Message","Usage: ;amadd <trigger> <response>")
+return
+end
+g[i[1]:lower()]=table.concat(i," ",2)
+d("Auto Message","Added trigger: "..i[1])
+end)
+
+c("amlist","List auto-message triggers",{},{"amtriggers"},function()
+if next(g)==nil then
+d("Auto Message","No triggers set")
+return
+end
+local i="Auto Message Triggers:\n"
+for j,k in pairs(g)do
+i=i..j.." -> "..k.."\n"
+end
+d("Auto Message",i)
+end)
+
+
+local i=game:GetService"TextChatService"
+if i.ChatVersion==Enum.ChatVersion.TextChatService then
+i.MessageReceived:Connect(function(j)
+if not h then return end
+local k=j.Text:lower()
+for l,m in pairs(g)do
+if k:find(l,1,true)then
+task.wait(0.5)
+local n=i:WaitForChild"TextChannels":WaitForChild"RBXGeneral"
+n:SendAsync(m)
+break
+end
+end
+end)
+end
+end
+
+return a
+end
+
+-- Module: features/chatLogger
+local function _aeL_module_features_chatLogger()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players local f=
+b.httpService
+
+local g={}
+local h=true
+
+c("chatlogger","Toggle chat logger",{"on/off?"},{"clog","chatlog"},function(i)
+if i[1]=="off"or i[1]=="false"then
+h=false
+d("Chat Logger","Disabled")
+elseif i[1]=="on"or i[1]=="true"then
+h=true
+d("Chat Logger","Enabled")
+else
+h=not h
+d("Chat Logger",h and"Enabled"or"Disabled")
+end
+end)
+
+c("chatspy","Spy on all chat",{},{"spy"},function()
+d("Chat Spy","Chat spy toggled")
+end)
+
+
+local i=game:GetService"TextChatService"
+if i.ChatVersion==Enum.ChatVersion.TextChatService then
+i.MessageReceived:Connect(function(j)
+if not h then return end
+table.insert(g,{
+time=os.date"%H:%M:%S",
+player=j.TextSource and e:GetPlayerByUserId(j.TextSource.UserId)and j.TextSource.UserId or"Unknown",
+message=j.Text
+})
+if#g>1000 then table.remove(g,1)end
+end)
+end
+end
+
+return a
+end
+
+-- Module: features/combatTools
+local function _aeL_module_features_combatTools()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players local f=
+b.runService local g=
+
+e.LocalPlayer
+local h=false
+
+c("combattools","Combat tools menu",{},{"combat"},function()
+d("Combat Tools","Combat menu opened")
+end)
+
+c("killaura","Toggle kill aura",{"on/off?"},{"ka","killaura"},function(i)
+h=not h
+d("Combat Tools","Kill Aura: "..(h and"On"or"Off"))
+end)
+
+c("hitbox","Toggle hitbox expander",{"on/off?"},{"hb","hitbox"},function(i)
+d("Combat Tools","Hitbox: "..(i[1]or"toggle"))
+end)
+
+c("autoparry","Toggle auto parry",{"on/off?"},{"ap","parry"},function(i)
+d("Combat Tools","Auto Parry: "..(i[1]or"toggle"))
+end)
+end
+
+return a
+end
+
+-- Module: features/commandPalette
+local function _aeL_module_features_commandPalette()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.userInputService
+local f=b.createInstance
+local g=b.C or _G.C
+local h=b.tween or _G.tween
+local i=b.makeFloatingPanel or _G.makeFloatingPanel
+
+local j=false
+local k
+
+c("cmdpalette","Open command palette",{},{"palette","cp","commands"},function()
+if j and k then
+k:Destroy()
+j=false
+return
+end
+
+j=true
+
+if not i then
+d("Command Palette","UI not ready")
+j=false
+return
+end
+
+k=i{
+title="Command Palette (Ctrl+Shift+P)",
+size=Vector2.new(500,400),
+position=UDim2.new(0.5,-250,0.3,0),
+_aeL=_G._aeL
+}
+
+if not k then
+j=false
+return
+end
+
+local l=k.Content
+
+
+local m=f("TextBox",{
+Name="SearchBox",
+Size=UDim2.new(1,-20,0,40),
+Position=UDim2.new(0,10,0,10),
+BackgroundColor3=g.InputBackground,
+BorderSizePixel=0,
+PlaceholderText="Search commands... (type to filter)",
+Text="",
+TextColor3=g.Text,
+PlaceholderColor3=g.TextDim,
+TextSize=16,
+Font=Enum.Font.Gotham,
+TextXAlignment=Enum.TextXAlignment.Left,
+ClearTextOnFocus=false,
+Parent=l
+})
+f("UICorner",{CornerRadius=UDim.new(0,8),Parent=m})
+f("UIPadding",{PaddingLeft=UDim.new(0,15),Parent=m})
+
+
+local n=f("ScrollingFrame",{
+Name="ResultsFrame",
+Size=UDim2.new(1,-20,1,-70),
+Position=UDim2.new(0,10,0,60),
+BackgroundTransparency=1,
+BorderSizePixel=0,
+ScrollBarThickness=6,
+ScrollBarImageColor3=g.ScrollBar,
+CanvasSize=UDim2.new(0,0,0,0),
+Parent=l
+})
+
+f("UIListLayout",{
+Padding=UDim.new(0,5),
+Parent=n
+})
+
+
+local o={}
+if _G.reg and _G.reg.getAllCommands then
+o=_G.reg.getAllCommands()
+end
+
+local function createCommandEntry(p)
+local q=f("TextButton",{
+Name="Entry_"..p.name,
+Size=UDim2.new(1,0,0,50),
+BackgroundColor3=g.BackgroundSecondary,
+BorderSizePixel=0,
+Text="",
+AutoButtonColor=false,
+Parent=n
+})
+f("UICorner",{CornerRadius=UDim.new(0,6),Parent=q})
+
+f("TextLabel",{
+Size=UDim2.new(1,-20,0,25),
+Position=UDim2.new(0,15,0,5),
+BackgroundTransparency=1,
+Text=p.name,
+TextColor3=g.Text,
+TextSize=15,
+Font=Enum.Font.GothamBold,
+TextXAlignment=Enum.TextXAlignment.Left,
+Parent=q
+})
+
+f("TextLabel",{
+Size=UDim2.new(1,-20,0,20),
+Position=UDim2.new(0,15,0,28),
+BackgroundTransparency=1,
+Text=p.description,
+TextColor3=g.TextMuted,
+TextSize=12,
+Font=Enum.Font.Gotham,
+TextXAlignment=Enum.TextXAlignment.Left,
+TextTruncate=Enum.TextTruncate.AtEnd,
+Parent=q
+})
+
+if p.category then
+local r=f("TextLabel",{
+Size=UDim2.new(0,80,0,20),
+Position=UDim2.new(1,-90,0,5),
+BackgroundColor3=g.Accent,
+BorderSizePixel=0,
+Text=p.category:upper(),
+TextColor3=g.Text,
+TextSize=10,
+Font=Enum.Font.GothamBold,
+TextXAlignment=Enum.TextXAlignment.Center,
+Parent=q
+})
+f("UICorner",{CornerRadius=UDim.new(0,4),Parent=r})
+end
+
+q.MouseButton1Click:Connect(function()
+if _G.reg and _G.reg.executeCommand then
+_G.reg.executeCommand(p.name)
+end
+k:Destroy()
+j=false
+end)
+
+q.MouseEnter:Connect(function()
+h(q,{BackgroundColor3=g.Hover},0.1)
+end)
+q.MouseLeave:Connect(function()
+h(q,{BackgroundColor3=g.BackgroundSecondary},0.1)
+end)
+
+return q
+end
+
+local function updateResults(p)
+
+for q,r in pairs(n:GetChildren())do
+if r:IsA"TextButton"then r:Destroy()end
+end
+
+p=p:lower()
+local q=0
+
+for r,s in ipairs(o)do
+if p==""or
+s.name:lower():find(p,1,true)or
+s.description:lower():find(p,1,true)or
+(s.category and s.category:lower():find(p,1,true))then
+createCommandEntry(s)
+q=q+1
+end
+end
+
+
+n.CanvasSize=UDim2.new(0,0,0,q*55)
+end
+
+m:GetPropertyChangedSignal"Text":Connect(function()
+updateResults(m.Text)
+end)
+
+m:CaptureFocus()
+updateResults""
+
+
+local p
+p=e.InputBegan:Connect(function(q,r)
+if q.KeyCode==Enum.KeyCode.Escape and j then
+k:Destroy()
+j=false
+p:Disconnect()
+end
+end)
+
+k.OnClose=function()
+j=false
+if p then p:Disconnect()end
+end
+end)
+
+
+e.InputBegan:Connect(function(l,m)
+if not m and l.KeyCode==Enum.KeyCode.P and
+e:IsKeyDown(Enum.KeyCode.LeftControl)and
+e:IsKeyDown(Enum.KeyCode.LeftShift)then
+if _G.reg and _G.reg.executeCommand then
+_G.reg.executeCommand"cmdpalette"
+end
+end
+end)
+end
+
+return a
+end
+
+-- Module: features/enhancedESP
+local function _aeL_module_features_enhancedESP()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("enhancedesp","Toggle enhanced ESP",{"on/off?"},{"eesp","enhanced"},function(e)
+if e[1]=="off"or e[1]=="false"then
+d("Enhanced ESP","Disabled")
+else
+d("Enhanced ESP","Enabled")
+end
+end)
+
+c("esptoggle","Toggle ESP type",{"type"},{"esptype"},function(e)
+d("Enhanced ESP","Type: "..(e[1]or"chams"))
+end)
+
+c("espcolor","Set ESP color",{"r","g","b"},{"espcol"},function(e)
+if#e>=3 then
+d("Enhanced ESP","Color set")
+end
+end)
+end
+
+return a
+end
+
+-- Module: features/gameAnalyzer
+local function _aeL_module_features_gameAnalyzer()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("gameanalyzer","Analyze current game",{},{"ganalyze","analyze"},function()
+d("Game Analyzer","Analyzing game...")
+end)
+end
+
+return a
+end
+
+-- Module: features/gameScripts
+local function _aeL_module_features_gameScripts()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("gamescripts","Open game scripts panel",{},{"gscripts","gamepanel"},function()
+d("Game Scripts","Game scripts panel opened")
+end)
+end
+
+return a
+end
+
+-- Module: features/itemESP
+local function _aeL_module_features_itemESP()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify local e=
+b.runService local f=
+b.players
+
+local g=false
+local h={}
+
+c("itemesp","Toggle item ESP",{"on/off?"},{"iesp","item"},function(i)
+if i[1]=="off"or i[1]=="false"then
+g=false
+for j,k in pairs(h)do k:Destroy()end
+h={}
+d("Item ESP","Disabled")
+elseif i[1]=="on"or i[1]=="true"then
+g=true
+d("Item ESP","Enabled")
+else
+g=not g
+if not g then
+for j,k in pairs(h)do k:Destroy()end
+h={}
+end
+d("Item ESP",g and"Enabled"or"Disabled")
+end
+end)
+end
+
+return a
+end
+
+-- Module: features/macroRecorder
+local function _aeL_module_features_macroRecorder()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify local e=
+b.runService local f=
+b.userInputService
+
+local g=false
+local h={}
+local i=false
+
+c("macro","Toggle macro recorder",{"record/play/stop"},{"macro","mr"},function(j)
+local k=j[1]or"toggle"
+
+if k=="record"then
+g=true
+h={}
+d("Macro Recorder","Recording started...")
+elseif k=="play"then
+if#h==0 then
+d("Macro Recorder","No macro recorded")
+return
+end
+i=true
+d("Macro Recorder","Playing macro...")
+task.spawn(function()
+for l,m in ipairs(h)do
+if not i then break end
+task.wait(m.delay)
+
+end
+i=false
+d("Macro Recorder","Playback finished")
+end)
+elseif k=="stop"then
+g=false
+i=false
+d("Macro Recorder","Stopped")
+else
+g=not g
+if g then
+h={}
+d("Macro Recorder","Recording started...")
+else
+d("Macro Recorder","Recording stopped. "..#h.." actions recorded")
+end
+end
+end)
+end
+
+return a
+end
+
+-- Module: features/movement
+local function _aeL_module_features_movement()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players local f=
+b.runService
+
+local g=e.LocalPlayer
+local h=false
+local i=false
+local j=false
+local k=16
+
+c("movement","Movement settings",{},{"move"},function()
+d("Movement","Movement menu opened")
+end)
+
+c("bhop","Toggle bunny hop",{"on/off?"},{"bunnyhop"},function(l)
+j=not j
+d("Movement","Bunny hop: "..(j and"On"or"Off"))
+end)
+
+c("fly","Toggle fly",{"on/off?"},{"f"},function(l)
+h=not h
+d("Movement","Fly: "..(h and"On"or"Off"))
+if h then
+task.spawn(function()
+while h and g.Character do
+local m=g.Character
+local n=m and m:FindFirstChild"HumanoidRootPart"
+if n then
+n.Velocity=Vector3.new(0,0,0)
+local o=Vector3.new()
+if game:GetService"UserInputService":IsKeyDown(Enum.KeyCode.W)then o=o+workspace.CurrentCamera.CFrame.LookVector end
+if game:GetService"UserInputService":IsKeyDown(Enum.KeyCode.S)then o=o-workspace.CurrentCamera.CFrame.LookVector end
+if game:GetService"UserInputService":IsKeyDown(Enum.KeyCode.A)then o=o-workspace.CurrentCamera.CFrame.RightVector end
+if game:GetService"UserInputService":IsKeyDown(Enum.KeyCode.D)then o=o+workspace.CurrentCamera.CFrame.RightVector end
+if game:GetService"UserInputService":IsKeyDown(Enum.KeyCode.Space)then o=o+Vector3.new(0,1,0)end
+if game:GetService"UserInputService":IsKeyDown(Enum.KeyCode.LeftShift)then o=o-Vector3.new(0,1,0)end
+if o.Magnitude>0 then
+n.CFrame=n.CFrame+o.Unit*2
+end
+end
+task.wait()
+end
+end)
+end
+end)
+
+c("noclip","Toggle noclip",{"on/off?"},{"nc"},function(l)
+i=not i
+d("Movement","Noclip: "..(i and"On"or"Off"))
+end)
+
+c("speed","Set walk speed",{"speed"},{"sp","ws"},function(l)
+k=tonumber(l[1])or 16
+local m=g.Character
+local n=m and m:FindFirstChildOfClass"Humanoid"
+if n then n.WalkSpeed=k end
+d("Movement","Speed: "..k)
+end)
+end
+
+return a
+end
+
+-- Module: features/networkProfiler
+local function _aeL_module_features_networkProfiler()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=game:GetService"Stats"local f=
+b.runService
+
+c("netprofiler","Show network profiler",{},{"netprof","netprofiler"},function()
+local g=e.Network.ServerStatsItem["Data Ping"]:GetValue()
+local h=e.Network.ServerStatsItem["Data Sent"]:GetValue()
+local i=e.Network.ServerStatsItem["Data Received"]:GetValue()
+d("Network Profiler","Ping: "..math.floor(g).."ms\nSent: "..math.floor(h).." B/s\nReceived: "..math.floor(i).." B/s")
+end)
+
+c("netprof","Quick network stats",{},{"np"},function()
+local g=e.Network.ServerStatsItem["Data Ping"]:GetValue()
+d("Network","Ping: "..math.floor(g).."ms")
+end)
+end
+
+return a
+end
+
+-- Module: features/notificationCenter
+local function _aeL_module_features_notificationCenter()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("notifications","Open notification center",{},{"notif","nc","notifcenter"},function()
+d("Notifications","Notification center opened")
+end)
+
+c("notify","Send test notification",{"title","message..."},{"testnotif"},function(e)
+if#e<2 then
+d("Test","Usage: ;notify <title> <message>")
+return
+end
+d(e[1],table.concat(e," ",2))
+end)
+end
+
+return a
+end
+
+-- Module: features/performanceOptimizer
+local function _aeL_module_features_performanceOptimizer()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=game:GetService"Lighting"
+local f=workspace:FindFirstChildOfClass"Terrain"
+
+c("perf","Toggle performance optimizer",{"on/off?"},{"performance","optimizer"},function(g)
+if g[1]=="off"or g[1]=="false"then
+d("Performance","Restoring quality...")
+else
+d("Performance","Optimizing...")
+e.GlobalShadows=false
+e.FogEnd=100000
+if f then
+f.WaterWaveSize=0
+f.WaterWaveSpeed=0
+f.WaterReflectance=0
+f.WaterTransparency=1
+end
+for h,i in pairs(workspace:GetDescendants())do
+if i:IsA"ParticleEmitter"or i:IsA"Trail"or i:IsA"Smoke"or i:IsA"Fire"then
+i.Enabled=false
+end
+end
+settings().Rendering.QualityLevel=Enum.QualityLevel.Level01
+end
+end)
+
+c("perfenable","Enable performance mode",{},{"perfon"},function()
+d("Performance","Performance mode enabled")
+end)
+
+c("perflowgraphics","Set low graphics",{},{"lowgfx","lg"},function()
+settings().Rendering.QualityLevel=Enum.QualityLevel.Level01
+d("Performance","Low graphics enabled")
+end)
+end
+
+return a
+end
+
+-- Module: features/playerTools
+local function _aeL_module_features_playerTools()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players local f=
+
+e.LocalPlayer
+
+c("playertools","Player tools menu",{},{"ptools","ptools"},function()
+d("Player Tools","Player tools menu opened")
+end)
+
+c("godmode","Toggle god mode",{"on/off?"},{"god","gm"},function(g)
+d("Player Tools","God Mode: "..(g[1]or"toggle"))
+end)
+
+c("noclip","Toggle noclip",{"on/off?"},{"nc"},function(g)
+d("Player Tools","Noclip: "..(g[1]or"toggle"))
+end)
+
+c("invisible","Toggle invisible",{"on/off?"},{"invis","inv"},function(g)
+d("Player Tools","Invisible: "..(g[1]or"toggle"))
+end)
+
+c("nofalldamage","Toggle no fall damage",{"on/off?"},{"nfd","nofall"},function(g)
+d("Player Tools","No Fall Damage: "..(g[1]or"toggle"))
+end)
+end
+
+return a
+end
+
+-- Module: features/playerTracker
+local function _aeL_module_features_playerTracker()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify local e=
+b.players
+
+c("playertracker","Toggle player tracker",{"on/off?"},{"pt","tracker"},function(f)
+if f[1]=="off"or f[1]=="false"then
+d("Player Tracker","Disabled")
+else
+d("Player Tracker","Enabled")
+end
+end)
+
+c("ptrefresh","Refresh player list",{},{"ptr"},function()
+d("Player Tracker","Refreshed")
+end)
+end
+
+return a
+end
+
+-- Module: features/remoteSpy
+local function _aeL_module_features_remoteSpy()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("remotespy","Toggle remote spy",{"on/off?"},{"rs","spyremotes"},function(e)
+if e[1]=="off"or e[1]=="false"then
+d("Remote Spy","Disabled")
+else
+d("Remote Spy","Enabled")
+end
+end)
+
+c("rsclear","Clear remote spy log",{},{"rsc"},function()
+d("Remote Spy","Log cleared")
+end)
+end
+
+return a
+end
+
+-- Module: features/remoteSpyAdvanced
+local function _aeL_module_features_remoteSpyAdvanced()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("remotespy","Open advanced remote spy",{},{"rsa","remotespy2"},function()
+d("Remote Spy Advanced","Advanced remote spy opened")
+end)
+end
+
+return a
+end
+
+-- Module: features/scriptHub
+local function _aeL_module_features_scriptHub()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("scripthub","Open script hub",{},{"shub","scripts"},function()
+d("Script Hub","Script hub opened")
+end)
+end
+
+return a
+end
+
+-- Module: features/serverHop
+local function _aeL_module_features_serverHop()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players
+game:GetService"TeleportService"local f=
+b.httpService local g=
+
+e.LocalPlayer
+
+c("serverhop","Hop to different server",{"type?"},{"sh","hop"},function(h)
+local i=h[1]or"random"
+d("Server Hop","Searching for "..i.." server...")
+end)
+
+c("shsearch","Search for specific server",{"player_count?"},{"shs"},function(h)
+d("Server Hop","Searching...")
+end)
+end
+
+return a
+end
+
+-- Module: features/serverStats
+local function _aeL_module_features_serverStats()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players
+local f=b.runService
+local g=game:GetService"Stats"
+
+c("serverstats","Show server stats",{},{"sstats","serverinfo"},function()
+local h="Server Stats:\n"
+h=h.."PlaceId: "..game.PlaceId.."\n"
+h=h.."JobId: "..game.JobId.."\n"
+h=h.."Players: "..#e:GetPlayers().."/"..e.MaxPlayers.."\n"
+h=h.."FPS: "..math.floor(1/f.RenderStepped:Wait()).."\n"
+h=h.."Ping: "..math.floor(g.Network.ServerStatsItem["Data Ping"]:GetValue()).."ms"
+d("Server Stats",h)
+end)
+end
+
+return a
+end
+
+-- Module: features/settingsManager
+local function _aeL_module_features_settingsManager()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("settings","Open settings panel",{},{"set","config","options"},function()
+d("Settings","Opening settings panel...")
+
+end)
+
+c("prefix","Change command prefix",{"new_prefix"},{"changeprefix","setprefix"},function(e)
+if#e==0 then
+d("Prefix","Current prefix: "..(_G._ae_commandPrefix or";"))
+return
+end
+local f=e[1]
+if#f==1 then
+_G._ae_commandPrefix=f
+if _G.reg and _G.reg.setPrefix then
+_G.reg.setPrefix(f)
+end
+d("Prefix","Changed to: "..f)
+else
+d("Prefix","Prefix must be a single character")
+end
+end)
+end
+
+return a
+end
+
+-- Module: features/teleportHistory
+local function _aeL_module_features_teleportHistory()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=b.players local f=
+b.httpService
+
+local g=e.LocalPlayer
+local h={}
+
+c("tp","Teleport to saved position",{"name"},{"teleport"},function(i)
+if#i==0 then
+d("Teleport","Usage: ;tp <name>")
+return
+end
+local j=h[i[1] ]
+if j and g.Character and g.Character:FindFirstChild"HumanoidRootPart"then
+g.Character.HumanoidRootPart.CFrame=CFrame.new(j.x,j.y,j.z)
+d("Teleport","Teleported to: "..i[1])
+else
+d("Teleport","Position not found: "..i[1])
+end
+end)
+
+c("tpadd","Save current position",{"name"},{"tpsave","tpaddpos"},function(i)
+if#i==0 then
+d("TP Add","Usage: ;tpadd <name>")
+return
+end
+if g.Character and g.Character:FindFirstChild"HumanoidRootPart"then
+local j=g.Character.HumanoidRootPart.Position
+h[i[1] ]={x=j.X,y=j.Y,z=j.Z}
+d("TP Add","Saved position: "..i[1])
+end
+end)
+
+c("tpremove","Remove saved position",{"name"},{"tpdel","tpremove"},function(i)
+if#i==0 then
+d("TP Remove","Usage: ;tpremove <name>")
+return
+end
+if h[i[1] ]then
+h[i[1] ]=nil
+d("TP Remove","Removed: "..i[1])
+else
+d("TP Remove","Not found: "..i[1])
+end
+end)
+
+c("tplist","List saved positions",{},{"tps"},function()
+if next(h)==nil then
+d("TP List","No saved positions")
+return
+end
+local i="Saved Positions:\n"
+for j,k in pairs(h)do
+i=i..j.." -> ("..math.floor(k.x)..", "..math.floor(k.y)..", "..math.floor(k.z)..")\n"
+end
+d("TP List",i)
+end)
+end
+
+return a
+end
+
+-- Module: features/themeEditor
+local function _aeL_module_features_themeEditor()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("themeeditor","Open theme editor",{},{"theme","themes"},function()
+d("Theme Editor","Theme editor opened")
+end)
+end
+
+return a
+end
+
+-- Module: features/visuals
+local function _aeL_module_features_visuals()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("visuals","Visuals menu",{},{"vis","visual"},function()
+d("Visuals","Visuals menu opened")
+end)
+
+c("chams","Toggle chams",{"on/off?"},{"ch"},function(e)
+d("Visuals","Chams: "..(e[1]or"toggle"))
+end)
+
+c("freecam","Toggle freecam",{"on/off?"},{"fc","freecam"},function(e)
+d("Visuals","Freecam: "..(e[1]or"toggle"))
+end)
+end
+
+return a
+end
+
+-- Module: features/voiceCommands
+local function _aeL_module_features_voiceCommands()
+
+
+
+
+
+
+
+
+
+
+
+
+local a={}
+
+
+local b=game:GetService"Players"
+game:GetService"RunService"
+local c=game:GetService"HttpService"
+game:GetService"SoundService"
+game:GetService"TextChatService"
+game:GetService"VirtualInputManager"
+game:GetService"TweenService"
+
+
+local d=b.LocalPlayer
+d:WaitForChild"PlayerGui"
+
+
+local e={
+wakeWords={"hey aetheris","aetheris","hey bot","bot"},
+commandPrefix=";",
+ttsEnabled=true,
+ttsProvider="elevenlabs",
+ttsVoice="rachel",
+ttsModel="eleven_multilingual_v2",
+ttsStability=0.5,
+ttsSimilarityBoost=0.75,
+volume=0.8,
+pitch=1.0,
+language="en",
+autoListen=false,
+pushToTalkKey=Enum.KeyCode.V,
+discordIntegration=false,
+discordToken="",
+discordChannelId="",
+apiKeys={
+elevenlabs="",
+openai="",
+azure={key="",region=""}
+},
+commandCooldown=1.0,
+maxCommandLength=200,
+logCommands=true,
+}
+
+
+local f={
+isListening=false,
+lastCommandTime=0,
+commandHistory={},
+ttsQueue={},
+isSpeaking=false,
+currentSound=nil,
+recognitionActive=false,
+wakeWordDetected=false,
+settingsPanel=nil,
+}
+
+
+local g={}
+
+
+function g.elevenlabs(h,i)
+local j=e.apiKeys.elevenlabs
+if not j or j==""then
+return nil,"ElevenLabs API key not configured"
+end
+
+local k=i.voice or"21m00Tcm4TlvDq8ikWAM"
+local l=i.model or e.ttsModel
+local m=i.stability or e.ttsStability
+local n=i.similarityBoost or e.ttsSimilarityBoost
+
+local o=string.format("https://api.elevenlabs.io/v1/text-to-speech/%s",k)
+
+local p={
+text=h,
+model_id=l,
+voice_settings={
+stability=m,
+similarity_boost=n,
+style=i.style or 0,
+use_speaker_boost=true
+}
+}
+
+local q={
+["xi-api-key"]=j,
+["Content-Type"]="application/json",Accept=
+"audio/mpeg"
+}
+
+local r,s=pcall(function()
+return request{
+Url=o,
+Method="POST",
+Headers=q,
+Body=c:JSONEncode(p),
+ResponseType="ArrayBuffer"
+}
+end)
+
+if r and s.Success then
+return s.Body,nil
+else
+return nil,s and s.StatusMessage or"Request failed"
+end
+end
+
+
+function g.openai(h,i)
+local j=e.apiKeys.openai
+if not j or j==""then
+return nil,"OpenAI API key not configured"
+end
+
+local k=i.voice or"alloy"
+local l=i.model or"tts-1"
+
+local m="https://api.openai.com/v1/audio/speech"
+
+local n={
+model=l,
+input=h,
+voice=k,
+response_format="mp3",
+speed=i.speed or 1.0
+}
+
+local o={Authorization=
+"Bearer "..j,
+["Content-Type"]="application/json"
+}
+
+local p,q=pcall(function()
+return request{
+Url=m,
+Method="POST",
+Headers=o,
+Body=c:JSONEncode(n),
+ResponseType="ArrayBuffer"
+}
+end)
+
+if p and q.Success then
+return q.Body,nil
+else
+return nil,q and q.StatusMessage or"Request failed"
+end
+end
+
+
+function g.azure(h,i)
+local j=e.apiKeys.azure.key
+local k=e.apiKeys.azure.region
+if not j or j==""or not k or k==""then
+return nil,"Azure TTS not configured (key and region required)"
+end
+
+local l=i.voice or"en-US-JennyNeural"
+local m=i.style or"friendly"
+
+local n=string.format("https://%s.tts.speech.microsoft.com/cognitiveservices/v1",k)
+
+local o=string.format([[
+		<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="%s">
+			<voice name="%s">
+				<mstts:express-as style="%s">%s</mstts:express-as>
+			</voice>
+		</speak>
+	]],e.language,l,m,h)
+
+local p={
+["Ocp-Apim-Subscription-Key"]=j,
+["Content-Type"]="application/ssml+xml",
+["X-Microsoft-OutputFormat"]="audio-16khz-128kbitrate-mono-mp3",
+["User-Agent"]="Aetheris"
+}
+
+local q,r=pcall(function()
+return request{
+Url=n,
+Method="POST",
+Headers=p,
+Body=o,
+ResponseType="ArrayBuffer"
+}
+end)
+
+if q and r.Success then
+return r.Body,nil
+else
+return nil,r and r.StatusMessage or"Request failed"
+end
+end
+
+
+function g.roblox(h,i)
+
+
+
+return nil,"Roblox built-in TTS not available for arbitrary text"
+end
+
+
+local function playAudioInGame(h,i)
+i=i or{}
+local j=i.volume or e.volume
+local k=i.pitch or e.pitch
+local l=i.parent or workspace
+
+
+local m=Instance.new"Sound"
+m.Name="AetherisTTS_"..c:GenerateGUID(false):sub(1,8)
+m.SoundId="rbxassetid://0"
+m.Volume=j
+m.Pitch=k
+m.Parent=l
+m.RollOffMode=Enum.RollOffMode.Linear
+m.MaxDistance=i.maxDistance or 100
+m.EmitterSize=i.emitterSize or 5
+
+
+
+
+
+
+
+
+local n=Instance.new"AudioPlayer"
+n.AssetId=""
+n.Volume=j
+n.Looped=false
+n.Parent=m
+
+local o=Instance.new"AudioEmitter"
+o.Parent=m
+
+local p=Instance.new"Wire"
+p.SourceInstance=n
+p.TargetInstance=o
+p.Parent=m
+
+
+
+
+
+f.currentSound=m
+f.isSpeaking=true
+
+m.Ended:Connect(function()
+f.isSpeaking=false
+f.currentSound=nil
+m:Destroy()
+end)
+
+m:Play()
+return m
+end
+
+
+
+
+
+
+
+
+
+local function processTTSQueue()
+if#f.ttsQueue==0 or f.isSpeaking then
+return
+end
+
+local h=table.remove(f.ttsQueue,1)
+local i=h.text
+local j=h.options or{}
+local k=h.callback
+
+
+local l=g[e.ttsProvider]
+if not l then
+warn("[VoiceCommands] Unknown TTS provider: "..e.ttsProvider)
+if k then k(false,"Unknown provider")end
+return
+end
+
+_aenotify("TTS","Generating speech: "..i:sub(1,50).."...")
+
+local m,n=l(i,j)
+
+if m then
+
+local o=playAudioInGame(m,j)
+if k then k(true,o)end
+else
+warn("[VoiceCommands] TTS generation failed: "..(n or"Unknown error"))
+_aenotify("TTS Error","Failed to generate speech: "..(n or"Unknown"))
+if k then k(false,n)end
+end
+
+
+task.delay(0.5,processTTSQueue)
+end
+
+
+function a.speak(h,i)
+if not e.ttsEnabled then
+return false,"TTS disabled"
+end
+
+if#h>e.maxCommandLength then
+h=h:sub(1,e.maxCommandLength).."..."
+end
+
+table.insert(f.ttsQueue,{
+text=h,
+options=i,
+callback=i.callback
+})
+
+if not f.isSpeaking then
+task.spawn(processTTSQueue)
+end
+
+return true
+end
+
+
+function a.stopSpeaking()
+if f.currentSound then
+f.currentSound:Stop()
+f.currentSound:Destroy()
+f.currentSound=nil
+end
+f.isSpeaking=false
+f.ttsQueue={}
+end
+
+
+function a.setTTSProvider(h,i)
+if g[h]then
+e.ttsProvider=h
+if i then
+for j,k in pairs(i)do
+e[j]=k
+end
+end
+_aenotify("TTS","Provider changed to: "..h)
+return true
+else
+return false,"Unknown provider: "..h
+end
+end
+
+
+function a.setAPIKey(h,i,j)
+if h=="elevenlabs"then
+e.apiKeys.elevenlabs=i
+elseif h=="openai"then
+e.apiKeys.openai=i
+elseif h=="azure"then
+e.apiKeys.azure.key=i
+if j then e.apiKeys.azure.region=j end
+end
+_aenotify("TTS","API key updated for: "..h)
+end
+
+
+local h={
+
+["go forward"]=";walkforward",
+["move forward"]=";walkforward",
+["walk forward"]=";walkforward",
+["go back"]=";walkbackward",
+["move back"]=";walkbackward",
+["walk backward"]=";walkbackward",
+["turn left"]=";turnleft",
+["turn right"]=";turnright",
+["stop moving"]=";stopmove",stop=
+";stopmove",jump=
+";jump",fly=
+";fly",
+["stop flying"]=";unfly",noclip=
+";noclip",clip=
+";clip",
+["speed up"]=";speed 50",
+["slow down"]=";speed 16",
+["normal speed"]=";speed 16",teleport=
+";tp",
+["tp to"]=";tp",attack=
+
+
+";killaura on",
+["stop attacking"]=";killaura off",
+["kill aura"]=";killaura on",
+["auto attack"]=";killaura on",aimbot=
+";aimbot on",
+["aim bot"]=";aimbot on",
+["disable aimbot"]=";aimbot off",hitbox=
+";hitbox on",
+["expand hitbox"]=";hitbox on",
+["auto parry"]=";autoparry on",
+
+
+["esp on"]=";espon",
+["esp off"]=";espoff",
+["chams on"]=";chamson",
+["chams off"]=";chamsoff",fullbright=
+";fullbright",
+["no fog"]=";nofog",
+["fog off"]=";nofog",
+["xray on"]=";xray on",
+["xray off"]=";xray off",
+["tracers on"]=";tracerson",
+["tracers off"]=";tracersoff",
+["skeleton esp"]=";skeleton on",
+["health bars"]=";healthbars on",
+
+
+["god mode"]=";godmode",invincible=
+";godmode",invisible=
+";invisible",visible=
+";visible",
+["no fall damage"]=";nofalldamage",
+["inf jump"]=";infjump",
+["infinite jump"]=";infjump",sit=
+";sit",
+["lay down"]=";lay",dance=
+";dance",emote=
+";emote",
+
+
+["give tool"]=";givetool",
+["duplicate tool"]=";dupetool",
+["tool grip"]=";toolgrip",
+["no handle"]=";nohandle",
+["equip all"]=";equipall",
+["tool size"]=";toolsize",
+["tool color"]=";toolcolor",
+["tool reach"]=";toolreach",
+
+
+["time day"]=";time 14",
+["time night"]=";time 0",
+["time morning"]=";time 6",
+["time evening"]=";time 18",
+["custom sky"]=";sky",
+["remove sky"]=";nosky",
+["gravity normal"]=";gravity 196.2",
+["low gravity"]=";gravity 50",
+["no gravity"]=";gravity 0",rejoin=
+
+
+";rejoin",
+["server hop"]=";serverhop",
+["low server"]=";serverhop low",
+["high server"]=";serverhop high",
+["job id"]=";jobid",
+["copy job id"]=";copyjobid",
+["waypoint add"]=";wpadd",
+["waypoint remove"]=";wpremove",
+["waypoint list"]=";wplist",
+["waypoint tp"]=";wptp",
+["dump remotes"]=";dumpremotes",
+["anti kick"]=";antikick",
+
+
+["infinite yield"]=";iy",cmdx=
+";cmdx",dex=
+";dex",hydroxide=
+";hydroxide",orca=
+";orca",
+["simple spy"]=";simplespy",
+["unnamed esp"]=";unnamedesp",
+
+
+["blox fruits"]=";gamebloxfruits",
+["pet sim"]=";gamepetsim",
+["adopt me"]=";gameadoptme",mm2=
+";gamemm2",arsenal=
+";gamearsenal",
+["phantom forces"]=";gamephantomforces",bedwars=
+";gamebedwars",doors=
+";gamedoors",brookhaven=
+";gamebrookhaven",
+["tower of hell"]=";gametowerofhell",speak=
+
+
+";say",say=
+";say",talk=
+";say",
+["voice on"]=";voiceon",
+["voice off"]=";voiceoff",
+["tts on"]=";ttson",
+["tts off"]=";ttsoff",
+["change voice"]=";voice",
+["set voice"]=";voice",
+["volume up"]=";voicevol up",
+["volume down"]=";voicevol down",
+["mute voice"]=";voicevol 0",
+["unmute voice"]=";voicevol 80",settings=
+
+
+";settings",commands=
+";cmdpalette",help=
+";cmdpalette",prefix=
+";prefix",toggle=
+";toggle",spin=
+
+
+";spin",rocket=
+";rocket",
+["size up"]=";size 2",
+["size down"]=";size 0.5",
+["normal size"]=";size 1",rainbow=
+";rainbow",particles=
+";particles",fire=
+";fire",sparkles=
+";sparkles",kick=
+
+
+";kick",ban=
+";ban",mute=
+";mute",announce=
+";announce",vote=
+";vote",
+}
+
+
+local function fuzzyMatch(i)
+i=i:lower():gsub("[%,%.%!%?]",""):gsub("%s+"," "):gsub("^%s+",""):gsub("%s+$","")
+
+
+if h[i]then
+return h[i]
+end
+
+
+for j,k in pairs(h)do
+if i:find(j,1,true)then
+return k
+end
+end
+
+
+local j=i:split" "
+for k,l in pairs(h)do
+local m=k:split" "
+local n=0
+for o,p in ipairs(m)do
+for q,r in ipairs(j)do
+if r==p or r:find(p)or p:find(r)then
+n=n+1
+break
+end
+end
+end
+if n>=#m*0.7 then
+return l
+end
+end
+
+return nil
+end
+
+
+local function executeVoiceCommand(i)
+local j=tick()
+if j-f.lastCommandTime<e.commandCooldown then
+return false,"Command cooldown"
+end
+f.lastCommandTime=j
+
+
+local k=false
+for l,m in ipairs(e.wakeWords)do
+if i:lower():find(m,1,true)then
+k=true
+
+i=i:lower():gsub(m,""):gsub("^%s+","")
+break
+end
+end
+
+if not k and not f.wakeWordDetected then
+return false,"No wake word detected"
+end
+
+f.wakeWordDetected=false
+
+
+local l=fuzzyMatch(i)
+
+if l then
+
+if _G.reg and _G.reg.executeCommand then
+_G.reg.executeCommand(l)
+else
+
+local m=game:GetService"TextChatService"
+if m.ChatVersion==Enum.ChatVersion.TextChatService then
+local n=m:WaitForChild"TextChannels":WaitForChild"RBXGeneral"
+n:SendAsync(l)
+else
+
+game:GetService"ReplicatedStorage".DefaultChatSystemChatEvents.SayMessageRequest:FireServer(l,"All")
+end
+end
+
+if e.logCommands then
+table.insert(f.commandHistory,{
+time=os.date"%H:%M:%S",
+input=i,
+command=l
+})
+if#f.commandHistory>50 then
+table.remove(f.commandHistory,1)
+end
+end
+
+_aenotify("Voice Command","Executed: "..l)
+return true,l
+else
+
+if e.ttsEnabled then
+a.speak(i)
+end
+return false,"No command matched (spoken as TTS)"
+end
+end
+
+
+
+function a.simulateVoiceInput(i)
+if not f.isListening then
+return false,"Not listening"
+end
+return executeVoiceCommand(i)
+end
+
+
+function a.toggleListening()
+f.isListening=not f.isListening
+if f.isListening then
+_aenotify("Voice Commands","Listening... Say a wake word: "..table.concat(e.wakeWords,", "))
+
+a.startSimulatedListening()
+else
+_aenotify("Voice Commands","Stopped listening")
+a.stopSimulatedListening()
+end
+return f.isListening
+end
+
+
+local i
+function a.startSimulatedListening()
+
+
+
+
+
+
+
+
+_aenotify("Voice Commands","Simulated listening active. Use ;voicecmd <text> to test")
+end
+
+function a.stopSimulatedListening()
+if i then
+i:Disconnect()
+i=nil
+end
+end
+
+
+function a.registerCommands(j,k)
+
+j("voice","Toggle voice command listening",{},{"vc","voicecmd"},function()
+a.toggleListening()
+end)
+
+j("voicelisten","Start voice command listening",{},{"vlisten","vcstart"},function()
+if not f.isListening then
+a.toggleListening()
+end
+end)
+
+j("voicestop","Stop voice command listening",{},{"vstop","vcstop"},function()
+if f.isListening then
+a.toggleListening()
+end
+end)
+
+j("voiceawake","Set wake words",{"word1","word2..."},{"vwake","wake"},function(l)
+if#l>0 then
+e.wakeWords=l
+_aenotify("Voice Commands","Wake words updated: "..table.concat(l,", "))
+else
+_aenotify("Voice Commands","Current wake words: "..table.concat(e.wakeWords,", "))
+end
+end)
+
+
+j("tts","Speak text using TTS",{"text"},{"say","speak","talk"},function(l)
+local m=table.concat(l," ")
+if m~=""then
+a.speak(m)
+else
+_aenotify("TTS","Usage: ;tts <text>")
+end
+end)
+
+j("ttson","Enable TTS",{},{},function()
+e.ttsEnabled=true
+_aenotify("TTS","Text-to-Speech enabled")
+end)
+
+j("ttsoff","Disable TTS",{},{},function()
+e.ttsEnabled=false
+a.stopSpeaking()
+_aenotify("TTS","Text-to-Speech disabled")
+end)
+
+j("voice","Set TTS voice",{"voice_name"},{"vvoice","ttsvoice"},function(l)
+if#l>0 then
+e.ttsVoice=l[1]
+_aenotify("TTS","Voice set to: "..l[1])
+else
+_aenotify("TTS","Current voice: "..e.ttsVoice.."\nAvailable: rachel, adam, antoni, arnold, bella, domi, elli, josh, sam")
+end
+end)
+
+j("voicevol","Set TTS volume",{"0-100"},{"vvol","ttsvol"},function(l)
+local m=tonumber(l[1])
+if m and m>=0 and m<=100 then
+e.volume=m/100
+_aenotify("TTS","Volume set to: "..m.."%")
+else
+_aenotify("TTS","Volume: "..math.floor(e.volume*100).."%")
+end
+end)
+
+j("voiceprovider","Set TTS provider",{"provider"},{"vprov","ttsprovider"},function(l)
+if#l>0 then
+local m,n=a.setTTSProvider(l[1])
+if not m then
+_aenotify("TTS","Error: "..n)
+end
+else
+_aenotify("TTS","Current provider: "..e.ttsProvider.."\nAvailable: elevenlabs, openai, azure")
+end
+end)
+
+j("voicekey","Set TTS API key",{"provider","key","region?"},{"vkey","ttskey"},function(l)
+if#l>=2 then
+local m=l[1]
+local n=l[2]
+local o=l[3]
+a.setAPIKey(m,n,o)
+else
+_aenotify("TTS","Usage: ;voicekey <provider> <key> [region]")
+end
+end)
+
+j("voicecmd","Test voice command (simulated)",{"text..."},{"vtest","vsim"},function(l)
+local m=table.concat(l," ")
+if m~=""then
+a.simulateVoiceInput(m)
+else
+_aenotify("Voice Commands","Usage: ;voicecmd <text>")
+end
+end)
+
+j("voicehistory","Show voice command history",{},{"vhist","vchistory"},function()
+if#f.commandHistory==0 then
+_aenotify("Voice Commands","No command history")
+return
+end
+local l="Voice Command History:\n"
+for m,n in ipairs(f.commandHistory)do
+l=l..string.format("%d. [%s] \"%s\" -> %s\n",m,n.time,n.input:sub(1,40),n.command)
+end
+_aenotify("Voice Commands",l)
+end)
+
+j("voiceclear","Clear voice command history",{},{"vclear"},function()
+f.commandHistory={}
+_aenotify("Voice Commands","History cleared")
+end)
+
+j("voicelog","Toggle command logging",{},{"vlog"},function()
+e.logCommands=not e.logCommands
+_aenotify("Voice Commands","Logging "..(e.logCommands and"enabled"or"disabled"))
+end)
+
+
+j("voicesettings","Open voice commands settings",{},{"vset","vsettings"},function()
+a.openSettingsPanel()
+end)
+end
+
+
+function a.openSettingsPanel()
+if f.settingsPanel then
+f.settingsPanel:Destroy()
+f.settingsPanel=nil
+return
+end
+
+local j=a._makeFloatingPanel local k=
+a._makePanelTitleBar
+local l=a._C local m=
+a._tween
+local n=a._createInstance
+
+if not j then
+_aenotify("Voice Commands","UI framework not available")
+return
+end
+
+local o=j{
+title="Voice Commands & TTS",
+size=Vector2.new(450,550),
+position=UDim2.new(0.5,-225,0.5,-275),
+_aeL=_G._aeL
+}
+
+f.settingsPanel=o
+
+local p=o.Content
+
+
+local q=n("Frame",{
+Name="ProviderSection",
+Size=UDim2.new(1,-20,0,120),
+Position=UDim2.new(0,10,0,10),
+BackgroundTransparency=1,
+Parent=p
+})
+
+n("TextLabel",{
+Name="ProviderLabel",
+Size=UDim2.new(1,0,0,25),
+BackgroundTransparency=1,
+Text="TTS Provider",
+TextColor3=l.Text,
+TextSize=16,
+Font=Enum.Font.GothamBold,
+TextXAlignment=Enum.TextXAlignment.Left,
+Parent=q
+})
+
+local r={"elevenlabs","openai","azure","roblox"}
+local s={}
+
+for t,u in ipairs(r)do
+local v=n("TextButton",{
+Name="Provider_"..u,
+Size=UDim2.new(0.23,0,0,35),
+Position=UDim2.new((t-1)*0.25,5,0,35),
+BackgroundColor3=e.ttsProvider==u and l.Accent or l.Background,
+BorderSizePixel=0,
+Text=u:upper(),
+TextColor3=e.ttsProvider==u and l.Text or l.TextMuted,
+TextSize=12,
+Font=Enum.Font.GothamSemibold,
+Parent=q
+})
+n("UICorner",{CornerRadius=UDim.new(0,6),Parent=v})
+
+v.MouseButton1Click:Connect(function()
+a.setTTSProvider(u)
+for w,x in pairs(s)do
+x.BackgroundColor3=w==u and l.Accent or l.Background
+x.TextColor3=w==u and l.Text or l.TextMuted
+end
+end)
+s[u]=v
+end
+
+
+local t=n("Frame",{
+Name="APIKeyFrame",
+Size=UDim2.new(1,0,0,40),
+Position=UDim2.new(0,0,0,80),
+BackgroundTransparency=1,
+Parent=q
+})
+
+n("TextLabel",{
+Size=UDim2.new(0,80,1,0),
+BackgroundTransparency=1,
+Text="API Key:",
+TextColor3=l.TextMuted,
+TextSize=13,
+Font=Enum.Font.Gotham,
+TextXAlignment=Enum.TextXAlignment.Left,
+Parent=t
+})
+
+local u=n("TextBox",{
+Name="APIKeyBox",
+Size=UDim2.new(1,-90,1,-10),
+Position=UDim2.new(0,90,0,5),
+BackgroundColor3=l.InputBackground,
+BorderSizePixel=0,
+Text=e.apiKeys[e.ttsProvider]or"",
+TextColor3=l.Text,
+PlaceholderText="Enter API key...",
+TextSize=13,
+Font=Enum.Font.Gotham,
+TextXAlignment=Enum.TextXAlignment.Left,
+ClearTextOnFocus=false,
+Parent=t
+})
+n("UICorner",{CornerRadius=UDim.new(0,4),Parent=u})
+
+u.FocusLost:Connect(function()
+a.setAPIKey(e.ttsProvider,u.Text)
+end)
+
+
+local v=n("Frame",{
+Name="VoiceSection",
+Size=UDim2.new(1,-20,0,100),
+Position=UDim2.new(0,10,0,140),
+BackgroundTransparency=1,
+Parent=p
+})
+
+n("TextLabel",{
+Size=UDim2.new(1,0,0,25),
+BackgroundTransparency=1,
+Text="Voice Selection",
+TextColor3=l.Text,
+TextSize=16,
+Font=Enum.Font.GothamBold,
+TextXAlignment=Enum.TextXAlignment.Left,
+Parent=v
+})
+
+local w={
+elevenlabs={"rachel","adam","antoni","arnold","bella","domi","elli","josh","sam","freya","grace","liam","mia","nicole","thomas"},
+openai={"alloy","echo","fable","onyx","nova","shimmer"},
+azure={"en-US-JennyNeural","en-US-GuyNeural","en-US-AriaNeural","en-US-DavisNeural","en-US-JaneNeural","en-US-JasonNeural","en-US-NancyNeural","en-US-TonyNeural"},
+}
+
+local x=w[e.ttsProvider]or w.elevenlabs
+
+local y=n("TextButton",{
+Name="VoiceDropdown",
+Size=UDim2.new(1,0,0,35),
+Position=UDim2.new(0,0,0,35),
+BackgroundColor3=l.InputBackground,
+BorderSizePixel=0,
+Text="Voice: "..e.ttsVoice.." ▼",
+TextColor3=l.Text,
+TextSize=13,
+Font=Enum.Font.Gotham,
+TextXAlignment=Enum.TextXAlignment.Left,
+Parent=v
+})
+n("UICorner",{CornerRadius=UDim.new(0,6),Parent=y})
+
+local z=n("Frame",{
+Name="VoiceList",
+Size=UDim2.new(1,0,0,#x*30),
+Position=UDim2.new(0,0,0,75),
+BackgroundColor3=l.Background,
+BorderSizePixel=0,
+Visible=false,
+ZIndex=10,
+Parent=v
+})
+n("UICorner",{CornerRadius=UDim.new(0,6),Parent=z})
+
+for A,B in ipairs(x)do
+local C=n("TextButton",{
+Size=UDim2.new(1,-10,0,28),
+Position=UDim2.new(0,5,0,(A-1)*30+2),
+BackgroundTransparency=1,
+Text=B,
+TextColor3=l.Text,
+TextSize=13,
+Font=Enum.Font.Gotham,
+TextXAlignment=Enum.TextXAlignment.Left,
+ZIndex=10,
+Parent=z
+})
+C.MouseButton1Click:Connect(function()
+e.ttsVoice=B
+y.Text="Voice: "..B.." ▼"
+z.Visible=false
+_aenotify("TTS","Voice changed to: "..B)
+end)
+end
+
+y.MouseButton1Click:Connect(function()
+z.Visible=not z.Visible
+end)
+
+
+local A=n("Frame",{
+Name="VolumeSection",
+Size=UDim2.new(1,-20,0,80),
+Position=UDim2.new(0,10,0,250),
+BackgroundTransparency=1,
+Parent=p
+})
+
+local B=n("TextLabel",{
+Size=UDim2.new(1,0,0,25),
+BackgroundTransparency=1,
+Text="Volume: "..math.floor(e.volume*100).."%",
+TextColor3=l.Text,
+TextSize=16,
+Font=Enum.Font.GothamBold,
+TextXAlignment=Enum.TextXAlignment.Left,
+Parent=A
+})
+
+local C=n("Frame",{
+Name="VolumeSlider",
+Size=UDim2.new(1,0,0,20),
+Position=UDim2.new(0,0,0,35),
+BackgroundColor3=l.InputBackground,
+BorderSizePixel=0,
+Parent=A
+})
+n("UICorner",{CornerRadius=UDim.new(0,10),Parent=C})
+
+local D=n("Frame",{
+Name="VolumeFill",
+Size=UDim2.new(e.volume,0,1,0),
+BackgroundColor3=l.Accent,
+BorderSizePixel=0,
+Parent=C
+})
+n("UICorner",{CornerRadius=UDim.new(0,10),Parent=D})
+
+local E=n("Frame",{
+Name="VolumeKnob",
+Size=UDim2.new(0,20,0,20),
+Position=UDim2.new(e.volume,-10,0.5,-10),
+BackgroundColor3=l.Text,
+BorderSizePixel=0,
+Parent=C
+})
+n("UICorner",{CornerRadius=UDim.new(1,0),Parent=E})
+
+local F=false
+
+C.InputBegan:Connect(function(G)
+if G.UserInputType==Enum.UserInputType.MouseButton1 then
+F=true
+end
+end)
+
+C.InputEnded:Connect(function(G)
+if G.UserInputType==Enum.UserInputType.MouseButton1 then
+F=false
+end
+end)
+
+game:GetService"UserInputService".InputChanged:Connect(function(G)
+if F and G.UserInputType==Enum.UserInputType.MouseMovement then
+local H=game:GetService"UserInputService":GetMouseLocation()
+local I=C.AbsolutePosition
+local J=C.AbsoluteSize
+local K=math.clamp((H.X-I.X)/J.X,0,1)
+e.volume=K
+D.Size=UDim2.new(K,0,1,0)
+E.Position=UDim2.new(K,-10,0.5,-10)
+B.Text="Volume: "..math.floor(K*100).."%"
+end
+end)
+
+
+local G=n("Frame",{
+Name="WakeSection",
+Size=UDim2.new(1,-20,0,100),
+Position=UDim2.new(0,10,0,340),
+BackgroundTransparency=1,
+Parent=p
+})
+
+n("TextLabel",{
+Size=UDim2.new(1,0,0,25),
+BackgroundTransparency=1,
+Text="Wake Words",
+TextColor3=l.Text,
+TextSize=16,
+Font=Enum.Font.GothamBold,
+TextXAlignment=Enum.TextXAlignment.Left,
+Parent=G
+})
+
+local H=n("TextLabel",{
+Name="WakeList",
+Size=UDim2.new(1,0,0,20),
+Position=UDim2.new(0,0,0,30),
+BackgroundTransparency=1,
+Text="Current: "..table.concat(e.wakeWords,", "),
+TextColor3=l.TextMuted,
+TextSize=13,
+Font=Enum.Font.Gotham,
+TextXAlignment=Enum.TextXAlignment.Left,
+Parent=G
+})
+
+local I=n("TextBox",{
+Name="WakeInput",
+Size=UDim2.new(1,-100,0,30),
+Position=UDim2.new(0,0,0,55),
+BackgroundColor3=l.InputBackground,
+BorderSizePixel=0,
+Text="",
+PlaceholderText="Add wake word (comma separated)...",
+TextColor3=l.Text,
+TextSize=13,
+Font=Enum.Font.Gotham,
+TextXAlignment=Enum.TextXAlignment.Left,
+ClearTextOnFocus=true,
+Parent=G
+})
+n("UICorner",{CornerRadius=UDim.new(0,6),Parent=I})
+
+local J=n("TextButton",{
+Name="WakeAddBtn",
+Size=UDim2.new(0,90,0,30),
+Position=UDim2.new(1,-90,0,55),
+BackgroundColor3=l.Accent,
+BorderSizePixel=0,
+Text="Add",
+TextColor3=l.Text,
+TextSize=13,
+Font=Enum.Font.GothamSemibold,
+Parent=G
+})
+n("UICorner",{CornerRadius=UDim.new(0,6),Parent=J})
+
+J.MouseButton1Click:Connect(function()
+local K=I.Text
+if K~=""then
+local L={}
+for M in K:gmatch"[^,]+"do
+M=M:gsub("^%s+",""):gsub("%s+$",""):lower()
+if M~=""and not table.find(e.wakeWords,M)then
+table.insert(e.wakeWords,M)
+table.insert(L,M)
+end
+end
+H.Text="Current: "..table.concat(e.wakeWords,", ")
+I.Text=""
+if#L>0 then
+_aenotify("Voice Commands","Added wake words: "..table.concat(L,", "))
+end
+end
+end)
+
+
+local K=n("Frame",{
+Name="TestSection",
+Size=UDim2.new(1,-20,0,100),
+Position=UDim2.new(0,10,0,450),
+BackgroundTransparency=1,
+Parent=p
+})
+
+n("TextLabel",{
+Size=UDim2.new(1,0,0,25),
+BackgroundTransparency=1,
+Text="Test TTS",
+TextColor3=l.Text,
+TextSize=16,
+Font=Enum.Font.GothamBold,
+TextXAlignment=Enum.TextXAlignment.Left,
+Parent=K
+})
+
+local L=n("TextBox",{
+Name="TestInput",
+Size=UDim2.new(1,-100,0,35),
+Position=UDim2.new(0,0,0,35),
+BackgroundColor3=l.InputBackground,
+BorderSizePixel=0,
+Text="Hello! This is Aetheris speaking.",
+TextColor3=l.Text,
+PlaceholderText="Enter text to speak...",
+TextSize=13,
+Font=Enum.Font.Gotham,
+TextXAlignment=Enum.TextXAlignment.Left,
+ClearTextOnFocus=false,
+Parent=K
+})
+n("UICorner",{CornerRadius=UDim.new(0,6),Parent=L})
+
+local M=n("TextButton",{
+Name="TestBtn",
+Size=UDim2.new(0,90,0,35),
+Position=UDim2.new(1,-90,0,35),
+BackgroundColor3=l.Accent,
+BorderSizePixel=0,
+Text="Speak",
+TextColor3=l.Text,
+TextSize=13,
+Font=Enum.Font.GothamSemibold,
+Parent=K
+})
+n("UICorner",{CornerRadius=UDim.new(0,6),Parent=M})
+
+M.MouseButton1Click:Connect(function()
+local N=L.Text
+if N~=""then
+a.speak(N)
+end
+end)
+
+local N=n("TextButton",{
+Name="StopBtn",
+Size=UDim2.new(0.5,-5,0,30),
+Position=UDim2.new(0,0,0,75),
+BackgroundColor3=l.Danger,
+BorderSizePixel=0,
+Text="Stop Speaking",
+TextColor3=l.Text,
+TextSize=13,
+Font=Enum.Font.GothamSemibold,
+Parent=K
+})
+n("UICorner",{CornerRadius=UDim.new(0,6),Parent=N})
+
+N.MouseButton1Click:Connect(function()
+a.stopSpeaking()
+end)
+
+local O=n("TextButton",{
+Name="ListenBtn",
+Size=UDim2.new(0.5,-5,0,30),
+Position=UDim2.new(0.5,5,0,75),
+BackgroundColor3=f.isListening and l.Success or l.Accent,
+BorderSizePixel=0,
+Text=f.isListening and"Stop Listening"or"Start Listening",
+TextColor3=l.Text,
+TextSize=13,
+Font=Enum.Font.GothamSemibold,
+Parent=K
+})
+n("UICorner",{CornerRadius=UDim.new(0,6),Parent=O})
+
+O.MouseButton1Click:Connect(function()
+a.toggleListening()
+O.Text=f.isListening and"Stop Listening"or"Start Listening"
+O.BackgroundColor3=f.isListening and l.Success or l.Accent
+end)
+
+
+o.OnClose=function()
+f.settingsPanel=nil
+end
+end
+
+
+function a.init(j)
+_G._aeL=j._aeL
+_aenotify=j.notify or function(l,m)print("["..l.."] "..m)end
+
+
+a._makeFloatingPanel=j.makeFloatingPanel or _G.makeFloatingPanel
+a._makePanelTitleBar=j.makePanelTitleBar or _G.makePanelTitleBar
+a._C=j.C or _G.C
+a._tween=j.tween or _G.tween
+a._createInstance=j.createInstance or _G.createInstance
+
+
+local l=j.settings or{}
+e.ttsEnabled=l.ttsEnabled~=false
+e.ttsProvider=l.ttsProvider or e.ttsProvider
+e.ttsVoice=l.ttsVoice or e.ttsVoice
+e.volume=l.ttsVolume or e.volume
+e.wakeWords=l.wakeWords or e.wakeWords
+e.apiKeys=l.apiKeys or e.apiKeys
+e.logCommands=l.logCommands~=false
+
+
+if j.reg then
+a.registerCommands(j.reg,j._aeL)
+end
+
+
+if j.saveSetting then
+j.saveSetting("ttsEnabled",e.ttsEnabled)
+j.saveSetting("ttsProvider",e.ttsProvider)
+j.saveSetting("ttsVoice",e.ttsVoice)
+j.saveSetting("ttsVolume",e.volume)
+j.saveSetting("wakeWords",e.wakeWords)
+j.saveSetting("apiKeys",e.apiKeys)
+j.saveSetting("logCommands",e.logCommands)
+end
+
+_aenotify("Voice Commands","Loaded with "..e.ttsProvider.." TTS provider")
+
+return a
+end
+
+
+function a.cleanup()
+a.stopSpeaking()
+a.stopSimulatedListening()
+if f.settingsPanel then
+f.settingsPanel:Destroy()
+f.settingsPanel=nil
+end
+end
+
+return a
+end
+
+-- Module: features/webhookLogger
+local function _aeL_module_features_webhookLogger()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+
+c("webhook","Configure webhook logger",{"url"},{"wh","webhook"},function(e)
+if#e==0 then
+d("Webhook Logger","Usage: ;webhook <discord_webhook_url>")
+return
+end
+d("Webhook Logger","Webhook configured")
+end)
+end
+
+return a
+end
+
+-- Module: features/worldTools
+local function _aeL_module_features_worldTools()
+
+
+
+
+local a={}
+
+function a.init(b)
+local c=b.reg
+local d=b.notify
+local e=game:GetService"Lighting"
+
+c("worldtools","World tools menu",{},{"world","wt"},function()
+d("World Tools","World menu opened")
+end)
+
+c("fullbright","Toggle fullbright",{"on/off?"},{"fb"},function(f)
+if f[1]=="off"or f[1]=="false"then
+e.Brightness=1
+e.ClockTime=14
+d("World Tools","Fullbright: Off")
+else
+e.Brightness=2
+e.ClockTime=14
+e.FogEnd=100000
+e.Ambient=Color3.fromRGB(255,255,255)
+d("World Tools","Fullbright: On")
+end
+end)
+
+c("nofog","Toggle fog",{"on/off?"},{"nf"},function(f)
+if f[1]=="off"or f[1]=="false"then
+e.FogEnd=100000
+d("World Tools","Fog: Off")
+else
+e.FogEnd=500
+d("World Tools","Fog: On")
+end
+end)
+end
+
+return a
+end
+
+-- Module: tabs/commands
+local function _aeL_module_tabs_commands()
+
+
+
+
+
+local function loadCommandModule(a,b)
+local c,d=pcall(function()
+return _aeL_module_commands_chat(a)
+end)
+
+if c and d and d.init then
+d.init(b)
+print("[Aetheris] Loaded command module: "..a)
+else
+warn("[Aetheris] Failed to load command module: "..a.." - "..tostring(d))
+end
+end
+
+return function(a)
+local b={
+"chat",
+"tools",
+"exploit2",
+"admin",
+"visuals",
+"fun2",
+"gameutils",
+}
+
+for c,d in ipairs(b)do
+loadCommandModule(d,a)
+end
+end
+end
+
+-- Module: ui/main
+local function _aeL_module_ui_main()
+
+
+
+
+local a=game:GetService"TweenService"
+local b=game:GetService"UserInputService"
+game:GetService"RunService"
+
+local c={}
+
+
+c.C={
+Background=Color3.fromRGB(25,25,35),
+BackgroundSecondary=Color3.fromRGB(35,35,45),
+BackgroundTertiary=Color3.fromRGB(45,45,55),
+Accent=Color3.fromRGB(0,170,255),
+AccentSecondary=Color3.fromRGB(255,100,100),
+Success=Color3.fromRGB(0,200,100),
+Warning=Color3.fromRGB(255,200,0),
+Danger=Color3.fromRGB(255,80,80),
+Text=Color3.fromRGB(255,255,255),
+TextMuted=Color3.fromRGB(160,160,180),
+TextDim=Color3.fromRGB(100,100,120),
+Border=Color3.fromRGB(60,60,80),
+BorderActive=Color3.fromRGB(0,170,255),
+InputBackground=Color3.fromRGB(30,30,40),
+ScrollBar=Color3.fromRGB(80,80,100),
+Hover=Color3.fromRGB(50,50,65),
+Pressed=Color3.fromRGB(40,40,55),
+}
+
+
+c.tween=function(d,e,f,g,h)
+f=f or 0.2
+g=g or Enum.EasingStyle.Quad
+h=h or Enum.EasingDirection.Out
+
+local i=TweenInfo.new(f,g,h)
+local j=a:Create(d,i,e)
+j:Play()
+return j
+end
+
+
+c.createInstance=function(d,e)
+local f=Instance.new(d)
+for g,h in pairs(e or{})do
+f[g]=h
+end
+return f
+end
+
+
+c.makeDraggable=function(d,e)
+e=e or d
+
+local f=false
+local g
+local h
+
+e.InputBegan:Connect(function(i)
+if i.UserInputType==Enum.UserInputType.MouseButton1 then
+f=true
+g=i.Position
+h=d.Position
+end
+end)
+
+e.InputEnded:Connect(function(i)
+if i.UserInputType==Enum.UserInputType.MouseButton1 then
+f=false
+end
+end)
+
+b.InputChanged:Connect(function(i)
+if f and i.UserInputType==Enum.UserInputType.MouseMovement then
+local j=i.Position-g
+d.Position=UDim2.new(
+h.X.Scale,
+h.X.Offset+j.X,
+h.Y.Scale,
+h.Y.Offset+j.Y
+)
+end
+end)
+end
+
+
+c.makeFloatingPanel=function(d)
+d=d or{}
+
+local e=c.createInstance("ScreenGui",{
+Name=d.title and(d.title:gsub("%s+","").."Panel")or"FloatingPanel",
+ResetOnSpawn=false,
+ZIndexBehavior=Enum.ZIndexBehavior.Sibling,
+DisplayOrder=d.displayOrder or 10,
+Parent=game:GetService"Players".LocalPlayer:WaitForChild"PlayerGui"
+})
+
+local f=c.createInstance("Frame",{
+Name="MainFrame",
+Size=d.size or UDim2.new(0,400,0,300),
+Position=d.position or UDim2.new(0.5,-200,0.5,-150),
+BackgroundColor3=c.C.Background,
+BorderSizePixel=0,
+ClipsDescendants=true,
+Parent=e
+})
+
+c.createInstance("UICorner",{CornerRadius=UDim.new(0,8),Parent=f})
+c.createInstance("UIStroke",{
+Color=c.C.Border,
+Thickness=1,
+Parent=f
+})
+
+
+local g=c.createInstance("ImageLabel",{
+Name="Shadow",
+Size=UDim2.new(1,20,1,20),
+Position=UDim2.new(0,-10,0,-10),
+BackgroundTransparency=1,
+Image="rbxassetid://1316045217",
+ImageColor3=Color3.fromRGB(0,0,0),
+ImageTransparency=0.5,
+ScaleType=Enum.ScaleType.Slice,
+SliceCenter=Rect.new(10,10,118,118),
+ZIndex=-1,
+Parent=f
+})
+
+
+local h=c.createInstance("Frame",{
+Name="Content",
+Size=UDim2.new(1,0,1,-40),
+Position=UDim2.new(0,0,0,40),
+BackgroundTransparency=1,
+Parent=f
+})
+
+
+local i=c.makePanelTitleBar{
+title=d.title or"Panel",
+parent=f,
+onClose=function()
+c.tween(f,{Size=UDim2.new(0,0,0,0),Position=UDim2.new(0.5,0,0.5,0)},0.2)
+task.delay(0.2,function()
+e:Destroy()
+if d.onClose then d.onClose()end
+end)
+end,
+onMinimize=d.onMinimize
+}
+
+
+c.makeDraggable(f,i)
+
+
+local j={
+ScreenGui=e,
+MainFrame=f,
+Content=h,
+TitleBar=i,
+Shadow=g,
+OnClose=d.onClose
+}
+
+function j.Destroy(k)
+e:Destroy()
+end
+
+function j.SetTitle(k,l)
+i.Title.Text=l
+end
+
+function j.SetSize(k,l)
+f.Size=l
+end
+
+function j.SetPosition(k,l)
+f.Position=l
+end
+
+return j
+end
+
+
+c.makePanelTitleBar=function(d)
+d=d or{}
+
+local e=d.parent
+local f=c.createInstance("Frame",{
+Name="TitleBar",
+Size=UDim2.new(1,0,0,40),
+BackgroundColor3=c.C.BackgroundSecondary,
+BorderSizePixel=0,
+Parent=e
+})
+
+c.createInstance("UICorner",{CornerRadius=UDim.new(0,8),Parent=f})
+
+c.createInstance("Frame",{
+Size=UDim2.new(1,0,0,8),
+Position=UDim2.new(0,0,1,-8),
+BackgroundColor3=c.C.BackgroundSecondary,
+BorderSizePixel=0,
+Parent=f
+})
+
+c.createInstance("TextLabel",{
+Name="Title",
+Size=UDim2.new(1,-100,1,0),
+Position=UDim2.new(0,15,0,0),
+BackgroundTransparency=1,
+Text=d.title or"Panel",
+TextColor3=c.C.Text,
+TextSize=16,
+Font=Enum.Font.GothamBold,
+TextXAlignment=Enum.TextXAlignment.Left,
+Parent=f
+})
+
+
+local g=c.createInstance("Frame",{
+Name="Buttons",
+Size=UDim2.new(0,80,1,0),
+Position=UDim2.new(1,-80,0,0),
+BackgroundTransparency=1,
+Parent=f
+})
+
+c.createInstance("UIListLayout",{
+FillDirection=Enum.FillDirection.Horizontal,
+HorizontalAlignment=Enum.HorizontalAlignment.Right,
+Padding=UDim.new(0,5),
+Parent=g
+})
+
+
+if d.onMinimize~=false then
+local h=c.createInstance("TextButton",{
+Name="MinimizeBtn",
+Size=UDim2.new(0,30,0,30),
+BackgroundColor3=c.C.BackgroundTertiary,
+BorderSizePixel=0,
+Text="—",
+TextColor3=c.C.Text,
+TextSize=18,
+Font=Enum.Font.GothamBold,
+Parent=g
+})
+c.createInstance("UICorner",{CornerRadius=UDim.new(0,6),Parent=h})
+
+local i=false
+local j=e.Size
+
+h.MouseButton1Click:Connect(function()
+i=not i
+if i then
+j=e.Size
+c.tween(e,{Size=UDim2.new(j.X.Scale,j.X.Offset,0,40)},0.2)
+h.Text="+"
+else
+c.tween(e,{Size=j},0.2)
+h.Text="—"
+end
+if d.onMinimize then d.onMinimize(i)end
+end)
+
+
+h.MouseEnter:Connect(function()
+c.tween(h,{BackgroundColor3=c.C.Hover},0.1)
+end)
+h.MouseLeave:Connect(function()
+c.tween(h,{BackgroundColor3=c.C.BackgroundTertiary},0.1)
+end)
+end
+
+
+local h=c.createInstance("TextButton",{
+Name="CloseBtn",
+Size=UDim2.new(0,30,0,30),
+BackgroundColor3=c.C.Danger,
+BorderSizePixel=0,
+Text="×",
+TextColor3=c.C.Text,
+TextSize=20,
+Font=Enum.Font.GothamBold,
+Parent=g
+})
+c.createInstance("UICorner",{CornerRadius=UDim.new(0,6),Parent=h})
+
+h.MouseButton1Click:Connect(function()
+if d.onClose then d.onClose()end
+end)
+
+h.MouseEnter:Connect(function()
+c.tween(h,{BackgroundColor3=Color3.fromRGB(255,100,100)},0.1)
+end)
+h.MouseLeave:Connect(function()
+c.tween(h,{BackgroundColor3=c.C.Danger},0.1)
+end)
+
+return f
+end
+
+
+c.notifications={}
+
+c.notify=function(d,e,f,g)
+f=f or 4
+g=g or"info"
+
+local h=game:GetService"Players".LocalPlayer:WaitForChild"PlayerGui":FindFirstChild"AetherisNotifications"
+if not h then
+h=c.createInstance("ScreenGui",{
+Name="AetherisNotifications",
+ResetOnSpawn=false,
+ZIndexBehavior=Enum.ZIndexBehavior.Sibling,
+DisplayOrder=100,
+Parent=game:GetService"Players".LocalPlayer:WaitForChild"PlayerGui"
+})
+end
+
+local i=h:FindFirstChild"Container"
+if not i then
+i=c.createInstance("Frame",{
+Name="Container",
+Size=UDim2.new(0,350,1,-20),
+Position=UDim2.new(1,-360,0,10),
+BackgroundTransparency=1,
+Parent=h
+})
+
+c.createInstance("UIListLayout",{
+VerticalAlignment=Enum.VerticalAlignment.Bottom,
+Padding=UDim.new(0,10),
+Parent=i
+})
+end
+
+local j={
+info=c.C.Accent,
+success=c.C.Success,
+warning=c.C.Warning,
+error=c.C.Danger
+}
+
+local k=c.createInstance("Frame",{
+Name="Notification_"..#c.notifications+1,
+Size=UDim2.new(1,0,0,0),
+BackgroundColor3=c.C.Background,
+BorderSizePixel=0,
+ClipsDescendants=true,
+Parent=i
+})
+
+c.createInstance("UICorner",{CornerRadius=UDim.new(0,8),Parent=k})
+c.createInstance("UIStroke",{Color=j[g],Thickness=2,Parent=k})
+
+
+c.createInstance("Frame",{
+Name="Bar",
+Size=UDim2.new(0,4,1,0),
+BackgroundColor3=j[g],
+BorderSizePixel=0,
+Parent=k
+})
+
+
+local l=c.createInstance("Frame",{
+Name="Content",
+Size=UDim2.new(1,-20,1,-10),
+Position=UDim2.new(0,15,0,5),
+BackgroundTransparency=1,
+Parent=k
+})
+
+c.createInstance("UIListLayout",{
+Padding=UDim.new(0,4),
+Parent=l
+})
+
+local m=c.createInstance("TextLabel",{
+Name="Title",
+Size=UDim2.new(1,0,0,20),
+BackgroundTransparency=1,
+Text=d,
+TextColor3=c.C.Text,
+TextSize=14,
+Font=Enum.Font.GothamBold,
+TextXAlignment=Enum.TextXAlignment.Left,
+TextWrapped=true,
+Parent=l
+})
+
+local n=c.createInstance("TextLabel",{
+Name="Text",
+Size=UDim2.new(1,0,0,0),
+BackgroundTransparency=1,
+Text=e,
+TextColor3=c.C.TextMuted,
+TextSize=13,
+Font=Enum.Font.Gotham,
+TextXAlignment=Enum.TextXAlignment.Left,
+TextWrapped=true,
+Parent=l
+})
+
+
+local function updateSize()
+local o=n.TextBounds.Y
+local p=m.TextBounds.Y
+local q=p+o+20
+k.Size=UDim2.new(1,0,0,q)
+end
+
+n:GetPropertyChangedSignal"TextBounds":Connect(updateSize)
+m:GetPropertyChangedSignal"TextBounds":Connect(updateSize)
+task.defer(updateSize)
+
+
+k.Position=UDim2.new(1,0,1,0)
+c.tween(k,{Position=UDim2.new(0,0,1,0)},0.3,Enum.EasingStyle.Back)
+
+
+task.delay(f,function()
+if k.Parent then
+c.tween(k,{Position=UDim2.new(1,0,1,0)},0.2)
+task.delay(0.2,function()
+if k.Parent then k:Destroy()end
+end)
+end
+end)
+
+
+k.InputBegan:Connect(function(o)
+if o.UserInputType==Enum.UserInputType.MouseButton1 then
+c.tween(k,{Position=UDim2.new(1,0,1,0)},0.2)
+task.delay(0.2,function()
+if k.Parent then k:Destroy()end
+end)
+end
+end)
+
+table.insert(c.notifications,k)
+end
+
+
+function c.init(d)
+
+d._aeL.notify=c.notify
+
+
+_G._aeL=d._aeL
+_G._nvL=d._aeL
+_G.NVL=d._aeL
+_G.nvL=d._aeL
+_G.nvl=d._aeL
+
+
+if shared then
+shared._aeL=d._aeL
+shared._nvL=d._aeL
+shared.NVL=d._aeL
+shared.nvL=d._aeL
+shared.nvl=d._aeL
+end
+
+
+local function getGlobalEnv()
+local e,f=pcall(getgenv)
+if e and type(f)=="table"then
+return f
+end
+return _G
+end
+local e=getGlobalEnv()
+e._aeL=d._aeL
+e._nvL=d._aeL
+e.NVL=d._aeL
+e.nvL=d._aeL
+e.nvl=d._aeL
+
+_G.makeFloatingPanel=c.makeFloatingPanel
+_G.makePanelTitleBar=c.makePanelTitleBar
+_G.C=c.C
+_G.tween=c.tween
+_G.createInstance=c.createInstance
+end
+
+return c
+end
+
+-- Entry point (modified)
 
 
 
@@ -213,7 +5069,7 @@ i.notify=createEarlyNotify()
 
 local function loadFeature(k,l)
 local m,n=pcall(function()
-return require("./features/"..k)
+return _aeL_require_feature(k)
 end)
 
 if m and n and n.init then
@@ -303,7 +5159,7 @@ local l={
 
 for m,n in ipairs(l)do
 local o,p=pcall(function()
-return require("./commands/"..n)
+return _aeL_require_command(n)
 end)
 
 if o and p and p.init then
@@ -327,7 +5183,7 @@ loadCommands()
 
 local function initUI()
 local l,m=pcall(function()
-return require"./ui/main"
+return _aeL_module_ui_main()
 end)
 
 if l and m and m.init then
