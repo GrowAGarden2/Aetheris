@@ -29663,7 +29663,7 @@ do
 			D = 50,
 		})
 
-		local ok, controlModule = pcall(require, _aeL.lp.PlayerScripts:WaitForChild("PlayerModule", 5):WaitForChild("ControlModule", 5))
+		local ok, controlModule = pcall(function() return _aeL._requirePlayerModule():WaitForChild("ControlModule") end)
 		if not ok or not controlModule then return end
 
 		_mv._flyMouseHeld = false
