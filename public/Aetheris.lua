@@ -4964,10 +4964,10 @@ end
 
 
 
-local a=require"./core/moduleManager"
-local b=require"./core/settingsManager"
-local c=require"./core/commandSystem"
-local d=require"./core/eventBus"
+local a=_aeL_module_core_moduleManager()
+local b=_aeL_module_core_settingsManager()
+local c=_aeL_module_core_commandSystem()
+local d=_aeL_module_core_eventBus()
 
 
 local e=a.new()
