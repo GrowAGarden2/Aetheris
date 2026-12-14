@@ -1199,9 +1199,8 @@ end
 end
 
 function a.fireAsync(b,c,...)
-local d={...}
 task.spawn(function()
-b:fire(c,unpack(d))
+b:fire(c,...)
 end)
 end
 
