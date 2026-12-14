@@ -94825,7 +94825,7 @@ end
 _G._ae_session = true
 if type(_nvShared) == "table" then _nvShared._ae_session = true end
 
-local _aeL = {bootAt = os.clock()}
+_aeL.bootAt = os.clock()
 function _aeL.discard(obj)
 	if typeof(obj) ~= "Instance" then return end
 	pcall(function()
