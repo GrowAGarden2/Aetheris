@@ -34579,24 +34579,36 @@ local createInstance = env.createInstance
     API._AC_HIERARCHY = AC_HIERARCHY
 
     _aeL_features_reanimTricks()({
+	_aeL = _aeL,
+
         API = API,
         stalkie = stalkie,
         findMotorByPart1 = findMotorByPart1,
-    })
+    
+}))
 
     _aeL_features_reanimPair()({
+	_aeL = _aeL,
+
         API = API,
         stalkie = stalkie,
-    })
+    
+}))
 
     _aeL_features_reanimMimic()({
+	_aeL = _aeL,
+
         API = API,
-    })
+    
+}))
 
     _aeL_features_reanimBlend()({
+	_aeL = _aeL,
+
         API = API,
         stalkie = stalkie,
-    })
+    
+}))
 
     _G.loadReanimAPI = function(cb)
         if _G._reanimLoaded then if cb then cb() end; return end
@@ -54978,12 +54990,15 @@ local userInputService = env.userInputService
 		teleportService = teleportService,
 	})
 	local listPanel = _aeL_ui_listPanel()({
+	_aeL = _aeL,
+
 		C = C,
 		_cs = _cs,
 		createInstance = createInstance,
 		makeFloatingPanel = makeFloatingPanel,
 		makePanelTitleBar = makePanelTitleBar,
-	})
+	
+}))
 	_aeL_commands_fun()({
 		C = C,
 		_aeL = _aeL,
@@ -55030,9 +55045,12 @@ local userInputService = env.userInputService
 		teleportService = teleportService,
 	})
 	_aeL_commands_finalize()({
+	_aeL = _aeL,
+
 		_ae_prof = _G._ae_profileRuntime,
 		cmdReg = cmdReg,
-	})
+	
+}))
 	do
 		local rank = {}
 		for i, name in string.split("disablebinds enablebinds copyemote fly zip unfly superfly unsuperfly hatfly unhatfly flyspeed togglefly helicopter unhelicopter wheelctrl unwheelctrl noclip unnoclip togglenoclip infjump uninfjump stationarywalk unstationarywalk chatedit invisible uninvisible fakelag unfakelag player radar unradar swim unswim fling unfling antifling unantifling ftp unftp tptool untptool sitwalk unsitwalk creepywalk uncreepywalk spasm unspasm sexyflip freecam unfreecam facebang unfacebang facebang2 unfacebang2 bang bang2 unbang2 speed jump fov char unchar goto setwaypoint gotowaypoint deletewaypoint clearwaypoints waypoints waypointtool headsit unheadsit headsit2 unheadsit2 backpack unbackpack backpack2 unbackpack2 shouldersit unshouldersit shouldersit2 unshouldersit2 carpet uncarpet stalk unstalk orbit unorbit walkto unwalkto pathfind unpathfind spectate unspectate friend unfriend inspect hide unhide mute unmute copyuser fcgoto rejoin serverhop platform reset console dex remotespy iy adonisbypass esp unesp aimbot unaimbot jerk wear unwear clearwearing clip unfollow join discord xnotify generate jobid muteallvc unmuteallvc listen unlisten vcbooster unvcbooster freecamspeed fcspeed infbaseplate removebaseplate ugc friends automate ugc2 animbundle stare unstare starenear unstarenear headstand unheadstand headstand2 unheadstand2 asseat unasseat asseat2 unasseat2 antiafk unantiafk fakeout annoy unannoy loopws unloopws loopjp unloopjp shaders unshaders cobalt naturaldisastergodmode vcbypasser vcb2 reanim touchfling untouchfling rewind unrewind shmost shlowest findfriendgroups gravity nogravity resetgravity ping fps freeze unfreeze age volume unlockcam ununlockcam shiftlock plastic unplastic untexturebp texturebp disablesit enablesit fullbright nofullbright nolights lights disableanims enableanims hipheight whisper viewpart unviewpart fireproximityprompts fireproximitypromptsfind noproximitypromptlimits instantproximityprompts uninstantproximityprompts disableproximityprompts enableproximityprompts fireclickdetectors droptools equiptools unequiptools grabtools autograbtools unautograbtools btools reach unreach noeffect loopnoeffect unloopnoeffect nofog loopnofog unloopnofog gamma loopgamma unloopgamma brightness loopbrightness unloopbrightness globalshadows unglobalshadows skybox unskybox copyname copyid switchteam nosales inviscam uninviscam antisit unantisit antikick unantikick antiteleport unantiteleport maxzoom float unfloat togglefloat nojumpcooldown unnojumpcooldown airwalk unairwalk time day night anim stopanim sit drift undrift delete recover loopdelete unloopdelete attach unattach nohats hats drophats serverinfo position copycoords light unlight respawn nilchar unnilchar r clearsettings clearprofiles profile autoexecute loopfling unloopfling naked firework npc unnpc stopnpc raknet unraknet timestop untimestop xray unxray walltp unwalltp suck unsuck spin unspin hamster unhamster clickfling unclickfling chatmute unchatmute hoverinventory unhoverinventory", " ") do rank[name] = i end
@@ -70312,6 +70330,8 @@ local tween = env.tween
   if math.abs(s.x - s.g) < 0.05 and math.abs(s.v) < 0.5 then s.x, s.v = s.g, 0 end
  end
  local cards = _aeL_ui_islandCards()({
+	_aeL = _aeL,
+
   FX = FX,
   SUBTLE = SUBTLE,
   WHITE = WHITE,
@@ -70320,7 +70340,8 @@ local tween = env.tween
   ease = ease,
   isl = isl,
   spring = spring,
- })
+ 
+}))
  do
   local kindEnv = {
    SUBTLE = SUBTLE,
@@ -83957,12 +83978,15 @@ end)()
 ;
 (function()
 return _aeL_ui_themeScene()({
+	_aeL = _aeL,
+
 	createInstance = createInstance,
 	pill = pill,
 	runService = runService,
 	tween = tween,
 	wrapSg = wrapSg,
-})
+
+}))
 end)()
 
 ;
