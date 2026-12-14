@@ -94784,14 +94784,6 @@ end
 
 end
 
--- Helper: PlayerModule loader (replaces require on PlayerModule instance)
-local function _aeL_requirePlayerModule()
-    local pm = _aeL.lp:WaitForChild("PlayerScripts", 2):WaitForChild("PlayerModule")
-    return require(pm)
-end
-
-function _aeL._requirePlayerModule() return _aeL_requirePlayerModule() end
-
 -- Entry point (Aetheris's init with requires inlined)
 (function(...)
 
@@ -94807,6 +94799,21 @@ _G._ae_session = true
 if type(_nvShared) == "table" then _nvShared._ae_session = true end
 
 local _aeL = {bootAt = os.clock()}
+-- Helper functions for dynamic requires (injected into local _aeL table)
+local function _aeL_requirePlayerModule()
+    local pm = _aeL.lp:WaitForChild("PlayerScripts", 2):WaitForChild("PlayerModule")
+    return require(pm)
+end
+_aeL._requirePlayerModule = function() return _aeL_requirePlayerModule() end
+_aeL._require_feature = _aeL_require_feature
+_aeL._require_command = _aeL_require_command
+_aeL._require_ui = _aeL_require_ui
+_aeL._require_islandKind = _aeL_require_islandKind
+_aeL._require_tab = _aeL_require_tab
+_aeL._require_deck = _aeL_require_deck
+_aeL._require_panel = _aeL_require_panel
+_aeL._require_core = _aeL_require_core
+
 function _aeL.discard(obj)
 	if typeof(obj) ~= "Instance" then return end
 	pcall(function()
