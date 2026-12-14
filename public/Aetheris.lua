@@ -94789,6 +94789,7 @@ end
 
 local _nvShared = nil
 pcall(function() if type(getgenv) == "function" then _nvShared = getgenv() end end)
+pcall(function() game:GetService("StarterGui"):SetCore("SendNotification", {Title = "Aetheris", Text = "Loading...", Duration = 2}) end)
 if rawget(_G, "_ae_session") or (type(_nvShared) == "table" and rawget(_nvShared, "_ae_session")) then
 	pcall(function()
 		game:GetService("StarterGui"):SetCore("SendNotification", {Title = "Aetheris", Text = "Already running in this session", Duration = 3})
