@@ -6,233 +6,233 @@
 ]]
 
 -- Feature module lookup
-local _aeL_features = {
-    ["aimbot"] = _aeL_features_aimbot,
-    ["animationPlayer"] = _aeL_features_animationPlayer,
-    ["animationSuite"] = _aeL_features_animationSuite,
-    ["antiAFK"] = _aeL_features_antiAFK,
-    ["antiCheatDetector"] = _aeL_features_antiCheatDetector,
-    ["appleMusic"] = _aeL_features_appleMusic,
-    ["artwork"] = _aeL_features_artwork,
-    ["assetLogger"] = _aeL_features_assetLogger,
-    ["autoClicker"] = _aeL_features_autoClicker,
-    ["autoExecManager"] = _aeL_features_autoExecManager,
-    ["autoMessage"] = _aeL_features_autoMessage,
-    ["avatar"] = _aeL_features_avatar,
-    ["chatLogger"] = _aeL_features_chatLogger,
-    ["combatTools"] = _aeL_features_combatTools,
-    ["commandPalette"] = _aeL_features_commandPalette,
-    ["coverColor"] = _aeL_features_coverColor,
-    ["enhancedESP"] = _aeL_features_enhancedESP,
-    ["fakeBan"] = _aeL_features_fakeBan,
-    ["fly"] = _aeL_features_fly,
-    ["freecam"] = _aeL_features_freecam,
-    ["gameAnalyzer"] = _aeL_features_gameAnalyzer,
-    ["gameScripts"] = _aeL_features_gameScripts,
-    ["hatFly"] = _aeL_features_hatFly,
-    ["itemESP"] = _aeL_features_itemESP,
-    ["keyframeRecorder"] = _aeL_features_keyframeRecorder,
-    ["lyrics"] = _aeL_features_lyrics,
-    ["macroRecorder"] = _aeL_features_macroRecorder,
-    ["movement"] = _aeL_features_movement,
-    ["networkProfiler"] = _aeL_features_networkProfiler,
-    ["notificationCenter"] = _aeL_features_notificationCenter,
-    ["performanceOptimizer"] = _aeL_features_performanceOptimizer,
-    ["playerTools"] = _aeL_features_playerTools,
-    ["playerTracker"] = _aeL_features_playerTracker,
-    ["reanimBlend"] = _aeL_features_reanimBlend,
-    ["reanimMimic"] = _aeL_features_reanimMimic,
-    ["reanimPair"] = _aeL_features_reanimPair,
-    ["reanimTricks"] = _aeL_features_reanimTricks,
-    ["reanimation"] = _aeL_features_reanimation,
-    ["remoteSpy"] = _aeL_features_remoteSpy,
-    ["remoteSpyAdvanced"] = _aeL_features_remoteSpyAdvanced,
-    ["scriptHub"] = _aeL_features_scriptHub,
-    ["serverHop"] = _aeL_features_serverHop,
-    ["serverStats"] = _aeL_features_serverStats,
-    ["settingsManager"] = _aeL_features_settingsManager,
-    ["spotify"] = _aeL_features_spotify,
-    ["superfly"] = _aeL_features_superfly,
-    ["targetHud"] = _aeL_features_targetHud,
-    ["teleportHistory"] = _aeL_features_teleportHistory,
-    ["themeEditor"] = _aeL_features_themeEditor,
-    ["visuals"] = _aeL_features_visuals,
-    ["voiceCommands"] = _aeL_features_voiceCommands,
-    ["webhookLogger"] = _aeL_features_webhookLogger,
-    ["worldTools"] = _aeL_features_worldTools,
+local _aeL_feature_modules = {
+    ["aimbot"] = _aeL_module_features_aimbot,
+    ["animationPlayer"] = _aeL_module_features_animationPlayer,
+    ["animationSuite"] = _aeL_module_features_animationSuite,
+    ["antiAFK"] = _aeL_module_features_antiAFK,
+    ["antiCheatDetector"] = _aeL_module_features_antiCheatDetector,
+    ["appleMusic"] = _aeL_module_features_appleMusic,
+    ["artwork"] = _aeL_module_features_artwork,
+    ["assetLogger"] = _aeL_module_features_assetLogger,
+    ["autoClicker"] = _aeL_module_features_autoClicker,
+    ["autoExecManager"] = _aeL_module_features_autoExecManager,
+    ["autoMessage"] = _aeL_module_features_autoMessage,
+    ["avatar"] = _aeL_module_features_avatar,
+    ["chatLogger"] = _aeL_module_features_chatLogger,
+    ["combatTools"] = _aeL_module_features_combatTools,
+    ["commandPalette"] = _aeL_module_features_commandPalette,
+    ["coverColor"] = _aeL_module_features_coverColor,
+    ["enhancedESP"] = _aeL_module_features_enhancedESP,
+    ["fakeBan"] = _aeL_module_features_fakeBan,
+    ["fly"] = _aeL_module_features_fly,
+    ["freecam"] = _aeL_module_features_freecam,
+    ["gameAnalyzer"] = _aeL_module_features_gameAnalyzer,
+    ["gameScripts"] = _aeL_module_features_gameScripts,
+    ["hatFly"] = _aeL_module_features_hatFly,
+    ["itemESP"] = _aeL_module_features_itemESP,
+    ["keyframeRecorder"] = _aeL_module_features_keyframeRecorder,
+    ["lyrics"] = _aeL_module_features_lyrics,
+    ["macroRecorder"] = _aeL_module_features_macroRecorder,
+    ["movement"] = _aeL_module_features_movement,
+    ["networkProfiler"] = _aeL_module_features_networkProfiler,
+    ["notificationCenter"] = _aeL_module_features_notificationCenter,
+    ["performanceOptimizer"] = _aeL_module_features_performanceOptimizer,
+    ["playerTools"] = _aeL_module_features_playerTools,
+    ["playerTracker"] = _aeL_module_features_playerTracker,
+    ["reanimBlend"] = _aeL_module_features_reanimBlend,
+    ["reanimMimic"] = _aeL_module_features_reanimMimic,
+    ["reanimPair"] = _aeL_module_features_reanimPair,
+    ["reanimTricks"] = _aeL_module_features_reanimTricks,
+    ["reanimation"] = _aeL_module_features_reanimation,
+    ["remoteSpy"] = _aeL_module_features_remoteSpy,
+    ["remoteSpyAdvanced"] = _aeL_module_features_remoteSpyAdvanced,
+    ["scriptHub"] = _aeL_module_features_scriptHub,
+    ["serverHop"] = _aeL_module_features_serverHop,
+    ["serverStats"] = _aeL_module_features_serverStats,
+    ["settingsManager"] = _aeL_module_features_settingsManager,
+    ["spotify"] = _aeL_module_features_spotify,
+    ["superfly"] = _aeL_module_features_superfly,
+    ["targetHud"] = _aeL_module_features_targetHud,
+    ["teleportHistory"] = _aeL_module_features_teleportHistory,
+    ["themeEditor"] = _aeL_module_features_themeEditor,
+    ["visuals"] = _aeL_module_features_visuals,
+    ["voiceCommands"] = _aeL_module_features_voiceCommands,
+    ["webhookLogger"] = _aeL_module_features_webhookLogger,
+    ["worldTools"] = _aeL_module_features_worldTools,
 }
-local function _aeL_require_feature(name) return _aeL_features[name] and _aeL_features[name]() end
+local function _aeL_require_feature(name) local func = _aeL_feature_modules[name] if func then return func() end return nil end
 
 -- Command module lookup
-local _aeL_commands = {
-    ["admin"] = _aeL_commands_admin,
-    ["antilag"] = _aeL_commands_antilag,
-    ["body"] = _aeL_commands_body,
-    ["character"] = _aeL_commands_character,
-    ["chat"] = _aeL_commands_chat,
-    ["exploit"] = _aeL_commands_exploit,
-    ["exploit2"] = _aeL_commands_exploit2,
-    ["finalize"] = _aeL_commands_finalize,
-    ["fun"] = _aeL_commands_fun,
-    ["fun2"] = _aeL_commands_fun2,
-    ["gameutils"] = _aeL_commands_gameutils,
-    ["misc"] = _aeL_commands_misc,
-    ["movement"] = _aeL_commands_movement,
-    ["objects"] = _aeL_commands_objects,
-    ["plugins"] = _aeL_commands_plugins,
-    ["runner"] = _aeL_commands_runner,
-    ["server"] = _aeL_commands_server,
-    ["targets"] = _aeL_commands_targets,
-    ["tools"] = _aeL_commands_tools,
-    ["troll"] = _aeL_commands_troll,
-    ["utility"] = _aeL_commands_utility,
-    ["view"] = _aeL_commands_view,
-    ["visuals"] = _aeL_commands_visuals,
-    ["world"] = _aeL_commands_world,
+local _aeL_command_modules = {
+    ["admin"] = _aeL_module_commands_admin,
+    ["antilag"] = _aeL_module_commands_antilag,
+    ["body"] = _aeL_module_commands_body,
+    ["character"] = _aeL_module_commands_character,
+    ["chat"] = _aeL_module_commands_chat,
+    ["exploit"] = _aeL_module_commands_exploit,
+    ["exploit2"] = _aeL_module_commands_exploit2,
+    ["finalize"] = _aeL_module_commands_finalize,
+    ["fun"] = _aeL_module_commands_fun,
+    ["fun2"] = _aeL_module_commands_fun2,
+    ["gameutils"] = _aeL_module_commands_gameutils,
+    ["misc"] = _aeL_module_commands_misc,
+    ["movement"] = _aeL_module_commands_movement,
+    ["objects"] = _aeL_module_commands_objects,
+    ["plugins"] = _aeL_module_commands_plugins,
+    ["runner"] = _aeL_module_commands_runner,
+    ["server"] = _aeL_module_commands_server,
+    ["targets"] = _aeL_module_commands_targets,
+    ["tools"] = _aeL_module_commands_tools,
+    ["troll"] = _aeL_module_commands_troll,
+    ["utility"] = _aeL_module_commands_utility,
+    ["view"] = _aeL_module_commands_view,
+    ["visuals"] = _aeL_module_commands_visuals,
+    ["world"] = _aeL_module_commands_world,
 }
-local function _aeL_require_command(name) return _aeL_commands[name] and _aeL_commands[name]() end
+local function _aeL_require_command(name) local func = _aeL_command_modules[name] if func then return func() end return nil end
 
 -- UI module lookup
-local _aeL_ui = {
-    ["assistant"] = _aeL_ui_assistant,
-    ["commandIcons"] = _aeL_ui_commandIcons,
-    ["deckShell"] = _aeL_ui_deckShell,
-    ["dynamicIsland"] = _aeL_ui_dynamicIsland,
-    ["fades"] = _aeL_ui_fades,
-    ["floatingPanel"] = _aeL_ui_floatingPanel,
-    ["gameDetection"] = _aeL_ui_gameDetection,
-    ["glass"] = _aeL_ui_glass,
-    ["glassSlider"] = _aeL_ui_glassSlider,
-    ["haptics"] = _aeL_ui_haptics,
-    ["hideRobloxUi"] = _aeL_ui_hideRobloxUi,
-    ["icons"] = _aeL_ui_icons,
-    ["inlineMusic"] = _aeL_ui_inlineMusic,
-    ["intro"] = _aeL_ui_intro,
-    ["islandBar"] = _aeL_ui_islandBar,
-    ["islandCards"] = _aeL_ui_islandCards,
-    ["islandRow"] = _aeL_ui_islandRow,
-    ["keybindRow"] = _aeL_ui_keybindRow,
-    ["listPanel"] = _aeL_ui_listPanel,
-    ["lyricFlow"] = _aeL_ui_lyricFlow,
-    ["main"] = _aeL_ui_main,
-    ["menu"] = _aeL_ui_menu,
-    ["microKit"] = _aeL_ui_microKit,
-    ["notifications"] = _aeL_ui_notifications,
-    ["nvPop"] = _aeL_ui_nvPop,
-    ["opacity"] = _aeL_ui_opacity,
-    ["panelDrag"] = _aeL_ui_panelDrag,
-    ["panelKit"] = _aeL_ui_panelKit,
-    ["panelPlacement"] = _aeL_ui_panelPlacement,
-    ["panelTitleBar"] = _aeL_ui_panelTitleBar,
-    ["placeWindowPrompt"] = _aeL_ui_placeWindowPrompt,
-    ["popKit"] = _aeL_ui_popKit,
-    ["promo"] = _aeL_ui_promo,
-    ["robloxUi"] = _aeL_ui_robloxUi,
-    ["selectDropdown"] = _aeL_ui_selectDropdown,
-    ["slider"] = _aeL_ui_slider,
-    ["sourceMap"] = _aeL_ui_sourceMap,
-    ["styles"] = _aeL_ui_styles,
-    ["suggested"] = _aeL_ui_suggested,
-    ["tabDock"] = _aeL_ui_tabDock,
-    ["teamDropdown"] = _aeL_ui_teamDropdown,
-    ["themePresets"] = _aeL_ui_themePresets,
-    ["themeScene"] = _aeL_ui_themeScene,
-    ["themes"] = _aeL_ui_themes,
-    ["updateLog"] = _aeL_ui_updateLog,
-    ["widgets"] = _aeL_ui_widgets,
-    ["windows"] = _aeL_ui_windows,
+local _aeL_ui_modules = {
+    ["assistant"] = _aeL_module_ui_assistant,
+    ["commandIcons"] = _aeL_module_ui_commandIcons,
+    ["deckShell"] = _aeL_module_ui_deckShell,
+    ["dynamicIsland"] = _aeL_module_ui_dynamicIsland,
+    ["fades"] = _aeL_module_ui_fades,
+    ["floatingPanel"] = _aeL_module_ui_floatingPanel,
+    ["gameDetection"] = _aeL_module_ui_gameDetection,
+    ["glass"] = _aeL_module_ui_glass,
+    ["glassSlider"] = _aeL_module_ui_glassSlider,
+    ["haptics"] = _aeL_module_ui_haptics,
+    ["hideRobloxUi"] = _aeL_module_ui_hideRobloxUi,
+    ["icons"] = _aeL_module_ui_icons,
+    ["inlineMusic"] = _aeL_module_ui_inlineMusic,
+    ["intro"] = _aeL_module_ui_intro,
+    ["islandBar"] = _aeL_module_ui_islandBar,
+    ["islandCards"] = _aeL_module_ui_islandCards,
+    ["islandRow"] = _aeL_module_ui_islandRow,
+    ["keybindRow"] = _aeL_module_ui_keybindRow,
+    ["listPanel"] = _aeL_module_ui_listPanel,
+    ["lyricFlow"] = _aeL_module_ui_lyricFlow,
+    ["main"] = _aeL_module_ui_main,
+    ["menu"] = _aeL_module_ui_menu,
+    ["microKit"] = _aeL_module_ui_microKit,
+    ["notifications"] = _aeL_module_ui_notifications,
+    ["nvPop"] = _aeL_module_ui_nvPop,
+    ["opacity"] = _aeL_module_ui_opacity,
+    ["panelDrag"] = _aeL_module_ui_panelDrag,
+    ["panelKit"] = _aeL_module_ui_panelKit,
+    ["panelPlacement"] = _aeL_module_ui_panelPlacement,
+    ["panelTitleBar"] = _aeL_module_ui_panelTitleBar,
+    ["placeWindowPrompt"] = _aeL_module_ui_placeWindowPrompt,
+    ["popKit"] = _aeL_module_ui_popKit,
+    ["promo"] = _aeL_module_ui_promo,
+    ["robloxUi"] = _aeL_module_ui_robloxUi,
+    ["selectDropdown"] = _aeL_module_ui_selectDropdown,
+    ["slider"] = _aeL_module_ui_slider,
+    ["sourceMap"] = _aeL_module_ui_sourceMap,
+    ["styles"] = _aeL_module_ui_styles,
+    ["suggested"] = _aeL_module_ui_suggested,
+    ["tabDock"] = _aeL_module_ui_tabDock,
+    ["teamDropdown"] = _aeL_module_ui_teamDropdown,
+    ["themePresets"] = _aeL_module_ui_themePresets,
+    ["themeScene"] = _aeL_module_ui_themeScene,
+    ["themes"] = _aeL_module_ui_themes,
+    ["updateLog"] = _aeL_module_ui_updateLog,
+    ["widgets"] = _aeL_module_ui_widgets,
+    ["windows"] = _aeL_module_ui_windows,
 }
-local function _aeL_require_ui(name) return _aeL_ui[name] and _aeL_ui[name]() end
+local function _aeL_require_ui(name) local func = _aeL_ui_modules[name] if func then return func() end return nil end
 
 -- IslandKind module lookup
-local _aeL_islandKinds = {
-    ["alert"] = _aeL_ui_islandKinds_alert,
-    ["autoexec"] = _aeL_ui_islandKinds_autoexec,
-    ["bind"] = _aeL_ui_islandKinds_bind,
-    ["friend"] = _aeL_ui_islandKinds_friend,
-    ["suggest"] = _aeL_ui_islandKinds_suggest,
-    ["target"] = _aeL_ui_islandKinds_target,
-    ["toggles"] = _aeL_ui_islandKinds_toggles,
-    ["value"] = _aeL_ui_islandKinds_value,
-    ["voice"] = _aeL_ui_islandKinds_voice,
+local _aeL_islandKind_modules = {
+    ["alert"] = _aeL_module_ui_islandKinds_alert,
+    ["autoexec"] = _aeL_module_ui_islandKinds_autoexec,
+    ["bind"] = _aeL_module_ui_islandKinds_bind,
+    ["friend"] = _aeL_module_ui_islandKinds_friend,
+    ["suggest"] = _aeL_module_ui_islandKinds_suggest,
+    ["target"] = _aeL_module_ui_islandKinds_target,
+    ["toggles"] = _aeL_module_ui_islandKinds_toggles,
+    ["value"] = _aeL_module_ui_islandKinds_value,
+    ["voice"] = _aeL_module_ui_islandKinds_voice,
 }
-local function _aeL_require_islandKind(name) return _aeL_islandKinds[name] and _aeL_islandKinds[name]() end
+local function _aeL_require_islandKind(name) local func = _aeL_islandKind_modules[name] if func then return func() end return nil end
 
 -- Tab module lookup
-local _aeL_tabs = {
-    ["commands"] = _aeL_tabs_commands,
-    ["home"] = _aeL_tabs_home,
-    ["music"] = _aeL_tabs_music,
-    ["playerlist"] = _aeL_tabs_playerlist,
-    ["plus"] = _aeL_tabs_plus,
-    ["scripts"] = _aeL_tabs_scripts,
-    ["settings"] = _aeL_tabs_settings,
-    ["settingsWallpaper"] = _aeL_tabs_settingsWallpaper,
+local _aeL_tab_modules = {
+    ["commands"] = _aeL_module_tabs_commands,
+    ["home"] = _aeL_module_tabs_home,
+    ["music"] = _aeL_module_tabs_music,
+    ["playerlist"] = _aeL_module_tabs_playerlist,
+    ["plus"] = _aeL_module_tabs_plus,
+    ["scripts"] = _aeL_module_tabs_scripts,
+    ["settings"] = _aeL_module_tabs_settings,
+    ["settingsWallpaper"] = _aeL_module_tabs_settingsWallpaper,
 }
-local function _aeL_require_tab(name) return _aeL_tabs[name] and _aeL_tabs[name]() end
+local function _aeL_require_tab(name) local func = _aeL_tab_modules[name] if func then return func() end return nil end
 
 -- Deck module lookup
-local _aeL_decks = {
-    ["commands"] = _aeL_decks_commands,
-    ["home"] = _aeL_decks_home,
-    ["music"] = _aeL_decks_music,
-    ["players"] = _aeL_decks_players,
-    ["plus"] = _aeL_decks_plus,
-    ["scripts"] = _aeL_decks_scripts,
-    ["settings"] = _aeL_decks_settings,
+local _aeL_deck_modules = {
+    ["commands"] = _aeL_module_decks_commands,
+    ["home"] = _aeL_module_decks_home,
+    ["music"] = _aeL_module_decks_music,
+    ["players"] = _aeL_module_decks_players,
+    ["plus"] = _aeL_module_decks_plus,
+    ["scripts"] = _aeL_module_decks_scripts,
+    ["settings"] = _aeL_module_decks_settings,
 }
-local function _aeL_require_deck(name) return _aeL_decks[name] and _aeL_decks[name]() end
+local function _aeL_require_deck(name) local func = _aeL_deck_modules[name] if func then return func() end return nil end
 
 -- Panel module lookup
-local _aeL_panels = {
-    ["aimbot"] = _aeL_panels_aimbot,
-    ["animBundle"] = _aeL_panels_animBundle,
-    ["asseat"] = _aeL_panels_asseat,
-    ["asseat2"] = _aeL_panels_asseat2,
-    ["automate"] = _aeL_panels_automate,
-    ["bang"] = _aeL_panels_bang,
-    ["effects"] = _aeL_panels_effects,
-    ["esp"] = _aeL_panels_esp,
-    ["facebang"] = _aeL_panels_facebang,
-    ["fakelag"] = _aeL_panels_fakelag,
-    ["fly"] = _aeL_panels_fly,
-    ["friends"] = _aeL_panels_friends,
-    ["gamepass"] = _aeL_panels_gamepass,
-    ["invisible"] = _aeL_panels_invisible,
-    ["player"] = _aeL_panels_player,
-    ["radar"] = _aeL_panels_radar,
-    ["raknet"] = _aeL_panels_raknet,
-    ["reanim"] = _aeL_panels_reanim,
-    ["reanimLayout"] = _aeL_panels_reanimLayout,
-    ["rewind"] = _aeL_panels_rewind,
-    ["serverhop"] = _aeL_panels_serverhop,
-    ["spotify"] = _aeL_panels_spotify,
-    ["timestop"] = _aeL_panels_timestop,
-    ["touchFling"] = _aeL_panels_touchFling,
-    ["ugc"] = _aeL_panels_ugc,
-    ["vcBypass"] = _aeL_panels_vcBypass,
-    ["zip"] = _aeL_panels_zip,
+local _aeL_panel_modules = {
+    ["aimbot"] = _aeL_module_panels_aimbot,
+    ["animBundle"] = _aeL_module_panels_animBundle,
+    ["asseat"] = _aeL_module_panels_asseat,
+    ["asseat2"] = _aeL_module_panels_asseat2,
+    ["automate"] = _aeL_module_panels_automate,
+    ["bang"] = _aeL_module_panels_bang,
+    ["effects"] = _aeL_module_panels_effects,
+    ["esp"] = _aeL_module_panels_esp,
+    ["facebang"] = _aeL_module_panels_facebang,
+    ["fakelag"] = _aeL_module_panels_fakelag,
+    ["fly"] = _aeL_module_panels_fly,
+    ["friends"] = _aeL_module_panels_friends,
+    ["gamepass"] = _aeL_module_panels_gamepass,
+    ["invisible"] = _aeL_module_panels_invisible,
+    ["player"] = _aeL_module_panels_player,
+    ["radar"] = _aeL_module_panels_radar,
+    ["raknet"] = _aeL_module_panels_raknet,
+    ["reanim"] = _aeL_module_panels_reanim,
+    ["reanimLayout"] = _aeL_module_panels_reanimLayout,
+    ["rewind"] = _aeL_module_panels_rewind,
+    ["serverhop"] = _aeL_module_panels_serverhop,
+    ["spotify"] = _aeL_module_panels_spotify,
+    ["timestop"] = _aeL_module_panels_timestop,
+    ["touchFling"] = _aeL_module_panels_touchFling,
+    ["ugc"] = _aeL_module_panels_ugc,
+    ["vcBypass"] = _aeL_module_panels_vcBypass,
+    ["zip"] = _aeL_module_panels_zip,
 }
-local function _aeL_require_panel(name) return _aeL_panels[name] and _aeL_panels[name]() end
+local function _aeL_require_panel(name) local func = _aeL_panel_modules[name] if func then return func() end return nil end
 
 -- Core module lookup
-local _aeL_core = {
-    ["account"] = _aeL_core_account,
-    ["boot"] = _aeL_core_boot,
-    ["calc"] = _aeL_core_calc,
-    ["commandSystem"] = _aeL_core_commandSystem,
-    ["configs"] = _aeL_core_configs,
-    ["eventBus"] = _aeL_core_eventBus,
-    ["fpsCap"] = _aeL_core_fpsCap,
-    ["hiddenGui"] = _aeL_core_hiddenGui,
-    ["http"] = _aeL_core_http,
-    ["loader"] = _aeL_core_loader,
-    ["moduleManager"] = _aeL_core_moduleManager,
-    ["settingsManager"] = _aeL_core_settingsManager,
-    ["socketThrottle"] = _aeL_core_socketThrottle,
-    ["suggestRank"] = _aeL_core_suggestRank,
+local _aeL_core_modules = {
+    ["account"] = _aeL_module_core_account,
+    ["boot"] = _aeL_module_core_boot,
+    ["calc"] = _aeL_module_core_calc,
+    ["commandSystem"] = _aeL_module_core_commandSystem,
+    ["configs"] = _aeL_module_core_configs,
+    ["eventBus"] = _aeL_module_core_eventBus,
+    ["fpsCap"] = _aeL_module_core_fpsCap,
+    ["hiddenGui"] = _aeL_module_core_hiddenGui,
+    ["http"] = _aeL_module_core_http,
+    ["loader"] = _aeL_module_core_loader,
+    ["moduleManager"] = _aeL_module_core_moduleManager,
+    ["settingsManager"] = _aeL_module_core_settingsManager,
+    ["socketThrottle"] = _aeL_module_core_socketThrottle,
+    ["suggestRank"] = _aeL_module_core_suggestRank,
 }
-local function _aeL_require_core(name) return _aeL_core[name] and _aeL_core[name]() end
+local function _aeL_require_core(name) local func = _aeL_core_modules[name] if func then return func() end return nil end
 
 -- Helper functions for dynamic requires
 local function _aeL_requirePlayerModule()
@@ -241,17 +241,9 @@ local function _aeL_requirePlayerModule()
     local pm = lp:WaitForChild("PlayerScripts", 2):WaitForChild("PlayerModule")
     return require(pm)
 end
-local function _aeL_require_feature(name) return _aeL_features[name] and _aeL_features[name]() end
-local function _aeL_require_command(name) return _aeL_commands[name] and _aeL_commands[name]() end
-local function _aeL_require_ui(name) return _aeL_ui[name] and _aeL_ui[name]() end
-local function _aeL_require_islandKind(name) return _aeL_islandKinds[name] and _aeL_islandKinds[name]() end
-local function _aeL_require_tab(name) return _aeL_tabs[name] and _aeL_tabs[name]() end
-local function _aeL_require_deck(name) return _aeL_decks[name] and _aeL_decks[name]() end
-local function _aeL_require_panel(name) return _aeL_panels[name] and _aeL_panels[name]() end
-local function _aeL_require_core(name) return _aeL_core[name] and _aeL_core[name]() end
 
 -- Module: commands/admin
-local function _aeL_commands_admin()
+local function _aeL_module_commands_admin()
 --[[
 	Admin Commands Module
 ]]
@@ -319,7 +311,7 @@ return AdminCommands
 end
 
 -- Module: commands/antilag
-local function _aeL_commands_antilag()
+local function _aeL_module_commands_antilag()
 return function(env)
 local _aeL = env._aeL
 local reg = env.reg
@@ -479,7 +471,7 @@ end
 end
 
 -- Module: commands/body
-local function _aeL_commands_body()
+local function _aeL_module_commands_body()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -1153,7 +1145,7 @@ end
 end
 
 -- Module: commands/character
-local function _aeL_commands_character()
+local function _aeL_module_commands_character()
 return function(env)
 local _cs = env._cs
 local _isMobile = env._isMobile
@@ -2651,7 +2643,7 @@ end
 end
 
 -- Module: commands/chat
-local function _aeL_commands_chat()
+local function _aeL_module_commands_chat()
 --[[
 	Chat Commands Module
 ]]
@@ -2801,7 +2793,7 @@ return ChatCommands
 end
 
 -- Module: commands/exploit
-local function _aeL_commands_exploit()
+local function _aeL_module_commands_exploit()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -3093,7 +3085,7 @@ end
 end
 
 -- Module: commands/exploit2
-local function _aeL_commands_exploit2()
+local function _aeL_module_commands_exploit2()
 --[[
 	Exploit Commands Module v2
 ]]
@@ -3208,7 +3200,7 @@ return ExploitCommands
 end
 
 -- Module: commands/finalize
-local function _aeL_commands_finalize()
+local function _aeL_module_commands_finalize()
 return function(env)
 local _ae_prof = env._ae_prof
 local cmdReg = env.cmdReg
@@ -3307,7 +3299,7 @@ end
 end
 
 -- Module: commands/fun
-local function _aeL_commands_fun()
+local function _aeL_module_commands_fun()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -3924,7 +3916,7 @@ end
 end
 
 -- Module: commands/fun2
-local function _aeL_commands_fun2()
+local function _aeL_module_commands_fun2()
 --[[
 	Fun Commands Module v2
 ]]
@@ -4093,7 +4085,7 @@ return FunCommands
 end
 
 -- Module: commands/gameutils
-local function _aeL_commands_gameutils()
+local function _aeL_module_commands_gameutils()
 --[[
 	Game Utility Commands Module
 ]]
@@ -4163,7 +4155,7 @@ return GameUtilsCommands
 end
 
 -- Module: commands/misc
-local function _aeL_commands_misc()
+local function _aeL_module_commands_misc()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -7081,7 +7073,7 @@ end
 end
 
 -- Module: commands/movement
-local function _aeL_commands_movement()
+local function _aeL_module_commands_movement()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -7783,7 +7775,7 @@ end
 end
 
 -- Module: commands/objects
-local function _aeL_commands_objects()
+local function _aeL_module_commands_objects()
 return function(env)
 local _aeL = env._aeL
 local _request = env._request
@@ -8279,7 +8271,7 @@ end
 end
 
 -- Module: commands/plugins
-local function _aeL_commands_plugins()
+local function _aeL_module_commands_plugins()
 return function(env)
 local _cmdCats = env._cmdCats
 local _cs = env._cs
@@ -8714,7 +8706,7 @@ end
 end
 
 -- Module: commands/runner
-local function _aeL_commands_runner()
+local function _aeL_module_commands_runner()
 return function(env)
 local _aeL = env._aeL
 local _ae_profileStore = env._ae_profileStore
@@ -9090,7 +9082,7 @@ end
 end
 
 -- Module: commands/server
-local function _aeL_commands_server()
+local function _aeL_module_commands_server()
 return function(env)
 local _aeL = env._aeL
 local _request = env._request
@@ -9508,7 +9500,7 @@ end
 end
 
 -- Module: commands/targets
-local function _aeL_commands_targets()
+local function _aeL_module_commands_targets()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -11239,7 +11231,7 @@ end
 end
 
 -- Module: commands/tools
-local function _aeL_commands_tools()
+local function _aeL_module_commands_tools()
 --[[
 	Tools Commands Module
 ]]
@@ -11378,7 +11370,7 @@ return ToolsCommands
 end
 
 -- Module: commands/troll
-local function _aeL_commands_troll()
+local function _aeL_module_commands_troll()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -12731,7 +12723,7 @@ end
 end
 
 -- Module: commands/utility
-local function _aeL_commands_utility()
+local function _aeL_module_commands_utility()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -12743,7 +12735,7 @@ local makeFloatingPanel = env.makeFloatingPanel
 local makePanelTitleBar = env.makePanelTitleBar
 local reg = env.reg
 local teleportService = env.teleportService
-	local calc = _aeL_core_calc()
+	local calc = _aeL_module_core_calc()
 	local http = game:GetService("HttpService")
 	local tcs = game:GetService("TextChatService")
 	local live = {}
@@ -13108,7 +13100,7 @@ end
 end
 
 -- Module: commands/view
-local function _aeL_commands_view()
+local function _aeL_module_commands_view()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -13827,7 +13819,7 @@ end
 end
 
 -- Module: commands/visuals
-local function _aeL_commands_visuals()
+local function _aeL_module_commands_visuals()
 --[[
 	Visuals Commands Module
 ]]
@@ -13939,7 +13931,7 @@ return VisualsCommands
 end
 
 -- Module: commands/world
-local function _aeL_commands_world()
+local function _aeL_module_commands_world()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -14587,7 +14579,7 @@ end
 end
 
 -- Module: core/account
-local function _aeL_core_account()
+local function _aeL_module_core_account()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -14695,7 +14687,7 @@ end
 end
 
 -- Module: core/boot
-local function _aeL_core_boot()
+local function _aeL_module_core_boot()
 return function(env)
 local C = env.C
 local _fab = env._fab
@@ -14829,7 +14821,7 @@ end
 end
 
 -- Module: core/calc
-local function _aeL_core_calc()
+local function _aeL_module_core_calc()
 return function(src)
 	local s = tostring(src or ""):gsub("%s+", ""):gsub("[xX]", "*")
 	local pos = 1
@@ -14899,7 +14891,7 @@ end
 end
 
 -- Module: core/commandSystem
-local function _aeL_core_commandSystem()
+local function _aeL_module_core_commandSystem()
 --[[
 	CommandSystem - Command parsing, aliases, cooldowns, tab-completion
 ]]
@@ -15116,7 +15108,7 @@ return CommandSystem
 end
 
 -- Module: core/configs
-local function _aeL_core_configs()
+local function _aeL_module_core_configs()
 return function(env)
 local _aeL = env._aeL
 local PATH="Aetheris/configs.json"
@@ -15240,7 +15232,7 @@ end
 end
 
 -- Module: core/eventBus
-local function _aeL_core_eventBus()
+local function _aeL_module_core_eventBus()
 --[[
 	EventBus - Priority listeners, async/sync, promises
 ]]
@@ -15370,7 +15362,7 @@ return EventBus
 end
 
 -- Module: core/fpsCap
-local function _aeL_core_fpsCap()
+local function _aeL_module_core_fpsCap()
 return function(env)
 local _isMobile = env._isMobile
 local _aeL = env._aeL
@@ -15476,7 +15468,7 @@ end
 end
 
 -- Module: core/hiddenGui
-local function _aeL_core_hiddenGui()
+local function _aeL_module_core_hiddenGui()
 return function(env)
 local _aeL = env._aeL
 	local function _nv_pcallFn(fn, ...)
@@ -15575,7 +15567,7 @@ end
 end
 
 -- Module: core/http
-local function _aeL_core_http()
+local function _aeL_module_core_http()
 return function(env)
 local _aeL = env._aeL
 local _request = env._request
@@ -15702,7 +15694,7 @@ end
 end
 
 -- Module: core/loader
-local function _aeL_core_loader()
+local function _aeL_module_core_loader()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -15947,7 +15939,7 @@ end
 end
 
 -- Module: core/moduleManager
-local function _aeL_core_moduleManager()
+local function _aeL_module_core_moduleManager()
 --[[
 	ModuleManager - Dependency resolution and hot-reload for Aetheris modules
 ]]
@@ -16044,7 +16036,7 @@ return ModuleManager
 end
 
 -- Module: core/settingsManager
-local function _aeL_core_settingsManager()
+local function _aeL_module_core_settingsManager()
 --[[
 	SettingsManager - Persistent JSON settings with profiles, validation, migration
 	Executor-compatible with capability checks and fallbacks
@@ -16288,7 +16280,7 @@ return SettingsManager
 end
 
 -- Module: core/socketThrottle
-local function _aeL_core_socketThrottle()
+local function _aeL_module_core_socketThrottle()
 return function(env)
 local _genv = env._genv
 local _nvN = env._nvN
@@ -16392,7 +16384,7 @@ end
 end
 
 -- Module: core/suggestRank
-local function _aeL_core_suggestRank()
+local function _aeL_module_core_suggestRank()
 local R = {}
 
 local function hash(s)
@@ -16461,7 +16453,7 @@ return R
 end
 
 -- Module: decks/commands
-local function _aeL_decks_commands()
+local function _aeL_module_decks_commands()
 return function(env)
 local C = env.C
 local _nvClear = env._nvClear
@@ -17908,7 +17900,7 @@ end
 end
 
 -- Module: decks/home
-local function _aeL_decks_home()
+local function _aeL_module_decks_home()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -18325,7 +18317,7 @@ end
 end
 
 -- Module: decks/music
-local function _aeL_decks_music()
+local function _aeL_module_decks_music()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -19703,7 +19695,7 @@ end
 end
 
 -- Module: decks/players
-local function _aeL_decks_players()
+local function _aeL_module_decks_players()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -20231,7 +20223,7 @@ end
 end
 
 -- Module: decks/plus
-local function _aeL_decks_plus()
+local function _aeL_module_decks_plus()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -20617,7 +20609,7 @@ end
 end
 
 -- Module: decks/scripts
-local function _aeL_decks_scripts()
+local function _aeL_module_decks_scripts()
 return function(env)
 local C = env.C
 local _genv = env._genv
@@ -22014,7 +22006,7 @@ end
 end
 
 -- Module: decks/settings
-local function _aeL_decks_settings()
+local function _aeL_module_decks_settings()
 return function(env)
 local C = env.C
 local _isMobile = env._isMobile
@@ -23895,7 +23887,7 @@ end
 end
 
 -- Module: features/aimbot
-local function _aeL_features_aimbot()
+local function _aeL_module_features_aimbot()
 --[[
 	Aimbot Feature - Legit, Silent Aim, Triggerbot, Prediction
 ]]
@@ -23927,7 +23919,7 @@ return Aimbot
 end
 
 -- Module: features/animationPlayer
-local function _aeL_features_animationPlayer()
+local function _aeL_module_features_animationPlayer()
 --[[
 	Animation Player Feature - Load animations by ID with controls
 ]]
@@ -23974,7 +23966,7 @@ return AnimationPlayer
 end
 
 -- Module: features/animationSuite
-local function _aeL_features_animationSuite()
+local function _aeL_module_features_animationSuite()
 --[[
 	Animation Suite Feature - 30+ animations, 4 packs
 ]]
@@ -23994,7 +23986,7 @@ return AnimationSuite
 end
 
 -- Module: features/antiAFK
-local function _aeL_features_antiAFK()
+local function _aeL_module_features_antiAFK()
 --[[
 	Anti-AFK Feature - Prevent idle kicks
 ]]
@@ -24120,7 +24112,7 @@ return AntiAFK
 end
 
 -- Module: features/antiCheatDetector
-local function _aeL_features_antiCheatDetector()
+local function _aeL_module_features_antiCheatDetector()
 --[[
 	Anti-Cheat Detector Feature - 10+ signatures, source scanning
 ]]
@@ -24148,7 +24140,7 @@ return AntiCheatDetector
 end
 
 -- Module: features/appleMusic
-local function _aeL_features_appleMusic()
+local function _aeL_module_features_appleMusic()
 return function(env)
 local _aeL = env._aeL
 	local AM = {dir = "Aetheris/AppleMusic", st = {}, art = {}, queue = {}, seq = 0, ack = 0, seenT = nil, seenAt = 0, VERSION = 2, GUIDE = "https://novoline.pro/applemusic"}
@@ -24703,7 +24695,7 @@ end
 end
 
 -- Module: features/artwork
-local function _aeL_features_artwork()
+local function _aeL_module_features_artwork()
 return function(env)
 local _genv = env._genv
 local createInstance = env.createInstance
@@ -24936,7 +24928,7 @@ end
 end
 
 -- Module: features/assetLogger
-local function _aeL_features_assetLogger()
+local function _aeL_module_features_assetLogger()
 --[[
 	Asset Logger Feature - Logs all assets in workspace
 ]]
@@ -24965,7 +24957,7 @@ return AssetLogger
 end
 
 -- Module: features/autoClicker
-local function _aeL_features_autoClicker()
+local function _aeL_module_features_autoClicker()
 --[[
 	Auto Clicker Feature - VirtualInputManager-based clicker
 ]]
@@ -25014,7 +25006,7 @@ return AutoClicker
 end
 
 -- Module: features/autoExecManager
-local function _aeL_features_autoExecManager()
+local function _aeL_module_features_autoExecManager()
 --[[
 	Auto Exec Manager Feature - Per-game scripts, clipboard import/export
 ]]
@@ -25034,7 +25026,7 @@ return AutoExecManager
 end
 
 -- Module: features/autoMessage
-local function _aeL_features_autoMessage()
+local function _aeL_module_features_autoMessage()
 --[[
 	Auto Message Feature - Trigger/response chat automation
 ]]
@@ -25106,7 +25098,7 @@ return AutoMessage
 end
 
 -- Module: features/avatar
-local function _aeL_features_avatar()
+local function _aeL_module_features_avatar()
 return function(env)
 local _nvAny = env._nvAny
 local _aeL = env._aeL
@@ -27808,7 +27800,7 @@ end
 end
 
 -- Module: features/chatLogger
-local function _aeL_features_chatLogger()
+local function _aeL_module_features_chatLogger()
 --[[
 	Chat Logger Feature - Timestamps, filtering, export
 ]]
@@ -27860,7 +27852,7 @@ return ChatLogger
 end
 
 -- Module: features/combatTools
-local function _aeL_features_combatTools()
+local function _aeL_module_features_combatTools()
 --[[
 	Combat Tools Feature - Kill Aura, Hitbox Expander, Auto Parry
 ]]
@@ -27898,7 +27890,7 @@ return CombatTools
 end
 
 -- Module: features/commandPalette
-local function _aeL_features_commandPalette()
+local function _aeL_module_features_commandPalette()
 --[[
 	Command Palette Feature - Fuzzy search all commands (Ctrl+Shift+P)
 ]]
@@ -28134,7 +28126,7 @@ return CommandPalette
 end
 
 -- Module: features/coverColor
-local function _aeL_features_coverColor()
+local function _aeL_module_features_coverColor()
 return function(env)
 	local floor, max, min, abs, ceil, sqrt = math.floor, math.max, math.min, math.abs, math.ceil, math.sqrt
 	local sbyte, sfind, ssub, sgsub = string.byte, string.find, string.sub, string.gsub
@@ -28757,7 +28749,7 @@ end
 end
 
 -- Module: features/enhancedESP
-local function _aeL_features_enhancedESP()
+local function _aeL_module_features_enhancedESP()
 --[[
 	Enhanced ESP Feature - Chams, Skeleton, Tracers, Health Bars
 ]]
@@ -28791,7 +28783,7 @@ return EnhancedESP
 end
 
 -- Module: features/fakeBan
-local function _aeL_features_fakeBan()
+local function _aeL_module_features_fakeBan()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -29346,7 +29338,7 @@ end
 end
 
 -- Module: features/fly
-local function _aeL_features_fly()
+local function _aeL_module_features_fly()
 return function(env)
 local _isMobile = env._isMobile
 local _mv = env._mv
@@ -29768,7 +29760,7 @@ end
 end
 
 -- Module: features/freecam
-local function _aeL_features_freecam()
+local function _aeL_module_features_freecam()
 return function(env)
 local _aeL = env._aeL
 local runService = env.runService
@@ -29937,7 +29929,7 @@ end
 end
 
 -- Module: features/gameAnalyzer
-local function _aeL_features_gameAnalyzer()
+local function _aeL_module_features_gameAnalyzer()
 --[[
 	Game Analyzer Feature - Auto analysis, script generation
 ]]
@@ -29957,7 +29949,7 @@ return GameAnalyzer
 end
 
 -- Module: features/gameScripts
-local function _aeL_features_gameScripts()
+local function _aeL_module_features_gameScripts()
 --[[
 	Game Scripts Feature - 40+ games, per-game panel
 ]]
@@ -29977,7 +29969,7 @@ return GameScripts
 end
 
 -- Module: features/hatFly
-local function _aeL_features_hatFly()
+local function _aeL_module_features_hatFly()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -30216,7 +30208,7 @@ end
 end
 
 -- Module: features/itemESP
-local function _aeL_features_itemESP()
+local function _aeL_module_features_itemESP()
 --[[
 	Item ESP Feature - ESP for tools/weapons/ammo/health/vehicles
 ]]
@@ -30256,7 +30248,7 @@ return ItemESP
 end
 
 -- Module: features/keyframeRecorder
-local function _aeL_features_keyframeRecorder()
+local function _aeL_module_features_keyframeRecorder()
 return function()
 	local K = { DIR = "Aetheris/copied", SAMPLE = 1 / 30, MAX = 60, TEAR = 1024, LOOSE = 64, HELD = 1, ROOTED = 0.35, WINDOW = 1, STILL = 6, SPOOF = 4, JUMP = 10 }
 	K.INDEX = K.DIR .. "/index.json"
@@ -30746,7 +30738,7 @@ end
 end
 
 -- Module: features/lyrics
-local function _aeL_features_lyrics()
+local function _aeL_module_features_lyrics()
 return function(env)
 	local LRCLIB = "https://lrclib.net/api"
 	local LY = {cache = {}, waiting = {}}
@@ -30862,7 +30854,7 @@ end
 end
 
 -- Module: features/macroRecorder
-local function _aeL_features_macroRecorder()
+local function _aeL_module_features_macroRecorder()
 --[[
 	Macro Recorder Feature - Record/playback keys/mouse/commands
 ]]
@@ -30922,7 +30914,7 @@ return MacroRecorder
 end
 
 -- Module: features/movement
-local function _aeL_features_movement()
+local function _aeL_module_features_movement()
 --[[
 	Movement Feature - Bhop, Fly, NoClip, Speed, Air Strafe
 ]]
@@ -30995,7 +30987,7 @@ return Movement
 end
 
 -- Module: features/networkProfiler
-local function _aeL_features_networkProfiler()
+local function _aeL_module_features_networkProfiler()
 --[[
 	Network Profiler Feature - Real-time ping/data graphs
 ]]
@@ -31025,7 +31017,7 @@ return NetworkProfiler
 end
 
 -- Module: features/notificationCenter
-local function _aeL_features_notificationCenter()
+local function _aeL_module_features_notificationCenter()
 --[[
 	Notification Center Feature
 ]]
@@ -31053,7 +31045,7 @@ return NotificationCenter
 end
 
 -- Module: features/performanceOptimizer
-local function _aeL_features_performanceOptimizer()
+local function _aeL_module_features_performanceOptimizer()
 --[[
 	Performance Optimizer Feature - Quality 1, disable shadows/particles/etc
 ]]
@@ -31102,7 +31094,7 @@ return PerformanceOptimizer
 end
 
 -- Module: features/playerTools
-local function _aeL_features_playerTools()
+local function _aeL_module_features_playerTools()
 --[[
 	Player Tools Feature - God Mode, Noclip, Invisible, No Fall Damage
 ]]
@@ -31141,7 +31133,7 @@ return PlayerTools
 end
 
 -- Module: features/playerTracker
-local function _aeL_features_playerTracker()
+local function _aeL_module_features_playerTracker()
 --[[
 	Player Tracker Feature - Tracks joins/leaves/teleports/teams
 ]]
@@ -31170,7 +31162,7 @@ return PlayerTracker
 end
 
 -- Module: features/reanimBlend
-local function _aeL_features_reanimBlend()
+local function _aeL_module_features_reanimBlend()
 return function(env)
 local API = env.API
 local S = env.stalkie
@@ -31352,10 +31344,10 @@ end
 end
 
 -- Module: features/reanimMimic
-local function _aeL_features_reanimMimic()
+local function _aeL_module_features_reanimMimic()
 return function(env)
 local API = env.API
-    local K = _aeL_features_keyframeRecorder()()
+    local K = _aeL_module_features_keyframeRecorder()()
     local players = game:GetService("Players")
     local run = game:GetService("RunService")
     local M = {on = false}
@@ -31514,11 +31506,11 @@ end
 end
 
 -- Module: features/reanimPair
-local function _aeL_features_reanimPair()
+local function _aeL_module_features_reanimPair()
 return function(env)
 local API = env.API
 local S = env.stalkie
-    local K = _aeL_features_keyframeRecorder()()
+    local K = _aeL_module_features_keyframeRecorder()()
     local P = { MARK = 0.4375, WRAP = 32, SCALE = 0.125, LEAD = 0.35, EASE = 0.6, FRESH = 3 }
     local hosting, lead, cur, last, dirty, followAt = false, P.LEAD, 0, nil, false, nil
     local hist, rig, rigFor = {}, nil, nil
@@ -31709,7 +31701,7 @@ end
 end
 
 -- Module: features/reanimTricks
-local function _aeL_features_reanimTricks()
+local function _aeL_module_features_reanimTricks()
 return function(env)
 local API = env.API
 local S = env.stalkie
@@ -33062,7 +33054,7 @@ end
 end
 
 -- Module: features/reanimation
-local function _aeL_features_reanimation()
+local function _aeL_module_features_reanimation()
 return function(env)
 local _nvAny = env._nvAny
 local _aeL = env._aeL
@@ -34568,37 +34560,25 @@ local createInstance = env.createInstance
     API._setACConstraints = setACConstraints
     API._AC_HIERARCHY = AC_HIERARCHY
 
-    _aeL_features_reanimTricks()({
-	_aeL = _aeL,
-
+    _aeL_module_features_reanimTricks()({
         API = API,
         stalkie = stalkie,
         findMotorByPart1 = findMotorByPart1,
-    
-}))
+    })
 
-    _aeL_features_reanimPair()({
-	_aeL = _aeL,
-
+    _aeL_module_features_reanimPair()({
         API = API,
         stalkie = stalkie,
-    
-}))
+    })
 
-    _aeL_features_reanimMimic()({
-	_aeL = _aeL,
-
+    _aeL_module_features_reanimMimic()({
         API = API,
-    
-}))
+    })
 
-    _aeL_features_reanimBlend()({
-	_aeL = _aeL,
-
+    _aeL_module_features_reanimBlend()({
         API = API,
         stalkie = stalkie,
-    
-}))
+    })
 
     _G.loadReanimAPI = function(cb)
         if _G._reanimLoaded then if cb then cb() end; return end
@@ -34616,7 +34596,7 @@ end
 end
 
 -- Module: features/remoteSpy
-local function _aeL_features_remoteSpy()
+local function _aeL_module_features_remoteSpy()
 --[[
 	Remote Spy Feature - Log RemoteEvent/RemoteFunction calls
 ]]
@@ -34644,7 +34624,7 @@ return RemoteSpy
 end
 
 -- Module: features/remoteSpyAdvanced
-local function _aeL_features_remoteSpyAdvanced()
+local function _aeL_module_features_remoteSpyAdvanced()
 --[[
 	Remote Spy Advanced Feature - Arg logging, blocking, replay, filtering
 ]]
@@ -34664,7 +34644,7 @@ return RemoteSpyAdvanced
 end
 
 -- Module: features/scriptHub
-local function _aeL_features_scriptHub()
+local function _aeL_module_features_scriptHub()
 --[[
 	Script Hub Feature - 50+ built-in scripts, custom executor
 ]]
@@ -34684,7 +34664,7 @@ return ScriptHub
 end
 
 -- Module: features/serverHop
-local function _aeL_features_serverHop()
+local function _aeL_module_features_serverHop()
 --[[
 	Server Hop Feature - Find servers by player count/ping
 ]]
@@ -34714,7 +34694,7 @@ return ServerHop
 end
 
 -- Module: features/serverStats
-local function _aeL_features_serverStats()
+local function _aeL_module_features_serverStats()
 --[[
 	Server Stats Feature - JobId, players, network, performance
 ]]
@@ -34743,7 +34723,7 @@ return ServerStats
 end
 
 -- Module: features/settingsManager
-local function _aeL_features_settingsManager()
+local function _aeL_module_features_settingsManager()
 --[[
 	Settings Manager Feature (UI for settings)
 ]]
@@ -34781,7 +34761,7 @@ return SettingsManagerFeature
 end
 
 -- Module: features/spotify
-local function _aeL_features_spotify()
+local function _aeL_module_features_spotify()
 return function(env)
 local _aeL = env._aeL
 	local SPOTIFY_REDIRECT = "http://127.0.0.1:8888/callback"
@@ -35386,7 +35366,7 @@ end
 end
 
 -- Module: features/superfly
-local function _aeL_features_superfly()
+local function _aeL_module_features_superfly()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -35568,7 +35548,7 @@ end
 end
 
 -- Module: features/targetHud
-local function _aeL_features_targetHud()
+local function _aeL_module_features_targetHud()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -35718,7 +35698,7 @@ end
 end
 
 -- Module: features/teleportHistory
-local function _aeL_features_teleportHistory()
+local function _aeL_module_features_teleportHistory()
 --[[
 	Teleport History Feature - Save/load positions with JSON
 ]]
@@ -35790,7 +35770,7 @@ return TeleportHistory
 end
 
 -- Module: features/themeEditor
-local function _aeL_features_themeEditor()
+local function _aeL_module_features_themeEditor()
 --[[
 	Theme Editor Feature - Live color picker, presets, import/export
 ]]
@@ -35810,7 +35790,7 @@ return ThemeEditor
 end
 
 -- Module: features/visuals
-local function _aeL_features_visuals()
+local function _aeL_module_features_visuals()
 --[[
 	Visuals Feature - Chams, Glow, Tracers, Crosshair, Freecam
 ]]
@@ -35838,7 +35818,7 @@ return Visuals
 end
 
 -- Module: features/voiceCommands
-local function _aeL_features_voiceCommands()
+local function _aeL_module_features_voiceCommands()
 --[[
 	Voice Commands Feature with Real TTS Integration
 
@@ -37170,7 +37150,7 @@ return VoiceCommands
 end
 
 -- Module: features/webhookLogger
-local function _aeL_features_webhookLogger()
+local function _aeL_module_features_webhookLogger()
 --[[
 	Webhook Logger Feature - Discord webhook for chat/joins/leaves/errors
 ]]
@@ -37194,7 +37174,7 @@ return WebhookLogger
 end
 
 -- Module: features/worldTools
-local function _aeL_features_worldTools()
+local function _aeL_module_features_worldTools()
 --[[
 	World Tools Feature - Fullbright, No Shadows/Fog, Custom Sky
 ]]
@@ -37239,7 +37219,7 @@ return WorldTools
 end
 
 -- Module: panels/aimbot
-local function _aeL_panels_aimbot()
+local function _aeL_module_panels_aimbot()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -37763,7 +37743,7 @@ end
 end
 
 -- Module: panels/animBundle
-local function _aeL_panels_animBundle()
+local function _aeL_module_panels_animBundle()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -38128,7 +38108,7 @@ end
 end
 
 -- Module: panels/asseat
-local function _aeL_panels_asseat()
+local function _aeL_module_panels_asseat()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -38485,7 +38465,7 @@ end
 end
 
 -- Module: panels/asseat2
-local function _aeL_panels_asseat2()
+local function _aeL_module_panels_asseat2()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -38872,7 +38852,7 @@ end
 end
 
 -- Module: panels/automate
-local function _aeL_panels_automate()
+local function _aeL_module_panels_automate()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -39162,7 +39142,7 @@ end
 end
 
 -- Module: panels/bang
-local function _aeL_panels_bang()
+local function _aeL_module_panels_bang()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -39242,7 +39222,7 @@ end
 end
 
 -- Module: panels/effects
-local function _aeL_panels_effects()
+local function _aeL_module_panels_effects()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -39478,7 +39458,7 @@ end
 end
 
 -- Module: panels/esp
-local function _aeL_panels_esp()
+local function _aeL_module_panels_esp()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -39575,7 +39555,7 @@ end
 end
 
 -- Module: panels/facebang
-local function _aeL_panels_facebang()
+local function _aeL_module_panels_facebang()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -39928,7 +39908,7 @@ end
 end
 
 -- Module: panels/fakelag
-local function _aeL_panels_fakelag()
+local function _aeL_module_panels_fakelag()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -40002,7 +39982,7 @@ end
 end
 
 -- Module: panels/fly
-local function _aeL_panels_fly()
+local function _aeL_module_panels_fly()
 return function(env)
 local _cs = env._cs
 local _isMobile = env._isMobile
@@ -40075,7 +40055,7 @@ end
 end
 
 -- Module: panels/friends
-local function _aeL_panels_friends()
+local function _aeL_module_panels_friends()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -40597,7 +40577,7 @@ end
 end
 
 -- Module: panels/gamepass
-local function _aeL_panels_gamepass()
+local function _aeL_module_panels_gamepass()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -41138,7 +41118,7 @@ end
 end
 
 -- Module: panels/invisible
-local function _aeL_panels_invisible()
+local function _aeL_module_panels_invisible()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -41251,7 +41231,7 @@ end
 end
 
 -- Module: panels/player
-local function _aeL_panels_player()
+local function _aeL_module_panels_player()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -42247,7 +42227,7 @@ end
 end
 
 -- Module: panels/radar
-local function _aeL_panels_radar()
+local function _aeL_module_panels_radar()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -42418,7 +42398,7 @@ end
 end
 
 -- Module: panels/raknet
-local function _aeL_panels_raknet()
+local function _aeL_module_panels_raknet()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -42582,7 +42562,7 @@ end
 end
 
 -- Module: panels/reanim
-local function _aeL_panels_reanim()
+local function _aeL_module_panels_reanim()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -47552,7 +47532,7 @@ local userInputService = env.userInputService
 			end
 			_RS.stopCurrent = function() reanimStopCurrent() end
 
-			local SyncK = _aeL_features_keyframeRecorder()()
+			local SyncK = _aeL_module_features_keyframeRecorder()()
 			_RS.syncOn, _RS.syncTarget, _RS.syncGen = false, nil, -1
 			_RS.SYNC_DELAY_MAX = 5
 			_RS.syncDelay = _RS.syncDelay or 0
@@ -48464,7 +48444,7 @@ end
 end
 
 -- Module: panels/reanimLayout
-local function _aeL_panels_reanimLayout()
+local function _aeL_module_panels_reanimLayout()
 return function(env, state, panel)
 local C = env.C
 local _aeL = env._aeL
@@ -50338,7 +50318,7 @@ local userInputService = env.userInputService
  end)() end
 
  do (function()
-  local K=_aeL_features_keyframeRecorder()()
+  local K=_aeL_module_features_keyframeRecorder()()
   _G._ae_keyframeRecorder=K
   local page=R.newPage('copy')
   local sc=R.scrollPage(page)
@@ -51797,7 +51777,7 @@ end
 end
 
 -- Module: panels/rewind
-local function _aeL_panels_rewind()
+local function _aeL_module_panels_rewind()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -52035,7 +52015,7 @@ end
 end
 
 -- Module: panels/serverhop
-local function _aeL_panels_serverhop()
+local function _aeL_module_panels_serverhop()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -52375,7 +52355,7 @@ end
 end
 
 -- Module: panels/spotify
-local function _aeL_panels_spotify()
+local function _aeL_module_panels_spotify()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -52504,7 +52484,7 @@ end
 end
 
 -- Module: panels/timestop
-local function _aeL_panels_timestop()
+local function _aeL_module_panels_timestop()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -52580,7 +52560,7 @@ end
 end
 
 -- Module: panels/touchFling
-local function _aeL_panels_touchFling()
+local function _aeL_module_panels_touchFling()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -52675,7 +52655,7 @@ end
 end
 
 -- Module: panels/ugc
-local function _aeL_panels_ugc()
+local function _aeL_module_panels_ugc()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -53398,7 +53378,7 @@ end
 end
 
 -- Module: panels/vcBypass
-local function _aeL_panels_vcBypass()
+local function _aeL_module_panels_vcBypass()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -54040,7 +54020,7 @@ end
 end
 
 -- Module: panels/zip
-local function _aeL_panels_zip()
+local function _aeL_module_panels_zip()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -54153,7 +54133,7 @@ end
 end
 
 -- Module: tabs/commands
-local function _aeL_tabs_commands()
+local function _aeL_module_tabs_commands()
 return function(env, panel)
 local C = env.C
 local _cs = env._cs
@@ -54830,7 +54810,7 @@ local userInputService = env.userInputService
 
 	;(function()
 	local cmdStart = #cmdReg + 1
-	_aeL_commands_runner()({
+	_aeL_module_commands_runner()({
 		_aeL = _aeL,
 		_ae_profileStore = _ae_profileStore,
 		_nv_safety = _nv_safety,
@@ -54842,7 +54822,7 @@ local userInputService = env.userInputService
 		startSpatialShield = startSpatialShield,
 		stopSpatialShield = stopSpatialShield,
 	})
-	_aeL_commands_targets()({
+	_aeL_module_commands_targets()({
 		C = C,
 		_cs = _cs,
 		_nvClear = _nvClear,
@@ -54865,7 +54845,7 @@ local userInputService = env.userInputService
 		teleportService = teleportService,
 		tween = tween,
 	})
-	_aeL_commands_movement()({
+	_aeL_module_commands_movement()({
 		C = C,
 		_cs = _cs,
 		_aeL = _aeL,
@@ -54880,7 +54860,7 @@ local userInputService = env.userInputService
 		stopOrbit = stopOrbit,
 		userInputService = userInputService,
 	})
-	_aeL_commands_character()({
+	_aeL_module_commands_character()({
 		_cs = _cs,
 		_isMobile = _isMobile,
 		_mv = _mv,
@@ -54898,7 +54878,7 @@ local userInputService = env.userInputService
 		runService = runService,
 		userInputService = userInputService,
 	})
-	_aeL_commands_troll()({
+	_aeL_module_commands_troll()({
 		C = C,
 		_cs = _cs,
 		_aeL = _aeL,
@@ -54912,7 +54892,7 @@ local userInputService = env.userInputService
 		tween = tween,
 		userInputService = userInputService,
 	})
-	_aeL_commands_exploit()({
+	_aeL_module_commands_exploit()({
 		_cs = _cs,
 		_aeL = _aeL,
 		_nvN = _nvN,
@@ -54921,7 +54901,7 @@ local userInputService = env.userInputService
 		reg = reg,
 		runService = runService,
 	})
-	_aeL_commands_misc()({
+	_aeL_module_commands_misc()({
 		C = C,
 		_cs = _cs,
 		_aeL = _aeL,
@@ -54940,11 +54920,11 @@ local userInputService = env.userInputService
 		tween = tween,
 		tweenService = tweenService,
 	})
-	_aeL_commands_antilag()({
+	_aeL_module_commands_antilag()({
 		_aeL = _aeL,
 		reg = reg,
 	})
-	_aeL_commands_body()({
+	_aeL_module_commands_body()({
 		_cs = _cs,
 		_aeL = _aeL,
 		cmdReg = cmdReg,
@@ -54955,7 +54935,7 @@ local userInputService = env.userInputService
 		runService = runService,
 		userInputService = userInputService,
 	})
-	_aeL_commands_world()({
+	_aeL_module_commands_world()({
 		C = C,
 		_aeL = _aeL,
 		cmdReg = cmdReg,
@@ -54969,7 +54949,7 @@ local userInputService = env.userInputService
 		screen = screen,
 		userInputService = userInputService,
 	})
-	_aeL_commands_server()({
+	_aeL_module_commands_server()({
 		_aeL = _aeL,
 		_request = _request,
 		cmdReg = cmdReg,
@@ -54979,17 +54959,14 @@ local userInputService = env.userInputService
 		runService = runService,
 		teleportService = teleportService,
 	})
-	local listPanel = _aeL_ui_listPanel()({
-	_aeL = _aeL,
-
+	local listPanel = _aeL_module_ui_listPanel()({
 		C = C,
 		_cs = _cs,
 		createInstance = createInstance,
 		makeFloatingPanel = makeFloatingPanel,
 		makePanelTitleBar = makePanelTitleBar,
-	
-}))
-	_aeL_commands_fun()({
+	})
+	_aeL_module_commands_fun()({
 		C = C,
 		_aeL = _aeL,
 		cmdReg = cmdReg,
@@ -54998,7 +54975,7 @@ local userInputService = env.userInputService
 		reg = reg,
 		runService = runService,
 	})
-	_aeL_commands_view()({
+	_aeL_module_commands_view()({
 		_cs = _cs,
 		_aeL = _aeL,
 		cmdReg = cmdReg,
@@ -55011,7 +54988,7 @@ local userInputService = env.userInputService
 		runService = runService,
 		userInputService = userInputService,
 	})
-	_aeL_commands_objects()({
+	_aeL_module_commands_objects()({
 		_aeL = _aeL,
 		_request = _request,
 		cmdReg = cmdReg,
@@ -55022,7 +54999,7 @@ local userInputService = env.userInputService
 		reg = reg,
 		runService = runService,
 	})
-	_aeL_commands_utility()({
+	_aeL_module_commands_utility()({
 		C = C,
 		_cs = _cs,
 		_aeL = _aeL,
@@ -55034,13 +55011,10 @@ local userInputService = env.userInputService
 		reg = reg,
 		teleportService = teleportService,
 	})
-	_aeL_commands_finalize()({
-	_aeL = _aeL,
-
+	_aeL_module_commands_finalize()({
 		_ae_prof = _G._ae_profileRuntime,
 		cmdReg = cmdReg,
-	
-}))
+	})
 	do
 		local rank = {}
 		for i, name in string.split("disablebinds enablebinds copyemote fly zip unfly superfly unsuperfly hatfly unhatfly flyspeed togglefly helicopter unhelicopter wheelctrl unwheelctrl noclip unnoclip togglenoclip infjump uninfjump stationarywalk unstationarywalk chatedit invisible uninvisible fakelag unfakelag player radar unradar swim unswim fling unfling antifling unantifling ftp unftp tptool untptool sitwalk unsitwalk creepywalk uncreepywalk spasm unspasm sexyflip freecam unfreecam facebang unfacebang facebang2 unfacebang2 bang bang2 unbang2 speed jump fov char unchar goto setwaypoint gotowaypoint deletewaypoint clearwaypoints waypoints waypointtool headsit unheadsit headsit2 unheadsit2 backpack unbackpack backpack2 unbackpack2 shouldersit unshouldersit shouldersit2 unshouldersit2 carpet uncarpet stalk unstalk orbit unorbit walkto unwalkto pathfind unpathfind spectate unspectate friend unfriend inspect hide unhide mute unmute copyuser fcgoto rejoin serverhop platform reset console dex remotespy iy adonisbypass esp unesp aimbot unaimbot jerk wear unwear clearwearing clip unfollow join discord xnotify generate jobid muteallvc unmuteallvc listen unlisten vcbooster unvcbooster freecamspeed fcspeed infbaseplate removebaseplate ugc friends automate ugc2 animbundle stare unstare starenear unstarenear headstand unheadstand headstand2 unheadstand2 asseat unasseat asseat2 unasseat2 antiafk unantiafk fakeout annoy unannoy loopws unloopws loopjp unloopjp shaders unshaders cobalt naturaldisastergodmode vcbypasser vcb2 reanim touchfling untouchfling rewind unrewind shmost shlowest findfriendgroups gravity nogravity resetgravity ping fps freeze unfreeze age volume unlockcam ununlockcam shiftlock plastic unplastic untexturebp texturebp disablesit enablesit fullbright nofullbright nolights lights disableanims enableanims hipheight whisper viewpart unviewpart fireproximityprompts fireproximitypromptsfind noproximitypromptlimits instantproximityprompts uninstantproximityprompts disableproximityprompts enableproximityprompts fireclickdetectors droptools equiptools unequiptools grabtools autograbtools unautograbtools btools reach unreach noeffect loopnoeffect unloopnoeffect nofog loopnofog unloopnofog gamma loopgamma unloopgamma brightness loopbrightness unloopbrightness globalshadows unglobalshadows skybox unskybox copyname copyid switchteam nosales inviscam uninviscam antisit unantisit antikick unantikick antiteleport unantiteleport maxzoom float unfloat togglefloat nojumpcooldown unnojumpcooldown airwalk unairwalk time day night anim stopanim sit drift undrift delete recover loopdelete unloopdelete attach unattach nohats hats drophats serverinfo position copycoords light unlight respawn nilchar unnilchar r clearsettings clearprofiles profile autoexecute loopfling unloopfling naked firework npc unnpc stopnpc raknet unraknet timestop untimestop xray unxray walltp unwalltp suck unsuck spin unspin hamster unhamster clickfling unclickfling chatmute unchatmute hoverinventory unhoverinventory", " ") do rank[name] = i end
@@ -56184,7 +56158,7 @@ local userInputService = env.userInputService
 	reloadCustomCmds()
 
 	do
-		_aeL_commands_plugins()({
+		_aeL_module_commands_plugins()({
 			_cmdCats = _cmdCats,
 			_cs = _cs,
 			_aeL = _aeL,
@@ -56222,7 +56196,7 @@ end
 end
 
 -- Module: tabs/home
-local function _aeL_tabs_home()
+local function _aeL_module_tabs_home()
 return function(env, panel)
 local C = env.C
 local _genv = env._genv
@@ -56389,7 +56363,7 @@ end
 end
 
 -- Module: tabs/music
-local function _aeL_tabs_music()
+local function _aeL_module_tabs_music()
 return function(env, panel)
 local C = env.C
 local _cs = env._cs
@@ -61847,7 +61821,7 @@ end
 end
 
 -- Module: tabs/playerlist
-local function _aeL_tabs_playerlist()
+local function _aeL_module_tabs_playerlist()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -62632,7 +62606,7 @@ end
 end
 
 -- Module: tabs/plus
-local function _aeL_tabs_plus()
+local function _aeL_module_tabs_plus()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -63512,7 +63486,7 @@ end
 end
 
 -- Module: tabs/scripts
-local function _aeL_tabs_scripts()
+local function _aeL_module_tabs_scripts()
 return function(env, panel)
 local C = env.C
 local _genv = env._genv
@@ -64603,7 +64577,7 @@ end
 end
 
 -- Module: tabs/settings
-local function _aeL_tabs_settings()
+local function _aeL_module_tabs_settings()
 return function(env, panel)
 local C = env.C
 local _isMobile = env._isMobile
@@ -65200,7 +65174,7 @@ end
 end
 
 -- Module: tabs/settingsWallpaper
-local function _aeL_tabs_settingsWallpaper()
+local function _aeL_module_tabs_settingsWallpaper()
 return function(env, scroll, startY)
 local C = env.C
 local _aeL = env._aeL
@@ -65689,7 +65663,7 @@ end
 end
 
 -- Module: ui/assistant
-local function _aeL_ui_assistant()
+local function _aeL_module_ui_assistant()
 return function()
 	local http = game:GetService("HttpService")
 	local FILE = "Aetheris/assistant.json"
@@ -65961,7 +65935,7 @@ return function()
 		return nil, ok and type(res) == "table" and tostring(res.StatusCode) or "no reply"
 	end
 	function A.files()
-		return _aeL_ui_sourceMap()
+		return _aeL_module_ui_sourceMap()
 	end
 	local function lines(path)
 		if not table.find(A.files(), path) then return nil, "No such file. Use a path from the source file list." end
@@ -66873,7 +66847,7 @@ end
 end
 
 -- Module: ui/commandIcons
-local function _aeL_ui_commandIcons()
+local function _aeL_module_ui_commandIcons()
 return function(env)
 	local ICONS = {
 		fly = "airplane", togglefly = "airplane", flyspeed = "takeoff", superfly = "rocket", hatfly = "hatgrad", helicopter = "rotate",
@@ -67005,7 +66979,7 @@ end
 end
 
 -- Module: ui/deckShell
-local function _aeL_ui_deckShell()
+local function _aeL_module_ui_deckShell()
 return function(env)
 local C = env.C
 local _isMobile = env._isMobile
@@ -68163,7 +68137,7 @@ end
 end
 
 -- Module: ui/dynamicIsland
-local function _aeL_ui_dynamicIsland()
+local function _aeL_module_ui_dynamicIsland()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -70319,9 +70293,7 @@ local tween = env.tween
   end
   if math.abs(s.x - s.g) < 0.05 and math.abs(s.v) < 0.5 then s.x, s.v = s.g, 0 end
  end
- local cards = _aeL_ui_islandCards()({
-	_aeL = _aeL,
-
+ local cards = _aeL_module_ui_islandCards()({
   FX = FX,
   SUBTLE = SUBTLE,
   WHITE = WHITE,
@@ -70330,8 +70302,7 @@ local tween = env.tween
   ease = ease,
   isl = isl,
   spring = spring,
- 
-}))
+ })
  do
   local kindEnv = {
    SUBTLE = SUBTLE,
@@ -70346,17 +70317,17 @@ local tween = env.tween
    an = an,
   }
   for _, load in {
-   function() return _aeL_ui_islandKinds_autoexec() end,
-   function() return _aeL_ui_islandKinds_toggles() end,
-   function() return _aeL_ui_islandKinds_target() end,
-   function() return _aeL_ui_islandKinds_value() end,
-   function() return _aeL_ui_islandKinds_alert() end,
-   function() return _aeL_ui_islandKinds_voice() end,
-   function() return _aeL_ui_islandKinds_bind() end,
-   function() return _aeL_ui_islandKinds_friend() end,
-   function() return _aeL_ui_islandKinds_suggest() end,
-   function() return _aeL_ui_islandKinds_alert() end,
-   function() return _aeL_ui_islandRow() end,
+   function() return _aeL_module_ui_islandKinds_autoexec() end,
+   function() return _aeL_module_ui_islandKinds_toggles() end,
+   function() return _aeL_module_ui_islandKinds_target() end,
+   function() return _aeL_module_ui_islandKinds_value() end,
+   function() return _aeL_module_ui_islandKinds_alert() end,
+   function() return _aeL_module_ui_islandKinds_voice() end,
+   function() return _aeL_module_ui_islandKinds_bind() end,
+   function() return _aeL_module_ui_islandKinds_friend() end,
+   function() return _aeL_module_ui_islandKinds_suggest() end,
+   function() return _aeL_module_ui_islandKinds_alert() end,
+   function() return _aeL_module_ui_islandRow() end,
   } do
    local ok, err = pcall(function() load()(cards, kindEnv) end)
    if not ok then warn("Aetheris island kind: " .. tostring(err)) end
@@ -71525,7 +71496,7 @@ end
 end
 
 -- Module: ui/fades
-local function _aeL_ui_fades()
+local function _aeL_module_ui_fades()
 return function(env)
 local _nvAny = env._nvAny
 local runService = env.runService
@@ -71719,7 +71690,7 @@ end
 end
 
 -- Module: ui/floatingPanel
-local function _aeL_ui_floatingPanel()
+local function _aeL_module_ui_floatingPanel()
 return function(env, w, h, anchorX, anchorY)
 local C = env.C
 local _fixedPanels = env._fixedPanels
@@ -71956,7 +71927,7 @@ end
 end
 
 -- Module: ui/gameDetection
-local function _aeL_ui_gameDetection()
+local function _aeL_module_ui_gameDetection()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -72237,7 +72208,7 @@ end
 end
 
 -- Module: ui/glass
-local function _aeL_ui_glass()
+local function _aeL_module_ui_glass()
 return function(env)
 	local TINT_SAT, RIM_SAT, RIM_LIFT, BANNER_SAT = 0.35, 0.45, 0.85, 0.5
 	local TONE_SAT = 0.4
@@ -72556,7 +72527,7 @@ end
 end
 
 -- Module: ui/glassSlider
-local function _aeL_ui_glassSlider()
+local function _aeL_module_ui_glassSlider()
 return function(env)
 local createInstance = env.createInstance
 local tween = env.tween
@@ -72867,7 +72838,7 @@ end
 end
 
 -- Module: ui/haptics
-local function _aeL_ui_haptics()
+local function _aeL_module_ui_haptics()
 return function(env)
 local container = env.container
 local userInputService = env.userInputService
@@ -72946,7 +72917,7 @@ end
 end
 
 -- Module: ui/hideRobloxUi
-local function _aeL_ui_hideRobloxUi()
+local function _aeL_module_ui_hideRobloxUi()
 return function(env)
 local _aeL = env._aeL
 	local wrap = _aeL.wrap
@@ -73117,7 +73088,7 @@ end
 end
 
 -- Module: ui/icons
-local function _aeL_ui_icons()
+local function _aeL_module_ui_icons()
 return function(env)
 local _aeL = env._aeL
 local _safeLoadstring = env._safeLoadstring
@@ -73271,7 +73242,7 @@ end
 end
 
 -- Module: ui/inlineMusic
-local function _aeL_ui_inlineMusic()
+local function _aeL_module_ui_inlineMusic()
 return function(env, panel, library, nowPlaying, header, subtitle, onOpen)
 local C = env.C
 local createInstance = env.createInstance
@@ -73480,7 +73451,7 @@ end
 end
 
 -- Module: ui/intro
-local function _aeL_ui_intro()
+local function _aeL_module_ui_intro()
 return function(env, replay)
 local C = env.C
 local _isMobile = env._isMobile
@@ -74427,7 +74398,7 @@ end
 end
 
 -- Module: ui/islandBar
-local function _aeL_ui_islandBar()
+local function _aeL_module_ui_islandBar()
 return function(Cards, env)
  local isl, conns, spring, ease, createInstance, _aeL = env.isl, env.conns, env.spring, env.ease, env.createInstance, env._aeL
  local WHITE, SUBTLE = env.WHITE, env.SUBTLE
@@ -75625,7 +75596,7 @@ end
 end
 
 -- Module: ui/islandCards
-local function _aeL_ui_islandCards()
+local function _aeL_module_ui_islandCards()
 return function(env)
  local FX, isl, conns, spring, ease = env.FX, env.isl, env.conns, env.spring, env.ease
  local createInstance = env.createInstance
@@ -77036,7 +77007,7 @@ end
 end
 
 -- Module: ui/islandKinds/alert
-local function _aeL_ui_islandKinds_alert()
+local function _aeL_module_ui_islandKinds_alert()
 return function(Cards, env)
  local _aeL = env._aeL
  local A = {
@@ -77146,7 +77117,7 @@ end
 end
 
 -- Module: ui/islandKinds/autoexec
-local function _aeL_ui_islandKinds_autoexec()
+local function _aeL_module_ui_islandKinds_autoexec()
 return function(Cards, env)
  local _aeL = env._aeL
  local CORAL = Color3.fromRGB(255, 96, 96)
@@ -77319,7 +77290,7 @@ end
 end
 
 -- Module: ui/islandKinds/bind
-local function _aeL_ui_islandKinds_bind()
+local function _aeL_module_ui_islandKinds_bind()
 return function(Cards, env)
  local _aeL, createInstance, spring, ease = env._aeL, env.createInstance, env.spring, env.ease
  local WHITE, SUBTLE = env.WHITE, env.SUBTLE
@@ -77841,7 +77812,7 @@ end
 end
 
 -- Module: ui/islandKinds/friend
-local function _aeL_ui_islandKinds_friend()
+local function _aeL_module_ui_islandKinds_friend()
 return function(Cards, env)
  local _aeL = env._aeL
  local F = {HOLD = 5}
@@ -77867,7 +77838,7 @@ end
 end
 
 -- Module: ui/islandKinds/suggest
-local function _aeL_ui_islandKinds_suggest()
+local function _aeL_module_ui_islandKinds_suggest()
 return function(Cards, env)
  local createInstance, an = env.createInstance, env.an
  local BOLD, MEDIUM = Enum.Font.GothamBold, Enum.Font.GothamMedium
@@ -78240,7 +78211,7 @@ end
 end
 
 -- Module: ui/islandKinds/target
-local function _aeL_ui_islandKinds_target()
+local function _aeL_module_ui_islandKinds_target()
 return function(Cards, env)
  local _aeL, conns = env._aeL, env.conns
  local Players = game:GetService("Players")
@@ -78513,7 +78484,7 @@ end
 end
 
 -- Module: ui/islandKinds/toggles
-local function _aeL_ui_islandKinds_toggles()
+local function _aeL_module_ui_islandKinds_toggles()
 return function(Cards, env)
  local isl, conns, spring, ease, _aeL = env.isl, env.conns, env.spring, env.ease, env._aeL
  local createInstance = env.createInstance
@@ -79509,7 +79480,7 @@ end
 end
 
 -- Module: ui/islandKinds/value
-local function _aeL_ui_islandKinds_value()
+local function _aeL_module_ui_islandKinds_value()
 return function(Cards, env)
  local _aeL, isl, conns = env._aeL, env.isl, env.conns
  local uis = game:GetService("UserInputService")
@@ -79815,7 +79786,7 @@ end
 end
 
 -- Module: ui/islandKinds/voice
-local function _aeL_ui_islandKinds_voice()
+local function _aeL_module_ui_islandKinds_voice()
 return function(Cards, env)
  local CORAL = Color3.fromRGB(255, 96, 96)
  local V = {
@@ -80887,7 +80858,7 @@ end
 end
 
 -- Module: ui/islandRow
-local function _aeL_ui_islandRow()
+local function _aeL_module_ui_islandRow()
 return function(Cards, env)
  local isl, spring, ease, createInstance, Q, an = env.isl, env.spring, env.ease, env.createInstance, env.Q, env.an
  local WHITE = env.WHITE
@@ -81428,7 +81399,7 @@ end
 end
 
 -- Module: ui/keybindRow
-local function _aeL_ui_keybindRow()
+local function _aeL_module_ui_keybindRow()
 return function(env, parent, yOffset, label, defaultKey, onChange, clearOnEscape, allowMouse)
 local C = env.C
 local _aeL = env._aeL
@@ -81573,7 +81544,7 @@ end
 end
 
 -- Module: ui/listPanel
-local function _aeL_ui_listPanel()
+local function _aeL_module_ui_listPanel()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -81952,7 +81923,7 @@ end
 end
 
 -- Module: ui/lyricFlow
-local function _aeL_ui_lyricFlow()
+local function _aeL_module_ui_lyricFlow()
 return function(env)
 local createInstance = env.createInstance
 	local F = {}
@@ -82355,7 +82326,7 @@ end
 end
 
 -- Module: ui/main
-local function _aeL_ui_main()
+local function _aeL_module_ui_main()
 --[[
 	Aetheris UI Framework - Floating panels, title bars, theme system
 ]]
@@ -82867,7 +82838,7 @@ return UI
 end
 
 -- Module: ui/menu
-local function _aeL_ui_menu()
+local function _aeL_module_ui_menu()
 return function(env)
 local C = env.C
 local ICONS = env.ICONS
@@ -83946,7 +83917,7 @@ pill.paintNavigation(true)
 
 ;
 (function()
-return _aeL_ui_deckShell()({
+return _aeL_module_ui_deckShell()({
 	C = C,
 	_isMobile = _isMobile,
 	_aeL = _aeL,
@@ -83962,26 +83933,23 @@ end)()
 
 ;
 (function()
-return _aeL_ui_assistant()()
+return _aeL_module_ui_assistant()()
 end)()
 
 ;
 (function()
-return _aeL_ui_themeScene()({
-	_aeL = _aeL,
-
+return _aeL_module_ui_themeScene()({
 	createInstance = createInstance,
 	pill = pill,
 	runService = runService,
 	tween = tween,
 	wrapSg = wrapSg,
-
-}))
+})
 end)()
 
 ;
 (function()
-return _aeL_decks_home()({
+return _aeL_module_decks_home()({
 	C = C,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -83993,7 +83961,7 @@ end)()
 
 ;
 xpcall(function()
-return _aeL_ui_widgets()({
+return _aeL_module_ui_widgets()({
 	C = C,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -84063,7 +84031,7 @@ end
 
 ;
 (function()
-return _aeL_decks_commands()({
+return _aeL_module_decks_commands()({
 	C = C,
 	_nvClear = _nvClear,
 	_aeL = _aeL,
@@ -84275,7 +84243,7 @@ end
 end
 
 -- Module: ui/microKit
-local function _aeL_ui_microKit()
+local function _aeL_module_ui_microKit()
 return function(env)
 local C = env.C
 local createInstance = env.createInstance
@@ -85193,7 +85161,7 @@ end
 end
 
 -- Module: ui/notifications
-local function _aeL_ui_notifications()
+local function _aeL_module_ui_notifications()
 return function(env)
 local C = env.C
 local _isMobile = env._isMobile
@@ -86174,7 +86142,7 @@ end
 end
 
 -- Module: ui/nvPop
-local function _aeL_ui_nvPop()
+local function _aeL_module_ui_nvPop()
 return function(env)
 local C = env.C
 local createInstance = env.createInstance
@@ -86408,7 +86376,7 @@ end
 end
 
 -- Module: ui/opacity
-local function _aeL_ui_opacity()
+local function _aeL_module_ui_opacity()
 return function(env)
 local _globalBg = env._globalBg
 local _globalOv = env._globalOv
@@ -86688,7 +86656,7 @@ end
 end
 
 -- Module: ui/panelDrag
-local function _aeL_ui_panelDrag()
+local function _aeL_module_ui_panelDrag()
 return function(env, pnl, bar, onMove, onDragStart, onDragEnd)
 local _cs = env._cs
 local runService = env.runService
@@ -86831,7 +86799,7 @@ end
 end
 
 -- Module: ui/panelKit
-local function _aeL_ui_panelKit()
+local function _aeL_module_ui_panelKit()
 return function(env)
 local C = env.C
 local createInstance = env.createInstance
@@ -87076,7 +87044,7 @@ end
 end
 
 -- Module: ui/panelPlacement
-local function _aeL_ui_panelPlacement()
+local function _aeL_module_ui_panelPlacement()
 return function(env, pnl)
 local _fixedPanels = env._fixedPanels
 local _aeL = env._aeL
@@ -87261,7 +87229,7 @@ end
 end
 
 -- Module: ui/panelTitleBar
-local function _aeL_ui_panelTitleBar()
+local function _aeL_module_ui_panelTitleBar()
 return function(env, pnl, title, onClose)
 local C = env.C
 local _nvFloatCloseRest = env._nvFloatCloseRest
@@ -87919,7 +87887,7 @@ end
 end
 
 -- Module: ui/placeWindowPrompt
-local function _aeL_ui_placeWindowPrompt()
+local function _aeL_module_ui_placeWindowPrompt()
 return function(env, pnl, showAt)
 local _aeL = env._aeL
 local runService = env.runService
@@ -88186,7 +88154,7 @@ end
 end
 
 -- Module: ui/popKit
-local function _aeL_ui_popKit()
+local function _aeL_module_ui_popKit()
 return function(env)
 local C = env.C
 local createInstance = env.createInstance
@@ -88495,7 +88463,7 @@ end
 end
 
 -- Module: ui/promo
-local function _aeL_ui_promo()
+local function _aeL_module_ui_promo()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -89065,7 +89033,7 @@ end
 end
 
 -- Module: ui/robloxUi
-local function _aeL_ui_robloxUi()
+local function _aeL_module_ui_robloxUi()
 return function(env)
 local _aeL = env._aeL
 	local gui = _G._ae_stageGui
@@ -89345,7 +89313,7 @@ end
 end
 
 -- Module: ui/selectDropdown
-local function _aeL_ui_selectDropdown()
+local function _aeL_module_ui_selectDropdown()
 return function(env, parent, yOff, zBase, opts)
 local C = env.C
 local createInstance = env.createInstance
@@ -89568,7 +89536,7 @@ end
 end
 
 -- Module: ui/slider
-local function _aeL_ui_slider()
+local function _aeL_module_ui_slider()
 return function(env, parent, label, initial, minimum, maximum, onChange, formatValue)
 local createInstance = env.createInstance
  local cfg=_G._ae_cfg
@@ -89649,13 +89617,13 @@ end
 end
 
 -- Module: ui/sourceMap
-local function _aeL_ui_sourceMap()
+local function _aeL_module_ui_sourceMap()
 return {"indows/System32/src/commands/admin.luau","indows/System32/src/commands/antilag.luau","indows/System32/src/commands/body.luau","indows/System32/src/commands/character.luau","indows/System32/src/commands/chat.luau","indows/System32/src/commands/exploit.luau","indows/System32/src/commands/exploit2.luau","indows/System32/src/commands/finalize.luau","indows/System32/src/commands/fun.luau","indows/System32/src/commands/fun2.luau","indows/System32/src/commands/gameutils.luau","indows/System32/src/commands/misc.luau","indows/System32/src/commands/movement.luau","indows/System32/src/commands/objects.luau","indows/System32/src/commands/plugins.luau","indows/System32/src/commands/runner.luau","indows/System32/src/commands/server.luau","indows/System32/src/commands/targets.luau","indows/System32/src/commands/tools.luau","indows/System32/src/commands/troll.luau","indows/System32/src/commands/utility.luau","indows/System32/src/commands/view.luau","indows/System32/src/commands/visuals.luau","indows/System32/src/commands/world.luau","indows/System32/src/core/account.luau","indows/System32/src/core/boot.luau","indows/System32/src/core/calc.luau","indows/System32/src/core/commandSystem.luau","indows/System32/src/core/configs.luau","indows/System32/src/core/eventBus.luau","indows/System32/src/core/fpsCap.luau","indows/System32/src/core/hiddenGui.luau","indows/System32/src/core/http.luau","indows/System32/src/core/loader.luau","indows/System32/src/core/moduleManager.luau","indows/System32/src/core/settingsManager.luau","indows/System32/src/core/socketThrottle.luau","indows/System32/src/core/suggestRank.luau","indows/System32/src/decks/commands.luau","indows/System32/src/decks/home.luau","indows/System32/src/decks/music.luau","indows/System32/src/decks/players.luau","indows/System32/src/decks/plus.luau","indows/System32/src/decks/scripts.luau","indows/System32/src/decks/settings.luau","indows/System32/src/features/aimbot.luau","indows/System32/src/features/animationPlayer.luau","indows/System32/src/features/animationSuite.luau","indows/System32/src/features/antiAFK.luau","indows/System32/src/features/antiCheatDetector.luau","indows/System32/src/features/appleMusic.luau","indows/System32/src/features/artwork.luau","indows/System32/src/features/assetLogger.luau","indows/System32/src/features/autoClicker.luau","indows/System32/src/features/autoExecManager.luau","indows/System32/src/features/autoMessage.luau","indows/System32/src/features/avatar.luau","indows/System32/src/features/chatLogger.luau","indows/System32/src/features/combatTools.luau","indows/System32/src/features/commandPalette.luau","indows/System32/src/features/coverColor.luau","indows/System32/src/features/enhancedESP.luau","indows/System32/src/features/fakeBan.luau","indows/System32/src/features/fly.luau","indows/System32/src/features/freecam.luau","indows/System32/src/features/gameAnalyzer.luau","indows/System32/src/features/gameScripts.luau","indows/System32/src/features/hatFly.luau","indows/System32/src/features/itemESP.luau","indows/System32/src/features/keyframeRecorder.luau","indows/System32/src/features/lyrics.luau","indows/System32/src/features/macroRecorder.luau","indows/System32/src/features/movement.luau","indows/System32/src/features/networkProfiler.luau","indows/System32/src/features/notificationCenter.luau","indows/System32/src/features/performanceOptimizer.luau","indows/System32/src/features/playerTools.luau","indows/System32/src/features/playerTracker.luau","indows/System32/src/features/reanimation.luau","indows/System32/src/features/reanimBlend.luau","indows/System32/src/features/reanimMimic.luau","indows/System32/src/features/reanimPair.luau","indows/System32/src/features/reanimTricks.luau","indows/System32/src/features/remoteSpy.luau","indows/System32/src/features/remoteSpyAdvanced.luau","indows/System32/src/features/scriptHub.luau","indows/System32/src/features/serverHop.luau","indows/System32/src/features/serverStats.luau","indows/System32/src/features/settingsManager.luau","indows/System32/src/features/spotify.luau","indows/System32/src/features/superfly.luau","indows/System32/src/features/targetHud.luau","indows/System32/src/features/teleportHistory.luau","indows/System32/src/features/themeEditor.luau","indows/System32/src/features/visuals.luau","indows/System32/src/features/voiceCommands.luau","indows/System32/src/features/webhookLogger.luau","indows/System32/src/features/worldTools.luau","indows/System32/src/init.luau","indows/System32/src/panels/aimbot.luau","indows/System32/src/panels/animBundle.luau","indows/System32/src/panels/asseat.luau","indows/System32/src/panels/asseat2.luau","indows/System32/src/panels/automate.luau","indows/System32/src/panels/bang.luau","indows/System32/src/panels/effects.luau","indows/System32/src/panels/esp.luau","indows/System32/src/panels/facebang.luau","indows/System32/src/panels/fakelag.luau","indows/System32/src/panels/fly.luau","indows/System32/src/panels/friends.luau","indows/System32/src/panels/gamepass.luau","indows/System32/src/panels/invisible.luau","indows/System32/src/panels/player.luau","indows/System32/src/panels/radar.luau","indows/System32/src/panels/raknet.luau","indows/System32/src/panels/reanim.luau","indows/System32/src/panels/reanimLayout.luau","indows/System32/src/panels/rewind.luau","indows/System32/src/panels/serverhop.luau","indows/System32/src/panels/spotify.luau","indows/System32/src/panels/timestop.luau","indows/System32/src/panels/touchFling.luau","indows/System32/src/panels/ugc.luau","indows/System32/src/panels/vcBypass.luau","indows/System32/src/panels/zip.luau","indows/System32/src/tabs/commands.luau","indows/System32/src/tabs/home.luau","indows/System32/src/tabs/music.luau","indows/System32/src/tabs/playerlist.luau","indows/System32/src/tabs/plus.luau","indows/System32/src/tabs/scripts.luau","indows/System32/src/tabs/settings.luau","indows/System32/src/tabs/settingsWallpaper.luau","indows/System32/src/ui/assistant.luau","indows/System32/src/ui/commandIcons.luau","indows/System32/src/ui/deckShell.luau","indows/System32/src/ui/dynamicIsland.luau","indows/System32/src/ui/fades.luau","indows/System32/src/ui/floatingPanel.luau","indows/System32/src/ui/gameDetection.luau","indows/System32/src/ui/glass.luau","indows/System32/src/ui/glassSlider.luau","indows/System32/src/ui/haptics.luau","indows/System32/src/ui/hideRobloxUi.luau","indows/System32/src/ui/icons.luau","indows/System32/src/ui/inlineMusic.luau","indows/System32/src/ui/intro.luau","indows/System32/src/ui/islandBar.luau","indows/System32/src/ui/islandCards.luau","indows/System32/src/ui/islandKinds/alert.luau","indows/System32/src/ui/islandKinds/autoexec.luau","indows/System32/src/ui/islandKinds/bind.luau","indows/System32/src/ui/islandKinds/friend.luau","indows/System32/src/ui/islandKinds/suggest.luau","indows/System32/src/ui/islandKinds/target.luau","indows/System32/src/ui/islandKinds/toggles.luau","indows/System32/src/ui/islandKinds/value.luau","indows/System32/src/ui/islandKinds/voice.luau","indows/System32/src/ui/islandRow.luau","indows/System32/src/ui/keybindRow.luau","indows/System32/src/ui/listPanel.luau","indows/System32/src/ui/lyricFlow.luau","indows/System32/src/ui/main.luau","indows/System32/src/ui/menu.luau","indows/System32/src/ui/microKit.luau","indows/System32/src/ui/notifications.luau","indows/System32/src/ui/nvPop.luau","indows/System32/src/ui/opacity.luau","indows/System32/src/ui/panelDrag.luau","indows/System32/src/ui/panelKit.luau","indows/System32/src/ui/panelPlacement.luau","indows/System32/src/ui/panelTitleBar.luau","indows/System32/src/ui/placeWindowPrompt.luau","indows/System32/src/ui/popKit.luau","indows/System32/src/ui/promo.luau","indows/System32/src/ui/robloxUi.luau","indows/System32/src/ui/selectDropdown.luau","indows/System32/src/ui/slider.luau","indows/System32/src/ui/styles.luau","indows/System32/src/ui/suggested.luau","indows/System32/src/ui/tabDock.luau","indows/System32/src/ui/teamDropdown.luau","indows/System32/src/ui/themePresets.luau","indows/System32/src/ui/themes.luau","indows/System32/src/ui/themeScene.luau","indows/System32/src/ui/updateLog.luau","indows/System32/src/ui/widgets.luau","indows/System32/src/ui/windows.luau",}
 
 end
 
 -- Module: ui/styles
-local function _aeL_ui_styles()
+local function _aeL_module_ui_styles()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -89785,12 +89753,12 @@ end
 end
 
 -- Module: ui/suggested
-local function _aeL_ui_suggested()
+local function _aeL_module_ui_suggested()
 return function(env)
 local _aeL = env._aeL
 local _safeHttpGet = env._safeHttpGet
 local _safeLoadstring = env._safeLoadstring
-	local rank = _aeL_core_suggestRank()
+	local rank = _aeL_module_core_suggestRank()
 	local http = game:GetService("HttpService")
 	local FEED = "https://novoline.pro/api/suggested"
 	local PREFS = "Aetheris/suggested.json"
@@ -89992,7 +89960,7 @@ end
 end
 
 -- Module: ui/tabDock
-local function _aeL_ui_tabDock()
+local function _aeL_module_ui_tabDock()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -90881,7 +90849,7 @@ end
 end
 
 -- Module: ui/teamDropdown
-local function _aeL_ui_teamDropdown()
+local function _aeL_module_ui_teamDropdown()
 return function(env, parent, yOff, zBase, onHeight)
 local C = env.C
 local createInstance = env.createInstance
@@ -91025,7 +90993,7 @@ end
 end
 
 -- Module: ui/themePresets
-local function _aeL_ui_themePresets()
+local function _aeL_module_ui_themePresets()
 return function(env)
 local C = env.C
 local createInstance = env.createInstance
@@ -91758,7 +91726,7 @@ end
 end
 
 -- Module: ui/themeScene
-local function _aeL_ui_themeScene()
+local function _aeL_module_ui_themeScene()
 return function(env)
 	local createInstance = env.createInstance
 	local pill = env.pill
@@ -92249,7 +92217,7 @@ end
 end
 
 -- Module: ui/themes
-local function _aeL_ui_themes()
+local function _aeL_module_ui_themes()
 return function(env)
 local C = env.C
 local _nvClear = env._nvClear
@@ -92785,7 +92753,7 @@ end
 end
 
 -- Module: ui/updateLog
-local function _aeL_ui_updateLog()
+local function _aeL_module_ui_updateLog()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -93127,7 +93095,7 @@ end
 end
 
 -- Module: ui/widgets
-local function _aeL_ui_widgets()
+local function _aeL_module_ui_widgets()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -94616,7 +94584,7 @@ end
 end
 
 -- Module: ui/windows
-local function _aeL_ui_windows()
+local function _aeL_module_ui_windows()
 return function(env)
 local tween = env.tween
 	local W = {file = "Aetheris/windows.json", panels = setmetatable({}, {__mode = "k"}), pending = {}}
@@ -94913,7 +94881,7 @@ local createInstance = function(className, properties)
 end
 
 do
-_aeL_ui_styles()({
+_aeL_module_ui_styles()({
 	_aeL = _aeL,
 	createInstance = createInstance,
 })
@@ -94983,7 +94951,7 @@ end
 end)()
 
 do
-    _aeL_core_loader()({
+    _aeL_module_core_loader()({
     	_aeL = _aeL,
     	createInstance = createInstance,
     })
@@ -95006,7 +94974,7 @@ local _genv = _nv_env()
 local _request = rawget(_genv, "request") or rawget(_genv, "http_request")
 
 do
-	_aeL_core_http()({
+	_aeL_module_core_http()({
 		_aeL = _aeL,
 		_request = _request,
 	})
@@ -95014,7 +94982,7 @@ end
 
 
 do
-	_aeL_core_socketThrottle()({
+	_aeL_module_core_socketThrottle()({
 	_aeL = _aeL,
 		_genv = _genv,
 		_nvN = _nvN,
@@ -95327,7 +95295,7 @@ local font = Enum.Font.GothamSemibold
 
 
 do
-	_aeL_core_hiddenGui()({
+	_aeL_module_core_hiddenGui()({
 		_aeL = _aeL,
 	})
 end
@@ -96269,7 +96237,7 @@ function _G._nvFitText(label, maxSize, minSize)
 	task.defer(apply)
 end
 do
-	_aeL_ui_fades()({
+	_aeL_module_ui_fades()({
 	_aeL = _aeL,
 		_nvAny = _nvAny,
 		runService = runService,
@@ -96367,7 +96335,7 @@ local function tween(obj, info, goals)
 end
 
 do
-	_aeL_ui_microKit()({
+	_aeL_module_ui_microKit()({
 	_aeL = _aeL,
 		C = C,
 		createInstance = createInstance,
@@ -96376,7 +96344,7 @@ do
 end
 
 do
-	_aeL_ui_glassSlider()({
+	_aeL_module_ui_glassSlider()({
 	_aeL = _aeL,
 		createInstance = createInstance,
 		tween = tween,
@@ -96416,7 +96384,7 @@ if _G._ae_ls_setstage then _G._ae_ls_setstage("Loading resources..", 0.82) elsei
 local sg = createInstance("ScreenGui", { Name = "GlassCommandBar", ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, IgnoreGuiInset = true, DisplayOrder = 56 })
 _G._ae_stealthParent(sg)
 if not pcall(function()
-	_aeL_ui_haptics()({
+	_aeL_module_ui_haptics()({
 	_aeL = _aeL,
 		container = sg,
 		userInputService = userInputService,
@@ -96950,13 +96918,13 @@ local _fixedPanels = {}
 
 _G._ae_glassParts = setmetatable({}, {__mode = "k"})
 do
-	_aeL_ui_glass()({
+	_aeL_module_ui_glass()({
 	_aeL = _aeL,
 		createInstance = createInstance,
 	})
 end
 do
-	_aeL_ui_themePresets()({
+	_aeL_module_ui_themePresets()({
 	_aeL = _aeL,
 		C = C,
 		createInstance = createInstance,
@@ -97188,18 +97156,18 @@ end
 _G._ae_glowT = _G._ae_glowT or function(sh, t) sh:SetAttribute("NvGlowT", t) return t end
 _G._ae_glass(_fab, FAB_H / 2)
 do
-	_aeL_ui_icons()({
+	_aeL_module_ui_icons()({
 		_aeL = _aeL,
 		_safeLoadstring = _safeLoadstring,
 	})
-	_aeL_ui_commandIcons()({
+	_aeL_module_ui_commandIcons()({
 	_aeL = _aeL,})
 end
 
 
 do
 
-_aeL_ui_menu()({
+_aeL_module_ui_menu()({
 	C = C,
 	ICONS = ICONS,
 	_globalBg = _globalBg,
@@ -97229,7 +97197,7 @@ _aeL_ui_menu()({
 end
 
 do
-	_aeL_core_fpsCap()({
+	_aeL_module_core_fpsCap()({
 		_isMobile = _isMobile,
 		_aeL = _aeL,
 		userInputService = userInputService,
@@ -97408,7 +97376,7 @@ _aeL.activeIndex = 0
 contentArea.Visible = false
 
 do
- _aeL_features_artwork()({
+ _aeL_module_features_artwork()({
 	_aeL = _aeL,
  	_genv = _genv,
  	createInstance = createInstance,
@@ -97430,7 +97398,7 @@ task.wait()
 
 do
 
-	_aeL_core_account()({
+	_aeL_module_core_account()({
 		C = C,
 		_aeL = _aeL,
 		createInstance = createInstance,
@@ -98028,7 +97996,7 @@ local function makeRow(parent, yOffset, label, value, showDivider)
 end
 
 local function makeKeybind(parent, yOffset, label, defaultKey, onChange, clearOnEscape, allowMouse)
-return _aeL_ui_keybindRow()({
+return _aeL_module_ui_keybindRow()({
 	C = C,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -98071,7 +98039,7 @@ _G._floatingPanelScales = {}
 local _nvFloatCloseRest = setmetatable({}, { __mode = "k" })
 
 _G._ae_placeFloatingPanel = function(pnl)
-return _aeL_ui_panelPlacement()({
+return _aeL_module_ui_panelPlacement()({
 	_fixedPanels = _fixedPanels,
 	_aeL = _aeL,
 	screen = screen,
@@ -98119,7 +98087,7 @@ function _G._ae_utilitySurface(pnl)
 end
 
 do
-	_aeL_ui_opacity()({
+	_aeL_module_ui_opacity()({
 		_globalBg = _globalBg,
 		_globalOv = _globalOv,
 		_aeL = _aeL,
@@ -98129,44 +98097,44 @@ do
 end
 
 function _G._ae_utilitySlider(parent,label,initial,minimum,maximum,onChange,formatValue)
-return _aeL_ui_slider()({
+return _aeL_module_ui_slider()({
 	_aeL = _aeL,
 	createInstance = createInstance,
 }, parent, label, initial, minimum, maximum, onChange, formatValue)
 end
 
 do
-	_aeL_features_spotify()({
+	_aeL_module_features_spotify()({
 		_aeL = _aeL,
 	})
 end
 
 do
-	_aeL_features_lyrics()({
+	_aeL_module_features_lyrics()({
 	_aeL = _aeL,})
 end
 
 do
-	_aeL_ui_lyricFlow()({
+	_aeL_module_ui_lyricFlow()({
 	_aeL = _aeL,
 		createInstance = createInstance,
 	})
 end
 
 do
-	_aeL_features_appleMusic()({
+	_aeL_module_features_appleMusic()({
 		_aeL = _aeL,
 	})
 end
 
 do
- _aeL_core_configs()({
+ _aeL_module_core_configs()({
  	_aeL = _aeL,
  })
 end
 
 function _G._ae_mountInlineMusic(panel,library,nowPlaying,header,subtitle,onOpen)
-return _aeL_ui_inlineMusic()({
+return _aeL_module_ui_inlineMusic()({
 	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
@@ -98175,7 +98143,7 @@ return _aeL_ui_inlineMusic()({
 end
 
 function _G._ae_reanimationLayout(state,panel)
-return _aeL_panels_reanimLayout()({
+return _aeL_module_panels_reanimLayout()({
 	C = C,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -98304,7 +98272,7 @@ _G._ae_playPlacedOpen = function(pnl, uiScale, rect)
 end
 
 _G._ae_askPlaceWindow = function(pnl, showAt)
-return _aeL_ui_placeWindowPrompt()({
+return _aeL_module_ui_placeWindowPrompt()({
 	_aeL = _aeL,
 	runService = runService,
 	screen = screen,
@@ -98315,14 +98283,14 @@ return _aeL_ui_placeWindowPrompt()({
 end
 
 ;(function()
-return _aeL_ui_windows()({
+return _aeL_module_ui_windows()({
 	_aeL = _aeL,
 	tween = tween,
 })
 end)()
 
 ;(function()
-return _aeL_ui_tabDock()({
+return _aeL_module_ui_tabDock()({
 	_aeL = _aeL,
 	createInstance = createInstance,
 	tween = tween,
@@ -98331,7 +98299,7 @@ return _aeL_ui_tabDock()({
 end)()
 
 local function makeFloatingPanel(w, h, anchorX, anchorY)
-return _aeL_ui_floatingPanel()({
+return _aeL_module_ui_floatingPanel()({
 	C = C,
 	_fixedPanels = _fixedPanels,
 	_nvFloatCloseRest = _nvFloatCloseRest,
@@ -98345,7 +98313,7 @@ return _aeL_ui_floatingPanel()({
 end
 
 local function makePanelTitleBar(pnl, title, onClose)
-return _aeL_ui_panelTitleBar()({
+return _aeL_module_ui_panelTitleBar()({
 	C = C,
 	_nvFloatCloseRest = _nvFloatCloseRest,
 	_aeL = _aeL,
@@ -98355,7 +98323,7 @@ return _aeL_ui_panelTitleBar()({
 end
 
 builders[1] = function(panel)
-return _aeL_tabs_home()({
+return _aeL_module_tabs_home()({
 	C = C,
 	_genv = _genv,
 	_aeL = _aeL,
@@ -98480,7 +98448,7 @@ _aeL.lp.CharacterAdded:Connect(function()
 end)
 
 ;(function()
-return _aeL_features_fly()({
+return _aeL_module_features_fly()({
 	_isMobile = _isMobile,
 	_mv = _mv,
 	_aeL = _aeL,
@@ -98492,7 +98460,7 @@ return _aeL_features_fly()({
 end)()
 
 do
-	_aeL_features_superfly()({
+	_aeL_module_features_superfly()({
 		_aeL = _aeL,
 		createInstance = createInstance,
 		getRootPart = getRootPart,
@@ -98501,7 +98469,7 @@ do
 end
 
 do
-	_aeL_features_hatFly()({
+	_aeL_module_features_hatFly()({
 		_aeL = _aeL,
 		createInstance = createInstance,
 		getRootPart = getRootPart,
@@ -98522,7 +98490,7 @@ _aeL.swimGrav = nil
 local hiddenMap = {}
 
 do
-_aeL_features_freecam()({
+_aeL_module_features_freecam()({
 	_aeL = _aeL,
 	runService = runService,
 	userInputService = userInputService,
@@ -99039,7 +99007,7 @@ task.spawn(function()
 end)
 
 ;(function()
-return _aeL_ui_notifications()({
+return _aeL_module_ui_notifications()({
 	C = C,
 	_isMobile = _isMobile,
 	_aeL = _aeL,
@@ -99053,7 +99021,7 @@ return _aeL_ui_notifications()({
 end)()
 
 ;(function()
-return _aeL_ui_gameDetection()({
+return _aeL_module_ui_gameDetection()({
 	C = C,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -99067,7 +99035,7 @@ _cs._nvDragOwner = nil
 
 _G._ae_csRef = _cs
 _cs.makePanelDraggable = function(pnl, bar, onMove, onDragStart, onDragEnd)
-return _aeL_ui_panelDrag()({
+return _aeL_module_ui_panelDrag()({
 	_aeL = _aeL,
 	_cs = _cs,
 	runService = runService,
@@ -99083,7 +99051,7 @@ _cs.bangToggleBtn = nil
 _cs.invisPanel = nil
 
 _cs.nvPop = (function()
-return _aeL_ui_nvPop()({
+return _aeL_module_ui_nvPop()({
 	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
@@ -99092,7 +99060,7 @@ return _aeL_ui_nvPop()({
 end)()
 
 ;(function()
-return _aeL_panels_facebang()({
+return _aeL_module_panels_facebang()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99105,7 +99073,7 @@ return _aeL_panels_facebang()({
 end)()
 
 ;(function()
-return _aeL_panels_bang()({
+return _aeL_module_panels_bang()({
 	_cs = _cs,
 	_aeL = _aeL,
 	getRootPart = getRootPart,
@@ -99114,7 +99082,7 @@ return _aeL_panels_bang()({
 end)()
 
 ;(function()
-return _aeL_panels_vcBypass()({
+return _aeL_module_panels_vcBypass()({
 	C = C,
 	_cs = _cs,
 	_isMobile = _isMobile,
@@ -99128,7 +99096,7 @@ return _aeL_panels_vcBypass()({
 end)()
 
 ;(function()
-return _aeL_panels_invisible()({
+return _aeL_module_panels_invisible()({
 	_aeL = _aeL,
 	C = C,
 	_cs = _cs,
@@ -99140,7 +99108,7 @@ return _aeL_panels_invisible()({
 end)()
 
 ;(function()
-return _aeL_panels_gamepass()({
+return _aeL_module_panels_gamepass()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99152,7 +99120,7 @@ return _aeL_panels_gamepass()({
 end)()
 
 ;(function()
-return _aeL_panels_serverhop()({
+return _aeL_module_panels_serverhop()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99396,7 +99364,7 @@ _G._aeFireBoundCmd = function(cmd)
 end
 
 do
-	_aeL_panels_effects()({
+	_aeL_module_panels_effects()({
 		C = C,
 		_cs = _cs,
 		_aeL = _aeL,
@@ -99408,7 +99376,7 @@ do
 end
 
 ;(function()
-return _aeL_features_reanimation()({
+return _aeL_module_features_reanimation()({
 	_nvAny = _nvAny,
 	_aeL = _aeL,
 	_safeLoadstring = _safeLoadstring,
@@ -99417,7 +99385,7 @@ return _aeL_features_reanimation()({
 end)()
 
 _initReanimPanel = function()
-return _aeL_panels_reanim()({
+return _aeL_module_panels_reanim()({
 	C = C,
 	_cs = _cs,
 	_nvAny = _nvAny,
@@ -99439,7 +99407,7 @@ end
 _G._initReanimPanel = _initReanimPanel
 
 _G._ae_popKit = (function()
-return _aeL_ui_popKit()({
+return _aeL_module_ui_popKit()({
 	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
@@ -99447,12 +99415,12 @@ return _aeL_ui_popKit()({
 })
 end)()
 
-_aeL_ui_suggested()({
+_aeL_module_ui_suggested()({
 	_aeL = _aeL,
 	_safeHttpGet = _safeHttpGet,
 	_safeLoadstring = _safeLoadstring,
 })
-_aeL_ui_updateLog()({
+_aeL_module_ui_updateLog()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99463,7 +99431,7 @@ _aeL_ui_updateLog()({
 })
 
 _initTouchFlingPanel = function()
-return _aeL_panels_touchFling()({
+return _aeL_module_panels_touchFling()({
 	_cs = _cs,
 	_aeL = _aeL,
 	bgWallpaper = bgWallpaper,
@@ -99479,7 +99447,7 @@ if _G._nvBindPanelEnable then
 end
 
 _initAsseatPanel = function()
-return _aeL_panels_asseat()({
+return _aeL_module_panels_asseat()({
 	_cs = _cs,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -99505,7 +99473,7 @@ _G._nvPanelEnable.asseat = {
 }
 
 _initAsseat2Panel = function()
-return _aeL_panels_asseat2()({
+return _aeL_module_panels_asseat2()({
 	_cs = _cs,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -99531,7 +99499,7 @@ _G._nvPanelEnable.asseat2 = {
 }
 
 _initFlyPanel = function()
-return _aeL_panels_fly()({
+return _aeL_module_panels_fly()({
 	_cs = _cs,
 	_isMobile = _isMobile,
 	_mv = _mv,
@@ -99553,7 +99521,7 @@ _G._nvPanelEnable.superfly = {
 }
 
 _initRaknetPanel = function()
-return _aeL_panels_raknet()({
+return _aeL_module_panels_raknet()({
 	_cs = _cs,
 	_aeL = _aeL,
 	makeFloatingPanel = makeFloatingPanel,
@@ -99568,7 +99536,7 @@ end
 _G._timestopConns = {}
 
 _initTimestopPanel = function()
-return _aeL_panels_timestop()({
+return _aeL_module_panels_timestop()({
 	_cs = _cs,
 	_aeL = _aeL,
 	makeFloatingPanel = makeFloatingPanel,
@@ -99582,7 +99550,7 @@ if _G._nvBindPanelEnable then
 end
 
 _initZipPanel = function()
-return _aeL_panels_zip()({
+return _aeL_module_panels_zip()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99623,7 +99591,7 @@ _G._nvEspTeamPing = function()
 end
 
 _G._nvMakeTeamHideDropdown = function(parent, yOff, zBase, onHeight)
-return _aeL_ui_teamDropdown()({
+return _aeL_module_ui_teamDropdown()({
 	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
@@ -99632,7 +99600,7 @@ return _aeL_ui_teamDropdown()({
 end
 
 _G._nvMakeSelectDropdown = function(parent, yOff, zBase, opts)
-return _aeL_ui_selectDropdown()({
+return _aeL_module_ui_selectDropdown()({
 	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
@@ -99641,7 +99609,7 @@ return _aeL_ui_selectDropdown()({
 end
 
 _initEspPanel = function()
-return _aeL_panels_esp()({
+return _aeL_module_panels_esp()({
 	_cs = _cs,
 	_aeL = _aeL,
 	makeFloatingPanel = makeFloatingPanel,
@@ -99656,7 +99624,7 @@ end
 
 _G._aimbotPanel = nil
 _initAimbotPanel = function()
-return _aeL_panels_aimbot()({
+return _aeL_module_panels_aimbot()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99674,7 +99642,7 @@ end
 _G._initAimbotPanel = _initAimbotPanel
 
 do
-	_aeL_features_targetHud()({
+	_aeL_module_features_targetHud()({
 		_cs = _cs,
 		_aeL = _aeL,
 		createInstance = createInstance,
@@ -99687,7 +99655,7 @@ if _G._nvBindPanelEnable then
 end
 
 _G._ae_popC = (function()
-return _aeL_ui_panelKit()({
+return _aeL_module_ui_panelKit()({
 	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
@@ -99695,7 +99663,7 @@ return _aeL_ui_panelKit()({
 })
 end)()
 _initUGCPanel = function()
-return _aeL_panels_ugc()({
+return _aeL_module_panels_ugc()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99707,7 +99675,7 @@ end
 _G._initUGCPanel = _initUGCPanel
 
 _initFriendsPanel = function()
-return _aeL_panels_friends()({
+return _aeL_module_panels_friends()({
 	C = C,
 	_cs = _cs,
 	_genv = _genv,
@@ -99722,7 +99690,7 @@ end
 _G._initFriendsPanel = _initFriendsPanel
 
 _initAutomatePanel = function()
-return _aeL_panels_automate()({
+return _aeL_module_panels_automate()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99736,7 +99704,7 @@ end
 _G._initAutomatePanel = _initAutomatePanel
 
 _initAnimBundlePanel = function()
-return _aeL_panels_animBundle()({
+return _aeL_module_panels_animBundle()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99749,7 +99717,7 @@ end
 _G._initAnimBundlePanel = _initAnimBundlePanel
 
 _initFakelagPanel = function()
-return _aeL_panels_fakelag()({
+return _aeL_module_panels_fakelag()({
 	_cs = _cs,
 	_aeL = _aeL,
 	bgWallpaper = bgWallpaper,
@@ -99763,7 +99731,7 @@ if _G._nvBindPanelEnable then
 end
 
 _initRadarPanel = function()
-return _aeL_panels_radar()({
+return _aeL_module_panels_radar()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99781,7 +99749,7 @@ if _G._nvBindPanelEnable then
 end
 
 local function _initSpotifyPanel()
-return _aeL_panels_spotify()({
+return _aeL_module_panels_spotify()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99800,7 +99768,7 @@ _G._ae_openSpotify = function()
 end
 
 local function _initPlayerPanel()
-return _aeL_panels_player()({
+return _aeL_module_panels_player()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99829,7 +99797,7 @@ end
 
 
 _initRewindPanel = function()
-return _aeL_panels_rewind()({
+return _aeL_module_panels_rewind()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99881,7 +99849,7 @@ end)()
 
 
 builders[2] = function(panel)
-return _aeL_tabs_commands()({
+return _aeL_module_tabs_commands()({
 	C = C,
 	_cs = _cs,
 	_isMobile = _isMobile,
@@ -99924,7 +99892,7 @@ return _aeL_tabs_commands()({
 end
 
 builders[3] = (function()
-return _aeL_tabs_playerlist()({
+return _aeL_module_tabs_playerlist()({
 	C = C,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -99937,7 +99905,7 @@ return _aeL_tabs_playerlist()({
 end)()
 
 builders[4] = function(panel)
-return _aeL_tabs_music()({
+return _aeL_module_tabs_music()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -99953,7 +99921,7 @@ return _aeL_tabs_music()({
 end
 
 ;(function()
-return _aeL_ui_themes()({
+return _aeL_module_ui_themes()({
 	C = C,
 	_nvClear = _nvClear,
 	_aeL = _aeL,
@@ -100067,7 +100035,7 @@ function buildSettingsSoundThemeRows(generalCard, yShift)
 end
 
 function buildSettingsAkWallpaperSections(scroll, startY)
-return _aeL_tabs_settingsWallpaper()({
+return _aeL_module_tabs_settingsWallpaper()({
 	C = C,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -100081,7 +100049,7 @@ end
 
 
 builders[5] = function(panel)
-return _aeL_tabs_scripts()({
+return _aeL_module_tabs_scripts()({
 	C = C,
 	_genv = _genv,
 	_aeL = _aeL,
@@ -100091,7 +100059,7 @@ return _aeL_tabs_scripts()({
 end
 
 builders[6] = function(panel)
-return _aeL_tabs_settings()({
+return _aeL_module_tabs_settings()({
 	C = C,
 	_isMobile = _isMobile,
 	_aeL = _aeL,
@@ -100114,7 +100082,7 @@ end
 _lighting = game:GetService("Lighting")
 
 ;(function()
-return _aeL_features_fakeBan()({
+return _aeL_module_features_fakeBan()({
 	_aeL = _aeL,
 	createInstance = createInstance,
 	runService = runService,
@@ -100207,7 +100175,7 @@ _G._nvAfterBoot(function()
 end)
 
 local function runIntro(replay)
-return _aeL_ui_intro()({
+return _aeL_module_ui_intro()({
 	C = C,
 	_isMobile = _isMobile,
 	_aeL = _aeL,
@@ -100264,7 +100232,7 @@ task.spawn(function()
 end)
 
 ;(function()
-return _aeL_tabs_plus()({
+return _aeL_module_tabs_plus()({
 	C = C,
 	_aeL = _aeL,
 	builders = builders,
@@ -100305,7 +100273,7 @@ end)
 
 
 do (function()
-return _aeL_decks_music()({
+return _aeL_module_decks_music()({
 	C = C,
 	_cs = _cs,
 	_aeL = _aeL,
@@ -100316,7 +100284,7 @@ end)() end
 end
 
 do (function()
-return _aeL_decks_scripts()({
+return _aeL_module_decks_scripts()({
 	C = C,
 	_genv = _genv,
 	_aeL = _aeL,
@@ -100326,7 +100294,7 @@ return _aeL_decks_scripts()({
 end)() end
 
 do (function()
-return _aeL_decks_settings()({
+return _aeL_module_decks_settings()({
 	C = C,
 	_isMobile = _isMobile,
 	_aeL = _aeL,
@@ -100344,7 +100312,7 @@ return _aeL_decks_settings()({
 end)() end
 
 do (function()
-return _aeL_decks_plus()({
+return _aeL_module_decks_plus()({
 	C = C,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -100354,7 +100322,7 @@ return _aeL_decks_plus()({
 end)() end
 
 do (function()
-return _aeL_decks_players()({
+return _aeL_module_decks_players()({
 	C = C,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -100364,24 +100332,24 @@ end)() end
 
 
 do (function()
-return _aeL_features_coverColor()({
+return _aeL_module_features_coverColor()({
 	_aeL = _aeL,})
 end)() end
 
 pcall(function()
-	_aeL_ui_hideRobloxUi()({
+	_aeL_module_ui_hideRobloxUi()({
 		_aeL = _aeL,
 	})
 end)
 
 pcall(function()
-	_aeL_ui_robloxUi()({
+	_aeL_module_ui_robloxUi()({
 		_aeL = _aeL,
 	})
 end)
 
 do (function()
-return _aeL_ui_dynamicIsland()({
+return _aeL_module_ui_dynamicIsland()({
 	_aeL = _aeL,
 	createInstance = createInstance,
 	tween = tween,
@@ -100389,14 +100357,14 @@ return _aeL_ui_dynamicIsland()({
 end)() end
 
 do (function()
-return _aeL_ui_promo()({
+return _aeL_module_ui_promo()({
 	_aeL = _aeL,
 	createInstance = createInstance,
 })
 end)() end
 
 do (function()
-return _aeL_features_avatar()({
+return _aeL_module_features_avatar()({
 	_nvAny = _nvAny,
 	_aeL = _aeL,
 	createInstance = createInstance,
@@ -100405,7 +100373,7 @@ return _aeL_features_avatar()({
 end)() end
 
 do
-	_aeL_core_boot()({
+	_aeL_module_core_boot()({
 		C = C,
 		_fab = _fab,
 		_fabIcon = _fabIcon,
