@@ -5257,40 +5257,20 @@ local function loadFeature(name, env)
 	end
 end
 
--- Load all features
+-- Load all features (IY-duplicate features removed - use Infinite Yield for those)
 local features = {
-	"autoMessage",
-	"teleportHistory",
-	"itemESP",
 	"serverStats",
-	"autoClicker",
-	"chatLogger",
-	"antiAFK",
 	"playerTracker",
-	"serverHop",
 	"assetLogger",
 	"networkProfiler",
-	"remoteSpy",
-	"animationPlayer",
 	"commandPalette",
 	"settingsManager",
 	"macroRecorder",
 	"voiceCommands",
 	"performanceOptimizer",
-	"aimbot",
-	"enhancedESP",
-	"movement",
-	"combatTools",
 	"worldTools",
-	"visuals",
-	"playerTools",
-	"scriptHub",
-	"animationSuite",
 	"gameAnalyzer",
-	"gameScripts",
 	"themeEditor",
-	"remoteSpyAdvanced",
-	"autoExecManager",
 	"webhookLogger",
 	"notificationCenter",
 	"antiCheatDetector",
@@ -5303,13 +5283,8 @@ end
 -- Load command modules
 local function loadCommands()
 	local commandModules = {
-		"chat",
 		"tools",
-		"exploit2",
 		"admin",
-		"visuals",
-		"fun2",
-		"gameutils",
 	}
 
 	for _, module in ipairs(commandModules) do
