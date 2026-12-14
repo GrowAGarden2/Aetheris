@@ -241,24 +241,14 @@ local function _aeL_requirePlayerModule()
     local pm = lp:WaitForChild("PlayerScripts", 2):WaitForChild("PlayerModule")
     return require(pm)
 end
-local _aeL_helpers = {
-    _requirePlayerModule = _aeL_requirePlayerModule,
-    _require_feature = _aeL_require_feature,
-    _require_command = _aeL_require_command,
-    _require_ui = _aeL_require_ui,
-    _require_islandKind = _aeL_require_islandKind,
-    _require_tab = _aeL_require_tab,
-    _require_deck = _aeL_require_deck,
-    _require_panel = _aeL_require_panel,
-    _require_core = _aeL_require_core,
-}
-
--- Global _aeL table
-local _aeL = setmetatable({}, {
-    __index = function(t, k)
-        return _aeL_helpers[k]
-    end
-})
+local function _aeL_require_feature(name) return _aeL_features[name] and _aeL_features[name]() end
+local function _aeL_require_command(name) return _aeL_commands[name] and _aeL_commands[name]() end
+local function _aeL_require_ui(name) return _aeL_ui[name] and _aeL_ui[name]() end
+local function _aeL_require_islandKind(name) return _aeL_islandKinds[name] and _aeL_islandKinds[name]() end
+local function _aeL_require_tab(name) return _aeL_tabs[name] and _aeL_tabs[name]() end
+local function _aeL_require_deck(name) return _aeL_decks[name] and _aeL_decks[name]() end
+local function _aeL_require_panel(name) return _aeL_panels[name] and _aeL_panels[name]() end
+local function _aeL_require_core(name) return _aeL_core[name] and _aeL_core[name]() end
 
 -- Module: commands/admin
 local function _aeL_commands_admin()
@@ -94849,7 +94839,19 @@ end
 _G._ae_session = true
 if type(_nvShared) == "table" then _nvShared._ae_session = true end
 
-_aeL.bootAt = os.clock()
+local _aeL = {bootAt = os.clock()}
+
+-- Helper functions for dynamic requires (added to local _aeL table like Novoline)
+function _aeL._requirePlayerModule() return _aeL_requirePlayerModule() end
+function _aeL._require_feature(name) return _aeL_require_feature(name) end
+function _aeL._require_command(name) return _aeL_require_command(name) end
+function _aeL._require_ui(name) return _aeL_require_ui(name) end
+function _aeL._require_islandKind(name) return _aeL_require_islandKind(name) end
+function _aeL._require_tab(name) return _aeL_require_tab(name) end
+function _aeL._require_deck(name) return _aeL_require_deck(name) end
+function _aeL._require_panel(name) return _aeL_require_panel(name) end
+function _aeL._require_core(name) return _aeL_require_core(name) end
+
 function _aeL.discard(obj)
 	if typeof(obj) ~= "Instance" then return end
 	pcall(function()
