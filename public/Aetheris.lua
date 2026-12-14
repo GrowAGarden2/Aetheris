@@ -5366,4 +5366,5 @@ local u1, u2, u3, u4 = useAliases()
 
 -- Return _aeL as primary, plus aliases for external compatibility
 -- This ensures darklua preserves the alias globals
-return _aeL, u1, u2, u3, u4-- FORCE REBUILD 12/15/2026 03:21:59
+return _aeL, u1, u2, u3, u4
+
