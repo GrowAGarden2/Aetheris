@@ -209,7 +209,7 @@ local _aeL_requirePlayerModule
 local _aeL_requireModuleScript
 
 -- Module: commands/admin
-local function _aeL_module_commands_admin()
+_aeL_module_commands_admin = function()
 --[[
 	Admin Commands Module
 ]]
@@ -277,7 +277,7 @@ return AdminCommands
 end
 
 -- Module: commands/antilag
-local function _aeL_module_commands_antilag()
+_aeL_module_commands_antilag = function()
 return function(env)
 local _aeL = env._aeL
 local reg = env.reg
@@ -437,7 +437,7 @@ end
 end
 
 -- Module: commands/body
-local function _aeL_module_commands_body()
+_aeL_module_commands_body = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -1111,7 +1111,7 @@ end
 end
 
 -- Module: commands/character
-local function _aeL_module_commands_character()
+_aeL_module_commands_character = function()
 return function(env)
 local _cs = env._cs
 local _isMobile = env._isMobile
@@ -2609,7 +2609,7 @@ end
 end
 
 -- Module: commands/chat
-local function _aeL_module_commands_chat()
+_aeL_module_commands_chat = function()
 --[[
 	Chat Commands Module
 ]]
@@ -2759,7 +2759,7 @@ return ChatCommands
 end
 
 -- Module: commands/exploit
-local function _aeL_module_commands_exploit()
+_aeL_module_commands_exploit = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -3051,7 +3051,7 @@ end
 end
 
 -- Module: commands/exploit2
-local function _aeL_module_commands_exploit2()
+_aeL_module_commands_exploit2 = function()
 --[[
 	Exploit Commands Module v2
 ]]
@@ -3166,7 +3166,7 @@ return ExploitCommands
 end
 
 -- Module: commands/finalize
-local function _aeL_module_commands_finalize()
+_aeL_module_commands_finalize = function()
 return function(env)
 local _ae_prof = env._ae_prof
 local cmdReg = env.cmdReg
@@ -3265,7 +3265,7 @@ end
 end
 
 -- Module: commands/fun
-local function _aeL_module_commands_fun()
+_aeL_module_commands_fun = function()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -3882,7 +3882,7 @@ end
 end
 
 -- Module: commands/fun2
-local function _aeL_module_commands_fun2()
+_aeL_module_commands_fun2 = function()
 --[[
 	Fun Commands Module v2
 ]]
@@ -4051,7 +4051,7 @@ return FunCommands
 end
 
 -- Module: commands/gameutils
-local function _aeL_module_commands_gameutils()
+_aeL_module_commands_gameutils = function()
 --[[
 	Game Utility Commands Module
 ]]
@@ -4121,7 +4121,7 @@ return GameUtilsCommands
 end
 
 -- Module: commands/misc
-local function _aeL_module_commands_misc()
+_aeL_module_commands_misc = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -7039,7 +7039,7 @@ end
 end
 
 -- Module: commands/movement
-local function _aeL_module_commands_movement()
+_aeL_module_commands_movement = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -7741,7 +7741,7 @@ end
 end
 
 -- Module: commands/objects
-local function _aeL_module_commands_objects()
+_aeL_module_commands_objects = function()
 return function(env)
 local _aeL = env._aeL
 local _request = env._request
@@ -8237,7 +8237,7 @@ end
 end
 
 -- Module: commands/plugins
-local function _aeL_module_commands_plugins()
+_aeL_module_commands_plugins = function()
 return function(env)
 local _cmdCats = env._cmdCats
 local _cs = env._cs
@@ -8672,7 +8672,7 @@ end
 end
 
 -- Module: commands/runner
-local function _aeL_module_commands_runner()
+_aeL_module_commands_runner = function()
 return function(env)
 local _aeL = env._aeL
 local _ae_profileStore = env._ae_profileStore
@@ -9048,7 +9048,7 @@ end
 end
 
 -- Module: commands/server
-local function _aeL_module_commands_server()
+_aeL_module_commands_server = function()
 return function(env)
 local _aeL = env._aeL
 local _request = env._request
@@ -9466,7 +9466,7 @@ end
 end
 
 -- Module: commands/targets
-local function _aeL_module_commands_targets()
+_aeL_module_commands_targets = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -11197,7 +11197,7 @@ end
 end
 
 -- Module: commands/tools
-local function _aeL_module_commands_tools()
+_aeL_module_commands_tools = function()
 --[[
 	Tools Commands Module
 ]]
@@ -11336,7 +11336,7 @@ return ToolsCommands
 end
 
 -- Module: commands/troll
-local function _aeL_module_commands_troll()
+_aeL_module_commands_troll = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -12689,7 +12689,7 @@ end
 end
 
 -- Module: commands/utility
-local function _aeL_module_commands_utility()
+_aeL_module_commands_utility = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -13066,7 +13066,7 @@ end
 end
 
 -- Module: commands/view
-local function _aeL_module_commands_view()
+_aeL_module_commands_view = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -13587,7 +13587,7 @@ local userInputService = env.userInputService
 		end
 		local controls
 		pcall(function()
-			controls = _aeL._requirePlayerModule():GetControls()
+			controls = _aeL_requirePlayerModule():GetControls()
 		end)
 		local function input()
 			local mv = controls and controls:GetMoveVector()
@@ -13785,7 +13785,7 @@ end
 end
 
 -- Module: commands/visuals
-local function _aeL_module_commands_visuals()
+_aeL_module_commands_visuals = function()
 --[[
 	Visuals Commands Module
 ]]
@@ -13897,7 +13897,7 @@ return VisualsCommands
 end
 
 -- Module: commands/world
-local function _aeL_module_commands_world()
+_aeL_module_commands_world = function()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -14545,7 +14545,7 @@ end
 end
 
 -- Module: core/account
-local function _aeL_module_core_account()
+_aeL_module_core_account = function()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -14653,7 +14653,7 @@ end
 end
 
 -- Module: core/boot
-local function _aeL_module_core_boot()
+_aeL_module_core_boot = function()
 return function(env)
 local C = env.C
 local _fab = env._fab
@@ -14787,7 +14787,7 @@ end
 end
 
 -- Module: core/calc
-local function _aeL_module_core_calc()
+_aeL_module_core_calc = function()
 return function(src)
 	local s = tostring(src or ""):gsub("%s+", ""):gsub("[xX]", "*")
 	local pos = 1
@@ -14857,7 +14857,7 @@ end
 end
 
 -- Module: core/commandSystem
-local function _aeL_module_core_commandSystem()
+_aeL_module_core_commandSystem = function()
 --[[
 	CommandSystem - Command parsing, aliases, cooldowns, tab-completion
 ]]
@@ -15074,7 +15074,7 @@ return CommandSystem
 end
 
 -- Module: core/configs
-local function _aeL_module_core_configs()
+_aeL_module_core_configs = function()
 return function(env)
 local _aeL = env._aeL
 local PATH="Aetheris/configs.json"
@@ -15198,7 +15198,7 @@ end
 end
 
 -- Module: core/eventBus
-local function _aeL_module_core_eventBus()
+_aeL_module_core_eventBus = function()
 --[[
 	EventBus - Priority listeners, async/sync, promises
 ]]
@@ -15328,7 +15328,7 @@ return EventBus
 end
 
 -- Module: core/fpsCap
-local function _aeL_module_core_fpsCap()
+_aeL_module_core_fpsCap = function()
 return function(env)
 local _isMobile = env._isMobile
 local _aeL = env._aeL
@@ -15434,7 +15434,7 @@ end
 end
 
 -- Module: core/hiddenGui
-local function _aeL_module_core_hiddenGui()
+_aeL_module_core_hiddenGui = function()
 return function(env)
 local _aeL = env._aeL
 	local function _ae_pcallFn(fn, ...)
@@ -15533,7 +15533,7 @@ end
 end
 
 -- Module: core/http
-local function _aeL_module_core_http()
+_aeL_module_core_http = function()
 return function(env)
 local _aeL = env._aeL
 local _request = env._request
@@ -15660,7 +15660,7 @@ end
 end
 
 -- Module: core/loader
-local function _aeL_module_core_loader()
+_aeL_module_core_loader = function()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -15905,7 +15905,7 @@ end
 end
 
 -- Module: core/moduleManager
-local function _aeL_module_core_moduleManager()
+_aeL_module_core_moduleManager = function()
 --[[
 	ModuleManager - Dependency resolution and hot-reload for Aetheris modules
 ]]
@@ -16002,7 +16002,7 @@ return ModuleManager
 end
 
 -- Module: core/settingsManager
-local function _aeL_module_core_settingsManager()
+_aeL_module_core_settingsManager = function()
 --[[
 	SettingsManager - Persistent JSON settings with profiles, validation, migration
 	Executor-compatible with capability checks and fallbacks
@@ -16246,7 +16246,7 @@ return SettingsManager
 end
 
 -- Module: core/socketThrottle
-local function _aeL_module_core_socketThrottle()
+_aeL_module_core_socketThrottle = function()
 return function(env)
 local _genv = env._genv
 local _aeN = env._aeN
@@ -16350,7 +16350,7 @@ end
 end
 
 -- Module: core/suggestRank
-local function _aeL_module_core_suggestRank()
+_aeL_module_core_suggestRank = function()
 local R = {}
 
 local function hash(s)
@@ -16419,7 +16419,7 @@ return R
 end
 
 -- Module: decks/commands
-local function _aeL_module_decks_commands()
+_aeL_module_decks_commands = function()
 return function(env)
 local C = env.C
 local _aeClear = env._aeClear
@@ -17866,7 +17866,7 @@ end
 end
 
 -- Module: decks/home
-local function _aeL_module_decks_home()
+_aeL_module_decks_home = function()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -18283,7 +18283,7 @@ end
 end
 
 -- Module: decks/music
-local function _aeL_module_decks_music()
+_aeL_module_decks_music = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -19661,7 +19661,7 @@ end
 end
 
 -- Module: decks/players
-local function _aeL_module_decks_players()
+_aeL_module_decks_players = function()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -20189,7 +20189,7 @@ end
 end
 
 -- Module: decks/plus
-local function _aeL_module_decks_plus()
+_aeL_module_decks_plus = function()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -20575,7 +20575,7 @@ end
 end
 
 -- Module: decks/scripts
-local function _aeL_module_decks_scripts()
+_aeL_module_decks_scripts = function()
 return function(env)
 local C = env.C
 local _genv = env._genv
@@ -21972,7 +21972,7 @@ end
 end
 
 -- Module: decks/settings
-local function _aeL_module_decks_settings()
+_aeL_module_decks_settings = function()
 return function(env)
 local C = env.C
 local _isMobile = env._isMobile
@@ -23853,7 +23853,7 @@ end
 end
 
 -- Module: features/aimbot
-local function _aeL_module_features_aimbot()
+_aeL_module_features_aimbot = function()
 --[[
 	Aimbot Feature - Legit, Silent Aim, Triggerbot, Prediction
 ]]
@@ -23885,7 +23885,7 @@ return Aimbot
 end
 
 -- Module: features/animationPlayer
-local function _aeL_module_features_animationPlayer()
+_aeL_module_features_animationPlayer = function()
 --[[
 	Animation Player Feature - Load animations by ID with controls
 ]]
@@ -23932,7 +23932,7 @@ return AnimationPlayer
 end
 
 -- Module: features/animationSuite
-local function _aeL_module_features_animationSuite()
+_aeL_module_features_animationSuite = function()
 --[[
 	Animation Suite Feature - 30+ animations, 4 packs
 ]]
@@ -23952,7 +23952,7 @@ return AnimationSuite
 end
 
 -- Module: features/antiAFK
-local function _aeL_module_features_antiAFK()
+_aeL_module_features_antiAFK = function()
 --[[
 	Anti-AFK Feature - Prevent idle kicks
 ]]
@@ -24078,7 +24078,7 @@ return AntiAFK
 end
 
 -- Module: features/antiCheatDetector
-local function _aeL_module_features_antiCheatDetector()
+_aeL_module_features_antiCheatDetector = function()
 --[[
 	Anti-Cheat Detector Feature - 10+ signatures, source scanning
 ]]
@@ -24106,7 +24106,7 @@ return AntiCheatDetector
 end
 
 -- Module: features/appleMusic
-local function _aeL_module_features_appleMusic()
+_aeL_module_features_appleMusic = function()
 return function(env)
 local _aeL = env._aeL
 	local AM = {dir = "Aetheris/AppleMusic", st = {}, art = {}, queue = {}, seq = 0, ack = 0, seenT = nil, seenAt = 0, VERSION = 2, GUIDE = "https://raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/applemusic"}
@@ -24661,7 +24661,7 @@ end
 end
 
 -- Module: features/artwork
-local function _aeL_module_features_artwork()
+_aeL_module_features_artwork = function()
 return function(env)
 local _genv = env._genv
 local createInstance = env.createInstance
@@ -24894,7 +24894,7 @@ end
 end
 
 -- Module: features/assetLogger
-local function _aeL_module_features_assetLogger()
+_aeL_module_features_assetLogger = function()
 --[[
 	Asset Logger Feature - Logs all assets in workspace
 ]]
@@ -24923,7 +24923,7 @@ return AssetLogger
 end
 
 -- Module: features/autoClicker
-local function _aeL_module_features_autoClicker()
+_aeL_module_features_autoClicker = function()
 --[[
 	Auto Clicker Feature - VirtualInputManager-based clicker
 ]]
@@ -24972,7 +24972,7 @@ return AutoClicker
 end
 
 -- Module: features/autoExecManager
-local function _aeL_module_features_autoExecManager()
+_aeL_module_features_autoExecManager = function()
 --[[
 	Auto Exec Manager Feature - Per-game scripts, clipboard import/export
 ]]
@@ -24992,7 +24992,7 @@ return AutoExecManager
 end
 
 -- Module: features/autoMessage
-local function _aeL_module_features_autoMessage()
+_aeL_module_features_autoMessage = function()
 --[[
 	Auto Message Feature - Trigger/response chat automation
 ]]
@@ -25064,7 +25064,7 @@ return AutoMessage
 end
 
 -- Module: features/avatar
-local function _aeL_module_features_avatar()
+_aeL_module_features_avatar = function()
 return function(env)
 local _aeAny = env._aeAny
 local _aeL = env._aeL
@@ -27766,7 +27766,7 @@ end
 end
 
 -- Module: features/chatLogger
-local function _aeL_module_features_chatLogger()
+_aeL_module_features_chatLogger = function()
 --[[
 	Chat Logger Feature - Timestamps, filtering, export
 ]]
@@ -27818,7 +27818,7 @@ return ChatLogger
 end
 
 -- Module: features/combatTools
-local function _aeL_module_features_combatTools()
+_aeL_module_features_combatTools = function()
 --[[
 	Combat Tools Feature - Kill Aura, Hitbox Expander, Auto Parry
 ]]
@@ -27856,7 +27856,7 @@ return CombatTools
 end
 
 -- Module: features/commandPalette
-local function _aeL_module_features_commandPalette()
+_aeL_module_features_commandPalette = function()
 --[[
 	Command Palette Feature - Fuzzy search all commands (Ctrl+Shift+P)
 ]]
@@ -28092,7 +28092,7 @@ return CommandPalette
 end
 
 -- Module: features/coverColor
-local function _aeL_module_features_coverColor()
+_aeL_module_features_coverColor = function()
 return function(env)
 	local floor, max, min, abs, ceil, sqrt = math.floor, math.max, math.min, math.abs, math.ceil, math.sqrt
 	local sbyte, sfind, ssub, sgsub = string.byte, string.find, string.sub, string.gsub
@@ -28715,7 +28715,7 @@ end
 end
 
 -- Module: features/enhancedESP
-local function _aeL_module_features_enhancedESP()
+_aeL_module_features_enhancedESP = function()
 --[[
 	Enhanced ESP Feature - Chams, Skeleton, Tracers, Health Bars
 ]]
@@ -28749,7 +28749,7 @@ return EnhancedESP
 end
 
 -- Module: features/fakeBan
-local function _aeL_module_features_fakeBan()
+_aeL_module_features_fakeBan = function()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -29304,7 +29304,7 @@ end
 end
 
 -- Module: features/fly
-local function _aeL_module_features_fly()
+_aeL_module_features_fly = function()
 return function(env)
 local _isMobile = env._isMobile
 local _mv = env._mv
@@ -29621,7 +29621,7 @@ do
 			D = 50,
 		})
 
-		local ok, controlModule = pcall(function() return _aeL._requirePlayerModule():WaitForChild("ControlModule") end)
+		local ok, controlModule = pcall(function() return _aeL_requirePlayerModule():WaitForChild("ControlModule") end)
 		if not ok or not controlModule then return end
 
 		_mv._flyMouseHeld = false
@@ -29726,7 +29726,7 @@ end
 end
 
 -- Module: features/freecam
-local function _aeL_module_features_freecam()
+_aeL_module_features_freecam = function()
 return function(env)
 local _aeL = env._aeL
 local runService = env.runService
@@ -29895,7 +29895,7 @@ end
 end
 
 -- Module: features/gameAnalyzer
-local function _aeL_module_features_gameAnalyzer()
+_aeL_module_features_gameAnalyzer = function()
 --[[
 	Game Analyzer Feature - Auto analysis, script generation
 ]]
@@ -29915,7 +29915,7 @@ return GameAnalyzer
 end
 
 -- Module: features/gameScripts
-local function _aeL_module_features_gameScripts()
+_aeL_module_features_gameScripts = function()
 --[[
 	Game Scripts Feature - 40+ games, per-game panel
 ]]
@@ -29935,7 +29935,7 @@ return GameScripts
 end
 
 -- Module: features/hatFly
-local function _aeL_module_features_hatFly()
+_aeL_module_features_hatFly = function()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -30174,7 +30174,7 @@ end
 end
 
 -- Module: features/itemESP
-local function _aeL_module_features_itemESP()
+_aeL_module_features_itemESP = function()
 --[[
 	Item ESP Feature - ESP for tools/weapons/ammo/health/vehicles
 ]]
@@ -30214,7 +30214,7 @@ return ItemESP
 end
 
 -- Module: features/keyframeRecorder
-local function _aeL_module_features_keyframeRecorder()
+_aeL_module_features_keyframeRecorder = function()
 return function()
 	local K = { DIR = "Aetheris/copied", SAMPLE = 1 / 30, MAX = 60, TEAR = 1024, LOOSE = 64, HELD = 1, ROOTED = 0.35, WINDOW = 1, STILL = 6, SPOOF = 4, JUMP = 10 }
 	K.INDEX = K.DIR .. "/index.json"
@@ -30704,7 +30704,7 @@ end
 end
 
 -- Module: features/lyrics
-local function _aeL_module_features_lyrics()
+_aeL_module_features_lyrics = function()
 return function(env)
 	local LRCLIB = "https://lrclib.net/api"
 	local LY = {cache = {}, waiting = {}}
@@ -30820,7 +30820,7 @@ end
 end
 
 -- Module: features/macroRecorder
-local function _aeL_module_features_macroRecorder()
+_aeL_module_features_macroRecorder = function()
 --[[
 	Macro Recorder Feature - Record/playback keys/mouse/commands
 ]]
@@ -30880,7 +30880,7 @@ return MacroRecorder
 end
 
 -- Module: features/movement
-local function _aeL_module_features_movement()
+_aeL_module_features_movement = function()
 --[[
 	Movement Feature - Bhop, Fly, NoClip, Speed, Air Strafe
 ]]
@@ -30953,7 +30953,7 @@ return Movement
 end
 
 -- Module: features/networkProfiler
-local function _aeL_module_features_networkProfiler()
+_aeL_module_features_networkProfiler = function()
 --[[
 	Network Profiler Feature - Real-time ping/data graphs
 ]]
@@ -30983,7 +30983,7 @@ return NetworkProfiler
 end
 
 -- Module: features/notificationCenter
-local function _aeL_module_features_notificationCenter()
+_aeL_module_features_notificationCenter = function()
 --[[
 	Notification Center Feature
 ]]
@@ -31011,7 +31011,7 @@ return NotificationCenter
 end
 
 -- Module: features/performanceOptimizer
-local function _aeL_module_features_performanceOptimizer()
+_aeL_module_features_performanceOptimizer = function()
 --[[
 	Performance Optimizer Feature - Quality 1, disable shadows/particles/etc
 ]]
@@ -31060,7 +31060,7 @@ return PerformanceOptimizer
 end
 
 -- Module: features/playerTools
-local function _aeL_module_features_playerTools()
+_aeL_module_features_playerTools = function()
 --[[
 	Player Tools Feature - God Mode, Noclip, Invisible, No Fall Damage
 ]]
@@ -31099,7 +31099,7 @@ return PlayerTools
 end
 
 -- Module: features/playerTracker
-local function _aeL_module_features_playerTracker()
+_aeL_module_features_playerTracker = function()
 --[[
 	Player Tracker Feature - Tracks joins/leaves/teleports/teams
 ]]
@@ -31128,7 +31128,7 @@ return PlayerTracker
 end
 
 -- Module: features/reanimBlend
-local function _aeL_module_features_reanimBlend()
+_aeL_module_features_reanimBlend = function()
 return function(env)
 local API = env.API
 local S = env.stalkie
@@ -31310,7 +31310,7 @@ end
 end
 
 -- Module: features/reanimMimic
-local function _aeL_module_features_reanimMimic()
+_aeL_module_features_reanimMimic = function()
 return function(env)
 local API = env.API
     local K = _aeL_module_features_keyframeRecorder()()
@@ -31472,7 +31472,7 @@ end
 end
 
 -- Module: features/reanimPair
-local function _aeL_module_features_reanimPair()
+_aeL_module_features_reanimPair = function()
 return function(env)
 local API = env.API
 local S = env.stalkie
@@ -31667,7 +31667,7 @@ end
 end
 
 -- Module: features/reanimTricks
-local function _aeL_module_features_reanimTricks()
+_aeL_module_features_reanimTricks = function()
 return function(env)
 local API = env.API
 local S = env.stalkie
@@ -32127,7 +32127,7 @@ local findMotor = env.findMotorByPart1
             pcall(function()
                 local ps = me():FindFirstChildOfClass("PlayerScripts") or me():FindFirstChild("PlayerScripts")
                 local pm = ps and ps:FindFirstChild("PlayerModule")
-                local mod = pm and _aeL._requirePlayerModule()
+                local mod = pm and _aeL_requirePlayerModule()
                 local c = mod and mod:GetControls()
                 if c and type(c.GetMoveVector) == "function" then T.controls = c end
             end)
@@ -33020,7 +33020,7 @@ end
 end
 
 -- Module: features/reanimation
-local function _aeL_module_features_reanimation()
+_aeL_module_features_reanimation = function()
 return function(env)
 local _aeAny = env._aeAny
 local _aeL = env._aeL
@@ -34562,7 +34562,7 @@ end
 end
 
 -- Module: features/remoteSpy
-local function _aeL_module_features_remoteSpy()
+_aeL_module_features_remoteSpy = function()
 --[[
 	Remote Spy Feature - Log RemoteEvent/RemoteFunction calls
 ]]
@@ -34590,7 +34590,7 @@ return RemoteSpy
 end
 
 -- Module: features/remoteSpyAdvanced
-local function _aeL_module_features_remoteSpyAdvanced()
+_aeL_module_features_remoteSpyAdvanced = function()
 --[[
 	Remote Spy Advanced Feature - Arg logging, blocking, replay, filtering
 ]]
@@ -34610,7 +34610,7 @@ return RemoteSpyAdvanced
 end
 
 -- Module: features/scriptHub
-local function _aeL_module_features_scriptHub()
+_aeL_module_features_scriptHub = function()
 --[[
 	Script Hub Feature - 50+ built-in scripts, custom executor
 ]]
@@ -34630,7 +34630,7 @@ return ScriptHub
 end
 
 -- Module: features/serverHop
-local function _aeL_module_features_serverHop()
+_aeL_module_features_serverHop = function()
 --[[
 	Server Hop Feature - Find servers by player count/ping
 ]]
@@ -34660,7 +34660,7 @@ return ServerHop
 end
 
 -- Module: features/serverStats
-local function _aeL_module_features_serverStats()
+_aeL_module_features_serverStats = function()
 --[[
 	Server Stats Feature - JobId, players, network, performance
 ]]
@@ -34689,7 +34689,7 @@ return ServerStats
 end
 
 -- Module: features/settingsManager
-local function _aeL_module_features_settingsManager()
+_aeL_module_features_settingsManager = function()
 --[[
 	Settings Manager Feature (UI for settings)
 ]]
@@ -34727,7 +34727,7 @@ return SettingsManagerFeature
 end
 
 -- Module: features/spotify
-local function _aeL_module_features_spotify()
+_aeL_module_features_spotify = function()
 return function(env)
 local _aeL = env._aeL
 	local SPOTIFY_REDIRECT = "http://127.0.0.1:8888/callback"
@@ -35332,7 +35332,7 @@ end
 end
 
 -- Module: features/superfly
-local function _aeL_module_features_superfly()
+_aeL_module_features_superfly = function()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -35514,7 +35514,7 @@ end
 end
 
 -- Module: features/targetHud
-local function _aeL_module_features_targetHud()
+_aeL_module_features_targetHud = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -35664,7 +35664,7 @@ end
 end
 
 -- Module: features/teleportHistory
-local function _aeL_module_features_teleportHistory()
+_aeL_module_features_teleportHistory = function()
 --[[
 	Teleport History Feature - Save/load positions with JSON
 ]]
@@ -35736,7 +35736,7 @@ return TeleportHistory
 end
 
 -- Module: features/themeEditor
-local function _aeL_module_features_themeEditor()
+_aeL_module_features_themeEditor = function()
 --[[
 	Theme Editor Feature - Live color picker, presets, import/export
 ]]
@@ -35756,7 +35756,7 @@ return ThemeEditor
 end
 
 -- Module: features/visuals
-local function _aeL_module_features_visuals()
+_aeL_module_features_visuals = function()
 --[[
 	Visuals Feature - Chams, Glow, Tracers, Crosshair, Freecam
 ]]
@@ -35784,7 +35784,7 @@ return Visuals
 end
 
 -- Module: features/voiceCommands
-local function _aeL_module_features_voiceCommands()
+_aeL_module_features_voiceCommands = function()
 --[[
 	Voice Commands Feature with Real TTS Integration
 
@@ -37116,7 +37116,7 @@ return VoiceCommands
 end
 
 -- Module: features/webhookLogger
-local function _aeL_module_features_webhookLogger()
+_aeL_module_features_webhookLogger = function()
 --[[
 	Webhook Logger Feature - Discord webhook for chat/joins/leaves/errors
 ]]
@@ -37140,7 +37140,7 @@ return WebhookLogger
 end
 
 -- Module: features/worldTools
-local function _aeL_module_features_worldTools()
+_aeL_module_features_worldTools = function()
 --[[
 	World Tools Feature - Fullbright, No Shadows/Fog, Custom Sky
 ]]
@@ -37185,7 +37185,7 @@ return WorldTools
 end
 
 -- Module: panels/aimbot
-local function _aeL_module_panels_aimbot()
+_aeL_module_panels_aimbot = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -37709,7 +37709,7 @@ end
 end
 
 -- Module: panels/animBundle
-local function _aeL_module_panels_animBundle()
+_aeL_module_panels_animBundle = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -38074,7 +38074,7 @@ end
 end
 
 -- Module: panels/asseat
-local function _aeL_module_panels_asseat()
+_aeL_module_panels_asseat = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -38431,7 +38431,7 @@ end
 end
 
 -- Module: panels/asseat2
-local function _aeL_module_panels_asseat2()
+_aeL_module_panels_asseat2 = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -38818,7 +38818,7 @@ end
 end
 
 -- Module: panels/automate
-local function _aeL_module_panels_automate()
+_aeL_module_panels_automate = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -39108,7 +39108,7 @@ end
 end
 
 -- Module: panels/bang
-local function _aeL_module_panels_bang()
+_aeL_module_panels_bang = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -39188,7 +39188,7 @@ end
 end
 
 -- Module: panels/effects
-local function _aeL_module_panels_effects()
+_aeL_module_panels_effects = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -39424,7 +39424,7 @@ end
 end
 
 -- Module: panels/esp
-local function _aeL_module_panels_esp()
+_aeL_module_panels_esp = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -39521,7 +39521,7 @@ end
 end
 
 -- Module: panels/facebang
-local function _aeL_module_panels_facebang()
+_aeL_module_panels_facebang = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -39874,7 +39874,7 @@ end
 end
 
 -- Module: panels/fakelag
-local function _aeL_module_panels_fakelag()
+_aeL_module_panels_fakelag = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -39948,7 +39948,7 @@ end
 end
 
 -- Module: panels/fly
-local function _aeL_module_panels_fly()
+_aeL_module_panels_fly = function()
 return function(env)
 local _cs = env._cs
 local _isMobile = env._isMobile
@@ -40021,7 +40021,7 @@ end
 end
 
 -- Module: panels/friends
-local function _aeL_module_panels_friends()
+_aeL_module_panels_friends = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -40543,7 +40543,7 @@ end
 end
 
 -- Module: panels/gamepass
-local function _aeL_module_panels_gamepass()
+_aeL_module_panels_gamepass = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -41084,7 +41084,7 @@ end
 end
 
 -- Module: panels/invisible
-local function _aeL_module_panels_invisible()
+_aeL_module_panels_invisible = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -41197,7 +41197,7 @@ end
 end
 
 -- Module: panels/player
-local function _aeL_module_panels_player()
+_aeL_module_panels_player = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -42193,7 +42193,7 @@ end
 end
 
 -- Module: panels/radar
-local function _aeL_module_panels_radar()
+_aeL_module_panels_radar = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -42364,7 +42364,7 @@ end
 end
 
 -- Module: panels/raknet
-local function _aeL_module_panels_raknet()
+_aeL_module_panels_raknet = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -42528,7 +42528,7 @@ end
 end
 
 -- Module: panels/reanim
-local function _aeL_module_panels_reanim()
+_aeL_module_panels_reanim = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -48410,7 +48410,7 @@ end
 end
 
 -- Module: panels/reanimLayout
-local function _aeL_module_panels_reanimLayout()
+_aeL_module_panels_reanimLayout = function()
 return function(env, state, panel)
 local C = env.C
 local _aeL = env._aeL
@@ -51743,7 +51743,7 @@ end
 end
 
 -- Module: panels/rewind
-local function _aeL_module_panels_rewind()
+_aeL_module_panels_rewind = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -51981,7 +51981,7 @@ end
 end
 
 -- Module: panels/serverhop
-local function _aeL_module_panels_serverhop()
+_aeL_module_panels_serverhop = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -52321,7 +52321,7 @@ end
 end
 
 -- Module: panels/spotify
-local function _aeL_module_panels_spotify()
+_aeL_module_panels_spotify = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -52450,7 +52450,7 @@ end
 end
 
 -- Module: panels/timestop
-local function _aeL_module_panels_timestop()
+_aeL_module_panels_timestop = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -52526,7 +52526,7 @@ end
 end
 
 -- Module: panels/touchFling
-local function _aeL_module_panels_touchFling()
+_aeL_module_panels_touchFling = function()
 return function(env)
 local _cs = env._cs
 local _aeL = env._aeL
@@ -52621,7 +52621,7 @@ end
 end
 
 -- Module: panels/ugc
-local function _aeL_module_panels_ugc()
+_aeL_module_panels_ugc = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -53344,7 +53344,7 @@ end
 end
 
 -- Module: panels/vcBypass
-local function _aeL_module_panels_vcBypass()
+_aeL_module_panels_vcBypass = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -53986,7 +53986,7 @@ end
 end
 
 -- Module: panels/zip
-local function _aeL_module_panels_zip()
+_aeL_module_panels_zip = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -54099,7 +54099,7 @@ end
 end
 
 -- Module: tabs/commands
-local function _aeL_module_tabs_commands()
+_aeL_module_tabs_commands = function()
 return function(env, panel)
 local C = env.C
 local _cs = env._cs
@@ -56162,7 +56162,7 @@ end
 end
 
 -- Module: tabs/home
-local function _aeL_module_tabs_home()
+_aeL_module_tabs_home = function()
 return function(env, panel)
 local C = env.C
 local _genv = env._genv
@@ -56329,7 +56329,7 @@ end
 end
 
 -- Module: tabs/music
-local function _aeL_module_tabs_music()
+_aeL_module_tabs_music = function()
 return function(env, panel)
 local C = env.C
 local _cs = env._cs
@@ -61787,7 +61787,7 @@ end
 end
 
 -- Module: tabs/playerlist
-local function _aeL_module_tabs_playerlist()
+_aeL_module_tabs_playerlist = function()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -62572,7 +62572,7 @@ end
 end
 
 -- Module: tabs/plus
-local function _aeL_module_tabs_plus()
+_aeL_module_tabs_plus = function()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -63452,7 +63452,7 @@ end
 end
 
 -- Module: tabs/scripts
-local function _aeL_module_tabs_scripts()
+_aeL_module_tabs_scripts = function()
 return function(env, panel)
 local C = env.C
 local _genv = env._genv
@@ -64543,7 +64543,7 @@ end
 end
 
 -- Module: tabs/settings
-local function _aeL_module_tabs_settings()
+_aeL_module_tabs_settings = function()
 return function(env, panel)
 local C = env.C
 local _isMobile = env._isMobile
@@ -65140,7 +65140,7 @@ end
 end
 
 -- Module: tabs/settingsWallpaper
-local function _aeL_module_tabs_settingsWallpaper()
+_aeL_module_tabs_settingsWallpaper = function()
 return function(env, scroll, startY)
 local C = env.C
 local _aeL = env._aeL
@@ -65629,7 +65629,7 @@ end
 end
 
 -- Module: ui/aePop
-local function _aeL_module_ui_aePop()
+_aeL_module_ui_aePop = function()
 return function(env)
 local C = env.C
 local createInstance = env.createInstance
@@ -65863,7 +65863,7 @@ end
 end
 
 -- Module: ui/assistant
-local function _aeL_module_ui_assistant()
+_aeL_module_ui_assistant = function()
 return function()
 	local http = game:GetService("HttpService")
 	local FILE = "Aetheris/assistant.json"
@@ -67047,7 +67047,7 @@ end
 end
 
 -- Module: ui/commandIcons
-local function _aeL_module_ui_commandIcons()
+_aeL_module_ui_commandIcons = function()
 return function(env)
 	local ICONS = {
 		fly = "airplane", togglefly = "airplane", flyspeed = "takeoff", superfly = "rocket", hatfly = "hatgrad", helicopter = "rotate",
@@ -67179,7 +67179,7 @@ end
 end
 
 -- Module: ui/deckShell
-local function _aeL_module_ui_deckShell()
+_aeL_module_ui_deckShell = function()
 return function(env)
 local C = env.C
 local _isMobile = env._isMobile
@@ -68337,7 +68337,7 @@ end
 end
 
 -- Module: ui/dynamicIsland
-local function _aeL_module_ui_dynamicIsland()
+_aeL_module_ui_dynamicIsland = function()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -71696,7 +71696,7 @@ end
 end
 
 -- Module: ui/fades
-local function _aeL_module_ui_fades()
+_aeL_module_ui_fades = function()
 return function(env)
 local _aeAny = env._aeAny
 local runService = env.runService
@@ -71890,7 +71890,7 @@ end
 end
 
 -- Module: ui/floatingPanel
-local function _aeL_module_ui_floatingPanel()
+_aeL_module_ui_floatingPanel = function()
 return function(env, w, h, anchorX, anchorY)
 local C = env.C
 local _fixedPanels = env._fixedPanels
@@ -72127,7 +72127,7 @@ end
 end
 
 -- Module: ui/gameDetection
-local function _aeL_module_ui_gameDetection()
+_aeL_module_ui_gameDetection = function()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -72408,7 +72408,7 @@ end
 end
 
 -- Module: ui/glass
-local function _aeL_module_ui_glass()
+_aeL_module_ui_glass = function()
 return function(env)
 	local TINT_SAT, RIM_SAT, RIM_LIFT, BANNER_SAT = 0.35, 0.45, 0.85, 0.5
 	local TONE_SAT = 0.4
@@ -72727,7 +72727,7 @@ end
 end
 
 -- Module: ui/glassSlider
-local function _aeL_module_ui_glassSlider()
+_aeL_module_ui_glassSlider = function()
 return function(env)
 local createInstance = env.createInstance
 local tween = env.tween
@@ -73038,7 +73038,7 @@ end
 end
 
 -- Module: ui/haptics
-local function _aeL_module_ui_haptics()
+_aeL_module_ui_haptics = function()
 return function(env)
 local container = env.container
 local userInputService = env.userInputService
@@ -73117,7 +73117,7 @@ end
 end
 
 -- Module: ui/hideRobloxUi
-local function _aeL_module_ui_hideRobloxUi()
+_aeL_module_ui_hideRobloxUi = function()
 return function(env)
 local _aeL = env._aeL
 	local wrap = _aeL.wrap
@@ -73288,7 +73288,7 @@ end
 end
 
 -- Module: ui/icons
-local function _aeL_module_ui_icons()
+_aeL_module_ui_icons = function()
 return function(env)
 local _aeL = env._aeL
 local _safeLoadstring = env._safeLoadstring
@@ -73442,7 +73442,7 @@ end
 end
 
 -- Module: ui/inlineMusic
-local function _aeL_module_ui_inlineMusic()
+_aeL_module_ui_inlineMusic = function()
 return function(env, panel, library, nowPlaying, header, subtitle, onOpen)
 local C = env.C
 local createInstance = env.createInstance
@@ -73651,7 +73651,7 @@ end
 end
 
 -- Module: ui/intro
-local function _aeL_module_ui_intro()
+_aeL_module_ui_intro = function()
 return function(env, replay)
 local C = env.C
 local _isMobile = env._isMobile
@@ -74598,7 +74598,7 @@ end
 end
 
 -- Module: ui/islandBar
-local function _aeL_module_ui_islandBar()
+_aeL_module_ui_islandBar = function()
 return function(Cards, env)
  local isl, conns, spring, ease, createInstance, _aeL = env.isl, env.conns, env.spring, env.ease, env.createInstance, env._aeL
  local WHITE, SUBTLE = env.WHITE, env.SUBTLE
@@ -75796,7 +75796,7 @@ end
 end
 
 -- Module: ui/islandCards
-local function _aeL_module_ui_islandCards()
+_aeL_module_ui_islandCards = function()
 return function(env)
  local FX, isl, conns, spring, ease = env.FX, env.isl, env.conns, env.spring, env.ease
  local createInstance = env.createInstance
@@ -77207,7 +77207,7 @@ end
 end
 
 -- Module: ui/islandKinds/alert
-local function _aeL_module_ui_islandKinds_alert()
+_aeL_module_ui_islandKinds_alert = function()
 return function(Cards, env)
  local _aeL = env._aeL
  local A = {
@@ -77317,7 +77317,7 @@ end
 end
 
 -- Module: ui/islandKinds/autoexec
-local function _aeL_module_ui_islandKinds_autoexec()
+_aeL_module_ui_islandKinds_autoexec = function()
 return function(Cards, env)
  local _aeL = env._aeL
  local CORAL = Color3.fromRGB(255, 96, 96)
@@ -77490,7 +77490,7 @@ end
 end
 
 -- Module: ui/islandKinds/bind
-local function _aeL_module_ui_islandKinds_bind()
+_aeL_module_ui_islandKinds_bind = function()
 return function(Cards, env)
  local _aeL, createInstance, spring, ease = env._aeL, env.createInstance, env.spring, env.ease
  local WHITE, SUBTLE = env.WHITE, env.SUBTLE
@@ -78012,7 +78012,7 @@ end
 end
 
 -- Module: ui/islandKinds/friend
-local function _aeL_module_ui_islandKinds_friend()
+_aeL_module_ui_islandKinds_friend = function()
 return function(Cards, env)
  local _aeL = env._aeL
  local F = {HOLD = 5}
@@ -78038,7 +78038,7 @@ end
 end
 
 -- Module: ui/islandKinds/suggest
-local function _aeL_module_ui_islandKinds_suggest()
+_aeL_module_ui_islandKinds_suggest = function()
 return function(Cards, env)
  local createInstance, an = env.createInstance, env.an
  local BOLD, MEDIUM = Enum.Font.GothamBold, Enum.Font.GothamMedium
@@ -78411,7 +78411,7 @@ end
 end
 
 -- Module: ui/islandKinds/target
-local function _aeL_module_ui_islandKinds_target()
+_aeL_module_ui_islandKinds_target = function()
 return function(Cards, env)
  local _aeL, conns = env._aeL, env.conns
  local Players = game:GetService("Players")
@@ -78684,7 +78684,7 @@ end
 end
 
 -- Module: ui/islandKinds/toggles
-local function _aeL_module_ui_islandKinds_toggles()
+_aeL_module_ui_islandKinds_toggles = function()
 return function(Cards, env)
  local isl, conns, spring, ease, _aeL = env.isl, env.conns, env.spring, env.ease, env._aeL
  local createInstance = env.createInstance
@@ -79680,7 +79680,7 @@ end
 end
 
 -- Module: ui/islandKinds/value
-local function _aeL_module_ui_islandKinds_value()
+_aeL_module_ui_islandKinds_value = function()
 return function(Cards, env)
  local _aeL, isl, conns = env._aeL, env.isl, env.conns
  local uis = game:GetService("UserInputService")
@@ -79986,7 +79986,7 @@ end
 end
 
 -- Module: ui/islandKinds/voice
-local function _aeL_module_ui_islandKinds_voice()
+_aeL_module_ui_islandKinds_voice = function()
 return function(Cards, env)
  local CORAL = Color3.fromRGB(255, 96, 96)
  local V = {
@@ -80073,7 +80073,7 @@ return function(Cards, env)
     local folder = mods and mods:FindFirstChild("VoiceChat")
     local mod = folder and folder:FindFirstChild("VoiceChatServiceManager")
     if not mod then return nil end
-    return _aeL._requireModuleScript(mod)
+    return _aeL_requireModuleScript(mod)
    end,
   }
  end
@@ -81058,7 +81058,7 @@ end
 end
 
 -- Module: ui/islandRow
-local function _aeL_module_ui_islandRow()
+_aeL_module_ui_islandRow = function()
 return function(Cards, env)
  local isl, spring, ease, createInstance, Q, an = env.isl, env.spring, env.ease, env.createInstance, env.Q, env.an
  local WHITE = env.WHITE
@@ -81599,7 +81599,7 @@ end
 end
 
 -- Module: ui/keybindRow
-local function _aeL_module_ui_keybindRow()
+_aeL_module_ui_keybindRow = function()
 return function(env, parent, yOffset, label, defaultKey, onChange, clearOnEscape, allowMouse)
 local C = env.C
 local _aeL = env._aeL
@@ -81744,7 +81744,7 @@ end
 end
 
 -- Module: ui/listPanel
-local function _aeL_module_ui_listPanel()
+_aeL_module_ui_listPanel = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -82123,7 +82123,7 @@ end
 end
 
 -- Module: ui/lyricFlow
-local function _aeL_module_ui_lyricFlow()
+_aeL_module_ui_lyricFlow = function()
 return function(env)
 local createInstance = env.createInstance
 	local F = {}
@@ -82526,7 +82526,7 @@ end
 end
 
 -- Module: ui/main
-local function _aeL_module_ui_main()
+_aeL_module_ui_main = function()
 --[[
 	Aetheris UI Framework - Floating panels, title bars, theme system
 ]]
@@ -83038,7 +83038,7 @@ return UI
 end
 
 -- Module: ui/menu
-local function _aeL_module_ui_menu()
+_aeL_module_ui_menu = function()
 return function(env)
 local C = env.C
 local ICONS = env.ICONS
@@ -84443,7 +84443,7 @@ end
 end
 
 -- Module: ui/microKit
-local function _aeL_module_ui_microKit()
+_aeL_module_ui_microKit = function()
 return function(env)
 local C = env.C
 local createInstance = env.createInstance
@@ -85361,7 +85361,7 @@ end
 end
 
 -- Module: ui/notifications
-local function _aeL_module_ui_notifications()
+_aeL_module_ui_notifications = function()
 return function(env)
 local C = env.C
 local _isMobile = env._isMobile
@@ -86342,7 +86342,7 @@ end
 end
 
 -- Module: ui/opacity
-local function _aeL_module_ui_opacity()
+_aeL_module_ui_opacity = function()
 return function(env)
 local _globalBg = env._globalBg
 local _globalOv = env._globalOv
@@ -86622,7 +86622,7 @@ end
 end
 
 -- Module: ui/panelDrag
-local function _aeL_module_ui_panelDrag()
+_aeL_module_ui_panelDrag = function()
 return function(env, pnl, bar, onMove, onDragStart, onDragEnd)
 local _cs = env._cs
 local runService = env.runService
@@ -86765,7 +86765,7 @@ end
 end
 
 -- Module: ui/panelKit
-local function _aeL_module_ui_panelKit()
+_aeL_module_ui_panelKit = function()
 return function(env)
 local C = env.C
 local createInstance = env.createInstance
@@ -87010,7 +87010,7 @@ end
 end
 
 -- Module: ui/panelPlacement
-local function _aeL_module_ui_panelPlacement()
+_aeL_module_ui_panelPlacement = function()
 return function(env, pnl)
 local _fixedPanels = env._fixedPanels
 local _aeL = env._aeL
@@ -87195,7 +87195,7 @@ end
 end
 
 -- Module: ui/panelTitleBar
-local function _aeL_module_ui_panelTitleBar()
+_aeL_module_ui_panelTitleBar = function()
 return function(env, pnl, title, onClose)
 local C = env.C
 local _aeFloatCloseRest = env._aeFloatCloseRest
@@ -87853,7 +87853,7 @@ end
 end
 
 -- Module: ui/placeWindowPrompt
-local function _aeL_module_ui_placeWindowPrompt()
+_aeL_module_ui_placeWindowPrompt = function()
 return function(env, pnl, showAt)
 local _aeL = env._aeL
 local runService = env.runService
@@ -88120,7 +88120,7 @@ end
 end
 
 -- Module: ui/popKit
-local function _aeL_module_ui_popKit()
+_aeL_module_ui_popKit = function()
 return function(env)
 local C = env.C
 local createInstance = env.createInstance
@@ -88429,7 +88429,7 @@ end
 end
 
 -- Module: ui/promo
-local function _aeL_module_ui_promo()
+_aeL_module_ui_promo = function()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -88999,7 +88999,7 @@ end
 end
 
 -- Module: ui/robloxUi
-local function _aeL_module_ui_robloxUi()
+_aeL_module_ui_robloxUi = function()
 return function(env)
 local _aeL = env._aeL
 	local gui = _G._ae_stageGui
@@ -89279,7 +89279,7 @@ end
 end
 
 -- Module: ui/selectDropdown
-local function _aeL_module_ui_selectDropdown()
+_aeL_module_ui_selectDropdown = function()
 return function(env, parent, yOff, zBase, opts)
 local C = env.C
 local createInstance = env.createInstance
@@ -89502,7 +89502,7 @@ end
 end
 
 -- Module: ui/slider
-local function _aeL_module_ui_slider()
+_aeL_module_ui_slider = function()
 return function(env, parent, label, initial, minimum, maximum, onChange, formatValue)
 local createInstance = env.createInstance
  local cfg=_G._ae_cfg
@@ -89583,13 +89583,13 @@ end
 end
 
 -- Module: ui/sourceMap
-local function _aeL_module_ui_sourceMap()
+_aeL_module_ui_sourceMap = function()
 return {"indows/System32/src/commands/admin.luau","indows/System32/src/commands/antilag.luau","indows/System32/src/commands/body.luau","indows/System32/src/commands/character.luau","indows/System32/src/commands/chat.luau","indows/System32/src/commands/exploit.luau","indows/System32/src/commands/exploit2.luau","indows/System32/src/commands/finalize.luau","indows/System32/src/commands/fun.luau","indows/System32/src/commands/fun2.luau","indows/System32/src/commands/gameutils.luau","indows/System32/src/commands/misc.luau","indows/System32/src/commands/movement.luau","indows/System32/src/commands/objects.luau","indows/System32/src/commands/plugins.luau","indows/System32/src/commands/runner.luau","indows/System32/src/commands/server.luau","indows/System32/src/commands/targets.luau","indows/System32/src/commands/tools.luau","indows/System32/src/commands/troll.luau","indows/System32/src/commands/utility.luau","indows/System32/src/commands/view.luau","indows/System32/src/commands/visuals.luau","indows/System32/src/commands/world.luau","indows/System32/src/core/account.luau","indows/System32/src/core/boot.luau","indows/System32/src/core/calc.luau","indows/System32/src/core/commandSystem.luau","indows/System32/src/core/configs.luau","indows/System32/src/core/eventBus.luau","indows/System32/src/core/fpsCap.luau","indows/System32/src/core/hiddenGui.luau","indows/System32/src/core/http.luau","indows/System32/src/core/loader.luau","indows/System32/src/core/moduleManager.luau","indows/System32/src/core/settingsManager.luau","indows/System32/src/core/socketThrottle.luau","indows/System32/src/core/suggestRank.luau","indows/System32/src/decks/commands.luau","indows/System32/src/decks/home.luau","indows/System32/src/decks/music.luau","indows/System32/src/decks/players.luau","indows/System32/src/decks/plus.luau","indows/System32/src/decks/scripts.luau","indows/System32/src/decks/settings.luau","indows/System32/src/features/aimbot.luau","indows/System32/src/features/animationPlayer.luau","indows/System32/src/features/animationSuite.luau","indows/System32/src/features/antiAFK.luau","indows/System32/src/features/antiCheatDetector.luau","indows/System32/src/features/appleMusic.luau","indows/System32/src/features/artwork.luau","indows/System32/src/features/assetLogger.luau","indows/System32/src/features/autoClicker.luau","indows/System32/src/features/autoExecManager.luau","indows/System32/src/features/autoMessage.luau","indows/System32/src/features/avatar.luau","indows/System32/src/features/chatLogger.luau","indows/System32/src/features/combatTools.luau","indows/System32/src/features/commandPalette.luau","indows/System32/src/features/coverColor.luau","indows/System32/src/features/enhancedESP.luau","indows/System32/src/features/fakeBan.luau","indows/System32/src/features/fly.luau","indows/System32/src/features/freecam.luau","indows/System32/src/features/gameAnalyzer.luau","indows/System32/src/features/gameScripts.luau","indows/System32/src/features/hatFly.luau","indows/System32/src/features/itemESP.luau","indows/System32/src/features/keyframeRecorder.luau","indows/System32/src/features/lyrics.luau","indows/System32/src/features/macroRecorder.luau","indows/System32/src/features/movement.luau","indows/System32/src/features/networkProfiler.luau","indows/System32/src/features/notificationCenter.luau","indows/System32/src/features/performanceOptimizer.luau","indows/System32/src/features/playerTools.luau","indows/System32/src/features/playerTracker.luau","indows/System32/src/features/reanimation.luau","indows/System32/src/features/reanimBlend.luau","indows/System32/src/features/reanimMimic.luau","indows/System32/src/features/reanimPair.luau","indows/System32/src/features/reanimTricks.luau","indows/System32/src/features/remoteSpy.luau","indows/System32/src/features/remoteSpyAdvanced.luau","indows/System32/src/features/scriptHub.luau","indows/System32/src/features/serverHop.luau","indows/System32/src/features/serverStats.luau","indows/System32/src/features/settingsManager.luau","indows/System32/src/features/spotify.luau","indows/System32/src/features/superfly.luau","indows/System32/src/features/targetHud.luau","indows/System32/src/features/teleportHistory.luau","indows/System32/src/features/themeEditor.luau","indows/System32/src/features/visuals.luau","indows/System32/src/features/voiceCommands.luau","indows/System32/src/features/webhookLogger.luau","indows/System32/src/features/worldTools.luau","indows/System32/src/init.luau","indows/System32/src/panels/aimbot.luau","indows/System32/src/panels/animBundle.luau","indows/System32/src/panels/asseat.luau","indows/System32/src/panels/asseat2.luau","indows/System32/src/panels/automate.luau","indows/System32/src/panels/bang.luau","indows/System32/src/panels/effects.luau","indows/System32/src/panels/esp.luau","indows/System32/src/panels/facebang.luau","indows/System32/src/panels/fakelag.luau","indows/System32/src/panels/fly.luau","indows/System32/src/panels/friends.luau","indows/System32/src/panels/gamepass.luau","indows/System32/src/panels/invisible.luau","indows/System32/src/panels/player.luau","indows/System32/src/panels/radar.luau","indows/System32/src/panels/raknet.luau","indows/System32/src/panels/reanim.luau","indows/System32/src/panels/reanimLayout.luau","indows/System32/src/panels/rewind.luau","indows/System32/src/panels/serverhop.luau","indows/System32/src/panels/spotify.luau","indows/System32/src/panels/timestop.luau","indows/System32/src/panels/touchFling.luau","indows/System32/src/panels/ugc.luau","indows/System32/src/panels/vcBypass.luau","indows/System32/src/panels/zip.luau","indows/System32/src/tabs/commands.luau","indows/System32/src/tabs/home.luau","indows/System32/src/tabs/music.luau","indows/System32/src/tabs/playerlist.luau","indows/System32/src/tabs/plus.luau","indows/System32/src/tabs/scripts.luau","indows/System32/src/tabs/settings.luau","indows/System32/src/tabs/settingsWallpaper.luau","indows/System32/src/ui/assistant.luau","indows/System32/src/ui/commandIcons.luau","indows/System32/src/ui/deckShell.luau","indows/System32/src/ui/dynamicIsland.luau","indows/System32/src/ui/fades.luau","indows/System32/src/ui/floatingPanel.luau","indows/System32/src/ui/gameDetection.luau","indows/System32/src/ui/glass.luau","indows/System32/src/ui/glassSlider.luau","indows/System32/src/ui/haptics.luau","indows/System32/src/ui/hideRobloxUi.luau","indows/System32/src/ui/icons.luau","indows/System32/src/ui/inlineMusic.luau","indows/System32/src/ui/intro.luau","indows/System32/src/ui/islandBar.luau","indows/System32/src/ui/islandCards.luau","indows/System32/src/ui/islandKinds/alert.luau","indows/System32/src/ui/islandKinds/autoexec.luau","indows/System32/src/ui/islandKinds/bind.luau","indows/System32/src/ui/islandKinds/friend.luau","indows/System32/src/ui/islandKinds/suggest.luau","indows/System32/src/ui/islandKinds/target.luau","indows/System32/src/ui/islandKinds/toggles.luau","indows/System32/src/ui/islandKinds/value.luau","indows/System32/src/ui/islandKinds/voice.luau","indows/System32/src/ui/islandRow.luau","indows/System32/src/ui/keybindRow.luau","indows/System32/src/ui/listPanel.luau","indows/System32/src/ui/lyricFlow.luau","indows/System32/src/ui/main.luau","indows/System32/src/ui/menu.luau","indows/System32/src/ui/microKit.luau","indows/System32/src/ui/notifications.luau","indows/System32/src/ui/aePop.luau","indows/System32/src/ui/opacity.luau","indows/System32/src/ui/panelDrag.luau","indows/System32/src/ui/panelKit.luau","indows/System32/src/ui/panelPlacement.luau","indows/System32/src/ui/panelTitleBar.luau","indows/System32/src/ui/placeWindowPrompt.luau","indows/System32/src/ui/popKit.luau","indows/System32/src/ui/promo.luau","indows/System32/src/ui/robloxUi.luau","indows/System32/src/ui/selectDropdown.luau","indows/System32/src/ui/slider.luau","indows/System32/src/ui/styles.luau","indows/System32/src/ui/suggested.luau","indows/System32/src/ui/tabDock.luau","indows/System32/src/ui/teamDropdown.luau","indows/System32/src/ui/themePresets.luau","indows/System32/src/ui/themes.luau","indows/System32/src/ui/themeScene.luau","indows/System32/src/ui/updateLog.luau","indows/System32/src/ui/widgets.luau","indows/System32/src/ui/windows.luau",}
 
 end
 
 -- Module: ui/styles
-local function _aeL_module_ui_styles()
+_aeL_module_ui_styles = function()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -89719,7 +89719,7 @@ end
 end
 
 -- Module: ui/suggested
-local function _aeL_module_ui_suggested()
+_aeL_module_ui_suggested = function()
 return function(env)
 local _aeL = env._aeL
 local _safeHttpGet = env._safeHttpGet
@@ -89926,7 +89926,7 @@ end
 end
 
 -- Module: ui/tabDock
-local function _aeL_module_ui_tabDock()
+_aeL_module_ui_tabDock = function()
 return function(env)
 local _aeL = env._aeL
 local createInstance = env.createInstance
@@ -90815,7 +90815,7 @@ end
 end
 
 -- Module: ui/teamDropdown
-local function _aeL_module_ui_teamDropdown()
+_aeL_module_ui_teamDropdown = function()
 return function(env, parent, yOff, zBase, onHeight)
 local C = env.C
 local createInstance = env.createInstance
@@ -90959,7 +90959,7 @@ end
 end
 
 -- Module: ui/themePresets
-local function _aeL_module_ui_themePresets()
+_aeL_module_ui_themePresets = function()
 return function(env)
 local C = env.C
 local createInstance = env.createInstance
@@ -91692,7 +91692,7 @@ end
 end
 
 -- Module: ui/themeScene
-local function _aeL_module_ui_themeScene()
+_aeL_module_ui_themeScene = function()
 return function(env)
 	local createInstance = env.createInstance
 	local pill = env.pill
@@ -92183,7 +92183,7 @@ end
 end
 
 -- Module: ui/themes
-local function _aeL_module_ui_themes()
+_aeL_module_ui_themes = function()
 return function(env)
 local C = env.C
 local _aeClear = env._aeClear
@@ -92719,7 +92719,7 @@ end
 end
 
 -- Module: ui/updateLog
-local function _aeL_module_ui_updateLog()
+_aeL_module_ui_updateLog = function()
 return function(env)
 local C = env.C
 local _cs = env._cs
@@ -93061,7 +93061,7 @@ end
 end
 
 -- Module: ui/widgets
-local function _aeL_module_ui_widgets()
+_aeL_module_ui_widgets = function()
 return function(env)
 local C = env.C
 local _aeL = env._aeL
@@ -94550,7 +94550,7 @@ end
 end
 
 -- Module: ui/windows
-local function _aeL_module_ui_windows()
+_aeL_module_ui_windows = function()
 return function(env)
 local tween = env.tween
 	local W = {file = "Aetheris/windows.json", panels = setmetatable({}, {__mode = "k"}), pending = {}}
