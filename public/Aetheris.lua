@@ -20804,7 +20804,6 @@ local tween = env.tween
   return out
  end
  function D.detail(info)
-  if info.provider == "novoline" then return info end
   if info.provider == "roscripts" then
    local data = D.getJson("https://api.roscripts.io/v1/scripts/" .. hs:UrlEncode(info.id or info.slug or ""))
    local r = data and data.result
@@ -22311,8 +22310,8 @@ local tween = env.tween
     end),
 
    {cat = "Music", group = "Source", kind = "chips", label = "Play music from", desc = "Spotify needs Premium, Apple Music needs a Mac", keys = "music spotify soundcloud apple music itunes source library player",
-    options = function() return {{"novoline", "SoundCloud"}, {"spotify", "Spotify"}, {"apple", "Apple Music"}} end,
-    get = function() return (_G._ae_musicApple == true and "apple") or (_G._ae_musicSpotify == true and "spotify") or "novoline" end,
+    options = function() return {{"soundcloud", "SoundCloud"}, {"spotify", "Spotify"}, {"apple", "Apple Music"}} end,
+    get = function() return (_G._ae_musicApple == true and "apple") or (_G._ae_musicSpotify == true and "spotify") or "soundcloud" end,
     set = function(v)
      local sp, am = _G._ae_spotify, _G._ae_appleMusic
      if v == "spotify" and not (sp and sp.connected()) then
@@ -62607,7 +62606,7 @@ local tween = env.tween
             task.wait(0.25)
         end
         _plus_client_state = "missing"
-        warn("novoline: nametags_client not found for Plus tab")
+        warn("aetheris: nametags_client not found for Plus tab")
     end)
 
     local _plus_cmd_list = {
@@ -66141,7 +66140,7 @@ return function()
 		if not table.find(A.files(), path) then return nil, "No such file. Use a path from the source file list." end
 		local body, status = A.blobs[path], nil
 		if not body then body, status = fetch(REPO .. "/raw/main/src/" .. path) end
-		if not body then return nil, "Could not download this file, GitLab answered " .. tostring(status) .. "." end
+		if not body then return nil, "Could not download this file, GitHub answered " .. tostring(status) .. "." end
 		if type(body) == "string" then
 			body = string.split(body, "\n")
 			A.blobs[path] = body
@@ -66572,7 +66571,7 @@ return function()
 			'{"type":"read","path":"panels/vcBypass.luau","line":1} returns up to 400 lines of a Aetheris source file, starting at that line.',
 			'{"type":"grep","path":"tabs/music.luau","find":"text"} lists the lines of that file that contain the text. Use it to find the right place in a large file.',
 			TOOL_NOTES,
-			"Aetheris source files, under src/ in its GitLab repository: " .. table.concat(A.files(), ", ") .. ".",
+			"Aetheris source files, under src/ in its GitHub repository: " .. table.concat(A.files(), ", ") .. ".",
 			"Actions you may use:",
 			'{"type":"command","text":"name and arguments"} runs one of the commands listed at the end. Player arguments accept the start of a name.',
 			'{"type":"theme","name":"' .. table.concat(_G._ae_themeNames and _G._ae_themeNames() or {}, " | ") .. '"} or {"type":"theme","color":"#RRGGBB"} changes the look.',
