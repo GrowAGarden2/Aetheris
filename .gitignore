@@ -1,0 +1,5 @@
+# Ignore everything except public/Aetheris.lua
+/*
+!public/
+public/*
+!public/Aetheris.lua
