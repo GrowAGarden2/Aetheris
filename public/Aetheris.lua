@@ -94,6 +94,7 @@ local function _aeL_require_command(name) local func = _aeL_command_modules[name
 
 -- UI module lookup
 local _aeL_ui_modules = {
+    ["aePop"] = _aeL_module_ui_aePop,
     ["assistant"] = _aeL_module_ui_assistant,
     ["commandIcons"] = _aeL_module_ui_commandIcons,
     ["deckShell"] = _aeL_module_ui_deckShell,
@@ -118,7 +119,6 @@ local _aeL_ui_modules = {
     ["menu"] = _aeL_module_ui_menu,
     ["microKit"] = _aeL_module_ui_microKit,
     ["notifications"] = _aeL_module_ui_notifications,
-    ["nvPop"] = _aeL_module_ui_nvPop,
     ["opacity"] = _aeL_module_ui_opacity,
     ["panelDrag"] = _aeL_module_ui_panelDrag,
     ["panelKit"] = _aeL_module_ui_panelKit,
@@ -1200,25 +1200,25 @@ local userInputService = env.userInputService
 	end)
 	local function watchFlyDeath()
 		if _cs.flyDiedConn then _cs.flyDiedConn:Disconnect() ; _cs.flyDiedConn = nil end
-		if _isMobile or not _G._nvMove.FLYING then return end
+		if _isMobile or not _G._aeMove.FLYING then return end
 		local hum = _aeL.lp.Character and _aeL.lp.Character:FindFirstChildOfClass("Humanoid")
 		if not hum then return end
 		_cs.flyDiedConn = hum.Died:Connect(function()
 			if _cs.flyDiedConn then _cs.flyDiedConn:Disconnect() ; _cs.flyDiedConn = nil end
-			if _G._nvMove.FLYING then pcall(_aeL.NOFLY) end
+			if _G._aeMove.FLYING then pcall(_aeL.NOFLY) end
 			local prof = _G._ae_profileRuntime
 			if prof and prof.drop then prof:drop("fly") end
 		end)
 	end
 	reg("fly",         "Start flying; optional speed",  "<s>", {"f"},     function(a)
 		local v = tonumber(a[2])
-		if v and _G._nvMove.FLYING then _aeL.setFlySpeed(v) ; _aeL.notify("Fly", "Speed " .. v, 3) ; return end
+		if v and _G._aeMove.FLYING then _aeL.setFlySpeed(v) ; _aeL.notify("Fly", "Speed " .. v, 3) ; return end
 		_aeL.NOFLY() ; task.wait() ; _aeL.sFLY()
 		watchFlyDeath()
 		if v then _aeL.setFlySpeed(v) end
 	end)
 	reg("zip", "Open Zip panel; teleport forward", "", function()
-		_G._nvEnsurePanel("_zipPanel", _G._initZipPanel or _initZipPanel)
+		_G._aeEnsurePanel("_zipPanel", _G._initZipPanel or _initZipPanel)
 		if _G._zipPanel then _G._zipPanel.Visible = not _G._zipPanel.Visible end
 	end)
 	reg("unfly",       "Stop flying",                   "", {"uf", "nofly"},        function()
@@ -1226,14 +1226,14 @@ local userInputService = env.userInputService
 	end)
 	reg("superfly",    "Open Superfly panel (mouse/touch flight)", "<s>", {"sfly", "sflymode"}, function(a)
 		if a[2] and tonumber(a[2]) then _aeL.setFlySpeed(tonumber(a[2])) end
-		_G._nvEnsurePanel("_flyPanel", _G._initFlyPanel or _initFlyPanel)
+		_G._aeEnsurePanel("_flyPanel", _G._initFlyPanel or _initFlyPanel)
 		if _G._flyPanel then _G._flyPanel.Visible = not _G._flyPanel.Visible end
 	end)
 	reg("unsuperfly",  "Disable superfly mode",         "", {"usfly", "nosuperfly"}, function()
-		if _G._nvSuperfly then
-			_G._nvSuperfly.enabled = false
-			if _G._nvSuperfly.conn then _G._nvSuperfly.conn:Disconnect() ; _G._nvSuperfly.conn = nil end
-			if _G._nvSuperfly.stopTracks then pcall(_G._nvSuperfly.stopTracks) end
+		if _G._aeSuperfly then
+			_G._aeSuperfly.enabled = false
+			if _G._aeSuperfly.conn then _G._aeSuperfly.conn:Disconnect() ; _G._aeSuperfly.conn = nil end
+			if _G._aeSuperfly.stopTracks then pcall(_G._aeSuperfly.stopTracks) end
 		end
 		_aeL.NOFLY()
 		if _G._flyToggleSet then pcall(_G._flyToggleSet, false, false) end
@@ -1249,18 +1249,18 @@ local userInputService = env.userInputService
 		_aeL.notify("HatFly", "Disabled")
 	end)
 	reg("togglefly",   "Toggle fly on/off",             "", {"tf"},        function()
-		if _G._nvMove.FLYING then _aeL.NOFLY() else _aeL.NOFLY() ; task.wait() ; _aeL.sFLY() end
+		if _G._aeMove.FLYING then _aeL.NOFLY() else _aeL.NOFLY() ; task.wait() ; _aeL.sFLY() end
 		watchFlyDeath()
 		local prof = _G._ae_profileRuntime
 		if prof and prof.drop then
-			if _G._nvMove.FLYING then prof:set("fly", prof.activeArgs.fly or "") else prof:drop("fly") end
+			if _G._aeMove.FLYING then prof:set("fly", prof.activeArgs.fly or "") else prof:drop("fly") end
 		end
 	end)
 	reg("noclip",      "Walk through walls",        "", {"nc"},   function()
-		_G._nvMove.setNoclip("user", true)
+		_G._aeMove.setNoclip("user", true)
 	end)
 	reg("unnoclip",    "Restore collision",         "", {"unc", "clip"},   function()
-		_G._nvMove.setNoclip("user", false)
+		_G._aeMove.setNoclip("user", false)
 	end)
 	do
 	local function infJumpStopState()
@@ -1332,8 +1332,8 @@ local userInputService = env.userInputService
 		end)
 		_mv.infJumpConn = nil
 		infJumpStopState()
-		if _G._nvInfJumpSetEnable then
-			pcall(_G._nvInfJumpSetEnable, false, false)
+		if _G._aeInfJumpSetEnable then
+			pcall(_G._aeInfJumpSetEnable, false, false)
 		end
 	end
 
@@ -1352,7 +1352,7 @@ local userInputService = env.userInputService
 		local pk = _G._ae_popC
 		local card = pk.group(pk.body(pnl), 0, 97)
 
-		_G._nvInfJumpSetEnable = pk.toggleRow(card, 0, "Enable", "Jump again in mid air", "run", false, function(on)
+		_G._aeInfJumpSetEnable = pk.toggleRow(card, 0, "Enable", "Jump again in mid air", "run", false, function(on)
 			if on then
 				startInfJump()
 				_aeL.notify("InfJump", "Enabled")
@@ -1364,7 +1364,7 @@ local userInputService = env.userInputService
 				infJumpStopState()
 				_aeL.notify("InfJump", "Disabled")
 			end
-			if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("infjump", on) end
+			if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("infjump", on) end
 		end)
 		pk.line(card, 48)
 		pk.toggleRow(card, 49, "Land then jump", "Off lets held jump keep flying", "walk", _mv.infJumpLandOnly == true, function(on)
@@ -1375,19 +1375,19 @@ local userInputService = env.userInputService
 		pcall(function() _aeL.applyThemeTo(pnl) end)
 	end
 	_G._initInfJumpPanel = _initInfJumpPanel
-	_G._nvPanelEnable = _G._nvPanelEnable or {}
-	_G._nvPanelEnable.infjump = {
+	_G._aePanelEnable = _G._aePanelEnable or {}
+	_G._aePanelEnable.infjump = {
 		ensure = function()
-			_G._nvEnsurePanel("_infJumpPanel", _G._initInfJumpPanel or _initInfJumpPanel)
+			_G._aeEnsurePanel("_infJumpPanel", _G._initInfJumpPanel or _initInfJumpPanel)
 			if _G._infJumpPanel then _G._infJumpPanel.Visible = true end
 		end,
 		setOn = function(on, fire)
-			if _G._nvInfJumpSetEnable then _G._nvInfJumpSetEnable(on, fire ~= false) end
+			if _G._aeInfJumpSetEnable then _G._aeInfJumpSetEnable(on, fire ~= false) end
 		end,
 	}
 
 	reg("infjump",     "Open infjump panel",        "", {"ij", "infinitejump"},   function()
-		_G._nvEnsurePanel("_infJumpPanel", _G._initInfJumpPanel or _initInfJumpPanel)
+		_G._aeEnsurePanel("_infJumpPanel", _G._initInfJumpPanel or _initInfJumpPanel)
 		if _G._infJumpPanel then
 			_G._infJumpPanel.Visible = not _G._infJumpPanel.Visible
 		end
@@ -1602,8 +1602,8 @@ local userInputService = env.userInputService
 		pcall(function()
 			if hum then hum.WalkSpeed = _swOrigWs end
 		end)
-		if _G._nvStatWalkSetEnable then
-			pcall(_G._nvStatWalkSetEnable, false, false)
+		if _G._aeStatWalkSetEnable then
+			pcall(_G._aeStatWalkSetEnable, false, false)
 		end
 		if not silent then
 			_aeL.notify("StatWalk", "Disabled")
@@ -1670,10 +1670,10 @@ local userInputService = env.userInputService
 					stopStatWalk(true)
 					_aeL.notify("StatWalk", "Disabled")
 				end
-				if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("stationarywalk", v) end
+				if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("stationarywalk", v) end
 			end
 		end
-		_G._nvStatWalkSetEnable = function(on, fire)
+		_G._aeStatWalkSetEnable = function(on, fire)
 			setEnable(on, fire)
 		end
 		btn.MouseButton1Click:Connect(function()
@@ -1694,19 +1694,19 @@ local userInputService = env.userInputService
 		pcall(function() _aeL.applyThemeTo(pnl) end)
 	end
 	_G._initStatWalkPanel = _initStatWalkPanel
-	_G._nvPanelEnable = _G._nvPanelEnable or {}
-	_G._nvPanelEnable.stationarywalk = {
+	_G._aePanelEnable = _G._aePanelEnable or {}
+	_G._aePanelEnable.stationarywalk = {
 		ensure = function()
-			_G._nvEnsurePanel("_statWalkPanel", _G._initStatWalkPanel or _initStatWalkPanel)
+			_G._aeEnsurePanel("_statWalkPanel", _G._initStatWalkPanel or _initStatWalkPanel)
 			if _G._statWalkPanel then _G._statWalkPanel.Visible = true end
 		end,
 		setOn = function(on, fire)
-			if _G._nvStatWalkSetEnable then _G._nvStatWalkSetEnable(on, fire ~= false) end
+			if _G._aeStatWalkSetEnable then _G._aeStatWalkSetEnable(on, fire ~= false) end
 		end,
 	}
 
 	reg("stationarywalk", "Full-speed walk anims while moving slower", "", {"swalk", "statwalk"}, function()
-		_G._nvEnsurePanel("_statWalkPanel", _G._initStatWalkPanel or _initStatWalkPanel)
+		_G._aeEnsurePanel("_statWalkPanel", _G._initStatWalkPanel or _initStatWalkPanel)
 		if _G._statWalkPanel then
 			_G._statWalkPanel.Visible = not _G._statWalkPanel.Visible
 		end
@@ -1719,7 +1719,7 @@ local userInputService = env.userInputService
 		if _cs.invisPanel then _cs.invisPanel.Visible = not _cs.invisPanel.Visible end
 	end)
 	reg("fakelag",     "Open fakelag panel",        "", {"lag"},   function()
-		_G._nvEnsurePanel("_fakelagPanel", _G._initFakelagPanel or _initFakelagPanel)
+		_G._aeEnsurePanel("_fakelagPanel", _G._initFakelagPanel or _initFakelagPanel)
 		if _G._fakelagPanel then _G._fakelagPanel.Visible = not _G._fakelagPanel.Visible end
 	end)
 	reg("swim",        "Float in zero-gravity swim","", {"sw"},   function()
@@ -1931,7 +1931,7 @@ local userInputService = env.userInputService
 		end
 	end)
 	reg("friends",        "Open friends online panel",    "", {"fr"}, function()
-		_G._nvEnsurePanel("_friendsPanel", _G._initFriendsPanel or _initFriendsPanel)
+		_G._aeEnsurePanel("_friendsPanel", _G._initFriendsPanel or _initFriendsPanel)
 		if _G._friendsPanel then _G._friendsPanel.Visible = not _G._friendsPanel.Visible end
 	end)
 	reg("ugc2",           "Open UGC emote menu",         "",    function()
@@ -1991,7 +1991,7 @@ local userInputService = env.userInputService
 		if _cs.loopJpCharConn then _cs.loopJpCharConn:Disconnect() ; _cs.loopJpCharConn = nil end
 	end)
 	reg("reanim",         "Open reanim animations panel","",   function()
-		_G._nvEnsurePanel("_reanimPanel", _G._initReanimPanel or _initReanimPanel)
+		_G._aeEnsurePanel("_reanimPanel", _G._initReanimPanel or _initReanimPanel)
 		if not _G._reanimPanel then return end
 		_G._reanimPanel.Visible = not _G._reanimPanel.Visible
 		if _G._reanimPanel.Visible and not _G._reanimLoaded then
@@ -1999,7 +1999,7 @@ local userInputService = env.userInputService
 		end
 	end)
 	reg("rewind",         "Open rewind panel (hold key to rewind position)", "", function()
-		_G._nvEnsurePanel("_rewindPanel", _G._initRewindPanel or _initRewindPanel)
+		_G._aeEnsurePanel("_rewindPanel", _G._initRewindPanel or _initRewindPanel)
 		if _G._rewindPanel then _G._rewindPanel.Visible = not _G._rewindPanel.Visible end
 	end)
 	reg("freeze",     "Anchor all your character parts (client)", "", {"fr"}, function()
@@ -2141,8 +2141,8 @@ local userInputService = env.userInputService
 		local root = char and getRootPart(char)
 		if root then
 			pcall(function()
-				local g = root:FindFirstChild("_nvDriftGyro")
-				local v = root:FindFirstChild("_nvDriftVel")
+				local g = root:FindFirstChild("_aeDriftGyro")
+				local v = root:FindFirstChild("_aeDriftVel")
 				if g then g:Destroy() end
 				if v then v:Destroy() end
 			end)
@@ -2191,7 +2191,7 @@ local userInputService = env.userInputService
 		local yaw = math.atan2(-lv.X, -lv.Z)
 		local vel = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z)
 		local bg = createInstance("BodyGyro", {
-			Name = "_nvDriftGyro",
+			Name = "_aeDriftGyro",
 			MaxTorque = Vector3.new(8e5, 8e5, 8e5),
 			P = 2e4,
 			D = 800,
@@ -2199,7 +2199,7 @@ local userInputService = env.userInputService
 			Parent = root,
 		})
 		local bv = createInstance("BodyVelocity", {
-			Name = "_nvDriftVel",
+			Name = "_aeDriftVel",
 			MaxForce = Vector3.new(6e4, 0, 6e4),
 			Velocity = vel,
 			Parent = root,
@@ -2803,11 +2803,11 @@ local _safeLoadstring = env._safeLoadstring
 local reg = env.reg
 local runService = env.runService
 	reg("radar",       "Open radar panel",          "", {"minimap"}, function()
-		_G._nvEnsurePanel("_radarPanel", _G._initRadarPanel or _initRadarPanel)
+		_G._aeEnsurePanel("_radarPanel", _G._initRadarPanel or _initRadarPanel)
 		if _G._radarPanel then _G._radarPanel.Visible = not _G._radarPanel.Visible end
 	end)
 	reg("unradar", "Disable radar", "", {"nominimap"}, function()
-		if _G._nvRadarSetEnable then pcall(_G._nvRadarSetEnable, false, true) end
+		if _G._aeRadarSetEnable then pcall(_G._aeRadarSetEnable, false, true) end
 	end)
 	reg("cobalt",         "Improved RemoteSpy",               "",    function()
 		task.spawn(function()
@@ -2874,15 +2874,15 @@ local runService = env.runService
 		end)
 	end
 	reg("vcbypasser",     "Open VC bypasser panel",      "", {"vcb"},   function()
-		if _G._nvToggleVcbPanel then
-			_G._nvToggleVcbPanel()
+		if _G._aeToggleVcbPanel then
+			_G._aeToggleVcbPanel()
 		else
 			local pnl = _G._vcbPanel or (_cs and _cs.vcbPanel)
 			if pnl then
 				pnl.Visible = not pnl.Visible
 				if pnl.Visible then
-					if _G._nvPlaceVcbTop then
-						task.defer(_G._nvPlaceVcbTop)
+					if _G._aePlaceVcbTop then
+						task.defer(_G._aePlaceVcbTop)
 					end
 					if _aeL.xnotify then
 						_aeL.xnotify("VC Bypasser", "Unmute your mic, talk into it for 5 seconds, then click execute bypass")
@@ -2892,8 +2892,8 @@ local runService = env.runService
 		end
 	end)
 	reg("vcb2", "Run VC bypasser v2", "", function()
-		if _G._nvRunVcb2 then
-			_G._nvRunVcb2()
+		if _G._aeRunVcb2 then
+			_G._aeRunVcb2()
 		else
 			_aeL.notify("VC Bypasser", "VC bypasser isn't loaded yet", 3)
 		end
@@ -3023,7 +3023,7 @@ local runService = env.runService
 		_aeL.notify("AntiTP", "Disabled")
 	end)
 	reg("raknet", "Open RakNet desync panel", "", {"rkd"}, function()
-		_G._nvEnsurePanel("_raknetPanel", _G._initRaknetPanel or _initRaknetPanel)
+		_G._aeEnsurePanel("_raknetPanel", _G._initRaknetPanel or _initRaknetPanel)
 		if _G._raknetPanel then _G._raknetPanel.Visible = not _G._raknetPanel.Visible end
 	end)
 	do
@@ -3215,8 +3215,8 @@ local cmdReg = env.cmdReg
 			infjump = true, chatedit = true, mute = true, mutevc = true, chatmute = true, friend = true, hide = true, untexturebp = true, texturebp = true, reanim = true, vcbooster = true, stationarywalk = true, shaders = true, antikick = true, infbaseplate = true,
 			chams = true, showhitboxes = true,
 		}
-		_G._nvSkipPanel = skipPanel
-		_G._nvCmdPanels = _G._nvCmdPanels or {}
+		_G._aeSkipPanel = skipPanel
+		_G._aeCmdPanels = _G._aeCmdPanels or {}
 		local byName = {}
 		for _, c in cmdReg do
 			byName[c.name] = c
@@ -3238,7 +3238,7 @@ local cmdReg = env.cmdReg
 					local originalExec = c.exec
 					local hasArgs = type(c.args) == "string" and c.args ~= ""
 					local function getPanel()
-						local ensure = _G._ae_ensureEffectPanel or _G._nvEnsureEffectPanel
+						local ensure = _G._ae_ensureEffectPanel or _G._aeEnsureEffectPanel
 						if not ensure then return nil end
 						return ensure(name, {
 							title = string.upper(name),
@@ -3248,12 +3248,12 @@ local cmdReg = env.cmdReg
 							unCmd = unName,
 						})
 					end
-					_G._nvCmdPanels[name] = function()
+					_G._aeCmdPanels[name] = function()
 						local api = getPanel()
 						if api then api.show() end
 					end
 					c.exec = function(parts)
-						if _G._nvEffectPanelInternal then
+						if _G._aeEffectPanelInternal then
 							return originalExec(parts)
 						end
 						local api = getPanel()
@@ -3270,22 +3270,22 @@ local cmdReg = env.cmdReg
 				end
 			end
 		end
-		local panelHooks = _G._nvPanelEnable
+		local panelHooks = _G._aePanelEnable
 		if type(panelHooks) == "table" then
 			for name, spec in panelHooks do
 				local c = byName[name]
 				if c and skipPanel[name] and not wrapped[name] then
 					wrapped[name] = true
-					_G._nvCmdPanels[name] = function()
+					_G._aeCmdPanels[name] = function()
 						if spec.ensure then spec.ensure(true) end
 					end
 					local originalExec = c.exec
 					c.exec = function(parts)
-						if _G._nvEffectPanelInternal then
+						if _G._aeEffectPanelInternal then
 							return originalExec(parts)
 						end
-						if type(_G._nvApplyPanelEnable) == "function" then
-							_G._nvApplyPanelEnable(name, true)
+						if type(_G._aeApplyPanelEnable) == "function" then
+							_G._aeApplyPanelEnable(name, true)
 							return true
 						end
 						return originalExec(parts)
@@ -4198,8 +4198,8 @@ local tweenService = env.tweenService
 		if v then _aeL.setFlySpeed(v) ; _aeL.notify("FlySpeed", "Set to " .. v) end
 	end)
 	reg("wheelctrl",   "Drive the seat you are sitting on", "<speed>", {"ride", "seatdrive"}, function(a)
-		local ride = _G._nvRide or {}
-		_G._nvRide = ride
+		local ride = _G._aeRide or {}
+		_G._aeRide = ride
 		local hum = _aeL.lp.Character and _aeL.lp.Character:FindFirstChildOfClass("Humanoid")
 		local seat = hum and hum.SeatPart
 		if ride.stop and seat and ride.seat == seat then
@@ -4278,20 +4278,20 @@ local tweenService = env.tweenService
 		_aeL.notify("Ride", "WASD to move, E up, Q down. ;unwheelctrl to stop", 5)
 	end)
 	reg("unwheelctrl", "Stop driving the seat",     "", {"unride"}, function()
-		if _G._nvRide and _G._nvRide.stop then
-			_G._nvRide.stop()
+		if _G._aeRide and _G._aeRide.stop then
+			_G._aeRide.stop()
 		else
 			_aeL.notify("Ride", "You are not driving anything", 3)
 		end
 	end)
 	reg("togglenoclip", "Toggle noclip on/off",    "", {"tnc"},           function()
 		local prof = _G._ae_profileRuntime
-		if _G._nvMove.noclipHold.user then
-			_G._nvMove.setNoclip("user", false)
+		if _G._aeMove.noclipHold.user then
+			_G._aeMove.setNoclip("user", false)
 			if prof and prof.drop then prof:drop("noclip") end
 			_aeL.notify("Noclip", "Noclip OFF")
 		else
-			_G._nvMove.setNoclip("user", true)
+			_G._aeMove.setNoclip("user", true)
 			if prof and prof.drop then prof:set("noclip", prof.activeArgs.noclip or "") end
 			_aeL.notify("Noclip", "Noclip ON")
 		end
@@ -4461,7 +4461,7 @@ local tweenService = env.tweenService
 		return fired
 	end
 
-	_G._nvChatEditHook = nil
+	_G._aeChatEditHook = nil
 
 	local function nvChatEditHook(cover)
 		local ok, result = pcall(function()
@@ -4554,7 +4554,7 @@ local tweenService = env.tweenService
 				tcs = tcs,
 				cover = cover,
 			}
-			_G._nvChatEditHook = hook
+			_G._aeChatEditHook = hook
 			task.wait(0.6)
 			return hook
 		end)
@@ -4572,7 +4572,7 @@ local tweenService = env.tweenService
 				nvChatEditNotify("Enter text to inject")
 				return false
 			end
-			local hook = _G._nvChatEditHook
+			local hook = _G._aeChatEditHook
 			if not hook or not hook.id then
 				nvChatEditNotify("Hook a cover first")
 				return false
@@ -4596,7 +4596,7 @@ local tweenService = env.tweenService
 		local ok, result = pcall(function()
 			cover = tostring(cover or "")
 			payload = tostring(payload or "")
-			local hook = _G._nvChatEditHook
+			local hook = _G._aeChatEditHook
 			if not hook or hook.cover ~= cover then
 				hook = nvChatEditHook(cover)
 				if not hook then return false end
@@ -4690,8 +4690,8 @@ local tweenService = env.tweenService
 
 	reg("chatedit", "Open FE chat editor", "<cover> <text>", {"chateditor", "fechat", "fcedit"}, function(a)
 		pcall(function()
-			if _G._nvEnsurePanel then
-				_G._nvEnsurePanel("_chatEditPanel", _G._initChatEditPanel or _initChatEditPanel)
+			if _G._aeEnsurePanel then
+				_G._aeEnsurePanel("_chatEditPanel", _G._initChatEditPanel or _initChatEditPanel)
 			end
 			local rest = table.concat(a or {}, " ", 2)
 			rest = rest:match("^%s*(.-)%s*$") or ""
@@ -4719,12 +4719,12 @@ local tweenService = env.tweenService
 	end)
 	end
 	reg("uninvisible", "Disable invisibility", "", {"uinv", "uninv"}, function()
-		if _G._nvInvisSetEnable then
-			pcall(_G._nvInvisSetEnable, false, true)
+		if _G._aeInvisSetEnable then
+			pcall(_G._aeInvisSetEnable, false, true)
 		end
 	end)
 	reg("unfakelag", "Disable fakelag", "", {"ulag", "nolag"}, function()
-		if _G._nvFakelagSetEnable then pcall(_G._nvFakelagSetEnable, false, true) end
+		if _G._aeFakelagSetEnable then pcall(_G._aeFakelagSetEnable, false, true) end
 	end)
 	reg("player", "Open the music player panel", "", {"miniplayer", "mp"}, function()
 		if _G._ae_openPlayer then _G._ae_openPlayer() end
@@ -4787,13 +4787,13 @@ local tweenService = env.tweenService
 	reg("freecamspeed",   "Set freecam nav speed",       "<n>", {"fcs"}, function(a)
 		local v = tonumber(a[2]) ; if not v then return end
 		pcall(function()
-			if _G._nvFreecamInput then _G._nvFreecamInput.SetSpeed(v) end
+			if _G._aeFreecamInput then _G._aeFreecamInput.SetSpeed(v) end
 		end)
 	end)
 	reg("fcspeed",        "Set freecam nav speed",       "<n>", function(a)
 		local v = tonumber(a[2]) ; if not v then return end
 		pcall(function()
-			if _G._nvFreecamInput then _G._nvFreecamInput.SetSpeed(v) end
+			if _G._aeFreecamInput then _G._aeFreecamInput.SetSpeed(v) end
 		end)
 	end)
 	do
@@ -5062,8 +5062,8 @@ local tweenService = env.tweenService
 	local function ibpEnsureRunning()
 		if bpState.enabled then return end
 		ibpStart()
-		if _G._nvIbpSetEnable then pcall(_G._nvIbpSetEnable, true, false) end
-		if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("infbaseplate", true) end
+		if _G._aeIbpSetEnable then pcall(_G._aeIbpSetEnable, true, false) end
+		if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("infbaseplate", true) end
 	end
 
 	_initIbpPanel = function()
@@ -5162,7 +5162,7 @@ local tweenService = env.tweenService
 			end
 			tween(pnl, TI, { Size = UDim2.new(0, 280, 0, 40 + 48 + 10 + cardH + 18) })
 		end
-		_G._nvIbpSetEnable = makeIbpToggle(enableGroup, 0, "Enable", bpState.enabled, function(on)
+		_G._aeIbpSetEnable = makeIbpToggle(enableGroup, 0, "Enable", bpState.enabled, function(on)
 			if on then
 				ibpStart()
 				_aeL.notify("InfBaseplate", "Enabled")
@@ -5170,10 +5170,10 @@ local tweenService = env.tweenService
 				ibpStop()
 				_aeL.notify("InfBaseplate", "Removed")
 			end
-			if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("infbaseplate", on) end
+			if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("infbaseplate", on) end
 		end)
 
-		local dropWrap, api = _G._nvMakeSelectDropdown(card, 4, 160, {
+		local dropWrap, api = _G._aeMakeSelectDropdown(card, 4, 160, {
 			name = "IbpTextures",
 			label = "Texture",
 			selected = "default",
@@ -5259,45 +5259,45 @@ local tweenService = env.tweenService
 		pcall(function() _aeL.applyThemeTo(pnl) end)
 	end
 	_G._initIbpPanel = _initIbpPanel
-	_G._nvPanelEnable = _G._nvPanelEnable or {}
-	_G._nvPanelEnable.infbaseplate = {
+	_G._aePanelEnable = _G._aePanelEnable or {}
+	_G._aePanelEnable.infbaseplate = {
 		ensure = function()
-			_G._nvEnsurePanel("_ibpPanel", _G._initIbpPanel or _initIbpPanel)
+			_G._aeEnsurePanel("_ibpPanel", _G._initIbpPanel or _initIbpPanel)
 			if _G._ibpPanel then _G._ibpPanel.Visible = true end
 		end,
 		setOn = function(on, fire)
-			if _G._nvIbpSetEnable then _G._nvIbpSetEnable(on, fire ~= false) end
+			if _G._aeIbpSetEnable then _G._aeIbpSetEnable(on, fire ~= false) end
 		end,
 	}
-	if _G._nvBindPanelEnable then
-		_G._nvBindPanelEnable("infbaseplate", "_ibpPanel", "_initIbpPanel", "_nvIbpSetEnable")
+	if _G._aeBindPanelEnable then
+		_G._aeBindPanelEnable("infbaseplate", "_ibpPanel", "_initIbpPanel", "_aeIbpSetEnable")
 	end
 
 	reg("infbaseplate",   "Open infinite baseplate panel", "", {"ibp"}, function()
-		_G._nvEnsurePanel("_ibpPanel", _G._initIbpPanel or _initIbpPanel)
+		_G._aeEnsurePanel("_ibpPanel", _G._initIbpPanel or _initIbpPanel)
 		if _G._ibpPanel then
 			_G._ibpPanel.Visible = not _G._ibpPanel.Visible
 		end
 	end)
 	reg("removebaseplate","Remove all baseplates",       "", {"rbp", "uninfbaseplate", "unibp"}, function()
 		ibpStop()
-		if _G._nvIbpSetEnable then
-			pcall(_G._nvIbpSetEnable, false, false)
+		if _G._aeIbpSetEnable then
+			pcall(_G._aeIbpSetEnable, false, false)
 		end
-		if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("infbaseplate", false) end
+		if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("infbaseplate", false) end
 		_aeL.notify("InfBaseplate", "Removed")
 	end)
 	end
 	reg("ugc",            "Open UGC emote menu",         "",    function()
-		_G._nvEnsurePanel("_ugcPanel", _G._initUGCPanel or _initUGCPanel)
+		_G._aeEnsurePanel("_ugcPanel", _G._initUGCPanel or _initUGCPanel)
 		if _G._ugcPanel then _G._ugcPanel.Visible = not _G._ugcPanel.Visible end
 	end)
 	reg("automate",       "Open automate rule builder",    "", {"autoif"}, function()
-		_G._nvEnsurePanel("_automatePanel", _G._initAutomatePanel or _initAutomatePanel)
+		_G._aeEnsurePanel("_automatePanel", _G._initAutomatePanel or _initAutomatePanel)
 		if _G._automatePanel then _G._automatePanel.Visible = not _G._automatePanel.Visible end
 	end)
 	reg("animbundle",     "Open Animation Bundles menu", "", {"ab", "anims"}, function()
-		_G._nvEnsurePanel("_animBundlePanel", _G._initAnimBundlePanel or _initAnimBundlePanel)
+		_G._aeEnsurePanel("_animBundlePanel", _G._initAnimBundlePanel or _initAnimBundlePanel)
 		if _G._animBundlePanel then _G._animBundlePanel.Visible = not _G._animBundlePanel.Visible end
 	end)
 	reg("antiafk",  "Prevent AFK kick",           "", {"aafk"}, function()
@@ -5547,9 +5547,9 @@ local tweenService = env.tweenService
 				_shaderDisable()
 				_aeL.notify("Shaders", "Disabled")
 			end
-			if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("shaders", v) end
+			if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("shaders", v) end
 		end
-		_G._nvShadersSetEnable = function(on, fire)
+		_G._aeShadersSetEnable = function(on, fire)
 			setEnable(on, fire ~= false)
 		end
 		btn.MouseButton1Click:Connect(function()
@@ -5601,34 +5601,34 @@ local tweenService = env.tweenService
 		pcall(function() _aeL.applyThemeTo(pnl) end)
 	end
 	_G._initShadersPanel = _initShadersPanel
-	_G._nvPanelEnable = _G._nvPanelEnable or {}
-	_G._nvPanelEnable.shaders = {
+	_G._aePanelEnable = _G._aePanelEnable or {}
+	_G._aePanelEnable.shaders = {
 		ensure = function()
-			_G._nvEnsurePanel("_shadersPanel", _G._initShadersPanel or _initShadersPanel)
+			_G._aeEnsurePanel("_shadersPanel", _G._initShadersPanel or _initShadersPanel)
 			if _G._shadersPanel then _G._shadersPanel.Visible = true end
 		end,
 		setOn = function(on, fire)
-			if _G._nvShadersSetEnable then _G._nvShadersSetEnable(on, fire ~= false) end
+			if _G._aeShadersSetEnable then _G._aeShadersSetEnable(on, fire ~= false) end
 		end,
 	}
 
 	reg("shaders",   "Open shaders panel",  "", {"sh2"}, function()
-		_G._nvEnsurePanel("_shadersPanel", _G._initShadersPanel or _initShadersPanel)
+		_G._aeEnsurePanel("_shadersPanel", _G._initShadersPanel or _initShadersPanel)
 		if _G._shadersPanel then
 			_G._shadersPanel.Visible = not _G._shadersPanel.Visible
 		end
 	end)
 	reg("unshaders", "Disable shaders", "", {"ush"}, function()
 		_shaderDisable()
-		if _G._nvShadersSetEnable then pcall(_G._nvShadersSetEnable, false, false) end
+		if _G._aeShadersSetEnable then pcall(_G._aeShadersSetEnable, false, false) end
 		_aeL.notify("Shaders", "Disabled")
 	end)
 	end
 	reg("untouchfling", "Disable touchfling", "", {"utf", "noflingtouch"}, function()
-		if _G._nvTouchFlingSetEnable then pcall(_G._nvTouchFlingSetEnable, false, true) end
+		if _G._aeTouchFlingSetEnable then pcall(_G._aeTouchFlingSetEnable, false, true) end
 	end)
 	reg("unrewind", "Disable rewind", "", {"urw"}, function()
-		if _G._nvRewindSetEnable then pcall(_G._nvRewindSetEnable, false, true) end
+		if _G._aeRewindSetEnable then pcall(_G._aeRewindSetEnable, false, true) end
 	end)
 	reg("shmost",  "Serverhop to server with MOST players",   "", function()
 		if type(_G._shHop) == "function" then
@@ -5649,7 +5649,7 @@ local tweenService = env.tweenService
 
 		function fg.panel()
 			if fg.pnl and fg.pnl.Parent then return fg.pnl end
-			local Pk = _cs.nvPop
+			local Pk = _cs.aePop
 			local W, H = 320, 380
 			local pnl = makeFloatingPanel(W, H, 0.5, 0.45)
 			pnl.Name = "FriendGroupsPanel"
@@ -5684,7 +5684,7 @@ local tweenService = env.tweenService
 		end
 
 		function fg.card(n, group)
-			local Pk = _cs.nvPop
+			local Pk = _cs.aePop
 			local w = fg.W - 36
 			local ROW = 38
 			local card = Pk.group(fg.list, 0, 0, w, 50 + #group * ROW + 6)
@@ -5718,7 +5718,7 @@ local tweenService = env.tweenService
 		end
 
 		function fg.empty(text)
-			local Pk = _cs.nvPop
+			local Pk = _cs.aePop
 			local holder = Pk.group(fg.list, 0, 0, fg.W - 36, 96)
 			local i = Pk.icon(holder, "people", 24, (fg.W - 36) / 2 - 12, 20, Pk.SUBTLE)
 			i.ZIndex = 157
@@ -6581,7 +6581,7 @@ local tweenService = env.tweenService
 
 	end
 	reg("unraknet", "Disable RakNet desync", "", {"urk", "nord"}, function()
-		if _G._nvRaknetSetEnable then pcall(_G._nvRaknetSetEnable, false, true) end
+		if _G._aeRaknetSetEnable then pcall(_G._aeRaknetSetEnable, false, true) end
 	end)
 	do
 		local _cfConn = nil
@@ -7157,16 +7157,16 @@ local userInputService = env.userInputService
 	end
 	do
 		local WP_FILE = "Aetheris/waypoints.json"
-		local _nv_wps = {}
-		local _nv_wpVis = {}
-		local _nv_wpTool = nil
-		local _nv_wpToolConn = nil
+		local _ae_wps = {}
+		local _ae_wpVis = {}
+		local _ae_wpTool = nil
+		local _ae_wpToolConn = nil
 		local hs_wp = game:GetService("HttpService")
 
 		local function wpSave()
 			pcall(function()
 				if not isfolder("Aetheris") then makefolder("Aetheris") end
-				writefile(WP_FILE, hs_wp:JSONEncode(_nv_wps))
+				writefile(WP_FILE, hs_wp:JSONEncode(_ae_wps))
 			end)
 		end
 
@@ -7174,7 +7174,7 @@ local userInputService = env.userInputService
 			pcall(function()
 				if not (isfile and isfile(WP_FILE)) then return end
 				local ok, data = pcall(hs_wp.JSONDecode, hs_wp, readfile(WP_FILE))
-				if ok and type(data) == "table" then _nv_wps = data end
+				if ok and type(data) == "table" then _ae_wps = data end
 			end)
 		end
 
@@ -7185,12 +7185,12 @@ local userInputService = env.userInputService
 		end
 
 		local function wpDestroyVis(name)
-			local vis = _nv_wpVis[name]
+			local vis = _ae_wpVis[name]
 			if not vis then return end
 			if vis.conn then vis.conn:Disconnect() end
 			pcall(function() if vis.part and vis.part.Parent then vis.part:Destroy() end end)
 			pcall(function() if vis.bb   and vis.bb.Parent   then vis.bb:Destroy()   end end)
-			_nv_wpVis[name] = nil
+			_ae_wpVis[name] = nil
 		end
 
 		local function wpMakeVis(name, pos)
@@ -7287,12 +7287,12 @@ local userInputService = env.userInputService
 				lblDist.Text = wpDistStr(pos)
 			end)
 
-			_nv_wpVis[name] = { part = part, bb = bb, conn = conn }
+			_ae_wpVis[name] = { part = part, bb = bb, conn = conn }
 		end
 
 		local function wpRebuildAllVis()
-			for name in _nv_wpVis do wpDestroyVis(name) end
-			for name, coord in _nv_wps do
+			for name in _ae_wpVis do wpDestroyVis(name) end
+			for name, coord in _ae_wps do
 				local pos = Vector3.new(coord[1] or coord.x or 0, coord[2] or coord.y or 0, coord[3] or coord.z or 0)
 				wpMakeVis(name, pos)
 			end
@@ -7307,7 +7307,7 @@ local userInputService = env.userInputService
 			local hrp = _aeL.lp.Character and getRootPart(_aeL.lp.Character)
 			if not hrp then _aeL.notify("Waypoint", "No character found") ; return end
 			local pos = hrp.Position
-			_nv_wps[name] = { pos.X, pos.Y, pos.Z }
+			_ae_wps[name] = { pos.X, pos.Y, pos.Z }
 			wpSave()
 			wpMakeVis(name, pos)
 			_aeL.notify("Waypoint", "Saved \"" .. name .. "\" ,  " .. math.round(pos.X) .. ", " .. math.round(pos.Y) .. ", " .. math.round(pos.Z))
@@ -7316,7 +7316,7 @@ local userInputService = env.userInputService
 		reg("gotowaypoint", "Teleport to a saved waypoint", "<n>", {"gwp", "wp"}, function(a)
 			local name = a[2]
 			if not name then _aeL.notify("Waypoint", "Usage: gotowaypoint <name>") ; return end
-			local coord = _nv_wps[name]
+			local coord = _ae_wps[name]
 			if not coord then _aeL.notify("Waypoint", "No waypoint named \"" .. name .. "\"") ; return end
 			local hrp = _aeL.lp.Character and getRootPart(_aeL.lp.Character)
 			if not hrp then return end
@@ -7332,8 +7332,8 @@ local userInputService = env.userInputService
 		reg("deletewaypoint", "Delete a named waypoint", "<n>", {"dwp"}, function(a)
 			local name = a[2]
 			if not name then _aeL.notify("Waypoint", "Usage: deletewaypoint <name>") ; return end
-			if not _nv_wps[name] then _aeL.notify("Waypoint", "No waypoint named \"" .. name .. "\"") ; return end
-			_nv_wps[name] = nil
+			if not _ae_wps[name] then _aeL.notify("Waypoint", "No waypoint named \"" .. name .. "\"") ; return end
+			_ae_wps[name] = nil
 			wpDestroyVis(name)
 			wpSave()
 			_aeL.notify("Waypoint", "Deleted \"" .. name .. "\"")
@@ -7341,9 +7341,9 @@ local userInputService = env.userInputService
 
 		reg("clearwaypoints", "Delete all saved waypoints", "", {"cwp"}, function()
 			local count = 0
-			for name in _nv_wps do
+			for name in _ae_wps do
 				wpDestroyVis(name)
-				_nv_wps[name] = nil
+				_ae_wps[name] = nil
 				count = count + 1
 			end
 			wpSave()
@@ -7352,7 +7352,7 @@ local userInputService = env.userInputService
 
 		reg("waypoints", "List all saved waypoints", "", function()
 			local names = {}
-			for name in _nv_wps do names[#names+1] = name end
+			for name in _ae_wps do names[#names+1] = name end
 			if #names == 0 then
 				_aeL.notify("Waypoint", "No waypoints saved")
 			else
@@ -7362,8 +7362,8 @@ local userInputService = env.userInputService
 		end)
 
 		reg("waypointtool", "Equip a tool ,  click anywhere to place a waypoint there", "", function()
-			if _nv_wpTool and _nv_wpTool.Parent then _nv_wpTool:Destroy() end
-			if _nv_wpToolConn then _nv_wpToolConn:Disconnect() ; _nv_wpToolConn = nil end
+			if _ae_wpTool and _ae_wpTool.Parent then _ae_wpTool:Destroy() end
+			if _ae_wpToolConn then _ae_wpToolConn:Disconnect() ; _ae_wpToolConn = nil end
 
 			local backpack = _aeL.lp:FindFirstChildWhichIsA("Backpack")
 			if not backpack then return end
@@ -7374,15 +7374,15 @@ local userInputService = env.userInputService
 				ToolTip = "Click anywhere to place a waypoint",
 				Parent = backpack,
 			})
-			_nv_wpTool = tool
+			_ae_wpTool = tool
 
-			_nv_wpToolConn = tool.Activated:Connect(function()
+			_ae_wpToolConn = tool.Activated:Connect(function()
 				pcall(function()
 					local pos = mouse.Hit.Position + Vector3.new(0, 0.6, 0)
 					local idx = 1
-					while _nv_wps["wp"..idx] do idx = idx + 1 end
+					while _ae_wps["wp"..idx] do idx = idx + 1 end
 					local name = "wp" .. idx
-					_nv_wps[name] = { pos.X, pos.Y, pos.Z }
+					_ae_wps[name] = { pos.X, pos.Y, pos.Z }
 					wpSave()
 					wpMakeVis(name, pos)
 					_aeL.notify("Waypoint", "Placed \"" .. name .. "\" ,  click to place another, use gotowaypoint to teleport")
@@ -7391,8 +7391,8 @@ local userInputService = env.userInputService
 
 			tool.AncestryChanged:Connect(function()
 				if not tool.Parent then
-					if _nv_wpToolConn then _nv_wpToolConn:Disconnect() ; _nv_wpToolConn = nil end
-					if _nv_wpTool == tool then _nv_wpTool = nil end
+					if _ae_wpToolConn then _ae_wpToolConn:Disconnect() ; _ae_wpToolConn = nil end
+					if _ae_wpTool == tool then _ae_wpTool = nil end
 				end
 			end)
 
@@ -7467,8 +7467,8 @@ local userInputService = env.userInputService
 		local root = getRootPart(char)
 		if not hum or not root then _aeL.notify("Pathfind", "No character found") ; return end
 
-		local st = _G._nvPathState or { token = 0, active = false }
-		_G._nvPathState = st
+		local st = _G._aePathState or { token = 0, active = false }
+		_G._aePathState = st
 		st.token = (st.token or 0) + 1
 		st.active = true
 		local myToken = st.token
@@ -7521,7 +7521,7 @@ local userInputService = env.userInputService
 		end)
 	end)
 	reg("unpathfind",  "Stop current pathfinding route", "", {"upf", "stoppf"}, function()
-		local st = _G._nvPathState
+		local st = _G._aePathState
 		if st then
 			st.token = (st.token or 0) + 1
 			st.active = false
@@ -7710,7 +7710,7 @@ local userInputService = env.userInputService
 			_airwalkPart = nil
 		end
 		local p = createInstance("Part", {
-			Name = "_nvAirwalk",
+			Name = "_aeAirwalk",
 			Size = Vector3.new(12, 1, 12),
 			Transparency = 1,
 			Anchored = true,
@@ -8407,7 +8407,7 @@ local updateAC = env.updateAC
 				local at = y
 				y += h + 8
 				pnl.Size = UDim2.fromOffset(width, top + y + 10)
-				pnl:SetAttribute("_nvDesignH", top + y + 10)
+				pnl:SetAttribute("_aeDesignH", top + y + 10)
 				return at
 			end
 			local ui = {Frame = pnl, Body = body}
@@ -8676,7 +8676,7 @@ local updateAC = env.updateAC
 			end)
 			y += 40
 			managerPanel.Size = UDim2.fromOffset(W, top + y + 18)
-			managerPanel:SetAttribute("_nvDesignH", top + y + 18)
+			managerPanel:SetAttribute("_aeDesignH", top + y + 18)
 			pcall(_aeL.applyThemeTo, managerPanel)
 			managerPanel.Visible = true
 		end
@@ -8718,7 +8718,7 @@ local saveBinds = env.saveBinds
 local saveSettings = env.saveSettings
 local startSpatialShield = env.startSpatialShield
 local stopSpatialShield = env.stopSpatialShield
-	_G._nvHS2st = {conn=nil, diedConn=nil, jumpConn=nil, physConn=nil, parts={}}
+	_G._aeHS2st = {conn=nil, diedConn=nil, jumpConn=nil, physConn=nil, parts={}}
 	local _ae_prof = _G._ae_profileRuntime or {
 		muted = false,
 		activeArgs = {},
@@ -8884,7 +8884,7 @@ local stopSpatialShield = env.stopSpatialShield
 			local _execThread = coroutine.running()
 			local _quietThreads = _G._ae_quietThreads
 			local _wantValue = _ae_prof.valueCmds[best.name] and _G._ae_islandValue and _G._ae_islandValues ~= false
-				and not _G._aeQuietNotify and not _ae_prof.muted and not _G._nvEffectPanelInternal
+				and not _G._aeQuietNotify and not _ae_prof.muted and not _G._aeEffectPanelInternal
 				and not (_quietThreads and _quietThreads[_execThread])
 			local _held = _wantValue and {} or nil
 			_aeL.notify = function(t, m, d, ...)
@@ -8897,9 +8897,9 @@ local stopSpatialShield = env.stopSpatialShield
 			end
 			local _wins = _G._ae_windows
 			local _visBefore = _wins and _wins.visibleSet()
-			_G._nvRunningCmd = best.name
+			_G._aeRunningCmd = best.name
 			local _okExec, _execRet = pcall(best.exec, parts)
-			_G._nvRunningCmd = nil
+			_G._aeRunningCmd = nil
 			if _visBefore then
 				_wins.mark(_visBefore, best.name)
 				task.defer(_wins.mark, _visBefore, best.name)
@@ -9053,14 +9053,14 @@ local stopSpatialShield = env.stopSpatialShield
 
 			local applied = 0
 			if type(prof.activeCommands) == "table" then
-				_G._nvEffectPanelInternal = true
+				_G._aeEffectPanelInternal = true
 				for _, cmd in prof.activeCommands do
 					if type(cmd) == "string" and cmd ~= "" then
 						local ok = pcall(_aeL.execCmd, cmd, false)
 						if ok then applied = applied + 1 end
 					end
 				end
-				_G._nvEffectPanelInternal = false
+				_G._aeEffectPanelInternal = false
 				if _G._ae_syncEffectPanels then task.defer(_G._ae_syncEffectPanels) end
 			end
 			_aeL.notify("Profiles", ("Loaded %s (%d active command%s)"):format(prof.name or name, applied, applied == 1 and "" or "s"))
@@ -9879,7 +9879,7 @@ local tween = env.tween
 
 		local function visColor(p)
 			local base = typeof(_G._ae_themeColor) == "Color3" and _G._ae_themeColor or C.ACCENT
-			if _G._nvEspColor then return _G._nvEspColor(p, base) end
+			if _G._aeEspColor then return _G._aeEspColor(p, base) end
 			return base
 		end
 
@@ -10030,7 +10030,7 @@ local tween = env.tween
 
 		local function visEnsure(p)
 			if p == _aeL.lp then return end
-			if _G._nvEspTeamHidden and _G._nvEspTeamHidden(p) then
+			if _G._aeEspTeamHidden and _G._aeEspTeamHidden(p) then
 				visDestroyEntry(p)
 				return
 			end
@@ -10242,18 +10242,18 @@ local tween = env.tween
 		_G._visRefresh = visRefresh
 
 		reg("esp",   "Open ESP panel", "", {"wallhack", "wh"}, function()
-			_G._nvEnsurePanel("_espPanel", _G._initEspPanel or _initEspPanel)
+			_G._aeEnsurePanel("_espPanel", _G._initEspPanel or _initEspPanel)
 			if _G._espPanel then _G._espPanel.Visible = not _G._espPanel.Visible end
 		end)
 		reg("unesp", "Disable ESP", "", {"unwh", "noesp"}, function()
-			if _G._nvEspSetEnable then pcall(_G._nvEspSetEnable, false, true) end
+			if _G._aeEspSetEnable then pcall(_G._aeEspSetEnable, false, true) end
 		end)
 		reg("aimbot", "Open Aimbot panel", "", {"aim"}, function()
-			_G._nvEnsurePanel("_aimbotPanel", _G._initAimbotPanel or _initAimbotPanel)
+			_G._aeEnsurePanel("_aimbotPanel", _G._initAimbotPanel or _initAimbotPanel)
 			if _G._aimbotPanel then _G._aimbotPanel.Visible = not _G._aimbotPanel.Visible end
 		end)
 		reg("unaimbot", "Disable aimbot", "", {"unaim", "noaim"}, function()
-			if _G._nvAimbotSetEnable then pcall(_G._nvAimbotSetEnable, false, true) end
+			if _G._aeAimbotSetEnable then pcall(_G._aeAimbotSetEnable, false, true) end
 		end)
 	end
 	reg("jerk",        "Equip jerk tool",           "",   function()
@@ -10402,7 +10402,7 @@ local tween = env.tween
 	end
 
 	reg("clip",           "Disable noclip",              "",    function()
-		_G._nvMove.setNoclip("user", false)
+		_G._aeMove.setNoclip("user", false)
 		local prof = _G._ae_profileRuntime
 		if prof and prof.drop then prof:drop("noclip") end
 	end)
@@ -10505,12 +10505,12 @@ local tween = env.tween
 		_aeL.notify("Listen", "Stopped listening")
 	end)
 
-	local _nvVcBoost = _G._nvVcBoost or {}
-	_G._nvVcBoost = _nvVcBoost
-	local _nvVcSel = _G._nvVcSel or {}
-	_G._nvVcSel = _nvVcSel
-	_G._nvVcGain = tonumber(_G._nvVcGain) or 3
-	_G._nvVcEnabled = _G._nvVcEnabled == true
+	local _aeVcBoost = _G._aeVcBoost or {}
+	_G._aeVcBoost = _aeVcBoost
+	local _aeVcSel = _G._aeVcSel or {}
+	_G._aeVcSel = _aeVcSel
+	_G._aeVcGain = tonumber(_G._aeVcGain) or 3
+	_G._aeVcEnabled = _G._aeVcEnabled == true
 
 	local function nvVcRef(obj)
 		if obj == nil then return nil end
@@ -10569,7 +10569,7 @@ local tween = env.tween
 	end
 
 	local function nvVcPlaybackValue()
-		local gain = math.clamp(tonumber(_G._nvVcGain) or 3, 0.1, 3)
+		local gain = math.clamp(tonumber(_G._aeVcGain) or 3, 0.1, 3)
 		return math.clamp(gain * 10, 1, 30)
 	end
 
@@ -10596,27 +10596,27 @@ local tween = env.tween
 		return ok
 	end
 
-	local _nvVcToldNoApi = false
+	local _aeVcToldNoApi = false
 	local function nvVcWarnIfUnsupported()
 		local api = nvVcUseAudioApi()
 		if api == true or nvVcAnyInput() then return false end
 		if nvVcPlaybackWorks() then return false end
 		if api == false then
-			if not _nvVcToldNoApi then
-				_nvVcToldNoApi = true
+			if not _aeVcToldNoApi then
+				_aeVcToldNoApi = true
 				_aeL.notify("VCBooster", "This game uses internal voice chat. Volume boost needs the Audio API.")
 			end
 			return true
 		end
-		if not _nvVcToldNoApi then
-			_nvVcToldNoApi = true
+		if not _aeVcToldNoApi then
+			_aeVcToldNoApi = true
 			_aeL.notify("VCBooster", "No Audio API voice devices found. This game may use internal voice chat, which cannot be boosted.")
 		end
 		return true
 	end
 
 	local function nvVcClear(uid)
-		local e = _nvVcBoost[uid]
+		local e = _aeVcBoost[uid]
 		if not e then return end
 		pcall(function()
 			if e.input and e.origVol ~= nil then
@@ -10634,14 +10634,14 @@ local tween = env.tween
 		pcall(function()
 			if e.leaveConn then e.leaveConn:Disconnect() end
 		end)
-		_nvVcBoost[uid] = nil
+		_aeVcBoost[uid] = nil
 	end
 
 	local function nvVcApplyGain()
-		local gain = tonumber(_G._nvVcGain) or 3
+		local gain = tonumber(_G._aeVcGain) or 3
 		gain = math.clamp(gain, 0.1, 3)
 		local playVol = math.clamp(gain * 10, 1, 30)
-		for _, e in _nvVcBoost do
+		for _, e in _aeVcBoost do
 			pcall(function()
 				if e.fader then e.fader.Volume = gain end
 				if e.input then e.input.Volume = gain end
@@ -10652,11 +10652,11 @@ local tween = env.tween
 		end
 	end
 
-	local _nvVcPlayConn = nil
+	local _aeVcPlayConn = nil
 	local function nvVcSyncPlayLoop()
 		local need = false
 		pcall(function()
-			for _, e in _nvVcBoost do
+			for _, e in _aeVcBoost do
 				if e.mode == "playback" then
 					need = true
 					return
@@ -10664,10 +10664,10 @@ local tween = env.tween
 			end
 		end)
 		if need then
-			if not _nvVcPlayConn then
-				_nvVcPlayConn = runService.Heartbeat:Connect(function()
+			if not _aeVcPlayConn then
+				_aeVcPlayConn = runService.Heartbeat:Connect(function()
 					local playVol = nvVcPlaybackValue()
-					for _, e in _nvVcBoost do
+					for _, e in _aeVcBoost do
 						if e.mode == "playback" and e.plr then
 							pcall(function()
 								e.plr.VoiceChatVolume = playVol
@@ -10676,9 +10676,9 @@ local tween = env.tween
 					end
 				end)
 			end
-		elseif _nvVcPlayConn then
-			pcall(function() _nvVcPlayConn:Disconnect() end)
-			_nvVcPlayConn = nil
+		elseif _aeVcPlayConn then
+			pcall(function() _aeVcPlayConn:Disconnect() end)
+			_aeVcPlayConn = nil
 		end
 	end
 
@@ -10694,8 +10694,8 @@ local tween = env.tween
 			leaveConn = players.PlayerRemoving:Connect(function(leaving)
 				if leaving == plr then
 					nvVcClear(plr.UserId)
-					_nvVcSel[plr.UserId] = nil
-					if _G._nvVcBoosterRefresh then pcall(_G._nvVcBoosterRefresh) end
+					_aeVcSel[plr.UserId] = nil
+					if _G._aeVcBoosterRefresh then pcall(_G._aeVcBoosterRefresh) end
 					nvVcSyncPlayLoop()
 				end
 			end)
@@ -10709,7 +10709,7 @@ local tween = env.tween
 				end)
 				return false, "noapi"
 			end
-			_nvVcBoost[plr.UserId] = {
+			_aeVcBoost[plr.UserId] = {
 				plr = plr,
 				mode = "playback",
 				origPlayback = origPlayback,
@@ -10718,7 +10718,7 @@ local tween = env.tween
 			nvVcSyncPlayLoop()
 			return true
 		end
-		local gain = math.clamp(tonumber(_G._nvVcGain) or 3, 0.1, 3)
+		local gain = math.clamp(tonumber(_G._aeVcGain) or 3, 0.1, 3)
 		local origVol = 1
 		pcall(function() origVol = input.Volume end)
 		pcall(function() input.Volume = gain end)
@@ -10745,7 +10745,7 @@ local tween = env.tween
 			TargetName = "Input",
 			Parent = folder,
 		})
-		_nvVcBoost[plr.UserId] = {
+		_aeVcBoost[plr.UserId] = {
 			input = input,
 			origVol = origVol,
 			folder = folder,
@@ -10757,11 +10757,11 @@ local tween = env.tween
 	end
 
 	local function nvVcSetEnabled(on, fireUi)
-		_G._nvVcEnabled = on and true or false
-		if _G._nvVcEnabled then
+		_G._aeVcEnabled = on and true or false
+		if _G._aeVcEnabled then
 			nvVcWarnIfUnsupported()
 			local noApi = 0
-			for uid in _nvVcSel do
+			for uid in _aeVcSel do
 				local plr = nil
 				pcall(function() plr = players:GetPlayerByUserId(uid) end)
 				if plr then
@@ -10769,33 +10769,33 @@ local tween = env.tween
 					if not ok and reason == "noapi" then noApi = noApi + 1 end
 				end
 			end
-			if noApi > 0 and not _nvVcToldNoApi then
-				_nvVcToldNoApi = true
+			if noApi > 0 and not _aeVcToldNoApi then
+				_aeVcToldNoApi = true
 				_aeL.notify("VCBooster", "This game uses internal voice chat. Volume boost needs the Audio API.")
 			end
 		else
-			for uid in _nvVcBoost do
+			for uid in _aeVcBoost do
 				nvVcClear(uid)
 			end
 			nvVcSyncPlayLoop()
 		end
-		if fireUi and _G._nvVcSetEnableUi then
-			pcall(_G._nvVcSetEnableUi, _G._nvVcEnabled)
+		if fireUi and _G._aeVcSetEnableUi then
+			pcall(_G._aeVcSetEnableUi, _G._aeVcEnabled)
 		end
 	end
 
-	local _nvVcUiConns = {}
+	local _aeVcUiConns = {}
 	local function nvVcUnloadUi()
 		pcall(function()
-			for i = 1, #_nvVcUiConns do
-				local c = _nvVcUiConns[i]
+			for i = 1, #_aeVcUiConns do
+				local c = _aeVcUiConns[i]
 				if c then pcall(function() c:Disconnect() end) end
-				_nvVcUiConns[i] = nil
+				_aeVcUiConns[i] = nil
 			end
 		end)
-		_G._nvVcSetEnableUi = nil
-		_G._nvVcBoosterRefresh = nil
-		_G._nvVcBoosterRebuild = nil
+		_G._aeVcSetEnableUi = nil
+		_G._aeVcBoosterRefresh = nil
+		_G._aeVcBoosterRebuild = nil
 		local pnl = _G._vcBoosterPanel
 		_G._vcBoosterPanel = nil
 		if pnl then
@@ -10806,14 +10806,14 @@ local tween = env.tween
 	pcall(function()
 		local oldPnl = _G._vcBoosterPanel
 		_G._vcBoosterPanel = nil
-		_G._nvVcBoosterRebuild = nil
+		_G._aeVcBoosterRebuild = nil
 		if oldPnl then
 			oldPnl:Destroy()
 		end
 	end)
 
 	_initVcBoosterPanel = function()
-		if _G._vcBoosterPanel and _G._vcBoosterPanel.Parent and type(_G._nvVcBoosterRebuild) == "function" then
+		if _G._vcBoosterPanel and _G._vcBoosterPanel.Parent and type(_G._aeVcBoosterRebuild) == "function" then
 			return
 		end
 		_G._vcBoosterPanel = nil
@@ -10836,20 +10836,20 @@ local tween = env.tween
 			local vcBody = pk.body(pnl)
 			local enableCard = pk.group(vcBody, 0, 101)
 			local enRow = pk.row(enableCard, 0, 48, "Enable", "Louder voices for who you pick", "speaker")
-			local setSwitch = pk.switch(enRow, _G._nvVcEnabled)
+			local setSwitch = pk.switch(enRow, _G._aeVcEnabled)
 			local enHit = enRow
-			_G._nvVcSetEnableUi = function(on)
+			_G._aeVcSetEnableUi = function(on)
 				pcall(setSwitch, on and true or false, true)
 			end
 			enHit.MouseButton1Click:Connect(function()
-				nvVcSetEnabled(not _G._nvVcEnabled, false)
-				pcall(setSwitch, _G._nvVcEnabled, true)
-				_aeL.notify("VCBooster", _G._nvVcEnabled and "Enabled" or "Disabled")
+				nvVcSetEnabled(not _G._aeVcEnabled, false)
+				pcall(setSwitch, _G._aeVcEnabled, true)
+				_aeL.notify("VCBooster", _G._aeVcEnabled and "Enabled" or "Disabled")
 			end)
 
 			pk.line(enableCard, 48)
-			pk.slider(enableCard, 53, "Volume", math.clamp(math.round((_G._nvVcGain or 3) * 10), 1, 30), 1, 30, function(v)
-				_G._nvVcGain = v * 0.1
+			pk.slider(enableCard, 53, "Volume", math.clamp(math.round((_G._aeVcGain or 3) * 10), 1, 30), 1, 30, function(v)
+				_G._aeVcGain = v * 0.1
 				nvVcApplyGain()
 			end, function(v) return string.format("%.1fx", v * 0.1) end)
 
@@ -10906,17 +10906,17 @@ local tween = env.tween
 			end
 			local function setTarget(plr, on)
 				if not plr then return end
-				local sel = _G._nvVcSel
+				local sel = _G._aeVcSel
 				if type(sel) ~= "table" then
 					sel = {}
-					_G._nvVcSel = sel
+					_G._aeVcSel = sel
 				end
 				local uid = 0
 				pcall(function() uid = plr.UserId end)
 				if uid == 0 then return end
 				if on then
 					sel[uid] = true
-					if _G._nvVcEnabled then
+					if _G._aeVcEnabled then
 						pcall(nvVcBoostPlayer, plr)
 					end
 				else
@@ -11006,7 +11006,7 @@ local tween = env.tween
 					tween(row, TweenInfo.new(0.2), {BackgroundTransparency = 1})
 				end)
 				local function selected()
-					local sel = _G._nvVcSel
+					local sel = _G._aeVcSel
 					local uid = 0
 					pcall(function() uid = plr.UserId end)
 					return type(sel) == "table" and sel[uid] == true
@@ -11138,30 +11138,30 @@ local tween = env.tween
 				pcall(refreshSearch)
 			end
 
-			_G._nvVcBoosterRefresh = function()
+			_G._aeVcBoosterRefresh = function()
 				pcall(function()
 					for _, it in items do
 						if it.refresh then it.refresh() end
 					end
 				end)
 			end
-			_G._nvVcBoosterRebuild = rebuildPlayers
+			_G._aeVcBoosterRebuild = rebuildPlayers
 
 			searchBox:GetPropertyChangedSignal("Text"):Connect(function()
 				pcall(refreshSearch)
 			end)
 			pcall(function()
 				local plrs = players or game:GetService("Players")
-				_nvVcUiConns[#_nvVcUiConns + 1] = plrs.PlayerAdded:Connect(function()
+				_aeVcUiConns[#_aeVcUiConns + 1] = plrs.PlayerAdded:Connect(function()
 					task.defer(function() pcall(rebuildPlayers) end)
 				end)
-				_nvVcUiConns[#_nvVcUiConns + 1] = plrs.PlayerRemoving:Connect(function()
+				_aeVcUiConns[#_aeVcUiConns + 1] = plrs.PlayerRemoving:Connect(function()
 					task.defer(function() pcall(rebuildPlayers) end)
 				end)
-				_nvVcUiConns[#_nvVcUiConns + 1] = pnl:GetPropertyChangedSignal("Visible"):Connect(function()
+				_aeVcUiConns[#_aeVcUiConns + 1] = pnl:GetPropertyChangedSignal("Visible"):Connect(function()
 					if pnl.Visible then task.defer(function() pcall(rebuildPlayers) end) end
 				end)
-				_nvVcUiConns[#_nvVcUiConns + 1] = pnl.AncestryChanged:Connect(function(_, parent)
+				_aeVcUiConns[#_aeVcUiConns + 1] = pnl.AncestryChanged:Connect(function(_, parent)
 					if not parent then pcall(nvVcUnloadUi) end
 				end)
 			end)
@@ -11187,7 +11187,7 @@ local tween = env.tween
 				nvVcUnloadUi()
 				return
 			end
-			if not (pnl and pnl.Parent) or type(_G._nvVcBoosterRebuild) ~= "function" then
+			if not (pnl and pnl.Parent) or type(_G._aeVcBoosterRebuild) ~= "function" then
 				pcall(nvVcUnloadUi)
 				local fn = _G._initVcBoosterPanel or _initVcBoosterPanel
 				if type(fn) == "function" then fn() end
@@ -11195,15 +11195,15 @@ local tween = env.tween
 			local targets = collectPlayers(a)
 			if #targets > 0 then
 				for _, p in targets do
-					if p ~= _aeL.lp then _nvVcSel[p.UserId] = true end
+					if p ~= _aeL.lp then _aeVcSel[p.UserId] = true end
 				end
 				nvVcSetEnabled(true, true)
-				if _G._nvVcBoosterRefresh then pcall(_G._nvVcBoosterRefresh) end
+				if _G._aeVcBoosterRefresh then pcall(_G._aeVcBoosterRefresh) end
 			end
 			if _G._vcBoosterPanel then
 				_G._vcBoosterPanel.Visible = true
 			end
-			if _G._nvVcBoosterRebuild then pcall(_G._nvVcBoosterRebuild) end
+			if _G._aeVcBoosterRebuild then pcall(_G._aeVcBoosterRebuild) end
 			pcall(nvVcWarnIfUnsupported)
 		end)
 	end)
@@ -11212,16 +11212,16 @@ local tween = env.tween
 			local rest = table.concat(a or {}, " ", 2)
 			rest = rest:match("^%s*(.-)%s*$") or ""
 			if rest == "" then
-				_aeClear(_nvVcSel)
+				_aeClear(_aeVcSel)
 				nvVcSetEnabled(false, true)
 			else
 				local targets = collectPlayers(a)
 				for _, p in targets do
-					_nvVcSel[p.UserId] = nil
+					_aeVcSel[p.UserId] = nil
 					nvVcClear(p.UserId)
 				end
 			end
-			if _G._nvVcBoosterRefresh then pcall(_G._nvVcBoosterRefresh) end
+			if _G._aeVcBoosterRefresh then pcall(_G._aeVcBoosterRefresh) end
 			_aeL.notify("VCBooster", "Stopped boosting")
 		end)
 	end)
@@ -11496,7 +11496,7 @@ local userInputService = env.userInputService
 				part.CustomPhysicalProperties = PhysicalProperties.new(100, 0.3, 0.5)
 			end
 		end
-		_G._nvMove.setNoclip("fling", true)
+		_G._aeMove.setNoclip("fling", true)
 		task.wait(0.1)
 		local spin = createInstance("BodyAngularVelocity", {
 			Parent = getRootPart(_aeL.lp.Character),
@@ -11511,7 +11511,7 @@ local userInputService = env.userInputService
 		if _cs.flingDiedConn then _cs.flingDiedConn:Disconnect() end
 		_cs.flingDiedConn = _aeL.lp.Character:FindFirstChildOfClass("Humanoid").Died:Connect(function()
 			_cs.flingActive = false
-			_G._nvMove.setNoclip("fling", false)
+			_G._aeMove.setNoclip("fling", false)
 			flingRestore()
 			local prof = _G._ae_profileRuntime
 			if prof and prof.drop then prof:drop("fling") end
@@ -11548,7 +11548,7 @@ local userInputService = env.userInputService
 			root.AssemblyAngularVelocity = Vector3.zero
 		end
 		flingRestore()
-		_G._nvMove.setNoclip("fling", false)
+		_G._aeMove.setNoclip("fling", false)
 	end)
 	local _cwOriginals = {}
 	reg("creepywalk",  "Creepy looped walk/run anim", "", {"cw"}, function()
@@ -11605,7 +11605,7 @@ local userInputService = env.userInputService
 	end)
 	reg("unfacebang2", "Stop facebang2 - weld method. Do not use on shitty executors.","",   function()
 		pcall(function()
-			local st = _G._nvFB2
+			local st = _G._aeFB2
 			if not st then return end
 			st.active = false
 			st.target = nil
@@ -11642,7 +11642,7 @@ local userInputService = env.userInputService
 	end)
 	reg("unbang2", "Stop bang2 - weld method. Do not use on shitty executors.", "", {"ubng2"}, function()
 		pcall(function()
-			local st = _G._nvBG2
+			local st = _G._aeBG2
 			if not st then return end
 			st.active = false ; st.target = nil
 			if st.hconn then st.hconn:Disconnect() ; st.hconn = nil end
@@ -11705,10 +11705,10 @@ local userInputService = env.userInputService
 		if hum2 then hum2.Sit = false end
 	end
 	local function stopHeadsit2()
-		_G._nvHS2Target = nil
-		stopWeldRide("_nvHS2", "_nvHS2phys", "_nvHS2follow")
+		_G._aeHS2Target = nil
+		stopWeldRide("_aeHS2", "_aeHS2phys", "_aeHS2follow")
 	end
-	local function stopBackpack2() stopWeldRide("_nvBP2", "_nvBP2phys", "_nvBP2follow") end
+	local function stopBackpack2() stopWeldRide("_aeBP2", "_aeBP2phys", "_aeBP2follow") end
 
 	reg("headsit",     "Sit on player's head",      "<p>", {"hs"}, function(a)
 		local targets = findPlayers(a[2]) ; if #targets == 0 then return end
@@ -11738,12 +11738,12 @@ local userInputService = env.userInputService
 		local targets = findPlayers(a[2]) ; if #targets == 0 then return end
 		local p = targets[1]
 		if p == _aeL.lp then _aeL.notify("Chat", "Cannot target yourself.") ; return end
-		_G._nvHS2 = false
-		_G._nvHS2Target = nil
-		pcall(function() if _G._nvHS2phys then _G._nvHS2phys:Disconnect() end end)
-		pcall(function() if _G._nvHS2follow then _G._nvHS2follow:Disconnect() end end)
-		_G._nvHS2phys = nil
-		_G._nvHS2follow = nil
+		_G._aeHS2 = false
+		_G._aeHS2Target = nil
+		pcall(function() if _G._aeHS2phys then _G._aeHS2phys:Disconnect() end end)
+		pcall(function() if _G._aeHS2follow then _G._aeHS2follow:Disconnect() end end)
+		_G._aeHS2phys = nil
+		_G._aeHS2follow = nil
 		pcall(function()
 			local r = getRootPart(_aeL.lp.Character)
 			if r and r.Parent and typeof(sethiddenproperty) == "function" then
@@ -11755,10 +11755,10 @@ local userInputService = env.userInputService
 		local hum2 = myChar and myChar:FindFirstChildOfClass("Humanoid")
 		if not myRoot or not hum2 then return end
 		hum2.Sit = true
-		_G._nvHS2 = true
-		_G._nvHS2Target = p
-		_G._nvHS2phys = runService.Heartbeat:Connect(function()
-			if not _G._nvHS2 then return end
+		_G._aeHS2 = true
+		_G._aeHS2Target = p
+		_G._aeHS2phys = runService.Heartbeat:Connect(function()
+			if not _G._aeHS2 then return end
 			pcall(function()
 				local root = getRootPart(_aeL.lp.Character)
 				local tp = p.Character and (p.Character:FindFirstChild("Head") or getRootPart(p.Character))
@@ -11767,13 +11767,13 @@ local userInputService = env.userInputService
 				end
 			end)
 		end)
-		_G._nvHS2follow = runService.PreSimulation:Connect(function()
-			if not _G._nvHS2 then return end
+		_G._aeHS2follow = runService.PreSimulation:Connect(function()
+			if not _G._aeHS2 then return end
 			local char = _aeL.lp.Character
 			local root = char and getRootPart(char)
 			local hum = char and char:FindFirstChildOfClass("Humanoid")
 			if not p.Parent or not hum or not hum.Sit or not root then
-				_G._nvHS2 = false
+				_G._aeHS2 = false
 				task.defer(endRide, "headsit2", stopHeadsit2)
 				return
 			end
@@ -11818,11 +11818,11 @@ local userInputService = env.userInputService
 		local targets = findPlayers(a[2]) ; if #targets == 0 then return end
 		local p = targets[1]
 		if p == _aeL.lp then _aeL.notify("Chat", "Cannot target yourself.") ; return end
-		_G._nvBP2 = false
-		pcall(function() if _G._nvBP2phys then _G._nvBP2phys:Disconnect() end end)
-		pcall(function() if _G._nvBP2follow then _G._nvBP2follow:Disconnect() end end)
-		_G._nvBP2phys = nil
-		_G._nvBP2follow = nil
+		_G._aeBP2 = false
+		pcall(function() if _G._aeBP2phys then _G._aeBP2phys:Disconnect() end end)
+		pcall(function() if _G._aeBP2follow then _G._aeBP2follow:Disconnect() end end)
+		_G._aeBP2phys = nil
+		_G._aeBP2follow = nil
 		pcall(function()
 			local r = getRootPart(_aeL.lp.Character)
 			if r and r.Parent and typeof(sethiddenproperty) == "function" then
@@ -11834,9 +11834,9 @@ local userInputService = env.userInputService
 		local hum2 = myChar and myChar:FindFirstChildOfClass("Humanoid")
 		if not myRoot or not hum2 then return end
 		pcall(function() hum2.Sit = true end)
-		_G._nvBP2 = true
-		_G._nvBP2phys = runService.Heartbeat:Connect(function()
-			if not _G._nvBP2 then return end
+		_G._aeBP2 = true
+		_G._aeBP2phys = runService.Heartbeat:Connect(function()
+			if not _G._aeBP2 then return end
 			pcall(function()
 				local root = getRootPart(_aeL.lp.Character)
 				local tp = p.Character and getRootPart(p.Character)
@@ -11845,13 +11845,13 @@ local userInputService = env.userInputService
 				end
 			end)
 		end)
-		_G._nvBP2follow = runService.PreSimulation:Connect(function()
-			if not _G._nvBP2 then return end
+		_G._aeBP2follow = runService.PreSimulation:Connect(function()
+			if not _G._aeBP2 then return end
 			local char = _aeL.lp.Character
 			local root = char and getRootPart(char)
 			local hum = char and char:FindFirstChildOfClass("Humanoid")
 			if not hum or not hum.Sit or not root then
-				_G._nvBP2 = false
+				_G._aeBP2 = false
 				task.defer(endRide, "backpack2", stopBackpack2)
 				return
 			end
@@ -11899,11 +11899,11 @@ local userInputService = env.userInputService
 		end)
 	end
 	local function stopShoulderSit2()
-		_G._nvSS2 = false
-		pcall(function() if _G._nvSS2phys then _G._nvSS2phys:Disconnect() end end)
-		pcall(function() if _G._nvSS2follow then _G._nvSS2follow:Disconnect() end end)
-		_G._nvSS2phys = nil
-		_G._nvSS2follow = nil
+		_G._aeSS2 = false
+		pcall(function() if _G._aeSS2phys then _G._aeSS2phys:Disconnect() end end)
+		pcall(function() if _G._aeSS2follow then _G._aeSS2follow:Disconnect() end end)
+		_G._aeSS2phys = nil
+		_G._aeSS2follow = nil
 		pcall(function()
 			local r = getRootPart(_aeL.lp.Character)
 			if r and r.Parent and typeof(sethiddenproperty) == "function" then
@@ -11978,9 +11978,9 @@ local userInputService = env.userInputService
 			return
 		end
 		pcall(function() hum2.Sit = true end)
-		_G._nvSS2 = true
-		_G._nvSS2phys = runService.Heartbeat:Connect(function()
-			if not _G._nvSS2 then return end
+		_G._aeSS2 = true
+		_G._aeSS2phys = runService.Heartbeat:Connect(function()
+			if not _G._aeSS2 then return end
 			pcall(function()
 				local root = getRootPart(_aeL.lp.Character)
 				local tp = p.Character and (p.Character:FindFirstChild("Head") or getRootPart(p.Character))
@@ -11989,8 +11989,8 @@ local userInputService = env.userInputService
 				end
 			end)
 		end)
-		_G._nvSS2follow = runService.PreSimulation:Connect(function()
-			if not _G._nvSS2 then return end
+		_G._aeSS2follow = runService.PreSimulation:Connect(function()
+			if not _G._aeSS2 then return end
 			local char = _aeL.lp.Character
 			local root = char and getRootPart(char)
 			local hum = char and char:FindFirstChildOfClass("Humanoid")
@@ -12192,7 +12192,7 @@ local userInputService = env.userInputService
 	end
 	do
 	local function clearHeadstand2Parts()
-		local s = _G._nvHS2st
+		local s = _G._aeHS2st
 		pcall(function() if s.conn then s.conn:Disconnect() end end)
 		pcall(function() if s.diedConn then s.diedConn:Disconnect() end end)
 		pcall(function() if s.jumpConn then s.jumpConn:Disconnect() end end)
@@ -12228,7 +12228,7 @@ local userInputService = env.userInputService
 
 		local char = _aeL.lp.Character       ; if not char then return false end
 		local hum = char:FindFirstChildOfClass("Humanoid") ; if not hum then return false end
-		local s = _G._nvHS2st
+		local s = _G._aeHS2st
 
 		s.diedConn = hum.Died:Connect(stopHeadstand2)
 		s.jumpConn = userInputService.JumpRequest:Connect(stopHeadstand2)
@@ -12290,26 +12290,26 @@ local userInputService = env.userInputService
 	reg("unheadstand2","Stop headstand2 - weld method. Do not use on shitty executors.", "", function() stopHeadstand2() end)
 	end
 	reg("asseat", "Open asseat panel, make people eat your ass.", "", {"as"}, function()
-		_G._nvEnsurePanel("_asseatPanel", _G._initAsseatPanel or _initAsseatPanel)
+		_G._aeEnsurePanel("_asseatPanel", _G._initAsseatPanel or _initAsseatPanel)
 		if _G._asseatPanel then
 			_G._asseatPanel.Visible = not _G._asseatPanel.Visible
 		end
 	end)
 	reg("unasseat", "Stop asseat", "", {"uas"}, function()
-		if type(_G._nvAsseatStop) == "function" then
-			_G._nvAsseatStop()
+		if type(_G._aeAsseatStop) == "function" then
+			_G._aeAsseatStop()
 		end
 		_aeL.notify("Asseat", "Disabled")
 	end)
 	reg("asseat2", "Open asseat2 panel - weld method. Do not use on shitty executors.", "", {"as2"}, function()
-		_G._nvEnsurePanel("_asseat2Panel", _G._initAsseat2Panel or _initAsseat2Panel)
+		_G._aeEnsurePanel("_asseat2Panel", _G._initAsseat2Panel or _initAsseat2Panel)
 		if _G._asseat2Panel then
 			_G._asseat2Panel.Visible = not _G._asseat2Panel.Visible
 		end
 	end)
 	reg("unasseat2", "Stop asseat2 - weld method. Do not use on shitty executors.", "", {"uas2"}, function()
-		if type(_G._nvAsseat2Stop) == "function" then
-			_G._nvAsseat2Stop()
+		if type(_G._aeAsseat2Stop) == "function" then
+			_G._aeAsseat2Stop()
 		end
 		_aeL.notify("Asseat2", "Disabled")
 	end)
@@ -12363,7 +12363,7 @@ local userInputService = env.userInputService
 	end, true)
 	reg("unannoy",  "Stop annoying",               "", {"uan"}, function() _cs.annoyActive = false end)
 	reg("touchfling",     "Open TouchFling panel (fling + no-clip toggles)", "", function()
-		_G._nvEnsurePanel("_touchFlingPanel", _G._initTouchFlingPanel or _initTouchFlingPanel)
+		_G._aeEnsurePanel("_touchFlingPanel", _G._initTouchFlingPanel or _initTouchFlingPanel)
 		if _G._touchFlingPanel then _G._touchFlingPanel.Visible = not _G._touchFlingPanel.Visible end
 	end)
 	reg("delete",     "Hide a player's character",    "<p>", {"del", "remove"}, function(a)
@@ -12611,12 +12611,12 @@ local userInputService = env.userInputService
 		end)
 	end
 	reg("timestop", "Open timestop panel / freeze all players", "", {"ts"}, function()
-		_G._nvEnsurePanel("_timestopPanel", _G._initTimestopPanel or _initTimestopPanel)
+		_G._aeEnsurePanel("_timestopPanel", _G._initTimestopPanel or _initTimestopPanel)
 		if _G._timestopPanel then _G._timestopPanel.Visible = not _G._timestopPanel.Visible end
 	end)
 	reg("untimestop", "Unfreeze all players", "", {"uts"}, function()
-		if _G._nvTimestopSetEnable then
-			pcall(_G._nvTimestopSetEnable, false, true)
+		if _G._aeTimestopSetEnable then
+			pcall(_G._aeTimestopSetEnable, false, true)
 			return
 		end
 		for _, c in _G._timestopConns do pcall(function() c:Disconnect() end) end
@@ -14443,12 +14443,12 @@ local userInputService = env.userInputService
 	add("exploit", "chams", "Turn on chams from the ESP panel", "", {}, function()
 		if not _G._visSetMode then _aeL.notify("Chams", "ESP is still loading") return false end
 		_G._visSetMode("chams")
-		if _G._nvEspPanelSync then pcall(_G._nvEspPanelSync, "chams") end
+		if _G._aeEspPanelSync then pcall(_G._aeEspPanelSync, "chams") end
 		_aeL.notify("Chams", "Enabled")
 	end)
 	add("exploit", "unchams", "Turn off chams", "", {}, function()
 		if _G._visGetMode and _G._visGetMode() == "chams" then _G._visSetMode("off") end
-		if _G._nvEspPanelSync then pcall(_G._nvEspPanelSync, "off") end
+		if _G._aeEspPanelSync then pcall(_G._aeEspPanelSync, "off") end
 		_aeL.notify("Chams", "Disabled")
 	end)
 	local function boxes(on)
@@ -14801,7 +14801,7 @@ local createInstance = env.createInstance
 	_G._ae_bootHold = false
 	_G._ae_bootDone = true
 	_G._ae_bootPulse = os.clock()
-	if not _G._nvDiscordHoldUi then
+	if not _G._aeDiscordHoldUi then
 		_aeL.isOpen = true
 		_aeL._savedTabIndex = _aeL.firstTab and _aeL.firstTab() or 1
 		if _G._ae_setWrapVisible then _G._ae_setWrapVisible(true) end
@@ -15140,7 +15140,7 @@ local PATH="Aetheris/configs.json"
  function cfg.key(anchor,label)
   if typeof(anchor)~="Instance" or type(label)~="string" or label=="" then return nil end
   local p=anchor
-  while p and not p:GetAttribute("_nvDesignW") do p=p.Parent end
+  while p and not p:GetAttribute("_aeDesignW") do p=p.Parent end
   if not p then return nil end
   local key=p.Name.."/"..label
   if SKIP[key] then return nil end
@@ -15471,55 +15471,55 @@ end
 local function _aeL_module_core_hiddenGui()
 return function(env)
 local _aeL = env._aeL
-	local function _nv_pcallFn(fn, ...)
+	local function _ae_pcallFn(fn, ...)
 		if typeof(fn) ~= "function" then return nil end
 		local ok, a, b, c = pcall(fn, ...)
 		if ok then return a, b, c end
 		return nil
 	end
-	local function _nv_cloneref(inst)
+	local function _ae_cloneref(inst)
 		if typeof(inst) ~= "Instance" then return inst end
-		local cloned = _nv_pcallFn(cloneref, inst)
+		local cloned = _ae_pcallFn(cloneref, inst)
 		return typeof(cloned) == "Instance" and cloned or inst
 	end
-	local function _nv_sameInst(a, b)
+	local function _ae_sameInst(a, b)
 		if typeof(a) ~= "Instance" or typeof(b) ~= "Instance" then return false end
 		if a == b then return true end
-		local same = _nv_pcallFn(compareinstances, a, b)
+		local same = _ae_pcallFn(compareinstances, a, b)
 		return same == true
 	end
-	_aeL.coreGui = _nv_cloneref(game:GetService("CoreGui"))
-	local _nvHiddenGuis = setmetatable({}, { __mode = "k" })
-	local _nvHuiCache = nil
-	local function _nv_randGuiName()
+	_aeL.coreGui = _ae_cloneref(game:GetService("CoreGui"))
+	local _aeHiddenGuis = setmetatable({}, { __mode = "k" })
+	local _aeHuiCache = nil
+	local function _ae_randGuiName()
 		local buf = table.create(14)
 		for i = 1, 14 do
 			buf[i] = string.char(math.random(97, 122))
 		end
 		return table.concat(buf)
 	end
-	local function _nv_getHui()
-		if typeof(_nvHuiCache) == "Instance" then
-			return _nvHuiCache
+	local function _ae_getHui()
+		if typeof(_aeHuiCache) == "Instance" then
+			return _aeHuiCache
 		end
-		local h = _nv_pcallFn(gethui)
+		local h = _ae_pcallFn(gethui)
 		if typeof(h) ~= "Instance" then
-			h = _nv_pcallFn(hui)
+			h = _ae_pcallFn(hui)
 			if typeof(h) ~= "Instance" and typeof(hui) == "Instance" then
 				h = hui
 			end
 		end
 		if typeof(h) == "Instance" then
-			h = _nv_cloneref(h)
+			h = _ae_cloneref(h)
 		else
 			h = _aeL.coreGui
 		end
-		_nvHuiCache = h
+		_aeHuiCache = h
 		return h
 	end
-	local function _nv_protectGui(sg)
+	local function _ae_protectGui(sg)
 		if not sg then return end
-		_nvHiddenGuis[sg] = true
+		_aeHiddenGuis[sg] = true
 		pcall(function()
 			if syn and type(syn.protect_gui) == "function" then
 				syn.protect_gui(sg)
@@ -15530,25 +15530,25 @@ local _aeL = env._aeL
 			end
 		end)
 	end
-	local function _nv_stealthParent(sg, preferred)
+	local function _ae_stealthParent(sg, preferred)
 		if not sg then return sg end
-		_nv_protectGui(sg)
-		pcall(function() sg.Name = _nv_randGuiName() end)
+		_ae_protectGui(sg)
+		pcall(function() sg.Name = _ae_randGuiName() end)
 		local parent = preferred
 		if typeof(parent) ~= "Instance" then
-			parent = _nv_getHui()
+			parent = _ae_getHui()
 		else
-			parent = _nv_cloneref(parent)
+			parent = _ae_cloneref(parent)
 		end
-		if _nv_sameInst(parent, _aeL.gui) then
-			local h = _nv_getHui()
-			if typeof(h) == "Instance" and not _nv_sameInst(h, _aeL.gui) then
+		if _ae_sameInst(parent, _aeL.gui) then
+			local h = _ae_getHui()
+			if typeof(h) == "Instance" and not _ae_sameInst(h, _aeL.gui) then
 				parent = h
 			end
 		end
 		pcall(function() sg.Parent = parent end)
 		if not sg.Parent then
-			pcall(function() sg.Parent = _nv_getHui() end)
+			pcall(function() sg.Parent = _ae_getHui() end)
 		end
 		if not sg.Parent then
 			pcall(function() sg.Parent = _aeL.coreGui end)
@@ -15556,12 +15556,12 @@ local _aeL = env._aeL
 		if _G._ae_previewRegister then _G._ae_previewRegister(sg)end
 		return sg
 	end
-	_nv_getHui()
-	_G._ae_getHui = _nv_getHui
-	_G._ae_protectGui = _nv_protectGui
-	_G._ae_stealthParent = _nv_stealthParent
-	_G._ae_sameInst = _nv_sameInst
-	_G._ae_cloneref = _nv_cloneref
+	_ae_getHui()
+	_G._ae_getHui = _ae_getHui
+	_G._ae_protectGui = _ae_protectGui
+	_G._ae_stealthParent = _ae_stealthParent
+	_G._ae_sameInst = _ae_sameInst
+	_G._ae_cloneref = _ae_cloneref
 end
 
 end
@@ -16527,8 +16527,8 @@ local wrapSg = env.wrapSg
   return (prof and type(prof.activeArgs) == "table" and prof.activeArgs[name] ~= nil) and true or false
  end
  function S.isToggle(cOrName)
-  if type(_G._nvCmdIsToggle) ~= "function" then return false end
-  local ok, res = pcall(_G._nvCmdIsToggle, cOrName)
+  if type(_G._aeCmdIsToggle) ~= "function" then return false end
+  local ok, res = pcall(_G._aeCmdIsToggle, cOrName)
   return (ok and res) and true or false
  end
  S.sets = setmetatable({}, {__mode = "k"})
@@ -16547,8 +16547,8 @@ local wrapSg = env.wrapSg
  function S.flip(name, offName, track, knob)
   local was = S.active(name)
   if track then S.paint(track, not was, true) end
-  if S.isToggle(name) and type(_G._nvToggleCmd) == "function" then
-   task.spawn(pcall, _G._nvToggleCmd, name)
+  if S.isToggle(name) and type(_G._aeToggleCmd) == "function" then
+   task.spawn(pcall, _G._aeToggleCmd, name)
   else
    kit.run(was and (offName or ("un" .. name)) or name)
   end
@@ -16891,7 +16891,7 @@ local wrapSg = env.wrapSg
   local right = 40
   r.track.Visible = r.toggle == true
   if r.toggle then right += 56 end
-  local hasPanel = r.cmd ~= nil and _G._nvCmdPanels ~= nil and _G._nvCmdPanels[r.cmd] ~= nil
+  local hasPanel = r.cmd ~= nil and _G._aeCmdPanels ~= nil and _G._aeCmdPanels[r.cmd] ~= nil
   r.gear.Visible = hasPanel
   if hasPanel then
    r.gear.Position = UDim2.new(1, -(right - 4), 0.5, 0)
@@ -16971,9 +16971,9 @@ local wrapSg = env.wrapSg
   r.gear:SetAttribute("NoFlex", true)
   r.gearIcon = kit.icon(r.gear, "settings", 16, 6, 6, C.TEXT); r.gearIcon.ZIndex = 23
   r.gear.Activated:Connect(function()
-   local open = r.cmd and _G._nvCmdPanels and _G._nvCmdPanels[r.cmd]
+   local open = r.cmd and _G._aeCmdPanels and _G._aeCmdPanels[r.cmd]
    if open then
-    if _G._nvPlayCmdClick then _G._nvPlayCmdClick() end
+    if _G._aePlayCmdClick then _G._aePlayCmdClick() end
     pcall(open)
    end
   end)
@@ -17008,13 +17008,13 @@ local wrapSg = env.wrapSg
   end)
   r.track.Activated:Connect(function()
    if not r.cmd then return end
-   if _G._nvPlayCmdClick then _G._nvPlayCmdClick() end
+   if _G._aePlayCmdClick then _G._aePlayCmdClick() end
    S.flip(r.cmd, nil, r.track, r.knob)
   end)
   row.Activated:Connect(function()
    local c = r.c
    if not c then return end
-   if _G._nvPlayCmdClick then _G._nvPlayCmdClick() end
+   if _G._aePlayCmdClick then _G._aePlayCmdClick() end
    if r.toggle then
     S.flip(c.name, nil, r.track, r.knob)
    elseif type(c.args) == "string" and c.args ~= "" then
@@ -29385,8 +29385,8 @@ end
 local function destroyNamedFlyMovers(root)
 	if not root then return end
 	pcall(function()
-		local vel = root:FindFirstChild("_nvFlyVel")
-		local gyro = root:FindFirstChild("_nvFlyGyro")
+		local vel = root:FindFirstChild("_aeFlyVel")
+		local gyro = root:FindFirstChild("_aeFlyGyro")
 		if vel then vel:Destroy() end
 		if gyro then gyro:Destroy() end
 	end)
@@ -29431,8 +29431,8 @@ _aeL.sFLY = function(vfly)
 		_mv.FLYING = true
 		local BG = createInstance('BodyGyro')
 		local BV = createInstance('BodyVelocity')
-		BG.Name = "_nvFlyGyro"
-		BV.Name = "_nvFlyVel"
+		BG.Name = "_aeFlyGyro"
+		BV.Name = "_aeFlyVel"
 		BG.P = 9e4
 		BG.Parent = T
 		BV.Parent = T
@@ -29490,7 +29490,7 @@ _aeL.sFLY = function(vfly)
 					end
 				end
 
-				local superMode = _G._nvSuperfly and _G._nvSuperfly.enabled
+				local superMode = _G._aeSuperfly and _G._aeSuperfly.enabled
 				local superMouse = superMode and _mv._flyMouseHeld
 				local camCF = camera.CFrame
 				local look = camCF.LookVector
@@ -29589,10 +29589,10 @@ _aeL.sFLY = function(vfly)
 end
 
 _aeL.NOFLY = function()
-	if _G._nvSuperfly and _G._nvSuperfly.enabled then
-		_G._nvSuperfly.enabled = false
-		if _G._nvSuperfly.conn then _G._nvSuperfly.conn:Disconnect() ; _G._nvSuperfly.conn = nil end
-		if _G._nvSuperfly.stopTracks then pcall(_G._nvSuperfly.stopTracks) end
+	if _G._aeSuperfly and _G._aeSuperfly.enabled then
+		_G._aeSuperfly.enabled = false
+		if _G._aeSuperfly.conn then _G._aeSuperfly.conn:Disconnect() ; _G._aeSuperfly.conn = nil end
+		if _G._aeSuperfly.stopTracks then pcall(_G._aeSuperfly.stopTracks) end
 		if _G._flyToggleSet then _G._flyToggleSet(false) end
 	end
 	if _isMobile then _aeL.unmobilefly(); return end
@@ -29727,7 +29727,7 @@ do
 			end
 
 			local spd = (vfly and _mv.vehicleflyspeed or _mv.iyflyspeed) * 50
-			local superMode = _G._nvSuperfly and _G._nvSuperfly.enabled
+			local superMode = _G._aeSuperfly and _G._aeSuperfly.enabled
 			local target, moving
 			if superMode then
 				moving = _mv._flyMouseHeld == true
@@ -29765,8 +29765,8 @@ return function(env)
 local _aeL = env._aeL
 local runService = env.runService
 local userInputService = env.userInputService
-_G._nvFC = _G._nvFC or {}
-local fc = _G._nvFC
+_G._aeFC = _G._aeFC or {}
+local fc = _G._aeFC
 fc.FC_INPUT_PRIORITY = Enum.RenderPriority.Camera.Value + 1
 fc.fcRunning = false
 fc.fcCamera = workspace.CurrentCamera
@@ -29923,7 +29923,7 @@ _aeL.StopFreecam = function()
 	end)
 	fc.fcRunning = false
 end
-_G._nvFreecamInput = fcInputModule
+_G._aeFreecamInput = fcInputModule
 end
 
 end
@@ -29976,7 +29976,7 @@ local createInstance = env.createInstance
 local getRootPart = env.getRootPart
 local runService = env.runService
 local userInputService = env.userInputService
-	local hf = _G._nvHatFly or {
+	local hf = _G._aeHatFly or {
 		active = false,
 		ctrl = {F = 0, B = 0, L = 0, R = 0, Q = 0, E = 0},
 		conns = {},
@@ -29985,7 +29985,7 @@ local userInputService = env.userInputService
 		srcHats = {},
 		flyParts = {},
 	}
-	_G._nvHatFly = hf
+	_G._aeHatFly = hf
 	local function _disconnectAll()
 		for i = #hf.conns, 1, -1 do
 			local c = hf.conns[i]
@@ -30176,7 +30176,7 @@ local userInputService = env.userInputService
 			if rightH.Magnitude > 0.001 then rightH = rightH.Unit else rightH = Vector3.new(1, 0, 0) end
 			local desired = (lookH * f) + (rightH * s) + Vector3.new(0, v, 0)
 			if desired.Magnitude > 0 then
-				desired = desired.Unit * (math.max(_G._nvMove.iyflyspeed, 0.5) * 85)
+				desired = desired.Unit * (math.max(_G._aeMove.iyflyspeed, 0.5) * 85)
 			else
 				desired = Vector3.zero
 			end
@@ -35372,7 +35372,7 @@ local _aeL = env._aeL
 local createInstance = env.createInstance
 local getRootPart = env.getRootPart
 local runService = env.runService
-	local sf = _G._nvSuperfly or {
+	local sf = _G._aeSuperfly or {
 		enabled = false,
 		conn = nil,
 		state = "",
@@ -35395,7 +35395,7 @@ local runService = env.runService
 			down = 616108001,
 		},
 	}
-	_G._nvSuperfly = sf
+	_G._aeSuperfly = sf
 	sf.stopTracks = function()
 		if sf.conn then sf.conn:Disconnect()  sf.conn = nil end
 		for _, tr in sf.tracks do pcall(function() tr:Stop(0.15) end) end
@@ -35492,11 +35492,11 @@ local runService = env.runService
 		if isTrack(tr) then sf.tracks[state] = tr end
 		return isTrack(tr) and tr or nil
 	end
-	_G._nvSuperflyStart = function()
+	_G._aeSuperflyStart = function()
 		sf.enabled = true
 		if sf.conn then sf.conn:Disconnect()  sf.conn = nil end
 		sf.conn = runService.RenderStepped:Connect(function()
-			if not sf.enabled or not _G._nvMove.FLYING then return end
+			if not sf.enabled or not _G._aeMove.FLYING then return end
 			local char = _aeL.lp.Character
 			local hum = char and char:FindFirstChildOfClass("Humanoid")
 			local root = getRootPart(char)
@@ -35508,7 +35508,7 @@ local runService = env.runService
 			local _tspd = math.sqrt(vx * vx + vy * vy + vz * vz)
 			local now = os.clock()
 
-			local flySpeed = (_G._nvMove and _G._nvMove.iyflyspeed) or 1
+			local flySpeed = (_G._aeMove and _G._aeMove.iyflyspeed) or 1
 			local moveThresh = math.max(10, flySpeed * 50 * 0.4)
 
 			local state = "idle"
@@ -37625,10 +37625,10 @@ local userInputService = env.userInputService
 				callback = function(v)
 					ab.aimEnabled = v
 					_aeL.notify("Aimbot", v and "Enabled" or "Disabled")
-					if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("aimbot", v) end
+					if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("aimbot", v) end
 				end,
 			})
-			_G._nvAimbotSetEnable = function(on, fire)
+			_G._aeAimbotSetEnable = function(on, fire)
 				if setAimEnable then setAimEnable(on, fire ~= false) end
 			end
 			K.featureTile(scroll, 18 + TW + 10, Y, TW, 84, {
@@ -37710,14 +37710,14 @@ local userInputService = env.userInputService
 			K.chips(espRow, W - 14 - 200, 8, 200, {"Off", "ESP", "Chams"}, curMode == "esp" and 2 or curMode == "chams" and 3 or 1, function(i)
 				local m = espModes[i]
 				if _G._visSetMode then _G._visSetMode(m) end
-				if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("esp", m == "esp") end
-				if _G._nvEspPanelSync then pcall(_G._nvEspPanelSync, m) end
+				if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("esp", m == "esp") end
+				if _G._aeEspPanelSync then pcall(_G._aeEspPanelSync, m) end
 				_aeL.notify("ESP", m == "off" and "Disabled" or (m == "esp" and "ESP on" or "Chams on"))
 			end)
 			K.line(espG, 14, 44, W - 14)
-			K.toggleRow(espG, 44, W, "Team colors", nil, _G._nvEspTeam and _G._nvEspTeam.useTeamColor, function(v)
-				if _G._nvEspTeam then _G._nvEspTeam.useTeamColor = v and true or false end
-				if _G._nvEspTeamPing then _G._nvEspTeamPing() end
+			K.toggleRow(espG, 44, W, "Team colors", nil, _G._aeEspTeam and _G._aeEspTeam.useTeamColor, function(v)
+				if _G._aeEspTeam then _G._aeEspTeam.useTeamColor = v and true or false end
+				if _G._aeEspTeamPing then _G._aeEspTeamPing() end
 			end, true)
 			K.toggleRow(espG, 88, W, "Tracers", "Lines to every player", _G._visGetTracers and _G._visGetTracers() or false, function(v)
 				if _G._visSetTracers then _G._visSetTracers(v) end
@@ -38132,7 +38132,7 @@ local userInputService = env.userInputService
 		statusLbl = nil,
 		setToggle = nil,
 	}
-	_G._nvAsseat = st
+	_G._aeAsseat = st
 
 	local function clearParts()
 		for _, part in st.parts do
@@ -38417,7 +38417,7 @@ local userInputService = env.userInputService
 		until _G._asseatPanel and not _G._asseatPanel.Parent
 	end)
 
-	_G._nvAsseatStop = function()
+	_G._aeAsseatStop = function()
 		setPicking(false)
 		stopAll()
 		st.enabled = false
@@ -38440,7 +38440,7 @@ local userInputService = env.userInputService
 			tint = "purple", icon = "personheart", label = "Ass-eat", note = "Click a target",
 			callback = function(v)
 				setEnabled(v, false)
-				if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("asseat", v) end
+				if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("asseat", v) end
 			end,
 		})
 		st.statusLbl = status
@@ -38449,14 +38449,14 @@ local userInputService = env.userInputService
 
 	_setup()
 	pcall(function() _aeL.applyThemeTo(_G._asseatPanel) end)
-	_G._nvPanelEnable = _G._nvPanelEnable or {}
-	_G._nvPanelEnable.asseat = {
+	_G._aePanelEnable = _G._aePanelEnable or {}
+	_G._aePanelEnable.asseat = {
 		ensure = function()
-			_G._nvEnsurePanel("_asseatPanel", _G._initAsseatPanel or _initAsseatPanel)
+			_G._aeEnsurePanel("_asseatPanel", _G._initAsseatPanel or _initAsseatPanel)
 			if _G._asseatPanel then _G._asseatPanel.Visible = true end
 		end,
 		setOn = function(on, fire)
-			local st = _G._nvAsseat
+			local st = _G._aeAsseat
 			if st and st.setToggle then st.setToggle(on, fire ~= false) end
 		end,
 	}
@@ -38491,7 +38491,7 @@ local userInputService = env.userInputService
 		statusLbl = nil,
 		setToggle = nil,
 	}
-	_G._nvAsseat2 = st
+	_G._aeAsseat2 = st
 
 	local function clearPhysRoot()
 		pcall(function()
@@ -38804,7 +38804,7 @@ local userInputService = env.userInputService
 		until _G._asseat2Panel and not _G._asseat2Panel.Parent
 	end)
 
-	_G._nvAsseat2Stop = function()
+	_G._aeAsseat2Stop = function()
 		setPicking(false)
 		stopAll()
 		st.enabled = false
@@ -38827,7 +38827,7 @@ local userInputService = env.userInputService
 			tint = "teal", icon = "people", label = "Ass-eat 2", note = "Click a target",
 			callback = function(v)
 				setEnabled(v, false)
-				if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("asseat2", v) end
+				if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("asseat2", v) end
 			end,
 		})
 		st.statusLbl = status
@@ -38836,14 +38836,14 @@ local userInputService = env.userInputService
 
 	_setup()
 	pcall(function() _aeL.applyThemeTo(_G._asseat2Panel) end)
-	_G._nvPanelEnable = _G._nvPanelEnable or {}
-	_G._nvPanelEnable.asseat2 = {
+	_G._aePanelEnable = _G._aePanelEnable or {}
+	_G._aePanelEnable.asseat2 = {
 		ensure = function()
-			_G._nvEnsurePanel("_asseat2Panel", _G._initAsseat2Panel or _initAsseat2Panel)
+			_G._aeEnsurePanel("_asseat2Panel", _G._initAsseat2Panel or _initAsseat2Panel)
 			if _G._asseat2Panel then _G._asseat2Panel.Visible = true end
 		end,
 		setOn = function(on, fire)
-			local st = _G._nvAsseat2
+			local st = _G._aeAsseat2
 			if st and st.setToggle then st.setToggle(on, fire ~= false) end
 		end,
 	}
@@ -38863,8 +38863,8 @@ local makeFloatingPanel = env.makeFloatingPanel
 local makePanelTitleBar = env.makePanelTitleBar
 local runService = env.runService
 	_G._automatePanel = nil
-	local az = _G._nvAutomate or { rules = {}, conn = nil }
-	_G._nvAutomate = az
+	local az = _G._aeAutomate or { rules = {}, conn = nil }
+	_G._aeAutomate = az
 	local hs = game:GetService("HttpService")
 	local tps = game:GetService("TeleportService")
 	local FILE = "Aetheris/automate_rules.json"
@@ -39215,8 +39215,8 @@ local function weldMode(st, key, title, label, y, part)
 	end
 end
 
-_cs.fb2Build = weldMode(_G._nvFB2, "facebang2", "FACEBANG2", "Facebang2", 0.55, function(p) return p.Character and p.Character:FindFirstChild("Head") end)
-_cs.bg2Build = weldMode(_G._nvBG2, "bang2", "BANG2", "Bang2", 0.38, rootOf)
+_cs.fb2Build = weldMode(_G._aeFB2, "facebang2", "FACEBANG2", "Facebang2", 0.55, function(p) return p.Character and p.Character:FindFirstChild("Head") end)
+_cs.bg2Build = weldMode(_G._aeBG2, "bang2", "BANG2", "Bang2", 0.38, rootOf)
 end
 
 end
@@ -39233,13 +39233,13 @@ local makePanelTitleBar = env.makePanelTitleBar
 local tween = env.tween
 	local function ensureEffectPanel(cmdName, opts)
 		opts = opts or {}
-		_G._nvEffectPanels = _G._nvEffectPanels or {}
+		_G._aeEffectPanels = _G._aeEffectPanels or {}
 		local hasArgs = opts.hasArgs == true or (type(opts.args) == "string" and opts.args ~= "")
 		local panelH = hasArgs and 156 or 110
 		local cardH = 48
 		local cardY = 44
 
-		local existing = _G._nvEffectPanels[cmdName]
+		local existing = _G._aeEffectPanels[cmdName]
 		if existing and existing.panel and existing.panel.Parent then
 			local pnl0 = existing.panel
 			local needRebuild = false
@@ -39248,7 +39248,7 @@ local tween = env.tween
 			end
 			if needRebuild then
 				pcall(function() pnl0:Destroy() end)
-				_G._nvEffectPanels[cmdName] = nil
+				_G._aeEffectPanels[cmdName] = nil
 			else
 				return existing
 			end
@@ -39258,13 +39258,13 @@ local tween = env.tween
 		pnl.Name = "EffectPanel_" .. tostring(cmdName)
 
 		local title = opts.title or string.upper(tostring(cmdName))
-		pnl:SetAttribute("_nvIcon", "sparkle")
+		pnl:SetAttribute("_aeIcon", "sparkle")
 		local bar = makePanelTitleBar(pnl, title, function() pnl.Visible = false end)
 		if _cs and _cs.makePanelDraggable then
 			_cs.makePanelDraggable(pnl, bar)
 		end
 
-		local Pk = _cs.nvPop
+		local Pk = _cs.aePop
 		local card = Pk.group(pnl, 18, cardY, 224, cardH)
 
 		local BASE = 152
@@ -39350,9 +39350,9 @@ local tween = env.tween
 				elseif _G._ae_execCmd then
 					local line = cmdName
 					if argsText ~= "" then line = cmdName .. " " .. argsText end
-					_G._nvEffectPanelInternal = true
+					_G._aeEffectPanelInternal = true
 					ok, ret = pcall(_G._ae_execCmd, line, false)
-					_G._nvEffectPanelInternal = false
+					_G._aeEffectPanelInternal = false
 					ok = ok and ret ~= false
 					ret = ok and true or false
 				end
@@ -39423,15 +39423,15 @@ local tween = env.tween
 				return pnl.Visible
 			end,
 		}
-		_G._nvEffectPanels[cmdName] = api
+		_G._aeEffectPanels[cmdName] = api
 		pcall(function() _aeL.applyThemeTo(pnl) end)
 		return api
 	end
 	_G._ae_ensureEffectPanel = ensureEffectPanel
-	_G._nvEnsureEffectPanel = ensureEffectPanel
+	_G._aeEnsureEffectPanel = ensureEffectPanel
 	_G._ae_syncEffectPanels = function()
 		local prof = _G._ae_profileRuntime
-		local panels = _G._nvEffectPanels
+		local panels = _G._aeEffectPanels
 		if type(panels) == "table" then
 			for name, api in panels do
 				if api and api.setEnabled then
@@ -39440,7 +39440,7 @@ local tween = env.tween
 				end
 			end
 		end
-		local specs = _G._nvPanelEnable
+		local specs = _G._aePanelEnable
 		if type(specs) == "table" then
 			for name, spec in specs do
 				if spec and spec.setOn then
@@ -39493,7 +39493,7 @@ local tween = env.tween
 						_aeL.notify("ESP", "Disabled")
 					end
 				end
-				if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("esp", v) end
+				if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("esp", v) end
 			end,
 		})
 
@@ -39520,9 +39520,9 @@ local tween = env.tween
 			_aeL.notify("Hitboxes", v and "Enabled" or "Disabled")
 		end, true)
 
-		K.toggleRow(extras, 44, W, "Team colors", nil, _G._nvEspTeam.useTeamColor, function(v)
-			_G._nvEspTeam.useTeamColor = v and true or false
-			if _G._nvEspTeamPing then _G._nvEspTeamPing() end
+		K.toggleRow(extras, 44, W, "Team colors", nil, _G._aeEspTeam.useTeamColor, function(v)
+			_G._aeEspTeam.useTeamColor = v and true or false
+			if _G._aeEspTeamPing then _G._aeEspTeamPing() end
 			_aeL.notify("ESP", v and "Using team colors" or "Default colors")
 		end, true)
 		K.toggleRow(extras, 88, W, "Tracers", "Lines to every player", _G._visGetTracers and _G._visGetTracers() or false, function(v)
@@ -39538,12 +39538,12 @@ local tween = env.tween
 				tween(_G._espPanel, TI, { Size = UDim2.new(0, 280, 0, epTop + 244 + h + 18) })
 			end
 		end
-		_G._nvMakeTeamHideDropdown(teams, 0, 160, sizeFromDrop)
+		_G._aeMakeTeamHideDropdown(teams, 0, 160, sizeFromDrop)
 
-		_G._nvEspSetEnable = function(on, fire)
+		_G._aeEspSetEnable = function(on, fire)
 			if setEsp then setEsp(on, fire ~= false) end
 		end
-		_G._nvEspPanelSync = function(mode)
+		_G._aeEspPanelSync = function(mode)
 			if setEsp then setEsp(mode == "esp", false) end
 			if setChams then setChams(mode == "chams", false) end
 		end
@@ -39569,7 +39569,7 @@ _cs.bangModes = _cs.bangModes or {}
 _cs.targetPanel = function(o)
 	local pnl = makeFloatingPanel(280, 340, 0.5, o.y or 0.4)
 	pnl.Name = o.name
-	pnl:SetAttribute("_nvIcon", "laugh")
+	pnl:SetAttribute("_aeIcon", "laugh")
 	local bar = makePanelTitleBar(pnl, o.title, function() pnl.Visible = false end)
 	_cs.makePanelDraggable(pnl, bar)
 
@@ -39610,7 +39610,7 @@ _cs.targetPanel = function(o)
 		startBtn.Position = UDim2.fromOffset(0, by)
 		stopBtn.Position = UDim2.fromOffset(0, by)
 		pnl.Size = UDim2.fromOffset(280, top + by + 40 + 18)
-		pnl:SetAttribute("_nvDesignH", top + by + 40 + 18)
+		pnl:SetAttribute("_aeDesignH", top + by + 40 + 18)
 	end
 
 	local function matches(q)
@@ -39868,7 +39868,7 @@ local function fitSliderInCard(handle, yOffset)
 		if thumb.Parent ~= track then
 			thumb.Parent = track
 		end
-		if not handle._nvContained then
+		if not handle._aeContained then
 			thumb.Size = UDim2.fromOffset(35, 20)
 		end
 		thumb.AnchorPoint = Vector2.new(0, 0.5)
@@ -39886,8 +39886,8 @@ local function fitSliderInCard(handle, yOffset)
 	end
 	pcall(layoutThumb)
 	task.defer(layoutThumb)
-	if not handle._nvContained then
-		handle._nvContained = true
+	if not handle._aeContained then
+		handle._aeContained = true
 		pcall(function()
 			if progress then
 				progress:GetPropertyChangedSignal("Size"):Connect(layoutThumb)
@@ -39963,9 +39963,9 @@ local makePanelTitleBar = env.makePanelTitleBar
 				stopFakelag()
 				_aeL.notify("Fakelag", "Disabled")
 			end
-			if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("fakelag", v) end
+			if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("fakelag", v) end
 		end)
-		_G._nvFakelagSetEnable = function(on, fire)
+		_G._aeFakelagSetEnable = function(on, fire)
 			if setFl then setFl(on, fire ~= false) end
 		end
 
@@ -40007,13 +40007,13 @@ local makePanelTitleBar = env.makePanelTitleBar
 			callback = function(v)
 				if v then
 					_aeL.NOFLY() ; task.wait() ; _aeL.sFLY()
-					if _G._nvSuperflyStart then _G._nvSuperflyStart() end
+					if _G._aeSuperflyStart then _G._aeSuperflyStart() end
 					_aeL.notify("Superfly", "Enabled")
 				else
 					_aeL.NOFLY()
 					_aeL.notify("Superfly", "Disabled")
 				end
-				if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("superfly", v) end
+				if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("superfly", v) end
 			end,
 		})
 
@@ -40040,10 +40040,10 @@ local makePanelTitleBar = env.makePanelTitleBar
 
 	_setup()
 	pcall(function() _aeL.applyThemeTo(_G._flyPanel) end)
-	_G._nvPanelEnable = _G._nvPanelEnable or {}
-	_G._nvPanelEnable.superfly = {
+	_G._aePanelEnable = _G._aePanelEnable or {}
+	_G._aePanelEnable.superfly = {
 		ensure = function()
-			_G._nvEnsurePanel("_flyPanel", _G._initFlyPanel or _initFlyPanel)
+			_G._aeEnsurePanel("_flyPanel", _G._initFlyPanel or _initFlyPanel)
 			if _G._flyPanel then _G._flyPanel.Visible = true end
 		end,
 		setOn = function(on, fire)
@@ -41133,8 +41133,8 @@ local invBar = makePanelTitleBar(_cs.invisPanel, "INVISIBLE", function() _cs.inv
 _cs.makePanelDraggable(_cs.invisPanel, invBar)
 
 local INV_ROW_H = 48
-local invGroup = _cs.nvPop.group(_cs.invisPanel, 18, 44, 224, INV_ROW_H * 2)
-_cs.nvPop.line(invGroup, 56, INV_ROW_H, 224 - 56)
+local invGroup = _cs.aePop.group(_cs.invisPanel, 18, 44, 224, INV_ROW_H * 2)
+_cs.aePop.line(invGroup, 56, INV_ROW_H, 224 - 56)
 
 local invToggleBtn = createInstance("TextButton", {
   Parent = invGroup,
@@ -41143,30 +41143,30 @@ local invToggleBtn = createInstance("TextButton", {
   TextColor3 = C.TEXT,
   Text = "Enable",
 })
-_cs.nvPop.rowButton(invToggleBtn, 0, 0, 224, INV_ROW_H)
-_cs.nvPop.tile(invToggleBtn, "eyeoff", 14, 9, _cs.nvPop.TINT.purple)
-_cs.nvPop.text(invToggleBtn, "Invisible", Enum.Font.GothamBold, 13, C.TEXT, 56, 8, 110, 16)
-local invStateLbl = _cs.nvPop.text(invToggleBtn, "Others can see you", Enum.Font.GothamMedium, 11, _cs.nvPop.SUBTLE, 56, 25, 110, 14)
+_cs.aePop.rowButton(invToggleBtn, 0, 0, 224, INV_ROW_H)
+_cs.aePop.tile(invToggleBtn, "eyeoff", 14, 9, _cs.aePop.TINT.purple)
+_cs.aePop.text(invToggleBtn, "Invisible", Enum.Font.GothamBold, 13, C.TEXT, 56, 8, 110, 16)
+local invStateLbl = _cs.aePop.text(invToggleBtn, "Others can see you", Enum.Font.GothamMedium, 11, _cs.aePop.SUBTLE, 56, 25, 110, 14)
 local invSwitchHost = createInstance("Frame", {
   Parent = invToggleBtn,
   BackgroundTransparency = 1,
   Size = UDim2.fromOffset(224, INV_ROW_H),
   ZIndex = 155,
 })
-local invSetSwitch = _cs.nvPop.switch(invSwitchHost, false)
+local invSetSwitch = _cs.aePop.switch(invSwitchHost, false)
 invToggleBtn:GetPropertyChangedSignal("Text"):Connect(function()
 	local on = tostring(invToggleBtn.Text):lower() == "disable"
 	invSetSwitch(on, true)
 	invStateLbl.Text = on and "Hidden from others" or "Others can see you"
 end)
-_cs.nvPop.press(invToggleBtn)
+_cs.aePop.press(invToggleBtn)
 
 local invCurrentKey = nil
 local invListeningKey = false
 
-_cs.nvPop.tile(invGroup, "keyboard", 14, INV_ROW_H + 9)
-_cs.nvPop.text(invGroup, "Keybind", Enum.Font.GothamBold, 13, C.TEXT, 56, INV_ROW_H + 8, 90, 16)
-_cs.nvPop.text(invGroup, "Click, then press a key", Enum.Font.GothamMedium, 11, _cs.nvPop.SUBTLE, 56, INV_ROW_H + 25, 90, 14)
+_cs.aePop.tile(invGroup, "keyboard", 14, INV_ROW_H + 9)
+_cs.aePop.text(invGroup, "Keybind", Enum.Font.GothamBold, 13, C.TEXT, 56, INV_ROW_H + 8, 90, 16)
+_cs.aePop.text(invGroup, "Click, then press a key", Enum.Font.GothamMedium, 11, _cs.aePop.SUBTLE, 56, INV_ROW_H + 25, 90, 14)
 
 local invKbBtn = createInstance("TextButton", {
   Parent = invGroup,
@@ -41174,7 +41174,7 @@ local invKbBtn = createInstance("TextButton", {
   Size = UDim2.new(0, 66, 0, 28),
   Position = UDim2.new(1, -12, 0, INV_ROW_H + INV_ROW_H / 2),
   BackgroundTransparency = 0,
-  BackgroundColor3 = _cs.nvPop.TINT.gray[1],
+  BackgroundColor3 = _cs.aePop.TINT.gray[1],
   Font = Enum.Font.GothamBold,
   TextSize = 12,
   TextColor3 = C.SUB,
@@ -41195,7 +41195,7 @@ do
 		Thickness = 1,
 	})
 end
-_cs.nvPop.press(invKbBtn)
+_cs.aePop.press(invKbBtn)
 
 invKbBtn.MouseButton1Click:Connect(function()
 	if invListeningKey then return end
@@ -41686,7 +41686,7 @@ local userInputService = env.userInputService
 	local devIcon = K.icon(devBtn, "laptop", 18, 6, 13, K.SUBTLE)
 	local devName = K.label(devBtn, "This game", Enum.Font.GothamBold, 13, K.SUBTLE, UDim2.fromOffset(32, 0), UDim2.new(1, -36, 1, 0))
 	pnl.Size = UDim2.fromOffset(300, (tonumber(pnl:GetAttribute("UtilityTitleHeight")) or 34) + 6 + y + 44 + 18)
-	pnl:SetAttribute("_nvDesignH", pnl.Size.Y.Offset)
+	pnl:SetAttribute("_aeDesignH", pnl.Size.Y.Offset)
 	FULL_H = pnl.Size.Y.Offset
 	local full = createInstance("CanvasGroup", {
 		Parent = body,
@@ -41952,13 +41952,13 @@ local userInputService = env.userInputService
 		M.top0 = top0
 		M.top1 = math.max(8, math.min(top0, vp.Y - 8 - goal * sc))
 		M.k0 = M.k
-		pnl:SetAttribute("_nvDesignH", goal)
-		pnl:SetAttribute("_nvMinAnim", true)
+		pnl:SetAttribute("_aeDesignH", goal)
+		pnl:SetAttribute("_aeMinAnim", true)
 		M.tok = (M.tok or 0) + 1
 		local tok = M.tok
 		tween(M.value, MORPH, {Value = on and 1 or 0})
 		task.delay(MORPH.Time + 0.05, function()
-			if M.tok == tok and pnl.Parent then pnl:SetAttribute("_nvMinAnim", nil) end
+			if M.tok == tok and pnl.Parent then pnl:SetAttribute("_aeMinAnim", nil) end
 		end)
 	end
 	artHit.Activated:Connect(function() setMini(true) end)
@@ -42369,9 +42369,9 @@ local screen = env.screen
 	local setRadar = K.toggleRow(card, 0, "Radar", "Players nearby", "compass", false, function(v)
 		setOn(v)
 		_aeL.notify("Radar", v and "Enabled" or "Disabled")
-		if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("radar", v) end
+		if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("radar", v) end
 	end)
-	_G._nvRadarSetEnable = function(on, fire)
+	_G._aeRadarSetEnable = function(on, fire)
 		if setRadar then setRadar(on, fire ~= false) end
 	end
 	K.line(card, 48)
@@ -42549,9 +42549,9 @@ local makePanelTitleBar = env.makePanelTitleBar
 
 		local setRk = makeRkToggle(rkCard, 0, "RakNet Desync", false, function(v, init)
 			doRaknet(v, init)
-			if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("raknet", v) end
+			if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("raknet", v) end
 		end)
-		_G._nvRaknetSetEnable = function(on, fire)
+		_G._aeRaknetSetEnable = function(on, fire)
 			if setRk then setRk(on, fire ~= false) end
 		end
 	end
@@ -48454,7 +48454,7 @@ local userInputService = env.userInputService
  local R={S=state,P=panel,onShow={},eqs=setmetatable({},{__mode='k'})}
  R.W,R.H=412,460
  panel.Size=UDim2.fromOffset(R.W,R.H)panel:SetAttribute('ContentRevision','Reanimate 7')
- panel:SetAttribute('_nvDesignW',R.W);panel:SetAttribute('_nvDesignH',R.H)
+ panel:SetAttribute('_aeDesignW',R.W);panel:SetAttribute('_aeDesignH',R.H)
  R.WHITE,R.PAPER,R.INK=Color3.new(1,1,1),Color3.fromRGB(242,242,244),Color3.fromRGB(18,18,20)
  R.SUBTLE,R.HINT,R.OFF=Color3.fromRGB(150,150,156),Color3.fromRGB(118,118,124),Color3.fromRGB(58,58,62)
  R.TILE=Color3.fromRGB(44,44,47)
@@ -49119,7 +49119,7 @@ local userInputService = env.userInputService
   local legacy=R.frame(panel,'Legacy',151)
   legacy.Size=UDim2.fromScale(1,1);legacy.Visible=false
   function R.park(ch)
-   if ch.Parent==panel and ch:IsA('GuiObject')and not KEEP[ch.Name]and ch.Name:sub(1,3)~='_nv'then ch.Parent=legacy end
+   if ch.Parent==panel and ch:IsA('GuiObject')and not KEEP[ch.Name]and ch.Name:sub(1,3)~='_ae'then ch.Parent=legacy end
   end
   for _,ch in panel:GetChildren() do R.park(ch)end
   panel.ChildAdded:Connect(function(ch)task.defer(function()pcall(R.park,ch)end)end)
@@ -49530,7 +49530,7 @@ local userInputService = env.userInputService
     ZIndex = R.Z+2,
   })
   G.scroll=scroll
-  scroll:SetAttribute('_nvFade',true)
+  scroll:SetAttribute('_aeFade',true)
   local edge = createInstance('UIGradient', { Parent = page, Rotation = 90 })
   function G.edge()
    local H=page.AbsoluteSize.Y
@@ -51997,9 +51997,9 @@ local userInputService = env.userInputService
 		pk.line(rwCard, 48)
 		local setRw = makeRWToggle(rwCard, 49, "Enabled", false, function(v)
 			if v then startRewindSystem() else stopRewindSystem() end
-			if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("rewind", v) end
+			if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("rewind", v) end
 		end, "Keeps a trail of where you were", "record")
-		_G._nvRewindSetEnable = function(on, fire)
+		_G._aeRewindSetEnable = function(on, fire)
 			if setRw then setRw(on, fire ~= false) end
 		end
 
@@ -52070,7 +52070,7 @@ local tween = env.tween
 	local shBar = makePanelTitleBar(shPanel, "SERVERHOP", function() shPanel.Visible = false end)
 	_cs.makePanelDraggable(shPanel, shBar)
 
-	local Pk = _cs.nvPop
+	local Pk = _cs.aePop
 	local STATUS_Y = 44
 
 	local statusChip = Pk.group(shPanel, 18, STATUS_Y, 284, 56)
@@ -52431,7 +52431,7 @@ local makePanelTitleBar = env.makePanelTitleBar
 		setup.Visible = not on
 		done.Visible = on
 		pnl.Size = UDim2.fromOffset(PW, top + (on and 206 or 434) + 18)
-		pnl:SetAttribute("_nvDesignH", top + (on and 206 or 434) + 18)
+		pnl:SetAttribute("_aeDesignH", top + (on and 206 or 434) + 18)
 		if on then
 			who.Text = "Connected"
 			whoSub.Text = SP.cfg.user and ("as " .. tostring(SP.cfg.user)) or "to Spotify"
@@ -52547,9 +52547,9 @@ local players = env.players
 		local tsCard = _G._ae_popKit.body(_G._timestopPanel)
 		local setTs = makeTimestopToggle(tsCard, 0, "Freeze all", false, function(v, init)
 			doTimestop(v, init)
-			if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("timestop", v) end
+			if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("timestop", v) end
 		end)
-		_G._nvTimestopSetEnable = function(on, fire)
+		_G._aeTimestopSetEnable = function(on, fire)
 			if setTs then setTs(on, fire ~= false) end
 		end
 	end
@@ -52638,12 +52638,12 @@ local runService = env.runService
 			tint = "red", icon = "flash", label = "Fling", onText = "On, touch someone", offText = "Off",
 			callback = function(v)
 				tfSetFling(v)
-				if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("touchfling", v) end
+				if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("touchfling", v) end
 			end,
 		})
 		local tfGroup = K.group(tfBody, 18, 102, 224, 44)
 		K.toggleRow(tfGroup, 0, 224, "No-Clip", "Pass through other players", false, function(v) tfSetCollision(v) end)
-		_G._nvTouchFlingSetEnable = function(on, fire)
+		_G._aeTouchFlingSetEnable = function(on, fire)
 			if setFling then setFling(on, fire ~= false) end
 		end
 	end
@@ -53383,7 +53383,7 @@ return function(env)
 local C = env.C
 local _cs = env._cs
 local _isMobile = env._isMobile
-local _nvFloatCloseRest = env._nvFloatCloseRest
+local _aeFloatCloseRest = env._aeFloatCloseRest
 local _aeL = env._aeL
 local createInstance = env.createInstance
 local makeFloatingPanel = env.makeFloatingPanel
@@ -53423,11 +53423,11 @@ local vcbSeg = createInstance("Frame", {
   Name = "Versions",
   Position = UDim2.new(0, VCB_PAD, 0, VCB_SEG_Y),
   Size = UDim2.new(1, -VCB_PAD * 2, 0, VCB_SEG_H),
-  BackgroundColor3 = _cs.nvPop.TINT.gray[1],
+  BackgroundColor3 = _cs.aePop.TINT.gray[1],
   BorderSizePixel = 0,
   ZIndex = 152,
 })
-_cs.nvPop.round(vcbSeg)
+_cs.aePop.round(vcbSeg)
 createInstance("UIStroke", {
   Parent = vcbSeg,
   ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
@@ -53440,11 +53440,11 @@ local vcbSegThumb = createInstance("Frame", {
   Name = "Thumb",
   Position = UDim2.new(0, 3, 0, 3),
   Size = UDim2.new(0.5, -4, 1, -6),
-  BackgroundColor3 = _cs.nvPop.WHITE,
+  BackgroundColor3 = _cs.aePop.WHITE,
   BorderSizePixel = 0,
   ZIndex = 153,
 })
-_cs.nvPop.round(vcbSegThumb)
+_cs.aePop.round(vcbSegThumb)
 local vcbSegBtns = {}
 for i, label in { "Bypass V1", "Bypass V2" } do
 	vcbSegBtns[i] = createInstance("TextButton", {
@@ -53457,7 +53457,7 @@ for i, label in { "Bypass V1", "Bypass V2" } do
 	  Font = Enum.Font.GothamBold,
 	  TextSize = 12,
 	  Text = label,
-	  TextColor3 = i == 1 and _cs.nvPop.INK or C.TEXT,
+	  TextColor3 = i == 1 and _cs.aePop.INK or C.TEXT,
 	  ZIndex = 154,
 	})
 end
@@ -53470,15 +53470,15 @@ local vcbExecBtn = createInstance("TextButton", {
   Text = "Execute Bypass",
   ZIndex = 152,
 })
-_cs.nvPop.cta(vcbExecBtn, VCB_PAD, VCB_BTN_Y, VCB_W - VCB_PAD * 2 - VCB_MIC_W - 8, VCB_BTN_H, function(text)
+_cs.aePop.cta(vcbExecBtn, VCB_PAD, VCB_BTN_Y, VCB_W - VCB_PAD * 2 - VCB_MIC_W - 8, VCB_BTN_H, function(text)
 	local t = tostring(text):lower()
-	if t == "bypassed" then return _cs.nvPop.TINT.teal end
-	if t:find("bypassing", 1, true) then return _cs.nvPop.TINT.gray end
+	if t == "bypassed" then return _cs.aePop.TINT.teal end
+	if t:find("bypassing", 1, true) then return _cs.aePop.TINT.gray end
 return end)
 vcbExecBtn.Size = UDim2.new(1, -(VCB_PAD * 2 + VCB_MIC_W + 8), 0, VCB_BTN_H)
 
 local VCB_NOTES = { "Not supported on Xeno or Solara", "Second VCB" }
-local vcbNote = _cs.nvPop.text(vcbContent, VCB_NOTES[1], Enum.Font.GothamMedium, 11, _cs.nvPop.SUBTLE, VCB_PAD, VCB_NOTE_Y, VCB_W - VCB_PAD * 2, 14)
+local vcbNote = _cs.aePop.text(vcbContent, VCB_NOTES[1], Enum.Font.GothamMedium, 11, _cs.aePop.SUBTLE, VCB_PAD, VCB_NOTE_Y, VCB_W - VCB_PAD * 2, 14)
 vcbNote.Size = UDim2.new(1, -VCB_PAD * 2, 0, 14)
 
 local vcbMicBtn = createInstance("TextButton", {
@@ -53497,7 +53497,7 @@ local vcbMicFace = createInstance("Frame", {
   Name = "Face",
   Size = UDim2.fromScale(1, 1),
   BorderSizePixel = 0,
-  BackgroundColor3 = _cs.nvPop.TINT.gray[1],
+  BackgroundColor3 = _cs.aePop.TINT.gray[1],
   ZIndex = 152,
 })
 createInstance("UICorner", { Parent = vcbMicFace, CornerRadius = UDim.new(1, 0) })
@@ -53523,12 +53523,12 @@ local vcbMicIcon = createInstance("ImageLabel", {
 })
 vcbMicIcon:GetAttributeChangedSignal("NvIcon"):Connect(function()
 	local muted = vcbMicIcon:GetAttribute("NvIcon") == "micoff"
-	local tint = muted and _cs.nvPop.TINT.red or _cs.nvPop.TINT.gray
-	tween(vcbMicFace, _cs.nvPop.QUICK, {BackgroundColor3 = tint[1]})
+	local tint = muted and _cs.aePop.TINT.red or _cs.aePop.TINT.gray
+	tween(vcbMicFace, _cs.aePop.QUICK, {BackgroundColor3 = tint[1]})
 	vcbMicIcon.ImageColor3 = muted and tint[2] or Color3.new(1, 1, 1)
 end)
-_cs.nvPop.lift(vcbMicBtn)
-_cs.nvPop.press(vcbMicBtn)
+_cs.aePop.lift(vcbMicBtn)
+_cs.aePop.press(vcbMicBtn)
 
 local function placeVcbTop()
 	local pnl = _cs.vcbPanel
@@ -53577,12 +53577,12 @@ local function placeVcbTop()
 	py = math.clamp(py, topGap, math.max(topGap, vpY - scaledH - sideMargin))
 	pnl.Position = UDim2.new(0, px, 0, py)
 	pcall(function()
-		if _nvFloatCloseRest then _nvFloatCloseRest[pnl] = nil end
+		if _aeFloatCloseRest then _aeFloatCloseRest[pnl] = nil end
 	end)
 end
 
-_G._nvPlaceVcbTop = placeVcbTop
-_G._nvToggleVcbPanel = function(forceOpen)
+_G._aePlaceVcbTop = placeVcbTop
+_G._aeToggleVcbPanel = function(forceOpen)
 	local pnl = _G._vcbPanel or _cs.vcbPanel
 	if not pnl then return end
 	if forceOpen == true then
@@ -53713,16 +53713,16 @@ end
 
 local function vcbSelect(i)
 	vcbVersion = i
-	tween(vcbSegThumb, _cs.nvPop.QUICK, {Position = i == 1 and UDim2.new(0, 3, 0, 3) or UDim2.new(0.5, 1, 0, 3)})
+	tween(vcbSegThumb, _cs.aePop.QUICK, {Position = i == 1 and UDim2.new(0, 3, 0, 3) or UDim2.new(0.5, 1, 0, 3)})
 	for k, b in vcbSegBtns do
-		tween(b, _cs.nvPop.QUICK, {TextColor3 = k == i and _cs.nvPop.INK or C.TEXT})
+		tween(b, _cs.aePop.QUICK, {TextColor3 = k == i and _cs.aePop.INK or C.TEXT})
 	end
 	vcbNote.Text = VCB_NOTES[i]
 end
 for i, b in vcbSegBtns do
 	b.MouseButton1Click:Connect(function()
 		if vcbVersion == i then return end
-		if _G._nvVcbMode then
+		if _G._aeVcbMode then
 			_aeL.notify("VC Bypasser", "A bypass is already on. Rejoin to switch versions", 3)
 			return
 		end
@@ -53750,23 +53750,23 @@ local function vcbSyncHud()
 	end
 end
 
-_G._nvVcbSyncMuted = function(muted)
+_G._aeVcbSyncMuted = function(muted)
 	vcbMuted = muted
 	vcbSetMicIcon(muted)
 	pcall(vcbSyncHud)
 end
 
 local function vcbAlreadyOn(mode)
-	if _G._nvVcbMode == mode then
+	if _G._aeVcbMode == mode then
 		_aeL.notify("VC Bypasser", vcbExecuted and "Already bypassed" or "Already running", 3)
 	else
-		_aeL.notify("VC Bypasser", "Bypass " .. string.upper(_G._nvVcbMode) .. " is already on. Rejoin to use the other one", 4)
+		_aeL.notify("VC Bypasser", "Bypass " .. string.upper(_G._aeVcbMode) .. " is already on. Rejoin to use the other one", 4)
 	end
 end
 
-_G._nvRunVcb2 = function()
-	if _G._nvVcbMode then vcbAlreadyOn("v2") ; return end
-	_G._nvVcbMode = "v2"
+_G._aeRunVcb2 = function()
+	if _G._aeVcbMode then vcbAlreadyOn("v2") ; return end
+	_G._aeVcbMode = "v2"
 	vcbSelect(2)
 	vcbExecBtn.Text = "BYPASSING..."
 	task.spawn(function()
@@ -53934,7 +53934,7 @@ _G._nvRunVcb2 = function()
 				vcbMuted = ah
 				vcbSetMicIcon(ah)
 			end)
-			_G._nvVcb2SetMuted = function(muted)
+			_G._aeVcb2SetMuted = function(muted)
 				ah = muted
 				ai(muted)
 			end
@@ -53982,7 +53982,7 @@ _G._nvRunVcb2 = function()
 			vcbExecBtn.Text = "BYPASSED"
 			_aeL.notify("VC Bypasser", "Bypass active. Use the mic button to mute and unmute.", 5)
 		else
-			_G._nvVcbMode = nil
+			_G._aeVcbMode = nil
 			vcbExecBtn.Text = "Execute Bypass"
 			_aeL.notify("VC Bypasser", "Bypass failed: " .. tostring(err), 5)
 		end
@@ -53990,9 +53990,9 @@ _G._nvRunVcb2 = function()
 end
 
 vcbExecBtn.MouseButton1Click:Connect(function()
-	if vcbVersion == 2 then _G._nvRunVcb2() ; return end
-	if _G._nvVcbMode then vcbAlreadyOn("v1") ; return end
-	_G._nvVcbMode = "v1"
+	if vcbVersion == 2 then _G._aeRunVcb2() ; return end
+	if _G._aeVcbMode then vcbAlreadyOn("v1") ; return end
+	_G._aeVcbMode = "v1"
 	vcbExecBtn.Text = "BYPASSING..."
 	task.spawn(function()
 		pcall(vcbRunBypass)
@@ -54008,8 +54008,8 @@ vcbMicBtn.MouseButton1Click:Connect(function()
 	if not vcbExecuted then _aeL.notify("VCBypasser", "Execute bypass first"); return end
 	vcbMuted = not vcbMuted
 	vcbSetMicIcon(vcbMuted)
-	if _G._nvVcbMode == "v2" then
-		if _G._nvVcb2SetMuted then pcall(_G._nvVcb2SetMuted, vcbMuted) end
+	if _G._aeVcbMode == "v2" then
+		if _G._aeVcb2SetMuted then pcall(_G._aeVcb2SetMuted, vcbMuted) end
 		return
 	end
 	pcall(vcbSyncHud)
@@ -54345,13 +54345,13 @@ local userInputService = env.userInputService
 		if not _aeL.invisRunning then
 			enableInvisible()
 			if _G._invToggleBtn then _G._invToggleBtn.Text = "Disable" end
-			if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("invisible", true) end
+			if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("invisible", true) end
 		else
 			_aeL.TurnVisible()
-			if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("invisible", false) end
+			if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("invisible", false) end
 		end
 	end
-	_G._nvInvisSetEnable = function(on, fire)
+	_G._aeInvisSetEnable = function(on, fire)
 		on = on and true or false
 		if not fire then
 			if _G._invToggleBtn then
@@ -54367,16 +54367,16 @@ local userInputService = env.userInputService
 		else
 			if _aeL.invisRunning then _aeL.TurnVisible() end
 		end
-		if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle("invisible", on) end
+		if _G._aeMarkCmdToggle then _G._aeMarkCmdToggle("invisible", on) end
 	end
-	_G._nvPanelEnable = _G._nvPanelEnable or {}
-	_G._nvPanelEnable.invisible = {
+	_G._aePanelEnable = _G._aePanelEnable or {}
+	_G._aePanelEnable.invisible = {
 		ensure = function()
 			local pnl = _G._invPanel or (_cs and _cs.invisPanel)
 			if pnl then pnl.Visible = true end
 		end,
 		setOn = function(on, fire)
-			if _G._nvInvisSetEnable then _G._nvInvisSetEnable(on, fire ~= false) end
+			if _G._aeInvisSetEnable then _G._aeInvisSetEnable(on, fire ~= false) end
 		end,
 	}
 	if _G._invToggleBtn then
@@ -55312,8 +55312,8 @@ local userInputService = env.userInputService
 	}
 
 	local function cmdHasInlineToggle(c)
-		if type(_G._nvCmdIsToggle) == "function" then
-			return _G._nvCmdIsToggle(c)
+		if type(_G._aeCmdIsToggle) == "function" then
+			return _G._aeCmdIsToggle(c)
 		end
 		if not c or type(c.name) ~= "string" then return false end
 		if inlineToggleDeny[c.name] then return false end
@@ -55322,10 +55322,10 @@ local userInputService = env.userInputService
 		local prof = _G._ae_profileRuntime
 		local inv = prof and prof.getInverse and prof:getInverse(c.name)
 		if type(inv) ~= "string" or inv == "" then return false end
-		local skip = _G._nvSkipPanel
+		local skip = _G._aeSkipPanel
 		if skip and skip[c.name] then
 			if c.name == "unlockcam" then return true end
-			if not (_G._nvPanelEnable and _G._nvPanelEnable[c.name]) then
+			if not (_G._aePanelEnable and _G._aePanelEnable[c.name]) then
 				return false
 			end
 		end
@@ -55619,8 +55619,8 @@ local userInputService = env.userInputService
 		local function bindToggle(m)
 			local cname = m and (m.cmdName or (m.fill and m.fill:match("^(%S+)") or m.fill)) or ""
 			local show = false
-			if type(_G._nvCmdIsToggle) == "function" then
-				show = _G._nvCmdIsToggle(cname)
+			if type(_G._aeCmdIsToggle) == "function" then
+				show = _G._aeCmdIsToggle(cname)
 			else
 				local prof = _G._ae_profileRuntime
 				local c = prof and prof.find and prof:find(cname) or nil
@@ -55628,7 +55628,7 @@ local userInputService = env.userInputService
 			end
 			local on = cmdIsActive(cname)
 			local animate = togTrack.Visible and lastTogCmd == cname
-			local hasPanel = _G._nvCmdPanels and _G._nvCmdPanels[cname] ~= nil
+			local hasPanel = _G._aeCmdPanels and _G._aeCmdPanels[cname] ~= nil
 			local base = show and bindWithTog or bindNoTog
 			local extra = hasPanel and PANEL_W or 0
 			togTrack.Visible = show
@@ -55655,7 +55655,7 @@ local userInputService = env.userInputService
 				local m = currentMatches[idx]
 				if not m then return end
 				local cname = m.cmdName or (m.fill:match("^(%S+)") or m.fill)
-				local open = _G._nvCmdPanels and _G._nvCmdPanels[cname]
+				local open = _G._aeCmdPanels and _G._aeCmdPanels[cname]
 				if open then pcall(open) end
 			end)
 		end
@@ -55666,12 +55666,12 @@ local userInputService = env.userInputService
 				local m = currentMatches[idx]
 				if not m then return end
 				local cname = m.cmdName or (m.fill:match("^(%S+)") or m.fill)
-				if type(_G._nvToggleCmd) ~= "function" then return end
+				if type(_G._aeToggleCmd) ~= "function" then return end
 				togBusy = true
 				local turnOn = not cmdIsActive(cname)
 				lastTogCmd = cname
 				setTogVisual(turnOn, true)
-				pcall(_G._nvToggleCmd, cname)
+				pcall(_G._aeToggleCmd, cname)
 				togBusy = false
 			end)
 		end
@@ -57611,14 +57611,14 @@ local userInputService = env.userInputService
    if not volumeBuilt then volumeBuilt = buildVolume() end
    if not upNextBuilt then upNextBuilt = buildUpNext() end
    local function useIcon(button, name)
-    if fluent(name) == "" or button:GetAttribute("_nvIcon") == name then return end
+    if fluent(name) == "" or button:GetAttribute("_aeIcon") == name then return end
     local sheet
     local function apply() _G._ae_setIcon(button, name) if button.Image ~= "" then sheet = button.Image end end
-    button:SetAttribute("_nvIcon", name) apply()
+    button:SetAttribute("_aeIcon", name) apply()
     button:GetPropertyChangedSignal("Image"):Connect(function() local cur = button.Image if button:GetAttribute("NvIcon") == name and (cur == sheet or (cur == "" and not sheet)) then return end apply() end)
    end
-   if not tabPlayBtn:GetAttribute("_nvIcons") then
-    tabPlayBtn:SetAttribute("_nvIcons", true)
+   if not tabPlayBtn:GetAttribute("_aeIcons") then
+    tabPlayBtn:SetAttribute("_aeIcons", true)
     tabPlayBtn:GetPropertyChangedSignal("ImageColor3"):Connect(function() if tabPlayBtn.ImageColor3 ~= INK then tabPlayBtn.ImageColor3 = INK end end)
     local press = playWrap:FindFirstChildOfClass("UIScale") or createInstance("UIScale", { Parent = playWrap })
     tabPlayBtn.MouseButton1Down:Connect(function() tween(press, TweenInfo.new(.08), {Scale = .9}) end)
@@ -57641,7 +57641,7 @@ local userInputService = env.userInputService
    tabTitleLbl.Position = UDim2.fromOffset(X, 14) tabTitleLbl.Size = UDim2.new(1, -(X + 16), 0, 28)
    tabTitleLbl.Font = Enum.Font.GothamBlack tabTitleLbl.TextWrapped = false
    tabTitleLbl.TextScaled = false tabTitleLbl.TextYAlignment = Enum.TextYAlignment.Center tabTitleLbl.TextTruncate = Enum.TextTruncate.AtEnd
-   _G._nvFitText(tabTitleLbl, 24, 15)
+   _G._aeFitText(tabTitleLbl, 24, 15)
    tabArtistLbl.Position = UDim2.fromOffset(X, 44) tabArtistLbl.Size = UDim2.new(1, -(X + 16), 0, 18) tabArtistLbl.TextSize = 13 tabArtistLbl.TextColor3 = C.SUB
    local fitA = tabArtistLbl:FindFirstChildOfClass("UITextSizeConstraint") if fitA then fitA.MaxTextSize = 13 fitA.MinTextSize = 11 end
    tabProgTrack.AnchorPoint = Vector2.zero tabProgTrack.Position = UDim2.fromOffset(X, 76) tabProgTrack.Size = UDim2.new(1, -(X + 16), 0, 4)
@@ -57701,7 +57701,7 @@ local userInputService = env.userInputService
 		end
 
 
-		_G._nvRefreshMusicPlaceholder = function()
+		_G._aeRefreshMusicPlaceholder = function()
    if not (tabArtImg and tabArtImg.Parent) then return end
    local cur=tabArtImg.Image
    local placeholder=cur=="" or tabArtImg:GetAttribute("NvIcon")==TAB_ART_FALLBACK
@@ -61387,14 +61387,14 @@ local userInputService = env.userInputService
 						end
 					end)
 				end
-				if _cs and _cs._nvDragOwner==interact then _cs._nvDragOwner=nil end
+				if _cs and _cs._aeDragOwner ==interact then _cs._aeDragOwner =nil end
 				tween(thumb,TweenInfo.new(.15),{Size=UDim2.fromOffset(THUMB_W,THUMB_H),BackgroundTransparency=0})
 			end
 			interact.InputBegan:Connect(function(input)
 				if input.UserInputType~=Enum.UserInputType.MouseButton1 and input.UserInputType~=Enum.UserInputType.Touch then return end
-				if _cs and _cs._nvDragOwner and _cs._nvDragOwner~=interact then return end
+				if _cs and _cs._aeDragOwner and _cs._aeDragOwner~=interact then return end
 				dragging=true;pointer=input
-				if _cs then _cs._nvDragOwner=interact end
+				if _cs then _cs._aeDragOwner =interact end
 				tween(thumb,TweenInfo.new(.15),{Size=UDim2.fromOffset(THUMB_W+4,THUMB_H+2),BackgroundTransparency=.25})
 				applyFromPointer(input.Position.X)
 			end)
@@ -61587,7 +61587,7 @@ local userInputService = env.userInputService
         end,function(v)return tostring(v)..'%'end)
         if mp3Sound then mp3Sound.Volume=initVol/100 end
         _G._ae_mp3VolSlider=mp3VolSlider
-        _G._nvRefreshMusicTheme=function()
+        _G._aeRefreshMusicTheme=function()
             if tabPlayBtn and tabPlayBtn.Parent then tabPlayBtn.ImageColor3=C.TEXT end
             if mp3SeekSlider and mp3SeekSlider.progGrad then mp3SeekSlider.progGrad.Color=ColorSequence.new(C.TEXT)end
             if mp3Panel and mp3Panel.Parent then pcall(_aeL.applyThemeTo,mp3Panel)end
@@ -62067,7 +62067,7 @@ return function(panel)
 	local nameLbl = text(info, "DisplayName", "", 40, C.TEXT, Enum.Font.GothamBlack)
 	nameLbl.Position = UDim2.fromOffset(0, 0); nameLbl.Size = UDim2.new(1, 0, 0, 48)
 	nameLbl.TextScaled = false; nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
-	_G._nvFitText(nameLbl, 40, 22)
+	_G._aeFitText(nameLbl, 40, 22)
 	local userLbl = text(info, "Username", "", 14, C.SUB)
 	userLbl.Position = UDim2.fromOffset(2, 50); userLbl.Size = UDim2.new(1, -2, 0, 18)
 	local tags = createInstance("Frame", {
@@ -65662,6 +65662,240 @@ end
 
 end
 
+-- Module: ui/aePop
+local function _aeL_module_ui_aePop()
+return function(env)
+local C = env.C
+local createInstance = env.createInstance
+local tween = env.tween
+	local P = {}
+	local WHITE, INK = Color3.fromRGB(242, 242, 244), Color3.fromRGB(18, 18, 20)
+	local SUBTLE = Color3.fromRGB(150, 150, 156)
+	local QUICK = TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+	P.WHITE, P.INK, P.SUBTLE, P.QUICK, P.PAD = WHITE, INK, SUBTLE, QUICK, 18
+	P.TINT = {
+		blue = {Color3.fromRGB(13, 40, 51), Color3.fromRGB(64, 186, 255)},
+		purple = {Color3.fromRGB(38, 28, 62), Color3.fromRGB(168, 120, 255)},
+		teal = {Color3.fromRGB(14, 46, 40), Color3.fromRGB(56, 224, 186)},
+		orange = {Color3.fromRGB(62, 36, 16), Color3.fromRGB(255, 150, 50)},
+		red = {Color3.fromRGB(62, 20, 24), Color3.fromRGB(255, 96, 96)},
+		yellow = {Color3.fromRGB(56, 46, 12), Color3.fromRGB(245, 197, 66)},
+		gray = {Color3.fromRGB(46, 46, 49), C.TEXT},
+	}
+	local function round(o, r)
+		local c = o:FindFirstChildOfClass("UICorner") or createInstance("UICorner", { Parent = o })
+		c.CornerRadius = r and UDim.new(0, r) or UDim.new(1, 0)
+		return c
+	end
+	P.round = round
+	function P.text(parent, value, font, size, color, x, y, w, h, align)
+		local l = createInstance("TextLabel", {
+			Parent = parent,
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			Font = font,
+			TextSize = size,
+			TextColor3 = color,
+			Text = value,
+			Position = UDim2.fromOffset(x, y),
+			Size = UDim2.fromOffset(w, h),
+			ZIndex = 156,
+			TextXAlignment = align or Enum.TextXAlignment.Left,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+		})
+		return l
+	end
+	function P.icon(parent, name, size, x, y, color)
+		local i = createInstance("ImageLabel", {
+			Parent = parent,
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			Size = UDim2.fromOffset(size, size),
+			Position = UDim2.fromOffset(x, y),
+			ImageColor3 = color or SUBTLE,
+			ScaleType = Enum.ScaleType.Fit,
+			ZIndex = 157,
+		})
+		if _G._ae_lazyFluent then pcall(_G._ae_lazyFluent, i, name) end
+		return i
+	end
+	function P.group(parent, x, y, w, h)
+		local g = createInstance("Frame", {
+			Parent = parent,
+			Name = "Group",
+			BackgroundColor3 = Color3.new(1, 1, 1),
+			BackgroundTransparency = 0.955,
+			BorderSizePixel = 0,
+			Position = UDim2.fromOffset(x, y),
+			Size = UDim2.fromOffset(w, h),
+			ZIndex = 152,
+		})
+		round(g, 14)
+		return g
+	end
+	function P.line(parent, x, y, w)
+		local l = createInstance("Frame", {
+			Parent = parent,
+			Name = "Rule",
+			BackgroundColor3 = Color3.new(1, 1, 1),
+			BackgroundTransparency = 0.94,
+			BorderSizePixel = 0,
+			Position = UDim2.fromOffset(x, y),
+			Size = UDim2.fromOffset(w, 1),
+			ZIndex = 153,
+		})
+		return l
+	end
+	function P.tile(parent, name, x, y, tint)
+		tint = tint or P.TINT.gray
+		local t = createInstance("Frame", {
+			Parent = parent,
+			Name = "Tile",
+			BackgroundColor3 = tint[1],
+			BorderSizePixel = 0,
+			Position = UDim2.fromOffset(x, y),
+			Size = UDim2.fromOffset(30, 30),
+			ZIndex = 155,
+		})
+		round(t, 10)
+		P.icon(t, name, 16, 7, 7, tint[2])
+		return t
+	end
+	function P.lift(btn, radius)
+		local lift = createInstance("Frame", {
+			Parent = btn,
+			Name = "Lift",
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = Color3.new(1, 1, 1),
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ZIndex = 156,
+		})
+		round(lift, radius)
+		btn.MouseEnter:Connect(function() tween(lift, TweenInfo.new(0.18), {BackgroundTransparency = 0.95}) end)
+		btn.MouseLeave:Connect(function() tween(lift, TweenInfo.new(0.18), {BackgroundTransparency = 1}) end)
+		return lift
+	end
+	function P.press(btn)
+		if _G._ae_pressable then pcall(_G._ae_pressable, btn) end
+	end
+	function P.switch(parent, on)
+		local set, track = _G._ae_switch(parent, on, {z = 157})
+		return function(v, animate) set(v, animate ~= false) end, track
+	end
+	function P.rowButton(btn, x, y, w, h)
+		btn.Position = UDim2.fromOffset(x, y); btn.Size = UDim2.fromOffset(w, h)
+		btn.BackgroundTransparency = 1; btn.TextTransparency = 1; btn.AutoButtonColor = false; btn.BorderSizePixel = 0
+		btn.ZIndex = 154
+		local hover = createInstance("Frame", {
+			Parent = btn,
+			Name = "Lift",
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = Color3.new(1, 1, 1),
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ZIndex = 154,
+		})
+		round(hover, 14)
+		btn.MouseEnter:Connect(function() tween(hover, TweenInfo.new(0.15), {BackgroundTransparency = 0.97}) end)
+		btn.MouseLeave:Connect(function() tween(hover, TweenInfo.new(0.15), {BackgroundTransparency = 1}) end)
+		return btn
+	end
+	local function sentence(s)
+		s = tostring(s or "")
+		if s:match("%a") and s == s:upper() then s = s:sub(1, 1) .. s:sub(2):lower() end
+		return s
+	end
+	P.sentence = sentence
+	function P.cta(btn, x, y, w, h, tintFor)
+		h = h or 36
+		btn.Position = UDim2.fromOffset(x, y); btn.Size = UDim2.fromOffset(w, h); btn.AnchorPoint = Vector2.zero
+		btn.BackgroundTransparency = 1; btn.TextTransparency = 1; btn.AutoButtonColor = false; btn.BorderSizePixel = 0
+		round(btn, h / 2)
+		local face = createInstance("Frame", {
+			Parent = btn,
+			Name = "Face",
+			Size = UDim2.fromScale(1, 1),
+			BorderSizePixel = 0,
+			ZIndex = 155,
+			BackgroundColor3 = WHITE,
+		})
+		round(face, h / 2)
+		local label = createInstance("TextLabel", {
+			Parent = btn,
+			Name = "FaceText",
+			BackgroundTransparency = 1,
+			Size = UDim2.fromScale(1, 1),
+			ZIndex = 157,
+			Font = Enum.Font.GothamBold,
+			TextSize = 13,
+			TextColor3 = INK,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+		})
+		local first = true
+		local function paint()
+			label.Text = sentence(btn.Text)
+			local t = tintFor and tintFor(btn.Text)
+			local bg, fg = t and t[1] or WHITE, t and t[2] or INK
+			if first then
+				face.BackgroundColor3 = bg; label.TextColor3 = fg; first = false
+			else
+				tween(face, QUICK, {BackgroundColor3 = bg}); tween(label, QUICK, {TextColor3 = fg})
+			end
+		end
+		paint()
+		btn:GetPropertyChangedSignal("Text"):Connect(paint)
+		P.lift(btn, h / 2)
+		P.press(btn)
+		return face, label
+	end
+	function P.slider(parent, x, y, w, label, initial, minimum, maximum, onChange)
+		local h = _G._ae_utilitySlider(parent, label, initial, minimum, maximum, onChange)
+		local card = h.card
+		card.Position = UDim2.fromOffset(x, y); card.Size = UDim2.fromOffset(w, 52); card.ZIndex = 153
+		h.titleLbl.Position = UDim2.fromOffset(0, 9); h.titleLbl.Size = UDim2.new(1, -64, 0, 18)
+		h.titleLbl.Font = Enum.Font.GothamBold; h.titleLbl.TextSize = 13; h.titleLbl.TextColor3 = C.TEXT
+		h.info.AnchorPoint = Vector2.new(1, 0); h.info.Position = UDim2.new(1, 0, 0, 9); h.info.Size = UDim2.fromOffset(60, 18)
+		h.info.Font = Enum.Font.GothamBold; h.info.TextSize = 12; h.info.TextColor3 = C.TEXT
+		h.info.TextXAlignment = Enum.TextXAlignment.Right
+		h.track.AnchorPoint = Vector2.new(0, 0.5); h.track.Position = UDim2.new(0, 0, 0, 38); h.track.Size = UDim2.new(1, 0, 0, h.track.Size.Y.Offset)
+		return h
+	end
+	function P.sliderGroup(parent, x, y, w, specs)
+		local g = P.group(parent, x, y, w, #specs * 52)
+		local handles = {}
+		for n, s in specs do
+			handles[n] = P.slider(g, 14, (n - 1) * 52, w - 28, s[1], s[2], s[3], s[4], s[5])
+			if n < #specs then P.line(g, 14, n * 52, w - 28) end
+		end
+		return g, handles
+	end
+	function P.field(parent, x, y, w, h)
+		local f = createInstance("Frame", {
+			Parent = parent,
+			Name = "Field",
+			BackgroundColor3 = Color3.new(1, 1, 1),
+			BackgroundTransparency = 0.93,
+			BorderSizePixel = 0,
+			Position = UDim2.fromOffset(x, y),
+			Size = UDim2.fromOffset(w, h or 36),
+			ZIndex = 152,
+		})
+		round(f, math.floor((h or 36) / 2))
+		return f
+	end
+	function P.styleBox(box)
+		box.Font = Enum.Font.GothamMedium; box.TextSize = 13; box.TextColor3 = C.TEXT
+		box.PlaceholderColor3 = Color3.fromRGB(118, 118, 124)
+	end
+	function P.stopTint(text)
+		if tostring(text):lower() == "stop" then return P.TINT.red end
+	return end
+	return P
+end
+
+end
+
 -- Module: ui/assistant
 local function _aeL_module_ui_assistant()
 return function()
@@ -68097,7 +68331,7 @@ end
   local function closing()
    local p = b.Parent
    while p do
-    if p.GetAttribute and p:GetAttribute("_nvClosing") then return true end
+    if p.GetAttribute and p:GetAttribute("_aeClosing") then return true end
     p = p.Parent
    end
    return false
@@ -69744,7 +69978,7 @@ local tween = env.tween
   if typeof(p) ~= "Instance" or not p.Parent then return false end
   local ok, on = pcall(A.pair_hosting)
   if not (ok and on == true) then return false end
-  return not p.Visible or (p:GetAttribute("_nvMinimized") == true and p:GetAttribute("_nvMinAnim") ~= true)
+  return not p.Visible or (p:GetAttribute("_aeMinimized") == true and p:GetAttribute("_aeMinAnim") ~= true)
  end
  function an.poll(now)
   an.pair = an.pairing()
@@ -69787,7 +70021,7 @@ local tween = env.tween
   local p = _G._reanimPanel
   if typeof(p) ~= "Instance" then return end
   if not p.Visible then p.Visible = true; return end
-  if p:GetAttribute("_nvMinimized") ~= true or p:GetAttribute("_nvMinAnim") == true then return end
+  if p:GetAttribute("_aeMinimized") ~= true or p:GetAttribute("_aeMinAnim") == true then return end
   local bar = p:FindFirstChild("TitleBar")
   local btn = bar and bar:FindFirstChild("MinimizeBtn")
   local ok, cs = false, nil
@@ -69798,7 +70032,7 @@ local tween = env.tween
     if pcall(function() c:Fire() end) then fired = true end
    end
   end
-  if fired and (p:GetAttribute("_nvMinAnim") == true or p:GetAttribute("_nvMinimized") ~= true) then return end
+  if fired and (p:GetAttribute("_aeMinAnim") == true or p:GetAttribute("_aeMinimized") ~= true) then return end
   p.Visible = false
   task.defer(function() if p.Parent then p.Visible = true end end)
  end
@@ -71694,7 +71928,7 @@ local function _aeL_module_ui_floatingPanel()
 return function(env, w, h, anchorX, anchorY)
 local C = env.C
 local _fixedPanels = env._fixedPanels
-local _nvFloatCloseRest = env._nvFloatCloseRest
+local _aeFloatCloseRest = env._aeFloatCloseRest
 local _aeL = env._aeL
 local createInstance = env.createInstance
 local runService = env.runService
@@ -71730,8 +71964,8 @@ local userInputService = env.userInputService
 	pnl.Active = true
 	pnl.Visible = false
 	pnl.ClipsDescendants = false
-	pnl:SetAttribute("_nvDesignW", w)
-	pnl:SetAttribute("_nvDesignH", h)
+	pnl:SetAttribute("_aeDesignW", w)
+	pnl:SetAttribute("_aeDesignH", h)
 	createInstance("UICorner", { Parent = pnl, CornerRadius = UDim.new(0, 14) })
 	
 
@@ -71743,10 +71977,10 @@ local userInputService = env.userInputService
 	local pnlUIScale = createInstance("UIScale", { Parent = pnl })
 
 	local function _computePanelScale()
-		if pnl:GetAttribute("_nvPlaceHold") then
+		if pnl:GetAttribute("_aePlaceHold") then
 			return pnlUIScale.Scale
 		end
-		local forced = pnl:GetAttribute("_nvPlaceScale")
+		local forced = pnl:GetAttribute("_aePlaceScale")
 		if type(forced) == "number" and forced > 0 then return forced end
 		local vp2 = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize
 		local vp2X = tonumber(vp2 and vp2.X) or 1280
@@ -71756,10 +71990,10 @@ local userInputService = env.userInputService
 		local SAFE_MARGIN = 24
 		local maxFitScale = math.min(
 			(vp2X - SAFE_MARGIN) / math.max(w,pnl.Size.X.Offset),
-			(vp2Y - SAFE_MARGIN) / (math.max(h,pnl.Size.Y.Offset)+(tonumber(pnl:GetAttribute("_nvDragPadBottom"))or 0))
+			(vp2Y - SAFE_MARGIN) / (math.max(h,pnl.Size.Y.Offset)+(tonumber(pnl:GetAttribute("_aeDragPadBottom"))or 0))
 		)
 		maxFitScale = math.max(tonumber(maxFitScale) or 0.35, 0.35)
-		local userZoom = tonumber(pnl:GetAttribute("_nvUserZoom"))
+		local userZoom = tonumber(pnl:GetAttribute("_aeUserZoom"))
 		if userZoom and userZoom > 0 then return math.min(userZoom, maxFitScale) end
 		return math.min(globalSc, maxFitScale)
 	end
@@ -71772,56 +72006,56 @@ local userInputService = env.userInputService
 	}
 	pnl:GetPropertyChangedSignal("Visible"):Connect(function()
 		if not pnl.Visible then return end
-		if pnl:GetAttribute("_nvPlaceGo") then
-			pnl:SetAttribute("_nvPlaceGo", nil)
-		elseif _aeL.placeWindows and not pnl:GetAttribute("_nvDockBack") and not (_G._ae_windows and (_G._ae_windows.placing or _G._ae_windows.restoring or (_G._ae_windows.quiet or 0) > 0)) and type(_G._ae_askPlaceWindow) == "function" then
+		if pnl:GetAttribute("_aePlaceGo") then
+			pnl:SetAttribute("_aePlaceGo", nil)
+		elseif _aeL.placeWindows and not pnl:GetAttribute("_aeDockBack") and not (_G._ae_windows and (_G._ae_windows.placing or _G._ae_windows.restoring or (_G._ae_windows.quiet or 0) > 0)) and type(_G._ae_askPlaceWindow) == "function" then
 			pnl.Visible = false
 			_G._ae_askPlaceWindow(pnl, function(rect)
 				if not pnl.Parent or pnl.Visible then return end
-				if not _G._nvPlaceRects then _G._nvPlaceRects = setmetatable({}, {__mode = "k"}) end
-				_G._nvPlaceRects[pnl] = rect
-				pnl:SetAttribute("_nvPlaceGo", true)
+				if not _G._aePlaceRects then _G._aePlaceRects = setmetatable({}, {__mode = "k"}) end
+				_G._aePlaceRects[pnl] = rect
+				pnl:SetAttribute("_aePlaceGo", true)
 				pnl.Visible = true
 			end)
 			return
 		end
-		local placed = _G._nvPlaceRects and _G._nvPlaceRects[pnl]
-		if placed then _G._nvPlaceRects[pnl] = nil end
-		pnl:SetAttribute("_nvClosing", nil)
+		local placed = _G._aePlaceRects and _G._aePlaceRects[pnl]
+		if placed then _G._aePlaceRects[pnl] = nil end
+		pnl:SetAttribute("_aeClosing", nil)
 		if _G._ae_toneNow then pcall(_G._ae_toneNow, pnl) end
 
-		pnl:SetAttribute("_nvCloseTok", (tonumber(pnl:GetAttribute("_nvCloseTok")) or 0) + 1)
+		pnl:SetAttribute("_aeCloseTok", (tonumber(pnl:GetAttribute("_aeCloseTok")) or 0) + 1)
 		if _G._ae_frameFadeOf and _G._ae_frameFadeOf(pnl) > 0.001 and _G._ae_frameFade then
 			_G._ae_frameFade(pnl, 0)
 		end
-		local closeAx = pnl:GetAttribute("_nvCloseAx")
+		local closeAx = pnl:GetAttribute("_aeCloseAx")
 		if typeof(closeAx) == "number" then
-			pnl.AnchorPoint = Vector2.new(closeAx, tonumber(pnl:GetAttribute("_nvCloseAy")) or 0.5)
-			pnl:SetAttribute("_nvCloseAx", nil)
-			pnl:SetAttribute("_nvCloseAy", nil)
+			pnl.AnchorPoint = Vector2.new(closeAx, tonumber(pnl:GetAttribute("_aeCloseAy")) or 0.5)
+			pnl:SetAttribute("_aeCloseAx", nil)
+			pnl:SetAttribute("_aeCloseAy", nil)
 		end
-		local rest = _nvFloatCloseRest[pnl]
+		local rest = _aeFloatCloseRest[pnl]
 		if rest then
 			pnl.Position = rest
 			tween(pnl, TweenInfo.new(0), {Position = rest})
-			_nvFloatCloseRest[pnl] = nil
+			_aeFloatCloseRest[pnl] = nil
 		end
 		pnl.BackgroundTransparency = 1
 		if placed then
-			pnl:SetAttribute("_nvPlaceScale", placed.scale)
+			pnl:SetAttribute("_aePlaceScale", placed.scale)
 		else
-			pnl:SetAttribute("_nvPlaceScale", nil)
-			if pnl:GetAttribute("_nvStretched") then
-				local dw = tonumber(pnl:GetAttribute("_nvDesignW"))
-				local dh = tonumber(pnl:GetAttribute("_nvDesignH"))
+			pnl:SetAttribute("_aePlaceScale", nil)
+			if pnl:GetAttribute("_aeStretched") then
+				local dw = tonumber(pnl:GetAttribute("_aeDesignW"))
+				local dh = tonumber(pnl:GetAttribute("_aeDesignH"))
 				if dw and dh then pnl.Size = UDim2.fromOffset(dw, dh) end
-				pnl:SetAttribute("_nvStretched", nil)
+				pnl:SetAttribute("_aeStretched", nil)
 			end
 		end
 		local targetScale = tonumber(_computePanelScale()) or 1
 		if targetScale <= 0 then targetScale = 1 end
-		local docked = pnl:GetAttribute("_nvDockBack")
-		pnl:SetAttribute("_nvDockBack", nil)
+		local docked = pnl:GetAttribute("_aeDockBack")
+		pnl:SetAttribute("_aeDockBack", nil)
 		if not placed then
 			tween(pnlUIScale, TweenInfo.new(0), {Scale = targetScale})
 			if not docked and type(_G._ae_placeFloatingPanel) == "function" then
@@ -71875,7 +72109,7 @@ local userInputService = env.userInputService
 			if _rzConn then _rzConn:Disconnect()  _rzConn = nil end
 			if _rzEndConn then _rzEndConn:Disconnect()  _rzEndConn = nil end
 			if _rzFocusConn then _rzFocusConn:Disconnect()  _rzFocusConn = nil end
-			if _cs and _cs._nvDragOwner == rsz then _cs._nvDragOwner = nil end
+			if _cs and _cs._aeDragOwner == rsz then _cs._aeDragOwner = nil end
 		end
 		local function updateResize()
 			if not _rzing or not pnl.Parent then return end
@@ -71898,14 +72132,14 @@ local userInputService = env.userInputService
 		rsz.InputBegan:Connect(function(inp)
 			if inp.UserInputType ~= Enum.UserInputType.MouseButton1 and inp.UserInputType ~= Enum.UserInputType.Touch then return end
 			if not stretchable() then return end
-			if _cs and _cs._nvDragOwner ~= nil and _cs._nvDragOwner ~= rsz then return end
+			if _cs and _cs._aeDragOwner ~= nil and _cs._aeDragOwner ~= rsz then return end
 			local vp = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
 			_rzStartPosX = pnl.Position.X.Offset + pnl.Position.X.Scale * vp.X
 			_rzStartPosY = pnl.Position.Y.Offset + pnl.Position.Y.Scale * vp.Y
 			_rzStartM = userInputService:GetMouseLocation()
 			_rzStartW = pnl.Size.X.Offset ; _rzStartH = pnl.Size.Y.Offset
 			_rzing = true
-			if _cs then _cs._nvDragOwner = rsz end
+			if _cs then _cs._aeDragOwner = rsz end
 			_rzConn = runService.RenderStepped:Connect(function()
 				updateResize()
 			end)
@@ -71935,20 +72169,20 @@ local createInstance = env.createInstance
 local screen = env.screen
 local sfx = env.sfx
 local tween = env.tween
-_G._nvGameScriptPromptTable = _G._nvGameScriptPromptTable or {}
-_G._nvGameScriptPromptTable[2809202155] = {
+_G._aeGameScriptPromptTable = _G._aeGameScriptPromptTable or {}
+_G._aeGameScriptPromptTable[2809202155] = {
 	title = "Aetheris",
 	text = "Game-specific script found, execute?",
 	yes = "Yes",
 	url = "https://vanta.my/premium",
 }
-_G._nvGameScriptPromptTable[891852901] = {
+_G._aeGameScriptPromptTable[891852901] = {
 	title = "Aetheris",
 	text = "Game-specific script found, no externals allowed. Execute?",
 	yes = "Yes",
 	url = "https://api.xnexus.cc/request/12d2fd60e7a67b48ece6f8fce7167a1d",
 }
-local function _nv_showGameDetection(entry, onRun)
+local function _ae_showGameDetection(entry, onRun)
 	if _G._ae_gameDetectShown then return end
 	_G._ae_gameDetectShown = true
 
@@ -72191,12 +72425,12 @@ local function _nv_showGameDetection(entry, onRun)
 	end)
 end
 
-_G._nvAfterBoot(1.6, function()
+_G._aeAfterBoot(1.6, function()
 	if not _aeL.notifEnabled then return end
-	if not _G._nvGameScriptPromptTable then return end
-	local entry = _G._nvGameScriptPromptTable[game.PlaceId]
+	if not _G._aeGameScriptPromptTable then return end
+	local entry = _G._aeGameScriptPromptTable[game.PlaceId]
 	if not entry then return end
-	_nv_showGameDetection(entry, function()
+	_ae_showGameDetection(entry, function()
 		local src = game:HttpGet(entry.url)
 		local fn = loadstring(src)
 		if type(fn) ~= "function" then error("Invalid script") end
@@ -72673,7 +72907,7 @@ local userInputService = env.userInputService
 			if not dragging then return end
 			dragging, pointer, held = false, nil, false
 			local cs = _G._ae_csRef
-			if cs and cs._nvDragOwner == hit then cs._nvDragOwner = nil end
+			if cs and cs._aeDragOwner == hit then cs._aeDragOwner = nil end
 			setHeld(false)
 			render(HOLD)
 			tween(track, MOVE, {BackgroundTransparency = 0.88})
@@ -72682,9 +72916,9 @@ local userInputService = env.userInputService
 		hit.InputBegan:Connect(function(input)
 			if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then return end
 			local cs = _G._ae_csRef
-			if cs and cs._nvDragOwner and cs._nvDragOwner ~= hit then return end
+			if cs and cs._aeDragOwner and cs._aeDragOwner ~= hit then return end
 			dragging, pointer, held = true, input, true
-			if cs then cs._nvDragOwner = hit end
+			if cs then cs._aeDragOwner = hit end
 			setHeld(true)
 			update(input.Position.X, JUMP)
 			render(HOLD)
@@ -72791,16 +73025,16 @@ local userInputService = env.userInputService
 			if not dragging then return end
 			dragging, pointer = false, nil
 			local cs = _G._ae_csRef
-			if cs and cs._nvDragOwner == hit then cs._nvDragOwner = nil end
+			if cs and cs._aeDragOwner == hit then cs._aeDragOwner = nil end
 			setHeight(PILL_REST, SHRINK)
 			if o.onRelease then o.onRelease(value) end
 		end
 		hit.InputBegan:Connect(function(input)
 			if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then return end
 			local cs = _G._ae_csRef
-			if cs and cs._nvDragOwner and cs._nvDragOwner ~= hit then return end
+			if cs and cs._aeDragOwner and cs._aeDragOwner ~= hit then return end
 			dragging, pointer = true, input
-			if cs then cs._nvDragOwner = hit end
+			if cs then cs._aeDragOwner = hit end
 			setHeight(PILL_HELD, GROW)
 			update(input.Position.X, JUMP)
 		end)
@@ -73281,8 +73515,8 @@ local tween = env.tween
  sec.EmptyLbl.AnchorPoint=Vector2.zero;sec.EmptyLbl.Position=UDim2.fromOffset(22,60)
  sec.EmptyLbl.Size=UDim2.new(1,-44,0,64)sec.EmptyLbl.TextSize=12
  local function styleRow(row)
-  if not row:IsA('TextButton')or row:GetAttribute('_nvRow')then return end
-  row:SetAttribute('_nvRow',true)
+  if not row:IsA('TextButton')or row:GetAttribute('_aeRow')then return end
+  row:SetAttribute('_aeRow',true)
   row.Size=UDim2.new(row.Size.X.Scale,row.Size.X.Offset,0,50)row.BackgroundColor3=WHITE
   local c=row:FindFirstChildOfClass('UICorner')or createInstance('UICorner', { Parent = row })c.CornerRadius=UDim.new(0,10)
   for _,child in row:GetChildren() do
@@ -73465,8 +73699,8 @@ local tween = env.tween
 local userInputService = env.userInputService
     local function finishBoot()
         if replay then return end
-        if type(_G._nvMarkWelcomeDone) == "function" then
-            _G._nvMarkWelcomeDone()
+        if type(_G._aeMarkWelcomeDone) == "function" then
+            _G._aeMarkWelcomeDone()
         end
     end
     if not replay then
@@ -73481,9 +73715,9 @@ local userInputService = env.userInputService
     end
     if _G._ae_introOpen then return end
     _G._ae_introOpen = true
-    if type(_G._nvBoot) == "table" then
-        if not replay then _G._nvBoot.firstRun = true end
-        _G._nvBoot.tutorialOpen = true
+    if type(_G._aeBoot) == "table" then
+        if not replay then _G._aeBoot.firstRun = true end
+        _G._aeBoot.tutorialOpen = true
     end
 
     if _G._ae_setWrapVisible then _G._ae_setWrapVisible(false, true) end
@@ -73533,13 +73767,13 @@ local userInputService = env.userInputService
         _G._ae_introOpen = false
         I.gen = I.gen + 1
         for _, c in I.conns do pcall(function() c:Disconnect() end) end
-        if not _G._nvDiscordHoldUi then
+        if not _G._aeDiscordHoldUi then
             _aeL.isOpen = true
             if _G._ae_setWrapVisible then _G._ae_setWrapVisible(true) end
         else
             _aeL.isOpen = false
         end
-        if type(_G._nvBoot) == "table" then _G._nvBoot.tutorialOpen = false end
+        if type(_G._aeBoot) == "table" then _G._aeBoot.tutorialOpen = false end
         task.delay(0.3, function()
             pcall(function() dim:Destroy() end)
             pcall(function() card:Destroy() end)
@@ -77229,7 +77463,7 @@ return function(Cards, env)
     local msg = (tostring(title or "") .. " " .. tostring(text or "")):lower()
     if failed(msg) then
      said = tostring(text or title)
-    elseif OUTPUT_ONLY[_G._nvRunningCmd] then
+    elseif OUTPUT_ONLY[_G._aeRunningCmd] then
      real(title, text, duration, ...)
     end
    end
@@ -78232,7 +78466,7 @@ return function(Cards, env)
    return cs and cs.stalkTarget
   end},
   {id = "headsit", lead = "Sitting on", past = "Stopped sitting on", stop = "unheadsit", read = function() return _aeL.hsTarget end},
-  {id = "headsit2", lead = "Sitting on", past = "Stopped sitting on", stop = "unheadsit2", read = function() return _G._nvHS2Target end},
+  {id = "headsit2", lead = "Sitting on", past = "Stopped sitting on", stop = "unheadsit2", read = function() return _G._aeHS2Target end},
   {id = "aim", lead = "Aim locked", read = function(now)
    if _G._ae_aimHud then
     T.aimP = nil
@@ -79500,13 +79734,13 @@ return function(Cards, env)
  end
  local function loops() return _G._ae_csRef end
  local function freecam()
-  local fc = _G._nvFC
+  local fc = _G._aeFC
   return type(fc) == "table" and fc.fcRunning == true
  end
 
  local DEFS = {
   flyspeed = {label = "Fly Speed", icon = "flash", min = 1, max = 20, step = 1, missing = "Unavailable",
-   get = function() return _G._nvMove and _G._nvMove.iyflyspeed end,
+   get = function() return _G._aeMove and _G._aeMove.iyflyspeed end,
    set = function(v) if _aeL.setFlySpeed then _aeL.setFlySpeed(v) end end,
   },
   speed = {label = "Speed", icon = "speed", min = 0, max = 500, step = 4, missing = "No character",
@@ -80227,7 +80461,7 @@ return function(Cards, env)
   V.stateConn = nil
  end
  function V.bypassWatch(now)
-  local mode = _G._nvVcbMode
+  local mode = _G._aeVcbMode
   if V.phase == "armed" or V.phase == "left" then V.readState() end
   if mode ~= V.mode then
    local was = V.mode
@@ -80331,7 +80565,7 @@ return function(Cards, env)
   V.selfHeard, V.remoteHeard, V.evidence = false, false, false
   V.paused, V.pausedOk, V.partOk, V.legacyOk, V.legacyHung, V.polling = nil, nil, nil, nil, false, false
   V.pollAt, V.rosterAt, V.nextSlow, V.micUntil, V.talker, V.lastAny = 0, 0, 0, nil, nil, nil
-  V.mode, V.phase, V.restUntil, V.reconnectAt, V.armedUntil = _G._nvVcbMode, nil, nil, nil, nil
+  V.mode, V.phase, V.restUntil, V.reconnectAt, V.armedUntil = _G._aeVcbMode, nil, nil, nil, nil
   if V.mode then V.phase = "done" end
   V.sigTried, V.mgr, V.mgrAt, V.selfVia, V.selfErr = false, nil, nil, nil, nil
   V.conns.added = listen(V.players, "PlayerAdded", function(p)
@@ -80455,12 +80689,12 @@ return function(Cards, env)
    local cleared = not want and me and me.dev and me.devMuted == true and put(me.dev, "Muted", false)
    if cleared then V.selfDevMuted = nil end
    if V.mode then
-    if type(_G._nvVcb2SetMuted) == "function" then
-     done = pcall(_G._nvVcb2SetMuted, want)
+    if type(_G._aeVcb2SetMuted) == "function" then
+     done = pcall(_G._aeVcb2SetMuted, want)
      via = "bypass"
     end
     if not done then done = (call(V.vci, "PublishPause", want)); via = "pause" end
-    if done and type(_G._nvVcbSyncMuted) == "function" then pcall(_G._nvVcbSyncMuted, want) end
+    if done and type(_G._aeVcbSyncMuted) == "function" then pcall(_G._aeVcbSyncMuted, want) end
    else
     if cleared then done, via = true, "device" end
     if not done and V.mgr then
@@ -83735,7 +83969,7 @@ pill.popOut = function(tok)
 	end)
 end
 _G._ae_setWrapVisible = function(visible, instant)
-	if visible and (_G._nvDiscordHoldUi or _G._ae_bootHold) then return end
+	if visible and (_G._aeDiscordHoldUi or _G._ae_bootHold) then return end
 	if not _aeL.wrap or not _aeL.wrap.Parent then return end
 	_G._ae_menuShown = visible and true or false
 	_aeL.isOpen = visible and true or false
@@ -84045,11 +84279,11 @@ return _aeL_module_decks_commands()({
 })
 end)()
 _G._aeNavTabSoundId = "rbxassetid://1180994874"
-_G._nvOpenSoundId = "rbxassetid://255881176"
+_G._aeOpenSoundId = "rbxassetid://255881176"
 _G._ae_playOpenSound = function(closing)
 	local snd = createInstance("Sound", {
 		Name = closing and "NV_Close" or "NV_Open",
-		SoundId = _G._nvOpenSoundId,
+		SoundId = _G._aeOpenSoundId,
 		Volume = 0.8,
 		PlaybackSpeed = closing and 0.7 or 0.9,
 		Parent = game:GetService("SoundService"),
@@ -84057,7 +84291,7 @@ _G._ae_playOpenSound = function(closing)
 	pcall(function() snd:Play() end)
 	game:GetService("Debris"):AddItem(snd, 3)
 end
-_G._nvEnsureNavTabSound = function(play)
+_G._aeEnsureNavTabSound = function(play)
 	if not play then return end
 	local snd = _G._aeNavTabSound
 	if not (snd and snd.Parent) then
@@ -84067,21 +84301,21 @@ _G._nvEnsureNavTabSound = function(play)
 	snd.TimePosition = 0
 	pcall(function() snd:Play() end)
 end
-_G._nvCmdClickSoundUrl = "https://pomf2.lain.la/f/fw30ngxi.mp3"
+_G._aeCmdClickSoundUrl = "https://pomf2.lain.la/f/fw30ngxi.mp3"
 task.spawn(function()
 	pcall(function()
 		local file = "Aetheris/sfx_forward.mp3"
 		if not isfile(file) then
 			if not isfolder("Aetheris") then makefolder("Aetheris") end
-			local body = _aeL._aeHttpGet and _aeL._aeHttpGet(_G._nvCmdClickSoundUrl, { minLen = 1024, retries = 2, retryDelay = 0.6 })
+			local body = _aeL._aeHttpGet and _aeL._aeHttpGet(_G._aeCmdClickSoundUrl, { minLen = 1024, retries = 2, retryDelay = 0.6 })
 			if type(body) ~= "string" or #body < 1024 then return end
 			writefile(file, body)
 		end
-		_G._nvCmdClickSound = createInstance("Sound", { Name = "NV_CmdClick", Volume = 0.015, SoundId = getcustomasset(file), Parent = game:GetService("SoundService") })
+		_G._aeCmdClickSound = createInstance("Sound", { Name = "NV_CmdClick", Volume = 0.015, SoundId = getcustomasset(file), Parent = game:GetService("SoundService") })
 	end)
 end)
-_G._nvPlayCmdClick = function()
-	local snd = _G._nvCmdClickSound
+_G._aePlayCmdClick = function()
+	local snd = _G._aeCmdClickSound
 	if not (snd and snd.Parent) then return end
 	snd.TimePosition = 0
 	pcall(function() snd:Play() end)
@@ -84157,7 +84391,7 @@ userInputService.InputBegan:Connect(function(input, typing)
 	_aeL.setActiveTab(idx, true)
 end)
 _aeL.setActiveTab = function(idx, anim)
-	if _G._nvDiscordHoldUi then return end
+	if _G._aeDiscordHoldUi then return end
 	if not ICONS[idx] then return end
 	local deckReady = true
 	if idx ~= 1 and _G._ae_buildTab then
@@ -84165,7 +84399,7 @@ _aeL.setActiveTab = function(idx, anim)
 		deckReady = ok and result ~= false
 	end
 	local changed = _aeL.activeIndex ~= idx
-	if changed and _aeL.activeIndex ~= 0 and anim ~= false then pcall(_G._nvEnsureNavTabSound, true) end
+	if changed and _aeL.activeIndex ~= 0 and anim ~= false then pcall(_G._aeEnsureNavTabSound, true) end
 	_aeL.activeIndex = idx
 	_aeL._savedTabIndex = idx
 	pill.paintNavigation(anim == false)
@@ -84213,7 +84447,7 @@ do
  local connections={}
  local function stop()pointer=nil;origin=nil;startPosition=nil;pill.dragging=false end
  local function begin(input)
-  if not _aeL.wrap.Visible or (_cs and _cs._nvDragOwner) then return end
+  if not _aeL.wrap.Visible or (_cs and _cs._aeDragOwner) then return end
   if input.UserInputType~=Enum.UserInputType.MouseButton1 and input.UserInputType~=Enum.UserInputType.Touch then return end
   pointer=input;origin=Vector2.new(input.Position.X,input.Position.Y)startPosition=_aeL.wrap.Position
   pill.dragging=true;pill.hoverToken+=1
@@ -85193,7 +85427,7 @@ NotifyContainer.ChildAdded:Connect(function(ch)
 	if not ch:IsA("GuiObject") then return end
 	local skipX = false
 	pcall(function()
-		if ch:GetAttribute("_nvXNotify") == true then skipX = true end
+		if ch:GetAttribute("_aeXNotify") == true then skipX = true end
 	end)
 	if skipX then return end
 	if (tonumber(ch.LayoutOrder) or 0) < 10000 then
@@ -85202,9 +85436,9 @@ NotifyContainer.ChildAdded:Connect(function(ch)
 	end
 end)
 
-local _nvToast = {list = {}, GAP = 10, MAX = 4, MIN_W = 260, MAX_W = 420, TEXT_X = 58, PAD_R = 18, MS = _isMobile and 0.78 or 1}
+local _aeToast = {list = {}, GAP = 10, MAX = 4, MIN_W = 260, MAX_W = 420, TEXT_X = 58, PAD_R = 18, MS = _isMobile and 0.78 or 1}
 do
-	local T = _nvToast
+	local T = _aeToast
 	local SUBTLE = Color3.fromRGB(150, 150, 156)
 	T.SUBTLE = SUBTLE
 	T.ts = game:GetService("TextService")
@@ -85726,7 +85960,7 @@ do
 		end)
 	end
 end
-_G._ae_toast = _nvToast
+_G._ae_toast = _aeToast
 
 do
 	local function wrapCopy(fn)
@@ -85793,7 +86027,7 @@ _aeL.notify = function(title, text, duration, soundId, iconId)
 			pcall(function() snd:Play() end)
 			game:GetService("Debris"):AddItem(snd, customSound and 16 or 4)
 		end)
-		local T = _nvToast
+		local T = _aeToast
 		local rawTitle = tostring(title or "Aetheris")
 		local body = text ~= nil and tostring(text) or ""
 		local image, fluent = T.icon(iconId)
@@ -85820,7 +86054,7 @@ _aeL.xnotify = function(title, text, opts)
 			if isfile and isfile(persistFile) then hidden = true end
 		end)
 		if hidden then return end
-		for _, other in _nvToast.list do
+		for _, other in _aeToast.list do
 			if other.persistKey == persistKey then return end
 		end
 	end
@@ -85834,7 +86068,7 @@ _aeL.xnotify = function(title, text, opts)
 			pcall(function() snd:Play() end)
 			game:GetService("Debris"):AddItem(snd, 4)
 		end)
-		local T = _nvToast
+		local T = _aeToast
 		local rawTitle = tostring(title or "Notice")
 		local body = text ~= nil and tostring(text) or ""
 		local tint, cat = T.pick((rawTitle:gsub("<[^>]+>", "")), body)
@@ -85894,7 +86128,7 @@ _aeL.progressNotify = function(title, text, opts)
 		sfx.notify()
 		if _G._ae_haptic then _G._ae_haptic("notify") end
 	end
-	local T = _nvToast
+	local T = _aeToast
 	local o = T.build({
 		title = tostring(title or "Aetheris"), text = tostring(text or ""),
 		spinner = true, bar = true, reserve = opts.reserve,
@@ -86030,22 +86264,22 @@ _aeL.progressNotify = function(title, text, opts)
 	return h
 end
 
-local _nvBootEv = createInstance("BindableEvent")
-_G._nvBoot = { welcomeDone = false, firstRun = false, discordGate = _G._nvDiscordHoldUi == true }
-local function _nvMarkWelcomeDone()
-	if _G._nvBoot.welcomeDone then return end
-	_G._nvBoot.welcomeDone = true
-	pcall(function() _nvBootEv:Fire() end)
+local _aeBootEv = createInstance("BindableEvent")
+_G._aeBoot = { welcomeDone = false, firstRun = false, discordGate = _G._aeDiscordHoldUi == true }
+local function _aeMarkWelcomeDone()
+	if _G._aeBoot.welcomeDone then return end
+	_G._aeBoot.welcomeDone = true
+	pcall(function() _aeBootEv:Fire() end)
 end
-_G._nvMarkWelcomeDone = _nvMarkWelcomeDone
-local function _nvAfterBoot(delayAfter, fn)
+_G._aeMarkWelcomeDone = _aeMarkWelcomeDone
+local function _aeAfterBoot(delayAfter, fn)
 	if type(delayAfter) == "function" then
 		fn = delayAfter
 		delayAfter = 0
 	end
 	task.spawn(function()
-		if not _G._nvBoot.welcomeDone then
-			pcall(function() _nvBootEv.Event:Wait() end)
+		if not _G._aeBoot.welcomeDone then
+			pcall(function() _aeBootEv.Event:Wait() end)
 		end
 		if type(delayAfter) == "number" and delayAfter > 0 then
 			task.wait(delayAfter)
@@ -86053,9 +86287,9 @@ local function _nvAfterBoot(delayAfter, fn)
 		if type(fn) == "function" then pcall(fn) end
 	end)
 end
-_G._nvAfterBoot = _nvAfterBoot
+_G._aeAfterBoot = _aeAfterBoot
 
-_nvAfterBoot(6, function()
+_aeAfterBoot(6, function()
 	local W = _G._ae_windows
 	if not (W and _G._ae_saveWindows) then return end
 	W.load()
@@ -86072,10 +86306,10 @@ _nvAfterBoot(6, function()
 		},
 	})
 end)
-task.delay(40, _nvMarkWelcomeDone)
+task.delay(40, _aeMarkWelcomeDone)
 
-_nvAfterBoot(4.8, function()
-	if _G._nvBoot.firstRun then return end
+_aeAfterBoot(4.8, function()
+	if _G._aeBoot.firstRun then return end
 	if type(_aeL.xnotify) ~= "function" then return end
 	if _isMobile then
 		_aeL.xnotify("Tutorial", "Click the red triangle located on the right of your screen to toggle/hide the menu.", {
@@ -86088,7 +86322,7 @@ _nvAfterBoot(4.8, function()
 	end
 end)
 
-_nvAfterBoot(72, function()
+_aeAfterBoot(72, function()
 	pcall(function()
 		local mobile = false
 		pcall(function() mobile = _isMobile == true end)
@@ -86141,240 +86375,6 @@ end
 
 end
 
--- Module: ui/nvPop
-local function _aeL_module_ui_nvPop()
-return function(env)
-local C = env.C
-local createInstance = env.createInstance
-local tween = env.tween
-	local P = {}
-	local WHITE, INK = Color3.fromRGB(242, 242, 244), Color3.fromRGB(18, 18, 20)
-	local SUBTLE = Color3.fromRGB(150, 150, 156)
-	local QUICK = TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
-	P.WHITE, P.INK, P.SUBTLE, P.QUICK, P.PAD = WHITE, INK, SUBTLE, QUICK, 18
-	P.TINT = {
-		blue = {Color3.fromRGB(13, 40, 51), Color3.fromRGB(64, 186, 255)},
-		purple = {Color3.fromRGB(38, 28, 62), Color3.fromRGB(168, 120, 255)},
-		teal = {Color3.fromRGB(14, 46, 40), Color3.fromRGB(56, 224, 186)},
-		orange = {Color3.fromRGB(62, 36, 16), Color3.fromRGB(255, 150, 50)},
-		red = {Color3.fromRGB(62, 20, 24), Color3.fromRGB(255, 96, 96)},
-		yellow = {Color3.fromRGB(56, 46, 12), Color3.fromRGB(245, 197, 66)},
-		gray = {Color3.fromRGB(46, 46, 49), C.TEXT},
-	}
-	local function round(o, r)
-		local c = o:FindFirstChildOfClass("UICorner") or createInstance("UICorner", { Parent = o })
-		c.CornerRadius = r and UDim.new(0, r) or UDim.new(1, 0)
-		return c
-	end
-	P.round = round
-	function P.text(parent, value, font, size, color, x, y, w, h, align)
-		local l = createInstance("TextLabel", {
-			Parent = parent,
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			Font = font,
-			TextSize = size,
-			TextColor3 = color,
-			Text = value,
-			Position = UDim2.fromOffset(x, y),
-			Size = UDim2.fromOffset(w, h),
-			ZIndex = 156,
-			TextXAlignment = align or Enum.TextXAlignment.Left,
-			TextTruncate = Enum.TextTruncate.AtEnd,
-		})
-		return l
-	end
-	function P.icon(parent, name, size, x, y, color)
-		local i = createInstance("ImageLabel", {
-			Parent = parent,
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			Size = UDim2.fromOffset(size, size),
-			Position = UDim2.fromOffset(x, y),
-			ImageColor3 = color or SUBTLE,
-			ScaleType = Enum.ScaleType.Fit,
-			ZIndex = 157,
-		})
-		if _G._ae_lazyFluent then pcall(_G._ae_lazyFluent, i, name) end
-		return i
-	end
-	function P.group(parent, x, y, w, h)
-		local g = createInstance("Frame", {
-			Parent = parent,
-			Name = "Group",
-			BackgroundColor3 = Color3.new(1, 1, 1),
-			BackgroundTransparency = 0.955,
-			BorderSizePixel = 0,
-			Position = UDim2.fromOffset(x, y),
-			Size = UDim2.fromOffset(w, h),
-			ZIndex = 152,
-		})
-		round(g, 14)
-		return g
-	end
-	function P.line(parent, x, y, w)
-		local l = createInstance("Frame", {
-			Parent = parent,
-			Name = "Rule",
-			BackgroundColor3 = Color3.new(1, 1, 1),
-			BackgroundTransparency = 0.94,
-			BorderSizePixel = 0,
-			Position = UDim2.fromOffset(x, y),
-			Size = UDim2.fromOffset(w, 1),
-			ZIndex = 153,
-		})
-		return l
-	end
-	function P.tile(parent, name, x, y, tint)
-		tint = tint or P.TINT.gray
-		local t = createInstance("Frame", {
-			Parent = parent,
-			Name = "Tile",
-			BackgroundColor3 = tint[1],
-			BorderSizePixel = 0,
-			Position = UDim2.fromOffset(x, y),
-			Size = UDim2.fromOffset(30, 30),
-			ZIndex = 155,
-		})
-		round(t, 10)
-		P.icon(t, name, 16, 7, 7, tint[2])
-		return t
-	end
-	function P.lift(btn, radius)
-		local lift = createInstance("Frame", {
-			Parent = btn,
-			Name = "Lift",
-			Size = UDim2.fromScale(1, 1),
-			BackgroundColor3 = Color3.new(1, 1, 1),
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			ZIndex = 156,
-		})
-		round(lift, radius)
-		btn.MouseEnter:Connect(function() tween(lift, TweenInfo.new(0.18), {BackgroundTransparency = 0.95}) end)
-		btn.MouseLeave:Connect(function() tween(lift, TweenInfo.new(0.18), {BackgroundTransparency = 1}) end)
-		return lift
-	end
-	function P.press(btn)
-		if _G._ae_pressable then pcall(_G._ae_pressable, btn) end
-	end
-	function P.switch(parent, on)
-		local set, track = _G._ae_switch(parent, on, {z = 157})
-		return function(v, animate) set(v, animate ~= false) end, track
-	end
-	function P.rowButton(btn, x, y, w, h)
-		btn.Position = UDim2.fromOffset(x, y); btn.Size = UDim2.fromOffset(w, h)
-		btn.BackgroundTransparency = 1; btn.TextTransparency = 1; btn.AutoButtonColor = false; btn.BorderSizePixel = 0
-		btn.ZIndex = 154
-		local hover = createInstance("Frame", {
-			Parent = btn,
-			Name = "Lift",
-			Size = UDim2.fromScale(1, 1),
-			BackgroundColor3 = Color3.new(1, 1, 1),
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			ZIndex = 154,
-		})
-		round(hover, 14)
-		btn.MouseEnter:Connect(function() tween(hover, TweenInfo.new(0.15), {BackgroundTransparency = 0.97}) end)
-		btn.MouseLeave:Connect(function() tween(hover, TweenInfo.new(0.15), {BackgroundTransparency = 1}) end)
-		return btn
-	end
-	local function sentence(s)
-		s = tostring(s or "")
-		if s:match("%a") and s == s:upper() then s = s:sub(1, 1) .. s:sub(2):lower() end
-		return s
-	end
-	P.sentence = sentence
-	function P.cta(btn, x, y, w, h, tintFor)
-		h = h or 36
-		btn.Position = UDim2.fromOffset(x, y); btn.Size = UDim2.fromOffset(w, h); btn.AnchorPoint = Vector2.zero
-		btn.BackgroundTransparency = 1; btn.TextTransparency = 1; btn.AutoButtonColor = false; btn.BorderSizePixel = 0
-		round(btn, h / 2)
-		local face = createInstance("Frame", {
-			Parent = btn,
-			Name = "Face",
-			Size = UDim2.fromScale(1, 1),
-			BorderSizePixel = 0,
-			ZIndex = 155,
-			BackgroundColor3 = WHITE,
-		})
-		round(face, h / 2)
-		local label = createInstance("TextLabel", {
-			Parent = btn,
-			Name = "FaceText",
-			BackgroundTransparency = 1,
-			Size = UDim2.fromScale(1, 1),
-			ZIndex = 157,
-			Font = Enum.Font.GothamBold,
-			TextSize = 13,
-			TextColor3 = INK,
-			TextTruncate = Enum.TextTruncate.AtEnd,
-		})
-		local first = true
-		local function paint()
-			label.Text = sentence(btn.Text)
-			local t = tintFor and tintFor(btn.Text)
-			local bg, fg = t and t[1] or WHITE, t and t[2] or INK
-			if first then
-				face.BackgroundColor3 = bg; label.TextColor3 = fg; first = false
-			else
-				tween(face, QUICK, {BackgroundColor3 = bg}); tween(label, QUICK, {TextColor3 = fg})
-			end
-		end
-		paint()
-		btn:GetPropertyChangedSignal("Text"):Connect(paint)
-		P.lift(btn, h / 2)
-		P.press(btn)
-		return face, label
-	end
-	function P.slider(parent, x, y, w, label, initial, minimum, maximum, onChange)
-		local h = _G._ae_utilitySlider(parent, label, initial, minimum, maximum, onChange)
-		local card = h.card
-		card.Position = UDim2.fromOffset(x, y); card.Size = UDim2.fromOffset(w, 52); card.ZIndex = 153
-		h.titleLbl.Position = UDim2.fromOffset(0, 9); h.titleLbl.Size = UDim2.new(1, -64, 0, 18)
-		h.titleLbl.Font = Enum.Font.GothamBold; h.titleLbl.TextSize = 13; h.titleLbl.TextColor3 = C.TEXT
-		h.info.AnchorPoint = Vector2.new(1, 0); h.info.Position = UDim2.new(1, 0, 0, 9); h.info.Size = UDim2.fromOffset(60, 18)
-		h.info.Font = Enum.Font.GothamBold; h.info.TextSize = 12; h.info.TextColor3 = C.TEXT
-		h.info.TextXAlignment = Enum.TextXAlignment.Right
-		h.track.AnchorPoint = Vector2.new(0, 0.5); h.track.Position = UDim2.new(0, 0, 0, 38); h.track.Size = UDim2.new(1, 0, 0, h.track.Size.Y.Offset)
-		return h
-	end
-	function P.sliderGroup(parent, x, y, w, specs)
-		local g = P.group(parent, x, y, w, #specs * 52)
-		local handles = {}
-		for n, s in specs do
-			handles[n] = P.slider(g, 14, (n - 1) * 52, w - 28, s[1], s[2], s[3], s[4], s[5])
-			if n < #specs then P.line(g, 14, n * 52, w - 28) end
-		end
-		return g, handles
-	end
-	function P.field(parent, x, y, w, h)
-		local f = createInstance("Frame", {
-			Parent = parent,
-			Name = "Field",
-			BackgroundColor3 = Color3.new(1, 1, 1),
-			BackgroundTransparency = 0.93,
-			BorderSizePixel = 0,
-			Position = UDim2.fromOffset(x, y),
-			Size = UDim2.fromOffset(w, h or 36),
-			ZIndex = 152,
-		})
-		round(f, math.floor((h or 36) / 2))
-		return f
-	end
-	function P.styleBox(box)
-		box.Font = Enum.Font.GothamMedium; box.TextSize = 13; box.TextColor3 = C.TEXT
-		box.PlaceholderColor3 = Color3.fromRGB(118, 118, 124)
-	end
-	function P.stopTint(text)
-		if tostring(text):lower() == "stop" then return P.TINT.red end
-	return end
-	return P
-end
-
-end
-
 -- Module: ui/opacity
 local function _aeL_module_ui_opacity()
 return function(env)
@@ -86398,7 +86398,7 @@ local saveSettings = env.saveSettings
 		if mainRoot and obj:IsDescendantOf(mainRoot) then return "main" end
 		local p = obj
 		while p and not p:IsA("LayerCollector") do
-			if _aeL.popRoots[p] or p:GetAttribute("_nvDesignW") ~= nil or string.sub(p.Name, 1, 9) == "_nvMorph_" then return "pop" end
+			if _aeL.popRoots[p] or p:GetAttribute("_aeDesignW") ~= nil or string.sub(p.Name, 1, 9) == "_aeMorph_" then return "pop" end
 			p = p.Parent
 		end
 		return "pop"
@@ -86687,7 +86687,7 @@ local userInputService = env.userInputService
 		if dragConn then dragConn:Disconnect()  dragConn = nil end
 		if endConn then endConn:Disconnect()  endConn = nil end
 		if focusConn then focusConn:Disconnect()  focusConn = nil end
-		if _cs._nvDragOwner == pnl then _cs._nvDragOwner = nil end
+		if _cs._aeDragOwner == pnl then _cs._aeDragOwner = nil end
 		if onDragEnd then pcall(onDragEnd) end
 	end
 	local function onChrome(pos)
@@ -86704,7 +86704,7 @@ local userInputService = env.userInputService
 			or covers(minBtn, m.X, m.Y) or covers(minBtn, m.X - inset.X, m.Y - inset.Y) or covers(minBtn, m.X + inset.X, m.Y + inset.Y)
 	end
 	local function updateDrag()
-		if pnl:GetAttribute("_nvClosing") or pnl:GetAttribute("_nvMinAnim") then stopDrag() return end
+		if pnl:GetAttribute("_aeClosing") or pnl:GetAttribute("_aeMinAnim") then stopDrag() return end
 		if not dragging or not pnl.Parent then return end
 		local d = pointerPos() - dragStartM
 		local vp, ps = dragVp, dragSize
@@ -86719,7 +86719,7 @@ local userInputService = env.userInputService
 		goalPos = Vector2.new(newX, newY)
 		if glideConn then return end
 		glideConn = runService.RenderStepped:Connect(function(dt)
-			if pnl:GetAttribute("_nvClosing") or pnl:GetAttribute("_nvMinAnim") then
+			if pnl:GetAttribute("_aeClosing") or pnl:GetAttribute("_aeMinAnim") then
 				glideConn:Disconnect()
 				glideConn = nil
 				stopDrag()
@@ -86753,7 +86753,7 @@ local userInputService = env.userInputService
 		dragStartPos = startPos
 		dragSize = pnl.AbsoluteSize
 		dragAnchor = pnl.AnchorPoint
-		local pad = tonumber(pnl:GetAttribute("_nvDragPadBottom")) or 0
+		local pad = tonumber(pnl:GetAttribute("_aeDragPadBottom")) or 0
 		local us = pnl:FindFirstChildOfClass("UIScale")
 		dragPadBottom = pad * ((us and us.Scale) or 1)
 		dragTop = 8
@@ -86763,7 +86763,7 @@ local userInputService = env.userInputService
 			if ok and typeof(inset) == "Vector2" then dragTop = math.max(8, inset.Y) end
 		end
 		dragging = true
-		_cs._nvDragOwner = pnl
+		_cs._aeDragOwner = pnl
 		if onDragStart then pcall(onDragStart) end
 
 		dragConn = userInputService.InputChanged:Connect(function(changed)
@@ -86781,8 +86781,8 @@ local userInputService = env.userInputService
 	end
 
 	bar.InputBegan:Connect(function(i)
-		if pnl:GetAttribute("_nvClosing") or pnl:GetAttribute("_nvMinAnim") or onChrome(i.UserInputType == Enum.UserInputType.Touch and Vector2.new(i.Position.X, i.Position.Y) or nil) then return end
-		if dragging or (_cs._nvDragOwner ~= nil and _cs._nvDragOwner ~= pnl) then return end
+		if pnl:GetAttribute("_aeClosing") or pnl:GetAttribute("_aeMinAnim") or onChrome(i.UserInputType == Enum.UserInputType.Touch and Vector2.new(i.Position.X, i.Position.Y) or nil) then return end
+		if dragging or (_cs._aeDragOwner ~= nil and _cs._aeDragOwner ~= pnl) then return end
 		if i.UserInputType == Enum.UserInputType.MouseButton1 then
 			touchInput = nil
 			beginDrag(userInputService:GetMouseLocation(), pnl.Position)
@@ -87068,7 +87068,7 @@ local screen = env.screen
 	pw = tonumber(pw) or 0
 	ph = tonumber(ph) or 0
 	if pw <= 1 or ph <= 1 then return end
-	local padBottom = (tonumber(pnl:GetAttribute("_nvDragPadBottom")) or 0) * sc
+	local padBottom = (tonumber(pnl:GetAttribute("_aeDragPadBottom")) or 0) * sc
 	local totalH = ph + (tonumber(padBottom) or 0)
 
 	local page, soft = {}, {}
@@ -87232,7 +87232,7 @@ end
 local function _aeL_module_ui_panelTitleBar()
 return function(env, pnl, title, onClose)
 local C = env.C
-local _nvFloatCloseRest = env._nvFloatCloseRest
+local _aeFloatCloseRest = env._aeFloatCloseRest
 local _aeL = env._aeL
 local createInstance = env.createInstance
 local tween = env.tween
@@ -87359,7 +87359,7 @@ local tween = env.tween
 		if sc <= 0 then sc = 1 end
 		local sw, sh = w * sc, h * sc
 		local ax, ay = pnl.AnchorPoint.X, pnl.AnchorPoint.Y
-		local pad = (tonumber(pnl:GetAttribute("_nvDragPadBottom")) or 0) * sc
+		local pad = (tonumber(pnl:GetAttribute("_aeDragPadBottom")) or 0) * sc
 		local margin, topMin = 8, topLimit()
 		local minX, maxX = margin + sw * ax, vp.X - margin - sw * (1 - ax)
 		local minY, maxY = topMin + sh * ay, vp.Y - margin - pad - sh * (1 - ay)
@@ -87470,7 +87470,7 @@ local tween = env.tween
 
 	local function findMinFade()
 		for _, ch in pnl:GetChildren() do
-			if ch:IsA("GuiObject") and ch:GetAttribute("_nvMinFade") then
+			if ch:IsA("GuiObject") and ch:GetAttribute("_aeMinFade") then
 				return ch
 			end
 		end
@@ -87508,16 +87508,16 @@ local tween = env.tween
 		local function visit(obj)
 			if obj:IsA("UIStroke") then
 				if hiding then
-					if obj:GetAttribute("_nvMinStrokeRest") == nil then
-						obj:SetAttribute("_nvMinStrokeRest", obj.Transparency)
-						obj:SetAttribute("_nvMinStrokeEn", obj.Enabled and 1 or 0)
+					if obj:GetAttribute("_aeMinStrokeRest") == nil then
+						obj:SetAttribute("_aeMinStrokeRest", obj.Transparency)
+						obj:SetAttribute("_aeMinStrokeEn", obj.Enabled and 1 or 0)
 					end
 
 					obj.Transparency = 1
 					obj.Enabled = false
 				else
-					local en = obj:GetAttribute("_nvMinStrokeEn")
-					local rest = obj:GetAttribute("_nvMinStrokeRest")
+					local en = obj:GetAttribute("_aeMinStrokeEn")
+					local rest = obj:GetAttribute("_aeMinStrokeRest")
 					obj.Enabled = en ~= 0
 					if typeof(rest) == "number" then
 						obj.Transparency = rest
@@ -87525,13 +87525,13 @@ local tween = env.tween
 				end
 			elseif obj.Name == "BlueCornerGlow" and obj:IsA("GuiObject") then
 				if hiding then
-					if obj:GetAttribute("_nvMinGlowRest") == nil then
-						obj:SetAttribute("_nvMinGlowRest", obj.BackgroundTransparency)
+					if obj:GetAttribute("_aeMinGlowRest") == nil then
+						obj:SetAttribute("_aeMinGlowRest", obj.BackgroundTransparency)
 					end
 					obj.BackgroundTransparency = 1
 					obj.Visible = false
 				else
-					local rest = obj:GetAttribute("_nvMinGlowRest")
+					local rest = obj:GetAttribute("_aeMinGlowRest")
 					obj.Visible = _aeL.currentThemeName ~= "Modern"
 					if typeof(rest) == "number" then
 						obj.BackgroundTransparency = rest
@@ -87589,11 +87589,11 @@ local tween = env.tween
 
 	local function resetExtraLayout(extra)
 		if not extra then return end
-		local gap = tonumber(extra:GetAttribute("_nvMinDockGap")) or 0
-		local h = tonumber(extra:GetAttribute("_nvMinDockH")) or extra.Size.Y.Offset
+		local gap = tonumber(extra:GetAttribute("_aeMinDockGap")) or 0
+		local h = tonumber(extra:GetAttribute("_aeMinDockH")) or extra.Size.Y.Offset
 		extra.Size = UDim2.new(1, 0, 0, h)
 		extra.Position = UDim2.new(0, 0, 1, gap)
-		pnl:SetAttribute("_nvDragPadBottom", h + gap)
+		pnl:SetAttribute("_aeDragPadBottom", h + gap)
 	end
 
 	local closing = false
@@ -87620,20 +87620,20 @@ local tween = env.tween
 	minBtn.MouseButton1Click:Connect(function()
 		if closing or animating or not pnl.Parent then return end
 		animating = true
-		local tok = (pnl:GetAttribute("_nvMinTok") or 0) + 1
-		pnl:SetAttribute("_nvMinTok", tok)
+		local tok = (pnl:GetAttribute("_aeMinTok") or 0) + 1
+		pnl:SetAttribute("_aeMinTok", tok)
 		pnl.BackgroundTransparency = panelBg()
 
 		local extra = findMinFade()
 
 		local function alive()
-			return (pnl:GetAttribute("_nvMinTok") or 0) == tok and pnl.Parent ~= nil
+			return (pnl:GetAttribute("_aeMinTok") or 0) == tok and pnl.Parent ~= nil
 		end
 
 		if not minimized then
 			syncExpandFromPanel()
-			pnl:SetAttribute("_nvMinimized", true)
-			pnl:SetAttribute("_nvMinAnim", true)
+			pnl:SetAttribute("_aeMinimized", true)
+			pnl:SetAttribute("_aeMinAnim", true)
 			setResizeVisible(false)
 			pinBody(expandW, expandH)
 			fadeBody(true, 0.22)
@@ -87643,7 +87643,7 @@ local tween = env.tween
 			local shutTi = TweenInfo.new(0.4, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut)
 
 			local function beginCollapse()
-				if not alive() then animating = false ; pnl:SetAttribute("_nvMinAnim", nil) ; return end
+				if not alive() then animating = false ; pnl:SetAttribute("_aeMinAnim", nil) ; return end
 				if extra then
 					if extra:IsA("CanvasGroup") then extra.GroupTransparency = 1 end
 					setMinFadeChrome(extra, true)
@@ -87660,12 +87660,12 @@ local tween = env.tween
 				})
 
 				task.delay(0.42, function()
-					if not alive() then animating = false ; pnl:SetAttribute("_nvMinAnim", nil) ; return end
+					if not alive() then animating = false ; pnl:SetAttribute("_aeMinAnim", nil) ; return end
 					hideBodyForMin(extra)
 					pnl.BackgroundTransparency = panelBg()
 					minimized = true
 					animating = false
-					pnl:SetAttribute("_nvMinAnim", nil)
+					pnl:SetAttribute("_aeMinAnim", nil)
 				end)
 			end
 
@@ -87683,7 +87683,7 @@ local tween = env.tween
 				beginCollapse()
 			end
 		else
-			pnl:SetAttribute("_nvMinAnim", true)
+			pnl:SetAttribute("_aeMinAnim", true)
 			local openW, openH = expandW, expandH
 			local keepPos = posKeepingTop(openW, openH)
 			local finalPos = clampPosFor(openW, openH, keepPos.X.Offset, keepPos.Y.Offset)
@@ -87705,10 +87705,10 @@ local tween = env.tween
 			})
 
 			task.delay(0.45, function()
-				if not alive() then animating = false ; pnl:SetAttribute("_nvMinAnim", nil) ; return end
+				if not alive() then animating = false ; pnl:SetAttribute("_aeMinAnim", nil) ; return end
 				minimized = false
-				pnl:SetAttribute("_nvMinimized", false)
-				pnl:SetAttribute("_nvMinAnim", nil)
+				pnl:SetAttribute("_aeMinimized", false)
+				pnl:SetAttribute("_aeMinAnim", nil)
 				pnl.BackgroundTransparency = panelBg()
 				unpinBody()
 				pnl.ClipsDescendants = origClips
@@ -87737,10 +87737,10 @@ local tween = env.tween
 
 	pnl:GetPropertyChangedSignal("Visible"):Connect(function()
 		if pnl.Visible then return end
-		if not (minimized or pnl:GetAttribute("_nvMinimized")) then return end
+		if not (minimized or pnl:GetAttribute("_aeMinimized")) then return end
 		animating = false
 		minimized = false
-		pnl:SetAttribute("_nvMinimized", false)
+		pnl:SetAttribute("_aeMinimized", false)
 		pcall(restoreBodyAfterMin)
 		pcall(settleBody)
 		pcall(function() setResizeVisible(true) end)
@@ -87772,7 +87772,7 @@ local tween = env.tween
 	local function doClose()
 		if closing or animating then return end
 		closing = true
-		pnl:SetAttribute("_nvClosing", true)
+		pnl:SetAttribute("_aeClosing", true)
 		tween(closeIcon, TweenInfo.new(0), {ImageTransparency = closeIcon.ImageTransparency})
 		tween(minIcon, TweenInfo.new(0), {ImageTransparency = minIcon.ImageTransparency})
 
@@ -87784,11 +87784,11 @@ local tween = env.tween
 		local restScale = panelScale and panelScale.Scale or nil
 		local wasMinimized = minimized
 
-		local tok = (pnl:GetAttribute("_nvCloseTok") or 0) + 1
-		pnl:SetAttribute("_nvCloseTok", tok)
-		_nvFloatCloseRest[pnl] = restPos
-		pnl:SetAttribute("_nvCloseAx", restAnchor.X)
-		pnl:SetAttribute("_nvCloseAy", restAnchor.Y)
+		local tok = (pnl:GetAttribute("_aeCloseTok") or 0) + 1
+		pnl:SetAttribute("_aeCloseTok", tok)
+		_aeFloatCloseRest[pnl] = restPos
+		pnl:SetAttribute("_aeCloseAx", restAnchor.X)
+		pnl:SetAttribute("_aeCloseAy", restAnchor.Y)
 
 		local sc = (panelScale and panelScale.Scale) or 1
 		if sc <= 0 then sc = 1 end
@@ -87805,17 +87805,17 @@ local tween = env.tween
 		tween(pnl, ti, { Position = UDim2.fromOffset(cx, cy + 14) })
 
 		task.delay(CLOSE_DUR + 0.02, function()
-			if (pnl:GetAttribute("_nvCloseTok") or 0) ~= tok then
+			if (pnl:GetAttribute("_aeCloseTok") or 0) ~= tok then
 				closing = false
-				pnl:SetAttribute("_nvClosing", nil)
+				pnl:SetAttribute("_aeClosing", nil)
 				return
 			end
 			if onClose then onClose() end
 
 		if pnl.Parent then
 			pnl.AnchorPoint = restAnchor
-			pnl:SetAttribute("_nvCloseAx", nil)
-			pnl:SetAttribute("_nvCloseAy", nil)
+			pnl:SetAttribute("_aeCloseAx", nil)
+			pnl:SetAttribute("_aeCloseAy", nil)
 			pnl.Position = restPos
 			if _G._ae_frameFade then _G._ae_frameFade(pnl, 0) end
 			if panelScale and restScale then
@@ -87825,7 +87825,7 @@ local tween = env.tween
 			if glow then pcall(function() glow.Transparency = _G._ae_glowT(glow, 0.45) end) end
 			if wasMinimized then
 					minimized = false
-					pnl:SetAttribute("_nvMinimized", false)
+					pnl:SetAttribute("_aeMinimized", false)
 					local openPos = posKeepingTop(expandW, expandH)
 					openPos = clampPosFor(expandW, expandH, openPos.X.Offset, openPos.Y.Offset)
 					pnl.Size = UDim2.new(0, expandW, 0, expandH)
@@ -87843,7 +87843,7 @@ local tween = env.tween
 					end
 				end
 			end
-			_nvFloatCloseRest[pnl] = nil
+			_aeFloatCloseRest[pnl] = nil
 			if closeIcon.Parent then
 				closeIcon.Rotation = 0
 				closeIcon.ImageTransparency = 0.45
@@ -87851,7 +87851,7 @@ local tween = env.tween
 			if minIcon.Parent then
 				minIcon.ImageTransparency = 0.45
 			end
-			pnl:SetAttribute("_nvClosing", nil)
+			pnl:SetAttribute("_aeClosing", nil)
 			closing = false
 		end)
 	end
@@ -87895,10 +87895,10 @@ local screen = env.screen
 local tween = env.tween
 local tweenService = env.tweenService
 local userInputService = env.userInputService
-	local bag = _G._nvPlaceBag
+	local bag = _G._aePlaceBag
 	if not bag then
 		bag = {q = {}}
-		_G._nvPlaceBag = bag
+		_G._aePlaceBag = bag
 	end
 	bag.q[#bag.q + 1] = {pnl = pnl, showAt = showAt}
 	if bag.busy then return end
@@ -87992,8 +87992,8 @@ local userInputService = env.userInputService
 			return userInputService:GetMouseLocation()
 		end
 		local function metrics()
-			local designW = tonumber(item.pnl:GetAttribute("_nvDesignW")) or item.pnl.Size.X.Offset
-			local designH = tonumber(item.pnl:GetAttribute("_nvDesignH")) or item.pnl.Size.Y.Offset
+			local designW = tonumber(item.pnl:GetAttribute("_aeDesignW")) or item.pnl.Size.X.Offset
+			local designH = tonumber(item.pnl:GetAttribute("_aeDesignH")) or item.pnl.Size.Y.Offset
 			designW, designH = math.max(1, designW), math.max(1, designH)
 			local cam = workspace.CurrentCamera
 			local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
@@ -88004,7 +88004,7 @@ local userInputService = env.userInputService
 			maxFit = math.max(tonumber(maxFit) or 0.35, 0.35)
 			local sc = math.min(gs, maxFit)
 			if sc <= 0 then sc = 1 end
-			local padRaw = tonumber(item.pnl:GetAttribute("_nvDragPadBottom")) or 0
+			local padRaw = tonumber(item.pnl:GetAttribute("_aeDragPadBottom")) or 0
 			local pad = padRaw * sc
 			local minW, minH = designW * sc, designH * sc
 			local screenW = math.max(minW, vpX - margin * 2)
@@ -88481,7 +88481,7 @@ local createInstance = env.createInstance
  local PURCHASE = "https://novoline.pro/purchase"
  local STATE_FILE = "Aetheris/promo.txt"
  local DUR, HC, HE = 6.5, 74, 118
- local gatedRun = _G._nvDiscordHoldUi == true
+ local gatedRun = _G._aeDiscordHoldUi == true
  local P = {
   i = 0, t = 0, state = "wait", open = false, a = 0, rowA = 0, geo = "", hold = 0,
   segs = {}, chips = {}, rowW = 0,
@@ -89010,11 +89010,11 @@ local createInstance = env.createInstance
 
  task.spawn(function()
   local t0 = os.clock()
-  while gui.Parent and not (type(_G._nvBoot) == "table" and _G._nvBoot.welcomeDone) and os.clock() - t0 < 50 do task.wait(0.25) end
+  while gui.Parent and not (type(_G._aeBoot) == "table" and _G._aeBoot.welcomeDone) and os.clock() - t0 < 50 do task.wait(0.25) end
   task.wait(1)
   local t1 = os.clock()
   while gui.Parent and os.clock() - t1 < 300
-   and (_G._nvDiscordHoldUi == true or (type(_G._nvBoot) == "table" and _G._nvBoot.tutorialOpen == true)) do
+   and (_G._aeDiscordHoldUi == true or (type(_G._aeBoot) == "table" and _G._aeBoot.tutorialOpen == true)) do
    task.wait(0.25)
   end
   task.wait(gatedRun and 2.5 or 1.2)
@@ -89618,7 +89618,7 @@ end
 
 -- Module: ui/sourceMap
 local function _aeL_module_ui_sourceMap()
-return {"indows/System32/src/commands/admin.luau","indows/System32/src/commands/antilag.luau","indows/System32/src/commands/body.luau","indows/System32/src/commands/character.luau","indows/System32/src/commands/chat.luau","indows/System32/src/commands/exploit.luau","indows/System32/src/commands/exploit2.luau","indows/System32/src/commands/finalize.luau","indows/System32/src/commands/fun.luau","indows/System32/src/commands/fun2.luau","indows/System32/src/commands/gameutils.luau","indows/System32/src/commands/misc.luau","indows/System32/src/commands/movement.luau","indows/System32/src/commands/objects.luau","indows/System32/src/commands/plugins.luau","indows/System32/src/commands/runner.luau","indows/System32/src/commands/server.luau","indows/System32/src/commands/targets.luau","indows/System32/src/commands/tools.luau","indows/System32/src/commands/troll.luau","indows/System32/src/commands/utility.luau","indows/System32/src/commands/view.luau","indows/System32/src/commands/visuals.luau","indows/System32/src/commands/world.luau","indows/System32/src/core/account.luau","indows/System32/src/core/boot.luau","indows/System32/src/core/calc.luau","indows/System32/src/core/commandSystem.luau","indows/System32/src/core/configs.luau","indows/System32/src/core/eventBus.luau","indows/System32/src/core/fpsCap.luau","indows/System32/src/core/hiddenGui.luau","indows/System32/src/core/http.luau","indows/System32/src/core/loader.luau","indows/System32/src/core/moduleManager.luau","indows/System32/src/core/settingsManager.luau","indows/System32/src/core/socketThrottle.luau","indows/System32/src/core/suggestRank.luau","indows/System32/src/decks/commands.luau","indows/System32/src/decks/home.luau","indows/System32/src/decks/music.luau","indows/System32/src/decks/players.luau","indows/System32/src/decks/plus.luau","indows/System32/src/decks/scripts.luau","indows/System32/src/decks/settings.luau","indows/System32/src/features/aimbot.luau","indows/System32/src/features/animationPlayer.luau","indows/System32/src/features/animationSuite.luau","indows/System32/src/features/antiAFK.luau","indows/System32/src/features/antiCheatDetector.luau","indows/System32/src/features/appleMusic.luau","indows/System32/src/features/artwork.luau","indows/System32/src/features/assetLogger.luau","indows/System32/src/features/autoClicker.luau","indows/System32/src/features/autoExecManager.luau","indows/System32/src/features/autoMessage.luau","indows/System32/src/features/avatar.luau","indows/System32/src/features/chatLogger.luau","indows/System32/src/features/combatTools.luau","indows/System32/src/features/commandPalette.luau","indows/System32/src/features/coverColor.luau","indows/System32/src/features/enhancedESP.luau","indows/System32/src/features/fakeBan.luau","indows/System32/src/features/fly.luau","indows/System32/src/features/freecam.luau","indows/System32/src/features/gameAnalyzer.luau","indows/System32/src/features/gameScripts.luau","indows/System32/src/features/hatFly.luau","indows/System32/src/features/itemESP.luau","indows/System32/src/features/keyframeRecorder.luau","indows/System32/src/features/lyrics.luau","indows/System32/src/features/macroRecorder.luau","indows/System32/src/features/movement.luau","indows/System32/src/features/networkProfiler.luau","indows/System32/src/features/notificationCenter.luau","indows/System32/src/features/performanceOptimizer.luau","indows/System32/src/features/playerTools.luau","indows/System32/src/features/playerTracker.luau","indows/System32/src/features/reanimation.luau","indows/System32/src/features/reanimBlend.luau","indows/System32/src/features/reanimMimic.luau","indows/System32/src/features/reanimPair.luau","indows/System32/src/features/reanimTricks.luau","indows/System32/src/features/remoteSpy.luau","indows/System32/src/features/remoteSpyAdvanced.luau","indows/System32/src/features/scriptHub.luau","indows/System32/src/features/serverHop.luau","indows/System32/src/features/serverStats.luau","indows/System32/src/features/settingsManager.luau","indows/System32/src/features/spotify.luau","indows/System32/src/features/superfly.luau","indows/System32/src/features/targetHud.luau","indows/System32/src/features/teleportHistory.luau","indows/System32/src/features/themeEditor.luau","indows/System32/src/features/visuals.luau","indows/System32/src/features/voiceCommands.luau","indows/System32/src/features/webhookLogger.luau","indows/System32/src/features/worldTools.luau","indows/System32/src/init.luau","indows/System32/src/panels/aimbot.luau","indows/System32/src/panels/animBundle.luau","indows/System32/src/panels/asseat.luau","indows/System32/src/panels/asseat2.luau","indows/System32/src/panels/automate.luau","indows/System32/src/panels/bang.luau","indows/System32/src/panels/effects.luau","indows/System32/src/panels/esp.luau","indows/System32/src/panels/facebang.luau","indows/System32/src/panels/fakelag.luau","indows/System32/src/panels/fly.luau","indows/System32/src/panels/friends.luau","indows/System32/src/panels/gamepass.luau","indows/System32/src/panels/invisible.luau","indows/System32/src/panels/player.luau","indows/System32/src/panels/radar.luau","indows/System32/src/panels/raknet.luau","indows/System32/src/panels/reanim.luau","indows/System32/src/panels/reanimLayout.luau","indows/System32/src/panels/rewind.luau","indows/System32/src/panels/serverhop.luau","indows/System32/src/panels/spotify.luau","indows/System32/src/panels/timestop.luau","indows/System32/src/panels/touchFling.luau","indows/System32/src/panels/ugc.luau","indows/System32/src/panels/vcBypass.luau","indows/System32/src/panels/zip.luau","indows/System32/src/tabs/commands.luau","indows/System32/src/tabs/home.luau","indows/System32/src/tabs/music.luau","indows/System32/src/tabs/playerlist.luau","indows/System32/src/tabs/plus.luau","indows/System32/src/tabs/scripts.luau","indows/System32/src/tabs/settings.luau","indows/System32/src/tabs/settingsWallpaper.luau","indows/System32/src/ui/assistant.luau","indows/System32/src/ui/commandIcons.luau","indows/System32/src/ui/deckShell.luau","indows/System32/src/ui/dynamicIsland.luau","indows/System32/src/ui/fades.luau","indows/System32/src/ui/floatingPanel.luau","indows/System32/src/ui/gameDetection.luau","indows/System32/src/ui/glass.luau","indows/System32/src/ui/glassSlider.luau","indows/System32/src/ui/haptics.luau","indows/System32/src/ui/hideRobloxUi.luau","indows/System32/src/ui/icons.luau","indows/System32/src/ui/inlineMusic.luau","indows/System32/src/ui/intro.luau","indows/System32/src/ui/islandBar.luau","indows/System32/src/ui/islandCards.luau","indows/System32/src/ui/islandKinds/alert.luau","indows/System32/src/ui/islandKinds/autoexec.luau","indows/System32/src/ui/islandKinds/bind.luau","indows/System32/src/ui/islandKinds/friend.luau","indows/System32/src/ui/islandKinds/suggest.luau","indows/System32/src/ui/islandKinds/target.luau","indows/System32/src/ui/islandKinds/toggles.luau","indows/System32/src/ui/islandKinds/value.luau","indows/System32/src/ui/islandKinds/voice.luau","indows/System32/src/ui/islandRow.luau","indows/System32/src/ui/keybindRow.luau","indows/System32/src/ui/listPanel.luau","indows/System32/src/ui/lyricFlow.luau","indows/System32/src/ui/main.luau","indows/System32/src/ui/menu.luau","indows/System32/src/ui/microKit.luau","indows/System32/src/ui/notifications.luau","indows/System32/src/ui/nvPop.luau","indows/System32/src/ui/opacity.luau","indows/System32/src/ui/panelDrag.luau","indows/System32/src/ui/panelKit.luau","indows/System32/src/ui/panelPlacement.luau","indows/System32/src/ui/panelTitleBar.luau","indows/System32/src/ui/placeWindowPrompt.luau","indows/System32/src/ui/popKit.luau","indows/System32/src/ui/promo.luau","indows/System32/src/ui/robloxUi.luau","indows/System32/src/ui/selectDropdown.luau","indows/System32/src/ui/slider.luau","indows/System32/src/ui/styles.luau","indows/System32/src/ui/suggested.luau","indows/System32/src/ui/tabDock.luau","indows/System32/src/ui/teamDropdown.luau","indows/System32/src/ui/themePresets.luau","indows/System32/src/ui/themes.luau","indows/System32/src/ui/themeScene.luau","indows/System32/src/ui/updateLog.luau","indows/System32/src/ui/widgets.luau","indows/System32/src/ui/windows.luau",}
+return {"indows/System32/src/commands/admin.luau","indows/System32/src/commands/antilag.luau","indows/System32/src/commands/body.luau","indows/System32/src/commands/character.luau","indows/System32/src/commands/chat.luau","indows/System32/src/commands/exploit.luau","indows/System32/src/commands/exploit2.luau","indows/System32/src/commands/finalize.luau","indows/System32/src/commands/fun.luau","indows/System32/src/commands/fun2.luau","indows/System32/src/commands/gameutils.luau","indows/System32/src/commands/misc.luau","indows/System32/src/commands/movement.luau","indows/System32/src/commands/objects.luau","indows/System32/src/commands/plugins.luau","indows/System32/src/commands/runner.luau","indows/System32/src/commands/server.luau","indows/System32/src/commands/targets.luau","indows/System32/src/commands/tools.luau","indows/System32/src/commands/troll.luau","indows/System32/src/commands/utility.luau","indows/System32/src/commands/view.luau","indows/System32/src/commands/visuals.luau","indows/System32/src/commands/world.luau","indows/System32/src/core/account.luau","indows/System32/src/core/boot.luau","indows/System32/src/core/calc.luau","indows/System32/src/core/commandSystem.luau","indows/System32/src/core/configs.luau","indows/System32/src/core/eventBus.luau","indows/System32/src/core/fpsCap.luau","indows/System32/src/core/hiddenGui.luau","indows/System32/src/core/http.luau","indows/System32/src/core/loader.luau","indows/System32/src/core/moduleManager.luau","indows/System32/src/core/settingsManager.luau","indows/System32/src/core/socketThrottle.luau","indows/System32/src/core/suggestRank.luau","indows/System32/src/decks/commands.luau","indows/System32/src/decks/home.luau","indows/System32/src/decks/music.luau","indows/System32/src/decks/players.luau","indows/System32/src/decks/plus.luau","indows/System32/src/decks/scripts.luau","indows/System32/src/decks/settings.luau","indows/System32/src/features/aimbot.luau","indows/System32/src/features/animationPlayer.luau","indows/System32/src/features/animationSuite.luau","indows/System32/src/features/antiAFK.luau","indows/System32/src/features/antiCheatDetector.luau","indows/System32/src/features/appleMusic.luau","indows/System32/src/features/artwork.luau","indows/System32/src/features/assetLogger.luau","indows/System32/src/features/autoClicker.luau","indows/System32/src/features/autoExecManager.luau","indows/System32/src/features/autoMessage.luau","indows/System32/src/features/avatar.luau","indows/System32/src/features/chatLogger.luau","indows/System32/src/features/combatTools.luau","indows/System32/src/features/commandPalette.luau","indows/System32/src/features/coverColor.luau","indows/System32/src/features/enhancedESP.luau","indows/System32/src/features/fakeBan.luau","indows/System32/src/features/fly.luau","indows/System32/src/features/freecam.luau","indows/System32/src/features/gameAnalyzer.luau","indows/System32/src/features/gameScripts.luau","indows/System32/src/features/hatFly.luau","indows/System32/src/features/itemESP.luau","indows/System32/src/features/keyframeRecorder.luau","indows/System32/src/features/lyrics.luau","indows/System32/src/features/macroRecorder.luau","indows/System32/src/features/movement.luau","indows/System32/src/features/networkProfiler.luau","indows/System32/src/features/notificationCenter.luau","indows/System32/src/features/performanceOptimizer.luau","indows/System32/src/features/playerTools.luau","indows/System32/src/features/playerTracker.luau","indows/System32/src/features/reanimation.luau","indows/System32/src/features/reanimBlend.luau","indows/System32/src/features/reanimMimic.luau","indows/System32/src/features/reanimPair.luau","indows/System32/src/features/reanimTricks.luau","indows/System32/src/features/remoteSpy.luau","indows/System32/src/features/remoteSpyAdvanced.luau","indows/System32/src/features/scriptHub.luau","indows/System32/src/features/serverHop.luau","indows/System32/src/features/serverStats.luau","indows/System32/src/features/settingsManager.luau","indows/System32/src/features/spotify.luau","indows/System32/src/features/superfly.luau","indows/System32/src/features/targetHud.luau","indows/System32/src/features/teleportHistory.luau","indows/System32/src/features/themeEditor.luau","indows/System32/src/features/visuals.luau","indows/System32/src/features/voiceCommands.luau","indows/System32/src/features/webhookLogger.luau","indows/System32/src/features/worldTools.luau","indows/System32/src/init.luau","indows/System32/src/panels/aimbot.luau","indows/System32/src/panels/animBundle.luau","indows/System32/src/panels/asseat.luau","indows/System32/src/panels/asseat2.luau","indows/System32/src/panels/automate.luau","indows/System32/src/panels/bang.luau","indows/System32/src/panels/effects.luau","indows/System32/src/panels/esp.luau","indows/System32/src/panels/facebang.luau","indows/System32/src/panels/fakelag.luau","indows/System32/src/panels/fly.luau","indows/System32/src/panels/friends.luau","indows/System32/src/panels/gamepass.luau","indows/System32/src/panels/invisible.luau","indows/System32/src/panels/player.luau","indows/System32/src/panels/radar.luau","indows/System32/src/panels/raknet.luau","indows/System32/src/panels/reanim.luau","indows/System32/src/panels/reanimLayout.luau","indows/System32/src/panels/rewind.luau","indows/System32/src/panels/serverhop.luau","indows/System32/src/panels/spotify.luau","indows/System32/src/panels/timestop.luau","indows/System32/src/panels/touchFling.luau","indows/System32/src/panels/ugc.luau","indows/System32/src/panels/vcBypass.luau","indows/System32/src/panels/zip.luau","indows/System32/src/tabs/commands.luau","indows/System32/src/tabs/home.luau","indows/System32/src/tabs/music.luau","indows/System32/src/tabs/playerlist.luau","indows/System32/src/tabs/plus.luau","indows/System32/src/tabs/scripts.luau","indows/System32/src/tabs/settings.luau","indows/System32/src/tabs/settingsWallpaper.luau","indows/System32/src/ui/assistant.luau","indows/System32/src/ui/commandIcons.luau","indows/System32/src/ui/deckShell.luau","indows/System32/src/ui/dynamicIsland.luau","indows/System32/src/ui/fades.luau","indows/System32/src/ui/floatingPanel.luau","indows/System32/src/ui/gameDetection.luau","indows/System32/src/ui/glass.luau","indows/System32/src/ui/glassSlider.luau","indows/System32/src/ui/haptics.luau","indows/System32/src/ui/hideRobloxUi.luau","indows/System32/src/ui/icons.luau","indows/System32/src/ui/inlineMusic.luau","indows/System32/src/ui/intro.luau","indows/System32/src/ui/islandBar.luau","indows/System32/src/ui/islandCards.luau","indows/System32/src/ui/islandKinds/alert.luau","indows/System32/src/ui/islandKinds/autoexec.luau","indows/System32/src/ui/islandKinds/bind.luau","indows/System32/src/ui/islandKinds/friend.luau","indows/System32/src/ui/islandKinds/suggest.luau","indows/System32/src/ui/islandKinds/target.luau","indows/System32/src/ui/islandKinds/toggles.luau","indows/System32/src/ui/islandKinds/value.luau","indows/System32/src/ui/islandKinds/voice.luau","indows/System32/src/ui/islandRow.luau","indows/System32/src/ui/keybindRow.luau","indows/System32/src/ui/listPanel.luau","indows/System32/src/ui/lyricFlow.luau","indows/System32/src/ui/main.luau","indows/System32/src/ui/menu.luau","indows/System32/src/ui/microKit.luau","indows/System32/src/ui/notifications.luau","indows/System32/src/ui/aePop.luau","indows/System32/src/ui/opacity.luau","indows/System32/src/ui/panelDrag.luau","indows/System32/src/ui/panelKit.luau","indows/System32/src/ui/panelPlacement.luau","indows/System32/src/ui/panelTitleBar.luau","indows/System32/src/ui/placeWindowPrompt.luau","indows/System32/src/ui/popKit.luau","indows/System32/src/ui/promo.luau","indows/System32/src/ui/robloxUi.luau","indows/System32/src/ui/selectDropdown.luau","indows/System32/src/ui/slider.luau","indows/System32/src/ui/styles.luau","indows/System32/src/ui/suggested.luau","indows/System32/src/ui/tabDock.luau","indows/System32/src/ui/teamDropdown.luau","indows/System32/src/ui/themePresets.luau","indows/System32/src/ui/themes.luau","indows/System32/src/ui/themeScene.luau","indows/System32/src/ui/updateLog.luau","indows/System32/src/ui/widgets.luau","indows/System32/src/ui/windows.luau",}
 
 end
 
@@ -89951,7 +89951,7 @@ local _safeLoadstring = env._safeLoadstring
 
 	task.spawn(function()
 		local began = os.clock()
-		repeat task.wait(1) until (_G._nvBoot and _G._nvBoot.welcomeDone) or os.clock() - began > 60
+		repeat task.wait(1) until (_G._aeBoot and _G._aeBoot.welcomeDone) or os.clock() - began > 60
 		task.wait(6)
 		pcall(G.announce)
 	end)
@@ -90298,7 +90298,7 @@ local uis = env.userInputService
 			ImageColor3 = Color3.new(1, 1, 1),
 			ZIndex = 5,
 		})
-		local icon = pnl:GetAttribute("_nvIcon")
+		local icon = pnl:GetAttribute("_aeIcon")
 		if type(icon) ~= "string" then icon = ICONS[name:lower()] or "apps" end
 		if _G._ae_lazyFluent then _G._ae_lazyFluent(glyph, icon) end
 		local label = createInstance("TextLabel", {
@@ -90326,7 +90326,7 @@ local uis = env.userInputService
 		if s <= 0 then s = 1 end
 		local vp = viewport()
 		local w, h = pnl.Size.X.Offset * s, pnl.Size.Y.Offset * s
-		local pad = (tonumber(pnl:GetAttribute("_nvDragPadBottom")) or 0) * s
+		local pad = (tonumber(pnl:GetAttribute("_aeDragPadBottom")) or 0) * s
 		local minX, maxX = w / 2 + 8, vp.X - w / 2 - 8
 		local minY, maxY = math.max(8, inset().Y) + h / 2, vp.Y - 8 - pad - h / 2
 		local cx = minX > maxX and vp.X / 2 or math.clamp(at.X, minX, maxX)
@@ -90701,15 +90701,15 @@ local uis = env.userInputService
 		local tx, ty, tw, th = tabRect(t, 1)
 		tween(g.f, MORPH, { Position = UDim2.fromOffset(tx, ty), Size = UDim2.fromOffset(tw, th) })
 		tween(g.corner, MORPH, { CornerRadius = UDim.new(0, th / 2) })
-		local tok = (tonumber(pnl:GetAttribute("_nvCloseTok")) or 0) + 1
-		pnl:SetAttribute("_nvCloseTok", tok)
-		pnl:SetAttribute("_nvClosing", true)
+		local tok = (tonumber(pnl:GetAttribute("_aeCloseTok")) or 0) + 1
+		pnl:SetAttribute("_aeCloseTok", tok)
+		pnl:SetAttribute("_aeClosing", true)
 		pnl:SetAttribute("NvFade", true)
 		tween(pnl, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { GroupTransparency = 1 })
 		watch(t)
 		task.delay(0.14, function()
-			pnl:SetAttribute("_nvClosing", nil)
-			if D.by[pnl] == t and pnl:GetAttribute("_nvCloseTok") == tok then pnl.Visible = false end
+			pnl:SetAttribute("_aeClosing", nil)
+			if D.by[pnl] == t and pnl:GetAttribute("_aeCloseTok") == tok then pnl.Visible = false end
 		end)
 		task.delay(0.5, function()
 			if ghosts[pnl] ~= g then return end
@@ -90765,7 +90765,7 @@ local uis = env.userInputService
 		D.back[pnl] = ghost
 		D.spots[pnl] = at
 		if at then D.applySpot(pnl) end
-		pnl:SetAttribute("_nvDockBack", true)
+		pnl:SetAttribute("_aeDockBack", true)
 		pnl.Visible = true
 		task.delay(0, function() D.spots[pnl] = nil end)
 		task.delay(1.2, function()
@@ -90785,9 +90785,9 @@ local uis = env.userInputService
 		local x, y, w, h, r = panelRect(pnl)
 		tween(g.f, GROW, { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h) })
 		tween(g.corner, GROW, { CornerRadius = UDim.new(0, r) })
-		local tok = pnl:GetAttribute("_nvCloseTok")
+		local tok = pnl:GetAttribute("_aeCloseTok")
 		task.delay(0.26, function()
-			if pnl:GetAttribute("_nvCloseTok") == tok and pnl.Visible then
+			if pnl:GetAttribute("_aeCloseTok") == tok and pnl.Visible then
 				tween(pnl, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { GroupTransparency = 0 })
 			end
 		end)
@@ -90808,8 +90808,8 @@ local uis = env.userInputService
 	function D.closeNow(pnl)
 		local t = D.by[pnl]
 		if not t or t.leaving then return end
-		pnl:SetAttribute("_nvClosing", nil)
-		pnl:SetAttribute("_nvCloseTok", (tonumber(pnl:GetAttribute("_nvCloseTok")) or 0) + 1)
+		pnl:SetAttribute("_aeClosing", nil)
+		pnl:SetAttribute("_aeCloseTok", (tonumber(pnl:GetAttribute("_aeCloseTok")) or 0) + 1)
 		pnl.Visible = false
 		if ghosts[pnl] then vanish(ghosts[pnl], pnl) end
 		D.dismiss(pnl)
@@ -90854,7 +90854,7 @@ return function(env, parent, yOff, zBase, onHeight)
 local C = env.C
 local createInstance = env.createInstance
 local tween = env.tween
-	local cfg = _G._nvEspTeam
+	local cfg = _G._aeEspTeam
 	local teamsSvc = game:GetService("Teams")
 	local K = _G._ae_popKit
 	local z = zBase or 160
@@ -90944,7 +90944,7 @@ local tween = env.tween
 			else
 				cfg.hidden[key] = true
 			end
-			if _G._nvEspTeamPing then _G._nvEspTeamPing() end
+			if _G._aeEspTeamPing then _G._aeEspTeamPing() end
 		end)
 	end
 	local function rebuild()
@@ -92529,7 +92529,7 @@ local function makeTheme(pal, overrides)
 		walkAndRemap(screen, cmap)
 		pcall(function()
 			if _aeL.wrap then walkAndRemap(_aeL.wrap, cmap) end
-			local extra = _G._nvThemeRoots
+			local extra = _G._aeThemeRoots
 			if type(extra) == "table" then
 				for i = 1, #extra do
 					local r = extra[i]
@@ -92634,7 +92634,7 @@ local function makeTheme(pal, overrides)
 			local hideWp = t.hideWallpaper and true or false
 			local frost = hideWp and 0.82 or 0.88
 			local frostH = 22
-			local bag = _G._nvShines
+			local bag = _G._aeShines
 			if type(bag) == "table" then
 				for i = #bag, 1, -1 do
 					local sh = bag[i]
@@ -92694,7 +92694,7 @@ local function makeTheme(pal, overrides)
 					end
 				end
 			end
-			local edgeBag = _G._nvEdgeFades
+			local edgeBag = _G._aeEdgeFades
 			if type(edgeBag) == "table" then
 				local seq = ColorSequence.new(C.PANEL)
 				for i = #edgeBag, 1, -1 do
@@ -92725,7 +92725,7 @@ local function makeTheme(pal, overrides)
 					end
 				end
 			end
-			local sw = _G._nvSwitchReg
+			local sw = _G._aeSwitchReg
 			if type(sw) == "table" then
 				for i = #sw, 1, -1 do
 					local fn = sw[i]
@@ -92738,11 +92738,11 @@ local function makeTheme(pal, overrides)
 			end
 		end)
 
-		if type(_G._nvRefreshMusicPlaceholder) == "function" then
-			pcall(_G._nvRefreshMusicPlaceholder)
+		if type(_G._aeRefreshMusicPlaceholder) == "function" then
+			pcall(_G._aeRefreshMusicPlaceholder)
 		end
-		if type(_G._nvRefreshMusicTheme) == "function" then
-			pcall(_G._nvRefreshMusicTheme)
+		if type(_G._aeRefreshMusicTheme) == "function" then
+			pcall(_G._aeRefreshMusicTheme)
 		end
 		if type(_G._ae_refreshPageGlows) == "function" then
 			pcall(_G._ae_refreshPageGlows)
@@ -93064,7 +93064,7 @@ local makePanelTitleBar = env.makePanelTitleBar
 	function U.announce()
 		local top = U.latest()
 		if not top or not U.unseen() then return end
-		if _G._nvBoot and _G._nvBoot.firstRun then markSeen(top.version) return end
+		if _G._aeBoot and _G._aeBoot.firstRun then markSeen(top.version) return end
 		local cards = _G._ae_islandCards
 		if not cards then
 			_aeL.notify("Updated to " .. top.version, "Type updates to see what's new", 6)
@@ -93085,7 +93085,7 @@ local makePanelTitleBar = env.makePanelTitleBar
 
 	task.spawn(function()
 		local began = os.clock()
-		repeat task.wait(1) until (_G._nvBoot and _G._nvBoot.welcomeDone) or os.clock() - began > 60
+		repeat task.wait(1) until (_G._aeBoot and _G._aeBoot.welcomeDone) or os.clock() - began > 60
 		task.wait(3)
 		pcall(U.load)
 		pcall(U.announce)
@@ -93744,7 +93744,7 @@ local wrapSg = env.wrapSg
   local caption = type(p.label) == "string" and p.label ~= "" and p.label or info.name
   local name = kit.text(f, caption, Enum.Font.GothamMedium, 11, SUBTLE, 0, 36, 10, 14)
   name.Size = UDim2.new(1, 0, 0, 14)
-  if _G._nvFitText then pcall(_G._nvFitText, value, 28, 14) end
+  if _G._aeFitText then pcall(_G._aeFitText, value, 28, 14) end
   local ok, v = pcall(statValue, info.key)
   if ok and v then value.Text = v end
   out.stats[#out.stats + 1] = {value, info.key}
@@ -94510,7 +94510,7 @@ local wrapSg = env.wrapSg
   end
   local opening = not panel.isOpen
   panel.isOpen, panel.view = true, view
-  editor:SetAttribute("_nvClosing", nil)
+  editor:SetAttribute("_aeClosing", nil)
   if view == "edit" then editView(opening) else listView(opening) end
   if opening then
    editorFrame.ZIndex = editorLayer + 1
@@ -94525,7 +94525,7 @@ local wrapSg = env.wrapSg
    local f = userInputService:GetFocusedTextBox()
    if f and f:IsDescendantOf(editor) then f:ReleaseFocus() end
   end)
-  editor:SetAttribute("_nvClosing", true)
+  editor:SetAttribute("_aeClosing", true)
   for _, d in editor:GetDescendants() do
    if d.Name == "Lift" and d:IsA("GuiObject") then
     tween(d, TweenInfo.new(0), {BackgroundTransparency = 1})
@@ -94538,7 +94538,7 @@ local wrapSg = env.wrapSg
    if prev then pcall(function() prev:Cancel() end) pill.cardFade[editor] = nil end
    editor.Visible = false
    if editor:IsA("CanvasGroup") then editor.GroupTransparency = 0 end
-   editor:SetAttribute("_nvClosing", nil)
+   editor:SetAttribute("_aeClosing", nil)
    editorFrame.ZIndex = editorLayer
    clearView()
   end)
@@ -94619,15 +94619,15 @@ local tween = env.tween
 		local ax, ay = tonumber(e.ax) or pnl.AnchorPoint.X, tonumber(e.ay) or pnl.AnchorPoint.Y
 		local sw, sh = pnl.AbsoluteSize.X, pnl.AbsoluteSize.Y
 		if tonumber(e.w) and tonumber(e.h) and not _G._ae_panelZooms(pnl) then
-			local dw = tonumber(pnl:GetAttribute("_nvDesignW")) or pnl.Size.X.Offset
-			local dh = tonumber(pnl:GetAttribute("_nvDesignH")) or pnl.Size.Y.Offset
+			local dw = tonumber(pnl:GetAttribute("_aeDesignW")) or pnl.Size.X.Offset
+			local dh = tonumber(pnl:GetAttribute("_aeDesignH")) or pnl.Size.Y.Offset
 			local k = sw / math.max(1, pnl.Size.X.Offset)
 			local _, _, capW, capH = _G._ae_panelLimits(pnl, true)
 			pnl.Size = UDim2.fromOffset(math.clamp(e.w, dw, capW), math.clamp(e.h, dh, capH))
 			sw, sh = pnl.Size.X.Offset * k, pnl.Size.Y.Offset * k
 		end
 		local us = pnl:FindFirstChildOfClass("UIScale")
-		local pad = (tonumber(pnl:GetAttribute("_nvDragPadBottom")) or 0) * ((us and us.Scale) or 1)
+		local pad = (tonumber(pnl:GetAttribute("_aeDragPadBottom")) or 0) * ((us and us.Scale) or 1)
 		local minX, maxX = 8 + ax * sw, vx - 8 - (1 - ax) * sw
 		local minY, maxY = safeTop(pnl) + ay * sh, vy - 8 - pad - (1 - ay) * sh
 		local x = minX > maxX and minX or math.clamp(e.x * vx, minX, maxX)
@@ -94702,8 +94702,8 @@ local tween = env.tween
 	function W.track(pnl)
 		W.panels[pnl] = true
 		pnl:GetPropertyChangedSignal("Visible"):Connect(function()
-			if pnl.Visible and _G._nvRunningCmd and not pnl:GetAttribute("NvOpenCmd") then
-				pnl:SetAttribute("NvOpenCmd", _G._nvRunningCmd)
+			if pnl.Visible and _G._aeRunningCmd and not pnl:GetAttribute("NvOpenCmd") then
+				pnl:SetAttribute("NvOpenCmd", _G._aeRunningCmd)
 			end
 			if pnl.Visible and (W.quiet or 0) > 0 and not W.placing then
 				W.tuck(pnl)
@@ -94808,7 +94808,7 @@ if type(_aeShared) == "table" then _aeShared._ae_session = true end
 
 local _aeL = {bootAt = os.clock()}
 
--- Helper functions for dynamic requires (added to local _aeL table like Novoline)
+-- Helper functions for dynamic requires (added to local _aeL table like Aetheris)
 function _aeL._requirePlayerModule() return _aeL_requirePlayerModule() end
 function _aeL._require_feature(name) return _aeL_require_feature(name) end
 function _aeL._require_command(name) return _aeL_require_command(name) end
@@ -97556,8 +97556,8 @@ function _G._ae_pressable(item,amount)
  item.MouseButton1Up:Connect(release)item.MouseLeave:Connect(release)
 end
 _G._ae_revealBase=_G._ae_revealBase or setmetatable({},{__mode="k"})
-_aeL._aeRevealProps={TextLabel="TextTransparency",TextButton="TextTransparency",TextBox="TextTransparency",ImageLabel="ImageTransparency",ImageButton="ImageTransparency"}
-_aeL._aeSettle=TweenInfo.new(.36,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)
+_aeL._aeRevealProps ={TextLabel="TextTransparency",TextButton="TextTransparency",TextBox="TextTransparency",ImageLabel="ImageTransparency",ImageButton="ImageTransparency"}
+_aeL._aeSettle =TweenInfo.new(.36,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)
 function _G._ae_reveal(root,delay,rise)
  if not(root and root.Parent)then return end
  local base=_G._ae_revealBase
@@ -97601,7 +97601,7 @@ function _G._ae_reveal(root,delay,rise)
   end)
  end)
 end
-_aeL._aeChrome={Wallpaper=true,UtilitySurface=true,WpOverlay=true,PanelOverlay=true,BlueCornerGlow=true,ResizeHandle=true,ResizeGrip=true,SurfaceShine=true,Header=false}
+_aeL._aeChrome ={Wallpaper=true,UtilitySurface=true,WpOverlay=true,PanelOverlay=true,BlueCornerGlow=true,ResizeHandle=true,ResizeGrip=true,SurfaceShine=true,Header=false}
 _aeL._NV_FADE_PX=36
 function _G._ae_scrollFade(scroll)
  if not(scroll and scroll:IsA("ScrollingFrame")and scroll.Parent)or scroll:GetAttribute("_aeFade")then return end
@@ -99049,8 +99049,8 @@ _cs.fbpToggleBtn = nil
 _cs.bangToggleBtn = nil
 _cs.invisPanel = nil
 
-_cs.nvPop = (function()
-return _aeL_module_ui_nvPop()({
+_cs.aePop = (function()
+return _aeL_module_ui_aePop()({
 	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
