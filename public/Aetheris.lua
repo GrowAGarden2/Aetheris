@@ -4,69 +4,68 @@
 ]]
 
 -- Module lookup tables
-local _aeL_feature_modules = {
-    ["aimbot"] = _aeL_module_features_aimbot,
-    ["animationPlayer"] = _aeL_module_features_animationPlayer,
-    ["animationSuite"] = _aeL_module_features_animationSuite,
-    ["antiAFK"] = _aeL_module_features_antiAFK,
-    ["antiCheatDetector"] = _aeL_module_features_antiCheatDetector,
-    ["assetLogger"] = _aeL_module_features_assetLogger,
-    ["autoClicker"] = _aeL_module_features_autoClicker,
-    ["autoExecManager"] = _aeL_module_features_autoExecManager,
-    ["autoMessage"] = _aeL_module_features_autoMessage,
-    ["chatLogger"] = _aeL_module_features_chatLogger,
-    ["combatTools"] = _aeL_module_features_combatTools,
-    ["commandPalette"] = _aeL_module_features_commandPalette,
-    ["enhancedESP"] = _aeL_module_features_enhancedESP,
-    ["gameAnalyzer"] = _aeL_module_features_gameAnalyzer,
-    ["gameScripts"] = _aeL_module_features_gameScripts,
-    ["itemESP"] = _aeL_module_features_itemESP,
-    ["macroRecorder"] = _aeL_module_features_macroRecorder,
-    ["movement"] = _aeL_module_features_movement,
-    ["networkProfiler"] = _aeL_module_features_networkProfiler,
-    ["notificationCenter"] = _aeL_module_features_notificationCenter,
-    ["performanceOptimizer"] = _aeL_module_features_performanceOptimizer,
-    ["playerTools"] = _aeL_module_features_playerTools,
-    ["playerTracker"] = _aeL_module_features_playerTracker,
-    ["remoteSpy"] = _aeL_module_features_remoteSpy,
-    ["remoteSpyAdvanced"] = _aeL_module_features_remoteSpyAdvanced,
-    ["scriptHub"] = _aeL_module_features_scriptHub,
-    ["serverHop"] = _aeL_module_features_serverHop,
-    ["serverStats"] = _aeL_module_features_serverStats,
-    ["settingsManager"] = _aeL_module_features_settingsManager,
-    ["teleportHistory"] = _aeL_module_features_teleportHistory,
-    ["themeEditor"] = _aeL_module_features_themeEditor,
-    ["visuals"] = _aeL_module_features_visuals,
-    ["voiceCommands"] = _aeL_module_features_voiceCommands,
-    ["webhookLogger"] = _aeL_module_features_webhookLogger,
-    ["worldTools"] = _aeL_module_features_worldTools,
+local _aeL_modules = {
+    ["commands/admin"] = _aeL_module_commands_admin,
+    ["commands/chat"] = _aeL_module_commands_chat,
+    ["commands/exploit2"] = _aeL_module_commands_exploit2,
+    ["commands/fun2"] = _aeL_module_commands_fun2,
+    ["commands/gameutils"] = _aeL_module_commands_gameutils,
+    ["commands/tools"] = _aeL_module_commands_tools,
+    ["commands/visuals"] = _aeL_module_commands_visuals,
+    ["core/commandSystem"] = _aeL_module_core_commandSystem,
+    ["core/eventBus"] = _aeL_module_core_eventBus,
+    ["core/moduleManager"] = _aeL_module_core_moduleManager,
+    ["core/settingsManager"] = _aeL_module_core_settingsManager,
+    ["features/aimbot"] = _aeL_module_features_aimbot,
+    ["features/animationPlayer"] = _aeL_module_features_animationPlayer,
+    ["features/animationSuite"] = _aeL_module_features_animationSuite,
+    ["features/antiAFK"] = _aeL_module_features_antiAFK,
+    ["features/antiCheatDetector"] = _aeL_module_features_antiCheatDetector,
+    ["features/assetLogger"] = _aeL_module_features_assetLogger,
+    ["features/autoClicker"] = _aeL_module_features_autoClicker,
+    ["features/autoExecManager"] = _aeL_module_features_autoExecManager,
+    ["features/autoMessage"] = _aeL_module_features_autoMessage,
+    ["features/chatLogger"] = _aeL_module_features_chatLogger,
+    ["features/combatTools"] = _aeL_module_features_combatTools,
+    ["features/commandPalette"] = _aeL_module_features_commandPalette,
+    ["features/enhancedESP"] = _aeL_module_features_enhancedESP,
+    ["features/gameAnalyzer"] = _aeL_module_features_gameAnalyzer,
+    ["features/gameScripts"] = _aeL_module_features_gameScripts,
+    ["features/itemESP"] = _aeL_module_features_itemESP,
+    ["features/macroRecorder"] = _aeL_module_features_macroRecorder,
+    ["features/movement"] = _aeL_module_features_movement,
+    ["features/networkProfiler"] = _aeL_module_features_networkProfiler,
+    ["features/notificationCenter"] = _aeL_module_features_notificationCenter,
+    ["features/performanceOptimizer"] = _aeL_module_features_performanceOptimizer,
+    ["features/playerTools"] = _aeL_module_features_playerTools,
+    ["features/playerTracker"] = _aeL_module_features_playerTracker,
+    ["features/remoteSpy"] = _aeL_module_features_remoteSpy,
+    ["features/remoteSpyAdvanced"] = _aeL_module_features_remoteSpyAdvanced,
+    ["features/scriptHub"] = _aeL_module_features_scriptHub,
+    ["features/serverHop"] = _aeL_module_features_serverHop,
+    ["features/serverStats"] = _aeL_module_features_serverStats,
+    ["features/settingsManager"] = _aeL_module_features_settingsManager,
+    ["features/teleportHistory"] = _aeL_module_features_teleportHistory,
+    ["features/themeEditor"] = _aeL_module_features_themeEditor,
+    ["features/visuals"] = _aeL_module_features_visuals,
+    ["features/voiceCommands"] = _aeL_module_features_voiceCommands,
+    ["features/webhookLogger"] = _aeL_module_features_webhookLogger,
+    ["features/worldTools"] = _aeL_module_features_worldTools,
+    ["tabs/commands"] = _aeL_module_tabs_commands,
+    ["ui/main"] = _aeL_module_ui_main,
 }
 
-local _aeL_command_modules = {
-    ["admin"] = _aeL_module_commands_admin,
-    ["chat"] = _aeL_module_commands_chat,
-    ["exploit2"] = _aeL_module_commands_exploit2,
-    ["fun2"] = _aeL_module_commands_fun2,
-    ["gameutils"] = _aeL_module_commands_gameutils,
-    ["tools"] = _aeL_module_commands_tools,
-    ["visuals"] = _aeL_module_commands_visuals,
-}
-
--- Dynamic require helpers
-local function _aeL_require_feature(name)
-    local func = _aeL_feature_modules[name]
-    if func then return func() end
-    return nil
-end
-
-local function _aeL_require_command(name)
-    local func = _aeL_command_modules[name]
+-- Dynamic require helper
+local function _aeL_require(name)
+    local func = _aeL_modules[name]
     if func then return func() end
     return nil
 end
 
 -- Module: commands/admin
 local function _aeL_module_commands_admin()
+
+
 
 
 
@@ -131,10 +130,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: commands/chat
 local function _aeL_module_commands_chat()
+
+
 
 
 
@@ -281,10 +283,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: commands/exploit2
 local function _aeL_module_commands_exploit2()
+
+
 
 
 
@@ -396,10 +401,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: commands/fun2
 local function _aeL_module_commands_fun2()
+
+
 
 
 
@@ -565,10 +573,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: commands/gameutils
 local function _aeL_module_commands_gameutils()
+
+
 
 
 
@@ -635,10 +646,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: commands/tools
 local function _aeL_module_commands_tools()
+
+
 
 
 
@@ -774,10 +788,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: commands/visuals
 local function _aeL_module_commands_visuals()
+
+
 
 
 
@@ -886,10 +903,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: core/commandSystem
 local function _aeL_module_core_commandSystem()
+
+
 
 
 
@@ -1103,10 +1123,13 @@ end,b)
 end
 
 return a
+
 end
 
 -- Module: core/eventBus
 local function _aeL_module_core_eventBus()
+
+
 
 
 
@@ -1236,10 +1259,13 @@ return b.listeners[c]or{}
 end
 
 return a
+
 end
 
 -- Module: core/moduleManager
 local function _aeL_module_core_moduleManager()
+
+
 
 
 
@@ -1309,7 +1335,7 @@ end
 
 
 local e,f=pcall(function()
--- ModuleManager reload: features inlined
+return _aeL_require("features/" .. c)
 end)
 
 if e then
@@ -1333,10 +1359,13 @@ end
 end
 
 return a
+
 end
 
 -- Module: core/settingsManager
 local function _aeL_module_core_settingsManager()
+
+
 
 
 
@@ -1577,10 +1606,13 @@ f:save()
 end
 
 return b
+
 end
 
 -- Module: features/aimbot
 local function _aeL_module_features_aimbot()
+
+
 
 
 
@@ -1609,10 +1641,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/animationPlayer
 local function _aeL_module_features_animationPlayer()
+
+
 
 
 
@@ -1656,10 +1691,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/animationSuite
 local function _aeL_module_features_animationSuite()
+
+
 
 
 
@@ -1676,10 +1714,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/antiAFK
 local function _aeL_module_features_antiAFK()
+
+
 
 
 
@@ -1802,10 +1843,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/antiCheatDetector
 local function _aeL_module_features_antiCheatDetector()
+
+
 
 
 
@@ -1830,10 +1874,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/assetLogger
 local function _aeL_module_features_assetLogger()
+
+
 
 
 
@@ -1859,10 +1906,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/autoClicker
 local function _aeL_module_features_autoClicker()
+
+
 
 
 
@@ -1908,10 +1958,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/autoExecManager
 local function _aeL_module_features_autoExecManager()
+
+
 
 
 
@@ -1928,10 +1981,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/autoMessage
 local function _aeL_module_features_autoMessage()
+
+
 
 
 
@@ -2000,10 +2056,13 @@ end
 end
 
 return a
+
 end
 
 -- Module: features/chatLogger
 local function _aeL_module_features_chatLogger()
+
+
 
 
 
@@ -2052,10 +2111,13 @@ end
 end
 
 return a
+
 end
 
 -- Module: features/combatTools
 local function _aeL_module_features_combatTools()
+
+
 
 
 
@@ -2090,10 +2152,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/commandPalette
 local function _aeL_module_features_commandPalette()
+
+
 
 
 
@@ -2106,8 +2171,19 @@ local d=b.notify
 local e=b.userInputService
 local f=b.createInstance
 local g=b.C or _G.C
-local h=b.tween or _G.tween
-local i=b.makeFloatingPanel or _G.makeFloatingPanel
+local h=b.makeFloatingPanel or _G.makeFloatingPanel
+
+
+local i=game:GetService"TweenService"
+local function tween(j,k,l,m,n)
+l=l or 0.2
+m=m or Enum.EasingStyle.Quad
+n=n or Enum.EasingDirection.Out
+local o=TweenInfo.new(l,m,n)
+local p=i:Create(j,o,k)
+p:Play()
+return p
+end
 
 local j=false
 local k
@@ -2121,13 +2197,13 @@ end
 
 j=true
 
-if not i then
+if not h then
 d("Command Palette","UI not ready")
 j=false
 return
 end
 
-k=i{
+k=h{
 title="Command Palette (Ctrl+Shift+P)",
 size=Vector2.new(500,400),
 position=UDim2.new(0.5,-250,0.3,0),
@@ -2247,10 +2323,10 @@ j=false
 end)
 
 q.MouseEnter:Connect(function()
-h(q,{BackgroundColor3=g.Hover},0.1)
+tween(q,{BackgroundColor3=g.Hover},0.1)
 end)
 q.MouseLeave:Connect(function()
-h(q,{BackgroundColor3=g.BackgroundSecondary},0.1)
+tween(q,{BackgroundColor3=g.BackgroundSecondary},0.1)
 end)
 
 return q
@@ -2315,10 +2391,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/enhancedESP
 local function _aeL_module_features_enhancedESP()
+
+
 
 
 
@@ -2349,10 +2428,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/gameAnalyzer
 local function _aeL_module_features_gameAnalyzer()
+
+
 
 
 
@@ -2369,10 +2451,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/gameScripts
 local function _aeL_module_features_gameScripts()
+
+
 
 
 
@@ -2389,10 +2474,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/itemESP
 local function _aeL_module_features_itemESP()
+
+
 
 
 
@@ -2429,10 +2517,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/macroRecorder
 local function _aeL_module_features_macroRecorder()
+
+
 
 
 
@@ -2489,10 +2580,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/movement
 local function _aeL_module_features_movement()
+
+
 
 
 
@@ -2562,10 +2656,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/networkProfiler
 local function _aeL_module_features_networkProfiler()
+
+
 
 
 
@@ -2592,10 +2689,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/notificationCenter
 local function _aeL_module_features_notificationCenter()
+
+
 
 
 
@@ -2620,10 +2720,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/performanceOptimizer
 local function _aeL_module_features_performanceOptimizer()
+
+
 
 
 
@@ -2669,10 +2772,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/playerTools
 local function _aeL_module_features_playerTools()
+
+
 
 
 
@@ -2708,10 +2814,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/playerTracker
 local function _aeL_module_features_playerTracker()
+
+
 
 
 
@@ -2737,10 +2846,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/remoteSpy
 local function _aeL_module_features_remoteSpy()
+
+
 
 
 
@@ -2765,10 +2877,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/remoteSpyAdvanced
 local function _aeL_module_features_remoteSpyAdvanced()
+
+
 
 
 
@@ -2785,10 +2900,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/scriptHub
 local function _aeL_module_features_scriptHub()
+
+
 
 
 
@@ -2805,10 +2923,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/serverHop
 local function _aeL_module_features_serverHop()
+
+
 
 
 
@@ -2835,10 +2956,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/serverStats
 local function _aeL_module_features_serverStats()
+
+
 
 
 
@@ -2864,10 +2988,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/settingsManager
 local function _aeL_module_features_settingsManager()
+
+
 
 
 
@@ -2902,10 +3029,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/teleportHistory
 local function _aeL_module_features_teleportHistory()
+
+
 
 
 
@@ -2974,10 +3104,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/themeEditor
 local function _aeL_module_features_themeEditor()
+
+
 
 
 
@@ -2994,10 +3127,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/visuals
 local function _aeL_module_features_visuals()
+
+
 
 
 
@@ -3022,10 +3158,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/voiceCommands
 local function _aeL_module_features_voiceCommands()
+
+
 
 
 
@@ -3092,6 +3231,7 @@ currentSound=nil,
 recognitionActive=false,
 wakeWordDetected=false,
 settingsPanel=nil,
+notify=nil,
 }
 
 
@@ -3322,7 +3462,7 @@ if k then k(false,"Unknown provider")end
 return
 end
 
-_aenotify("TTS","Generating speech: "..i:sub(1,50).."...")
+f.notify("TTS","Generating speech: "..i:sub(1,50).."...")
 
 local m,n=l(i,j)
 
@@ -3332,7 +3472,7 @@ local o=playAudioInGame(m,j)
 if k then k(true,o)end
 else
 warn("[VoiceCommands] TTS generation failed: "..(n or"Unknown error"))
-_aenotify("TTS Error","Failed to generate speech: "..(n or"Unknown"))
+f.notify("TTS Error","Failed to generate speech: "..(n or"Unknown"))
 if k then k(false,n)end
 end
 
@@ -3383,7 +3523,7 @@ for j,k in pairs(i)do
 e[j]=k
 end
 end
-_aenotify("TTS","Provider changed to: "..h)
+f.notify("TTS","Provider changed to: "..h)
 return true
 else
 return false,"Unknown provider: "..h
@@ -3400,7 +3540,7 @@ elseif h=="azure"then
 e.apiKeys.azure.key=i
 if j then e.apiKeys.azure.region=j end
 end
-_aenotify("TTS","API key updated for: "..h)
+f.notify("TTS","API key updated for: "..h)
 end
 
 
@@ -3656,7 +3796,7 @@ table.remove(f.commandHistory,1)
 end
 end
 
-_aenotify("Voice Command","Executed: "..l)
+f.notify("Voice Command","Executed: "..l)
 return true,l
 else
 
@@ -3680,11 +3820,11 @@ end
 function a.toggleListening()
 f.isListening=not f.isListening
 if f.isListening then
-_aenotify("Voice Commands","Listening... Say a wake word: "..table.concat(e.wakeWords,", "))
+f.notify("Voice Commands","Listening... Say a wake word: "..table.concat(e.wakeWords,", "))
 
 a.startSimulatedListening()
 else
-_aenotify("Voice Commands","Stopped listening")
+f.notify("Voice Commands","Stopped listening")
 a.stopSimulatedListening()
 end
 return f.isListening
@@ -3701,7 +3841,7 @@ function a.startSimulatedListening()
 
 
 
-_aenotify("Voice Commands","Simulated listening active. Use ;voicecmd <text> to test")
+f.notify("Voice Commands","Simulated listening active. Use ;voicecmd <text> to test")
 end
 
 function a.stopSimulatedListening()
@@ -3733,9 +3873,9 @@ end)
 j("voiceawake","Set wake words",{"word1","word2..."},{"vwake","wake"},function(l)
 if#l>0 then
 e.wakeWords=l
-_aenotify("Voice Commands","Wake words updated: "..table.concat(l,", "))
+f.notify("Voice Commands","Wake words updated: "..table.concat(l,", "))
 else
-_aenotify("Voice Commands","Current wake words: "..table.concat(e.wakeWords,", "))
+f.notify("Voice Commands","Current wake words: "..table.concat(e.wakeWords,", "))
 end
 end)
 
@@ -3745,27 +3885,27 @@ local m=table.concat(l," ")
 if m~=""then
 a.speak(m)
 else
-_aenotify("TTS","Usage: ;tts <text>")
+f.notify("TTS","Usage: ;tts <text>")
 end
 end)
 
 j("ttson","Enable TTS",{},{},function()
 e.ttsEnabled=true
-_aenotify("TTS","Text-to-Speech enabled")
+f.notify("TTS","Text-to-Speech enabled")
 end)
 
 j("ttsoff","Disable TTS",{},{},function()
 e.ttsEnabled=false
 a.stopSpeaking()
-_aenotify("TTS","Text-to-Speech disabled")
+f.notify("TTS","Text-to-Speech disabled")
 end)
 
 j("voice","Set TTS voice",{"voice_name"},{"vvoice","ttsvoice"},function(l)
 if#l>0 then
 e.ttsVoice=l[1]
-_aenotify("TTS","Voice set to: "..l[1])
+f.notify("TTS","Voice set to: "..l[1])
 else
-_aenotify("TTS","Current voice: "..e.ttsVoice.."\nAvailable: rachel, adam, antoni, arnold, bella, domi, elli, josh, sam")
+f.notify("TTS","Current voice: "..e.ttsVoice.."\nAvailable: rachel, adam, antoni, arnold, bella, domi, elli, josh, sam")
 end
 end)
 
@@ -3773,9 +3913,9 @@ j("voicevol","Set TTS volume",{"0-100"},{"vvol","ttsvol"},function(l)
 local m=tonumber(l[1])
 if m and m>=0 and m<=100 then
 e.volume=m/100
-_aenotify("TTS","Volume set to: "..m.."%")
+f.notify("TTS","Volume set to: "..m.."%")
 else
-_aenotify("TTS","Volume: "..math.floor(e.volume*100).."%")
+f.notify("TTS","Volume: "..math.floor(e.volume*100).."%")
 end
 end)
 
@@ -3783,10 +3923,10 @@ j("voiceprovider","Set TTS provider",{"provider"},{"vprov","ttsprovider"},functi
 if#l>0 then
 local m,n=a.setTTSProvider(l[1])
 if not m then
-_aenotify("TTS","Error: "..n)
+f.notify("TTS","Error: "..n)
 end
 else
-_aenotify("TTS","Current provider: "..e.ttsProvider.."\nAvailable: elevenlabs, openai, azure")
+f.notify("TTS","Current provider: "..e.ttsProvider.."\nAvailable: elevenlabs, openai, azure")
 end
 end)
 
@@ -3797,7 +3937,7 @@ local n=l[2]
 local o=l[3]
 a.setAPIKey(m,n,o)
 else
-_aenotify("TTS","Usage: ;voicekey <provider> <key> [region]")
+f.notify("TTS","Usage: ;voicekey <provider> <key> [region]")
 end
 end)
 
@@ -3806,30 +3946,30 @@ local m=table.concat(l," ")
 if m~=""then
 a.simulateVoiceInput(m)
 else
-_aenotify("Voice Commands","Usage: ;voicecmd <text>")
+f.notify("Voice Commands","Usage: ;voicecmd <text>")
 end
 end)
 
 j("voicehistory","Show voice command history",{},{"vhist","vchistory"},function()
 if#f.commandHistory==0 then
-_aenotify("Voice Commands","No command history")
+f.notify("Voice Commands","No command history")
 return
 end
 local l="Voice Command History:\n"
 for m,n in ipairs(f.commandHistory)do
 l=l..string.format("%d. [%s] \"%s\" -> %s\n",m,n.time,n.input:sub(1,40),n.command)
 end
-_aenotify("Voice Commands",l)
+f.notify("Voice Commands",l)
 end)
 
 j("voiceclear","Clear voice command history",{},{"vclear"},function()
 f.commandHistory={}
-_aenotify("Voice Commands","History cleared")
+f.notify("Voice Commands","History cleared")
 end)
 
 j("voicelog","Toggle command logging",{},{"vlog"},function()
 e.logCommands=not e.logCommands
-_aenotify("Voice Commands","Logging "..(e.logCommands and"enabled"or"disabled"))
+f.notify("Voice Commands","Logging "..(e.logCommands and"enabled"or"disabled"))
 end)
 
 
@@ -3853,7 +3993,7 @@ a._tween
 local n=a._createInstance
 
 if not j then
-_aenotify("Voice Commands","UI framework not available")
+f.notify("Voice Commands","UI framework not available")
 return
 end
 
@@ -4030,7 +4170,7 @@ C.MouseButton1Click:Connect(function()
 e.ttsVoice=B
 y.Text="Voice: "..B.." ▼"
 z.Visible=false
-_aenotify("TTS","Voice changed to: "..B)
+f.notify("TTS","Voice changed to: "..B)
 end)
 end
 
@@ -4192,7 +4332,7 @@ end
 H.Text="Current: "..table.concat(e.wakeWords,", ")
 I.Text=""
 if#L>0 then
-_aenotify("Voice Commands","Added wake words: "..table.concat(L,", "))
+f.notify("Voice Commands","Added wake words: "..table.concat(L,", "))
 end
 end
 end)
@@ -4302,7 +4442,7 @@ end
 
 function a.init(j)
 _G._aeL=j._aeL
-_aenotify=j.notify or function(l,m)print("["..l.."] "..m)end
+f.notify=j.notify or function(l,m)print("["..l.."] "..m)end
 
 
 a._makeFloatingPanel=j.makeFloatingPanel or _G.makeFloatingPanel
@@ -4337,7 +4477,7 @@ j.saveSetting("apiKeys",e.apiKeys)
 j.saveSetting("logCommands",e.logCommands)
 end
 
-_aenotify("Voice Commands","Loaded with "..e.ttsProvider.." TTS provider")
+f.notify("Voice Commands","Loaded with "..e.ttsProvider.." TTS provider")
 
 return a
 end
@@ -4353,10 +4493,13 @@ end
 end
 
 return a
+
 end
 
 -- Module: features/webhookLogger
 local function _aeL_module_features_webhookLogger()
+
+
 
 
 
@@ -4377,10 +4520,13 @@ end)
 end
 
 return a
+
 end
 
 -- Module: features/worldTools
 local function _aeL_module_features_worldTools()
+
+
 
 
 
@@ -4422,6 +4568,7 @@ end)
 end
 
 return a
+
 end
 
 -- Module: tabs/commands
@@ -4431,9 +4578,11 @@ local function _aeL_module_tabs_commands()
 
 
 
+
+
 local function loadCommandModule(a,b)
 local c,d=pcall(function()
-return _aeL_module_commands_chat(a)
+return _aeL_require("commands/" .. a)
 end)
 
 if c and d and d.init then
@@ -4459,10 +4608,13 @@ for c,d in ipairs(b)do
 loadCommandModule(d,a)
 end
 end
+
 end
 
 -- Module: ui/main
 local function _aeL_module_ui_main()
+
+
 
 
 
@@ -4955,269 +5107,272 @@ _G.createInstance=c.createInstance
 end
 
 return c
+
 end
 
 -- Entry point (modified)
 
 
+--[[
+	Aetheris - Main Entry Point
+	Build: darklua process src/init.luau public/Aetheris.lua
+]]
 
+-- Core Systems
+local ModuleManager = _aeL_require("core/moduleManager")
+local SettingsManager = _aeL_require("core/settingsManager")
+local CommandSystem = _aeL_require("core/commandSystem")
+local EventBus = _aeL_require("core/eventBus")
 
+-- Initialize core systems
+local moduleManager = ModuleManager.new()
+local settingsManager = SettingsManager.new()
+local commandSystem = CommandSystem.new()
+local eventBus = EventBus.new()
 
-
-local a=_aeL_module_core_moduleManager()
-local b=_aeL_module_core_settingsManager()
-local c=_aeL_module_core_commandSystem()
-local d=_aeL_module_core_eventBus()
-
-
-local e=a.new()
-local f=b.new()
-local g=c.new()
-local h=d.new()
-
-
-local i={
-moduleManager=e,
-settingsManager=f,
-commandSystem=g,
-eventBus=h,
-notify=function(i,j)
-h:fire("notification",{title=i,text=j})
-end,
-saveSetting=function(i,j)
-f:set(i,j)
-end,
-getSetting=function(i,j)
-return f:get(i,j)
-end,
+-- Global environment table (canonical runtime)
+local _aeL = {
+	moduleManager = moduleManager,
+	settingsManager = settingsManager,
+	commandSystem = commandSystem,
+	eventBus = eventBus,
+	notify = function(title, text)
+		eventBus:fire("notification", {title = title, text = text})
+	end,
+	saveSetting = function(key, value)
+		settingsManager:set(key, value)
+	end,
+	getSetting = function(key, default)
+		return settingsManager:get(key, default)
+	end,
 }
 
+-- Establish ALL compatibility aliases pointing to the SAME table
+-- _aeL is canonical; _nvL, NVL, nvL, nvl are aliases for legacy compatibility
+_G._aeL = _aeL
 
+-- Force darklua to keep alias assignments - write directly at top level
+-- Assign to globals directly (darklua tracks these via globals config)
+_nvL = _aeL
+NVL = _aeL
+nvL = _aeL
+nvl = _aeL
 
-_G._aeL=i
+-- Also explicitly set on _G for clarity
+_G._nvL = _aeL
+_G.NVL = _aeL
+_G.nvL = _aeL
+_G.nvl = _aeL
 
-
-
-_nvL=i
-NVL=i
-nvL=i
-nvl=i
-
-
-_G._nvL=i
-_G.NVL=i
-_G.nvL=i
-_G.nvl=i
-
-
+-- Also expose on shared if available (executor environments)
 if shared then
-shared._aeL=i
-shared._nvL=i
-shared.NVL=i
-shared.nvL=i
-shared.nvl=i
+	shared._aeL = _aeL
+	shared._nvL = _aeL
+	shared.NVL = _aeL
+	shared.nvL = _aeL
+	shared.nvl = _aeL
 end
 
-
+-- Support getgenv() for executor environments
 local function getGlobalEnv()
-local j,k=pcall(getgenv)
-if j and type(k)=="table"then
-return k
+	local success, genv = pcall(getgenv)
+	if success and type(genv) == "table" then
+		return genv
+	end
+	return _G
 end
-return _G
-end
 
-local j=getGlobalEnv()
-j._aeL=i
-j._nvL=i
-j.NVL=i
-j.nvL=i
-j.nvl=i
+local globalEnv = getGlobalEnv()
+globalEnv._aeL = _aeL
+globalEnv._nvL = _aeL
+globalEnv.NVL = _aeL
+globalEnv.nvL = _aeL
+globalEnv.nvl = _aeL
 
+-- Force keep by reading back immediately (observable side effect)
+print("[Aetheris] Aliases set: _nvL=" .. tostring(_nvL ~= nil) .. " NVL=" .. tostring(NVL ~= nil) .. " nvL=" .. tostring(nvL ~= nil) .. " nvl=" .. tostring(nvl ~= nil))
 
-print("[Aetheris] Aliases set: _nvL="..tostring(_nvL~=nil).." NVL="..tostring(NVL~=nil).." nvL="..tostring(nvL~=nil).." nvl="..tostring(nvl~=nil))
+-- Store aliases in runtime table for external access
+_aeL._nvL = _nvL
+_aeL.NVL = NVL
+_aeL.nvL = nvL
+_aeL.nvl = nvl
 
+-- Command prefix
+_G._ae_commandPrefix = ";"
+_G.reg = commandSystem.registry
 
-i._nvL=_nvL
-i.NVL=NVL
-i.nvL=nvL
-i.nvl=nvl
+-- UI globals (will be set by UI.init)
+_G.makeFloatingPanel = nil
+_G.makePanelTitleBar = nil
+_G.C = nil
+_G.tween = nil
+_G.createInstance = nil
 
-
-_G._ae_commandPrefix=";"
-_G.reg=g.registry
-
-
-_G.makeFloatingPanel=nil
-_G.makePanelTitleBar=nil
-_G.C=nil
-_G.tween=nil
-_G.createInstance=nil
-
-
+-- Create a safe notify that works before UI is ready
 local function createEarlyNotify()
-return function(k,l)
-
-h:fire("notification",{title=k,text=l})
-
-print("["..k.."] "..l)
-end
-end
-
-i.notify=createEarlyNotify()
-
-
-local function loadFeature(k,l)
-local m,n=pcall(function()
-return _aeL_require_feature(k)
-end)
-
-if m and n and n.init then
-local o=setmetatable({
-_aeL=i,
-notify=i.notify,
-saveSetting=i.saveSetting,
-reg=g.registry,
-settings=f:getCategory(k)or{},
-players=game:GetService"Players",
-runService=game:GetService"RunService",
-httpService=game:GetService"HttpService",
-tweenService=game:GetService"TweenService",
-userInputService=game:GetService"UserInputService",
-replicatedStorage=game:GetService"ReplicatedStorage",
-workspace=workspace,
-createInstance=function(o,p)
-local q=Instance.new(o)
-for r,s in pairs(p or{})do
-q[r]=s
-end
-return q
-end,
-},{__index=_G})
-
-n.init(o)
-print("[Aetheris] Loaded feature: "..k)
-else
-warn("[Aetheris] Failed to load feature: "..k.." - "..tostring(n))
-end
+	return function(title, text)
+		-- Use EventBus notification (works immediately)
+		eventBus:fire("notification", {title = title, text = text})
+		-- Also print to console for debugging
+		print("[" .. title .. "] " .. text)
+	end
 end
 
+_aeL.notify = createEarlyNotify()
 
-local k={
-"autoMessage",
-"teleportHistory",
-"itemESP",
-"serverStats",
-"autoClicker",
-"chatLogger",
-"antiAFK",
-"playerTracker",
-"serverHop",
-"assetLogger",
-"networkProfiler",
-"remoteSpy",
-"animationPlayer",
-"commandPalette",
-"settingsManager",
-"macroRecorder",
-"voiceCommands",
-"performanceOptimizer",
-"aimbot",
-"enhancedESP",
-"movement",
-"combatTools",
-"worldTools",
-"visuals",
-"playerTools",
-"scriptHub",
-"animationSuite",
-"gameAnalyzer",
-"gameScripts",
-"themeEditor",
-"remoteSpyAdvanced",
-"autoExecManager",
-"webhookLogger",
-"notificationCenter",
-"antiCheatDetector",
+-- Feature loading function
+local function loadFeature(name, env)
+	local success, feature = pcall(function()
+		return _aeL_require("features/" .. name)
+	end)
+
+	if success and feature and feature.init then
+		local featureEnv = setmetatable({
+			_aeL = _aeL,
+			notify = _aeL.notify,
+			saveSetting = _aeL.saveSetting,
+			reg = commandSystem.registry,
+			settings = settingsManager:getCategory(name) or {},
+			players = game:GetService("Players"),
+			runService = game:GetService("RunService"),
+			httpService = game:GetService("HttpService"),
+			tweenService = game:GetService("TweenService"),
+			userInputService = game:GetService("UserInputService"),
+			replicatedStorage = game:GetService("ReplicatedStorage"),
+			workspace = workspace,
+			createInstance = function(className, properties)
+				local obj = Instance.new(className)
+				for prop, value in pairs(properties or {}) do
+					obj[prop] = value
+				end
+				return obj
+			end,
+		}, {__index = _G})
+
+		feature.init(featureEnv)
+		print("[Aetheris] Loaded feature: " .. name)
+	else
+		warn("[Aetheris] Failed to load feature: " .. name .. " - " .. tostring(feature))
+	end
+end
+
+-- Load all features
+local features = {
+	"autoMessage",
+	"teleportHistory",
+	"itemESP",
+	"serverStats",
+	"autoClicker",
+	"chatLogger",
+	"antiAFK",
+	"playerTracker",
+	"serverHop",
+	"assetLogger",
+	"networkProfiler",
+	"remoteSpy",
+	"animationPlayer",
+	"commandPalette",
+	"settingsManager",
+	"macroRecorder",
+	"voiceCommands",
+	"performanceOptimizer",
+	"aimbot",
+	"enhancedESP",
+	"movement",
+	"combatTools",
+	"worldTools",
+	"visuals",
+	"playerTools",
+	"scriptHub",
+	"animationSuite",
+	"gameAnalyzer",
+	"gameScripts",
+	"themeEditor",
+	"remoteSpyAdvanced",
+	"autoExecManager",
+	"webhookLogger",
+	"notificationCenter",
+	"antiCheatDetector",
 }
 
-for l,m in ipairs(k)do
-loadFeature(m,i)
+for _, feature in ipairs(features) do
+	loadFeature(feature, _aeL)
 end
 
-
+-- Load command modules
 local function loadCommands()
-local l={
-"chat",
-"tools",
-"exploit2",
-"admin",
-"visuals",
-"fun2",
-"gameutils",
-}
+	local commandModules = {
+		"chat",
+		"tools",
+		"exploit2",
+		"admin",
+		"visuals",
+		"fun2",
+		"gameutils",
+	}
 
-for m,n in ipairs(l)do
-local o,p=pcall(function()
-return _aeL_require_command(n)
-end)
+	for _, module in ipairs(commandModules) do
+		local success, cmdModule = pcall(function()
+			return _aeL_require("commands/" .. module)
+		end)
 
-if o and p and p.init then
-p.init{
-_aeL=i,
-notify=i.notify,
-reg=g.registry,
-players=game:GetService"Players",
-runService=game:GetService"RunService",
-httpService=game:GetService"HttpService",
-}
-print("[Aetheris] Loaded command module: "..n)
-else
-warn("[Aetheris] Failed to load command module: "..n.." - "..tostring(p))
-end
-end
+		if success and cmdModule and cmdModule.init then
+			cmdModule.init({
+				_aeL = _aeL,
+				notify = _aeL.notify,
+				reg = commandSystem.registry,
+				players = game:GetService("Players"),
+				runService = game:GetService("RunService"),
+				httpService = game:GetService("HttpService"),
+			})
+			print("[Aetheris] Loaded command module: " .. module)
+		else
+			warn("[Aetheris] Failed to load command module: " .. module .. " - " .. tostring(cmdModule))
+		end
+	end
 end
 
 loadCommands()
 
-
+-- Initialize UI (sets up makeFloatingPanel, etc.) - NOW SYNCHRONOUS
 local function initUI()
-local l,m=pcall(function()
-return _aeL_module_ui_main()
-end)
+	local success, ui = pcall(function()
+		return _aeL_require("ui/main")
+	end)
 
-if l and m and m.init then
-m.init(i)
-print"[Aetheris] UI initialized"
-else
-warn("[Aetheris] UI initialization failed: "..tostring(m))
+	if success and ui and ui.init then
+		ui.init(_aeL)
+		print("[Aetheris] UI initialized")
+	else
+		warn("[Aetheris] UI initialization failed: " .. tostring(ui))
+	end
 end
-end
 
-
-
+-- Initialize UI BEFORE sending the ready notification
+-- This ensures visual notifications work immediately
 initUI()
 
+-- Start event bus
+eventBus:start()
 
-h:start()
+-- Now notify with the visual notification system (UI is ready)
+_aeL.notify("Aetheris", "Loaded successfully! Prefix: ;")
 
-
-i.notify("Aetheris","Loaded successfully! Prefix: ;")
-
-
-game:GetService"RunService".Heartbeat:Connect(function()
-
+-- Cleanup on script removal
+game:GetService("RunService").Heartbeat:Connect(function()
+	-- Keep alive
 end)
 
-
-
+-- Dummy use of aliases to prevent dead store elimination
+-- This function is called and its result is included in the return
 local function useAliases()
-
-return _nvL,NVL,nvL,nvl
+	-- Read globals and return them - this makes darklua think they're used
+	return _nvL, NVL, nvL, nvl
 end
 
-local l,m,n,o=useAliases()
+local u1, u2, u3, u4 = useAliases()
 
-
-
-return i,l,m,n,o
+-- Return _aeL as primary, plus aliases for external compatibility
+-- This ensures darklua preserves the alias globals
+return _aeL, u1, u2, u3, u4
