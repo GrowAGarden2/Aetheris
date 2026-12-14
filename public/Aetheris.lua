@@ -5,242 +5,196 @@
     Prefix: ;
 ]]
 
--- Feature module lookup
-local _aeL_feature_modules = {
-    ["aimbot"] = _aeL_module_features_aimbot,
-    ["animationPlayer"] = _aeL_module_features_animationPlayer,
-    ["animationSuite"] = _aeL_module_features_animationSuite,
-    ["antiAFK"] = _aeL_module_features_antiAFK,
-    ["antiCheatDetector"] = _aeL_module_features_antiCheatDetector,
-    ["appleMusic"] = _aeL_module_features_appleMusic,
-    ["artwork"] = _aeL_module_features_artwork,
-    ["assetLogger"] = _aeL_module_features_assetLogger,
-    ["autoClicker"] = _aeL_module_features_autoClicker,
-    ["autoExecManager"] = _aeL_module_features_autoExecManager,
-    ["autoMessage"] = _aeL_module_features_autoMessage,
-    ["avatar"] = _aeL_module_features_avatar,
-    ["chatLogger"] = _aeL_module_features_chatLogger,
-    ["combatTools"] = _aeL_module_features_combatTools,
-    ["commandPalette"] = _aeL_module_features_commandPalette,
-    ["coverColor"] = _aeL_module_features_coverColor,
-    ["enhancedESP"] = _aeL_module_features_enhancedESP,
-    ["fakeBan"] = _aeL_module_features_fakeBan,
-    ["fly"] = _aeL_module_features_fly,
-    ["freecam"] = _aeL_module_features_freecam,
-    ["gameAnalyzer"] = _aeL_module_features_gameAnalyzer,
-    ["gameScripts"] = _aeL_module_features_gameScripts,
-    ["hatFly"] = _aeL_module_features_hatFly,
-    ["itemESP"] = _aeL_module_features_itemESP,
-    ["keyframeRecorder"] = _aeL_module_features_keyframeRecorder,
-    ["lyrics"] = _aeL_module_features_lyrics,
-    ["macroRecorder"] = _aeL_module_features_macroRecorder,
-    ["movement"] = _aeL_module_features_movement,
-    ["networkProfiler"] = _aeL_module_features_networkProfiler,
-    ["notificationCenter"] = _aeL_module_features_notificationCenter,
-    ["performanceOptimizer"] = _aeL_module_features_performanceOptimizer,
-    ["playerTools"] = _aeL_module_features_playerTools,
-    ["playerTracker"] = _aeL_module_features_playerTracker,
-    ["reanimBlend"] = _aeL_module_features_reanimBlend,
-    ["reanimMimic"] = _aeL_module_features_reanimMimic,
-    ["reanimPair"] = _aeL_module_features_reanimPair,
-    ["reanimTricks"] = _aeL_module_features_reanimTricks,
-    ["reanimation"] = _aeL_module_features_reanimation,
-    ["remoteSpy"] = _aeL_module_features_remoteSpy,
-    ["remoteSpyAdvanced"] = _aeL_module_features_remoteSpyAdvanced,
-    ["scriptHub"] = _aeL_module_features_scriptHub,
-    ["serverHop"] = _aeL_module_features_serverHop,
-    ["serverStats"] = _aeL_module_features_serverStats,
-    ["settingsManager"] = _aeL_module_features_settingsManager,
-    ["spotify"] = _aeL_module_features_spotify,
-    ["superfly"] = _aeL_module_features_superfly,
-    ["targetHud"] = _aeL_module_features_targetHud,
-    ["teleportHistory"] = _aeL_module_features_teleportHistory,
-    ["themeEditor"] = _aeL_module_features_themeEditor,
-    ["visuals"] = _aeL_module_features_visuals,
-    ["voiceCommands"] = _aeL_module_features_voiceCommands,
-    ["webhookLogger"] = _aeL_module_features_webhookLogger,
-    ["worldTools"] = _aeL_module_features_worldTools,
-}
-local function _aeL_require_feature(name) local func = _aeL_feature_modules[name] if func then return func() end return nil end
-
--- Command module lookup
-local _aeL_command_modules = {
-    ["admin"] = _aeL_module_commands_admin,
-    ["antilag"] = _aeL_module_commands_antilag,
-    ["body"] = _aeL_module_commands_body,
-    ["character"] = _aeL_module_commands_character,
-    ["chat"] = _aeL_module_commands_chat,
-    ["exploit"] = _aeL_module_commands_exploit,
-    ["exploit2"] = _aeL_module_commands_exploit2,
-    ["finalize"] = _aeL_module_commands_finalize,
-    ["fun"] = _aeL_module_commands_fun,
-    ["fun2"] = _aeL_module_commands_fun2,
-    ["gameutils"] = _aeL_module_commands_gameutils,
-    ["misc"] = _aeL_module_commands_misc,
-    ["movement"] = _aeL_module_commands_movement,
-    ["objects"] = _aeL_module_commands_objects,
-    ["plugins"] = _aeL_module_commands_plugins,
-    ["runner"] = _aeL_module_commands_runner,
-    ["server"] = _aeL_module_commands_server,
-    ["targets"] = _aeL_module_commands_targets,
-    ["tools"] = _aeL_module_commands_tools,
-    ["troll"] = _aeL_module_commands_troll,
-    ["utility"] = _aeL_module_commands_utility,
-    ["view"] = _aeL_module_commands_view,
-    ["visuals"] = _aeL_module_commands_visuals,
-    ["world"] = _aeL_module_commands_world,
-}
-local function _aeL_require_command(name) local func = _aeL_command_modules[name] if func then return func() end return nil end
-
--- UI module lookup
-local _aeL_ui_modules = {
-    ["aePop"] = _aeL_module_ui_aePop,
-    ["assistant"] = _aeL_module_ui_assistant,
-    ["commandIcons"] = _aeL_module_ui_commandIcons,
-    ["deckShell"] = _aeL_module_ui_deckShell,
-    ["dynamicIsland"] = _aeL_module_ui_dynamicIsland,
-    ["fades"] = _aeL_module_ui_fades,
-    ["floatingPanel"] = _aeL_module_ui_floatingPanel,
-    ["gameDetection"] = _aeL_module_ui_gameDetection,
-    ["glass"] = _aeL_module_ui_glass,
-    ["glassSlider"] = _aeL_module_ui_glassSlider,
-    ["haptics"] = _aeL_module_ui_haptics,
-    ["hideRobloxUi"] = _aeL_module_ui_hideRobloxUi,
-    ["icons"] = _aeL_module_ui_icons,
-    ["inlineMusic"] = _aeL_module_ui_inlineMusic,
-    ["intro"] = _aeL_module_ui_intro,
-    ["islandBar"] = _aeL_module_ui_islandBar,
-    ["islandCards"] = _aeL_module_ui_islandCards,
-    ["islandRow"] = _aeL_module_ui_islandRow,
-    ["keybindRow"] = _aeL_module_ui_keybindRow,
-    ["listPanel"] = _aeL_module_ui_listPanel,
-    ["lyricFlow"] = _aeL_module_ui_lyricFlow,
-    ["main"] = _aeL_module_ui_main,
-    ["menu"] = _aeL_module_ui_menu,
-    ["microKit"] = _aeL_module_ui_microKit,
-    ["notifications"] = _aeL_module_ui_notifications,
-    ["opacity"] = _aeL_module_ui_opacity,
-    ["panelDrag"] = _aeL_module_ui_panelDrag,
-    ["panelKit"] = _aeL_module_ui_panelKit,
-    ["panelPlacement"] = _aeL_module_ui_panelPlacement,
-    ["panelTitleBar"] = _aeL_module_ui_panelTitleBar,
-    ["placeWindowPrompt"] = _aeL_module_ui_placeWindowPrompt,
-    ["popKit"] = _aeL_module_ui_popKit,
-    ["promo"] = _aeL_module_ui_promo,
-    ["robloxUi"] = _aeL_module_ui_robloxUi,
-    ["selectDropdown"] = _aeL_module_ui_selectDropdown,
-    ["slider"] = _aeL_module_ui_slider,
-    ["sourceMap"] = _aeL_module_ui_sourceMap,
-    ["styles"] = _aeL_module_ui_styles,
-    ["suggested"] = _aeL_module_ui_suggested,
-    ["tabDock"] = _aeL_module_ui_tabDock,
-    ["teamDropdown"] = _aeL_module_ui_teamDropdown,
-    ["themePresets"] = _aeL_module_ui_themePresets,
-    ["themeScene"] = _aeL_module_ui_themeScene,
-    ["themes"] = _aeL_module_ui_themes,
-    ["updateLog"] = _aeL_module_ui_updateLog,
-    ["widgets"] = _aeL_module_ui_widgets,
-    ["windows"] = _aeL_module_ui_windows,
-}
-local function _aeL_require_ui(name) local func = _aeL_ui_modules[name] if func then return func() end return nil end
-
--- IslandKind module lookup
-local _aeL_islandKind_modules = {
-    ["alert"] = _aeL_module_ui_islandKinds_alert,
-    ["autoexec"] = _aeL_module_ui_islandKinds_autoexec,
-    ["bind"] = _aeL_module_ui_islandKinds_bind,
-    ["friend"] = _aeL_module_ui_islandKinds_friend,
-    ["suggest"] = _aeL_module_ui_islandKinds_suggest,
-    ["target"] = _aeL_module_ui_islandKinds_target,
-    ["toggles"] = _aeL_module_ui_islandKinds_toggles,
-    ["value"] = _aeL_module_ui_islandKinds_value,
-    ["voice"] = _aeL_module_ui_islandKinds_voice,
-}
-local function _aeL_require_islandKind(name) local func = _aeL_islandKind_modules[name] if func then return func() end return nil end
-
--- Tab module lookup
-local _aeL_tab_modules = {
-    ["commands"] = _aeL_module_tabs_commands,
-    ["home"] = _aeL_module_tabs_home,
-    ["music"] = _aeL_module_tabs_music,
-    ["playerlist"] = _aeL_module_tabs_playerlist,
-    ["plus"] = _aeL_module_tabs_plus,
-    ["scripts"] = _aeL_module_tabs_scripts,
-    ["settings"] = _aeL_module_tabs_settings,
-    ["settingsWallpaper"] = _aeL_module_tabs_settingsWallpaper,
-}
-local function _aeL_require_tab(name) local func = _aeL_tab_modules[name] if func then return func() end return nil end
-
--- Deck module lookup
-local _aeL_deck_modules = {
-    ["commands"] = _aeL_module_decks_commands,
-    ["home"] = _aeL_module_decks_home,
-    ["music"] = _aeL_module_decks_music,
-    ["players"] = _aeL_module_decks_players,
-    ["plus"] = _aeL_module_decks_plus,
-    ["scripts"] = _aeL_module_decks_scripts,
-    ["settings"] = _aeL_module_decks_settings,
-}
-local function _aeL_require_deck(name) local func = _aeL_deck_modules[name] if func then return func() end return nil end
-
--- Panel module lookup
-local _aeL_panel_modules = {
-    ["aimbot"] = _aeL_module_panels_aimbot,
-    ["animBundle"] = _aeL_module_panels_animBundle,
-    ["asseat"] = _aeL_module_panels_asseat,
-    ["asseat2"] = _aeL_module_panels_asseat2,
-    ["automate"] = _aeL_module_panels_automate,
-    ["bang"] = _aeL_module_panels_bang,
-    ["effects"] = _aeL_module_panels_effects,
-    ["esp"] = _aeL_module_panels_esp,
-    ["facebang"] = _aeL_module_panels_facebang,
-    ["fakelag"] = _aeL_module_panels_fakelag,
-    ["fly"] = _aeL_module_panels_fly,
-    ["friends"] = _aeL_module_panels_friends,
-    ["gamepass"] = _aeL_module_panels_gamepass,
-    ["invisible"] = _aeL_module_panels_invisible,
-    ["player"] = _aeL_module_panels_player,
-    ["radar"] = _aeL_module_panels_radar,
-    ["raknet"] = _aeL_module_panels_raknet,
-    ["reanim"] = _aeL_module_panels_reanim,
-    ["reanimLayout"] = _aeL_module_panels_reanimLayout,
-    ["rewind"] = _aeL_module_panels_rewind,
-    ["serverhop"] = _aeL_module_panels_serverhop,
-    ["spotify"] = _aeL_module_panels_spotify,
-    ["timestop"] = _aeL_module_panels_timestop,
-    ["touchFling"] = _aeL_module_panels_touchFling,
-    ["ugc"] = _aeL_module_panels_ugc,
-    ["vcBypass"] = _aeL_module_panels_vcBypass,
-    ["zip"] = _aeL_module_panels_zip,
-}
-local function _aeL_require_panel(name) local func = _aeL_panel_modules[name] if func then return func() end return nil end
-
--- Core module lookup
-local _aeL_core_modules = {
-    ["account"] = _aeL_module_core_account,
-    ["boot"] = _aeL_module_core_boot,
-    ["calc"] = _aeL_module_core_calc,
-    ["commandSystem"] = _aeL_module_core_commandSystem,
-    ["configs"] = _aeL_module_core_configs,
-    ["eventBus"] = _aeL_module_core_eventBus,
-    ["fpsCap"] = _aeL_module_core_fpsCap,
-    ["hiddenGui"] = _aeL_module_core_hiddenGui,
-    ["http"] = _aeL_module_core_http,
-    ["loader"] = _aeL_module_core_loader,
-    ["moduleManager"] = _aeL_module_core_moduleManager,
-    ["settingsManager"] = _aeL_module_core_settingsManager,
-    ["socketThrottle"] = _aeL_module_core_socketThrottle,
-    ["suggestRank"] = _aeL_module_core_suggestRank,
-}
-local function _aeL_require_core(name) local func = _aeL_core_modules[name] if func then return func() end return nil end
-
--- Helper functions for dynamic requires
-local function _aeL_requirePlayerModule()
-    local lp = game:GetService("Players").LocalPlayer
-    if not lp then lp = game:GetService("Players").LocalPlayerAdded:Wait() end
-    local pm = lp:WaitForChild("PlayerScripts", 2):WaitForChild("PlayerModule")
-    return require(pm)
-end
+-- Forward declarations for all module factories
+local _aeL_module_commands_admin
+local _aeL_module_commands_antilag
+local _aeL_module_commands_body
+local _aeL_module_commands_character
+local _aeL_module_commands_chat
+local _aeL_module_commands_exploit
+local _aeL_module_commands_exploit2
+local _aeL_module_commands_finalize
+local _aeL_module_commands_fun
+local _aeL_module_commands_fun2
+local _aeL_module_commands_gameutils
+local _aeL_module_commands_misc
+local _aeL_module_commands_movement
+local _aeL_module_commands_objects
+local _aeL_module_commands_plugins
+local _aeL_module_commands_runner
+local _aeL_module_commands_server
+local _aeL_module_commands_targets
+local _aeL_module_commands_tools
+local _aeL_module_commands_troll
+local _aeL_module_commands_utility
+local _aeL_module_commands_view
+local _aeL_module_commands_visuals
+local _aeL_module_commands_world
+local _aeL_module_core_account
+local _aeL_module_core_boot
+local _aeL_module_core_calc
+local _aeL_module_core_commandSystem
+local _aeL_module_core_configs
+local _aeL_module_core_eventBus
+local _aeL_module_core_fpsCap
+local _aeL_module_core_hiddenGui
+local _aeL_module_core_http
+local _aeL_module_core_loader
+local _aeL_module_core_moduleManager
+local _aeL_module_core_settingsManager
+local _aeL_module_core_socketThrottle
+local _aeL_module_core_suggestRank
+local _aeL_module_decks_commands
+local _aeL_module_decks_home
+local _aeL_module_decks_music
+local _aeL_module_decks_players
+local _aeL_module_decks_plus
+local _aeL_module_decks_scripts
+local _aeL_module_decks_settings
+local _aeL_module_features_aimbot
+local _aeL_module_features_animationPlayer
+local _aeL_module_features_animationSuite
+local _aeL_module_features_antiAFK
+local _aeL_module_features_antiCheatDetector
+local _aeL_module_features_appleMusic
+local _aeL_module_features_artwork
+local _aeL_module_features_assetLogger
+local _aeL_module_features_autoClicker
+local _aeL_module_features_autoExecManager
+local _aeL_module_features_autoMessage
+local _aeL_module_features_avatar
+local _aeL_module_features_chatLogger
+local _aeL_module_features_combatTools
+local _aeL_module_features_commandPalette
+local _aeL_module_features_coverColor
+local _aeL_module_features_enhancedESP
+local _aeL_module_features_fakeBan
+local _aeL_module_features_fly
+local _aeL_module_features_freecam
+local _aeL_module_features_gameAnalyzer
+local _aeL_module_features_gameScripts
+local _aeL_module_features_hatFly
+local _aeL_module_features_itemESP
+local _aeL_module_features_keyframeRecorder
+local _aeL_module_features_lyrics
+local _aeL_module_features_macroRecorder
+local _aeL_module_features_movement
+local _aeL_module_features_networkProfiler
+local _aeL_module_features_notificationCenter
+local _aeL_module_features_performanceOptimizer
+local _aeL_module_features_playerTools
+local _aeL_module_features_playerTracker
+local _aeL_module_features_reanimBlend
+local _aeL_module_features_reanimMimic
+local _aeL_module_features_reanimPair
+local _aeL_module_features_reanimTricks
+local _aeL_module_features_reanimation
+local _aeL_module_features_remoteSpy
+local _aeL_module_features_remoteSpyAdvanced
+local _aeL_module_features_scriptHub
+local _aeL_module_features_serverHop
+local _aeL_module_features_serverStats
+local _aeL_module_features_settingsManager
+local _aeL_module_features_spotify
+local _aeL_module_features_superfly
+local _aeL_module_features_targetHud
+local _aeL_module_features_teleportHistory
+local _aeL_module_features_themeEditor
+local _aeL_module_features_visuals
+local _aeL_module_features_voiceCommands
+local _aeL_module_features_webhookLogger
+local _aeL_module_features_worldTools
+local _aeL_module_panels_aimbot
+local _aeL_module_panels_animBundle
+local _aeL_module_panels_asseat
+local _aeL_module_panels_asseat2
+local _aeL_module_panels_automate
+local _aeL_module_panels_bang
+local _aeL_module_panels_effects
+local _aeL_module_panels_esp
+local _aeL_module_panels_facebang
+local _aeL_module_panels_fakelag
+local _aeL_module_panels_fly
+local _aeL_module_panels_friends
+local _aeL_module_panels_gamepass
+local _aeL_module_panels_invisible
+local _aeL_module_panels_player
+local _aeL_module_panels_radar
+local _aeL_module_panels_raknet
+local _aeL_module_panels_reanim
+local _aeL_module_panels_reanimLayout
+local _aeL_module_panels_rewind
+local _aeL_module_panels_serverhop
+local _aeL_module_panels_spotify
+local _aeL_module_panels_timestop
+local _aeL_module_panels_touchFling
+local _aeL_module_panels_ugc
+local _aeL_module_panels_vcBypass
+local _aeL_module_panels_zip
+local _aeL_module_tabs_commands
+local _aeL_module_tabs_home
+local _aeL_module_tabs_music
+local _aeL_module_tabs_playerlist
+local _aeL_module_tabs_plus
+local _aeL_module_tabs_scripts
+local _aeL_module_tabs_settings
+local _aeL_module_tabs_settingsWallpaper
+local _aeL_module_ui_aePop
+local _aeL_module_ui_assistant
+local _aeL_module_ui_commandIcons
+local _aeL_module_ui_deckShell
+local _aeL_module_ui_dynamicIsland
+local _aeL_module_ui_fades
+local _aeL_module_ui_floatingPanel
+local _aeL_module_ui_gameDetection
+local _aeL_module_ui_glass
+local _aeL_module_ui_glassSlider
+local _aeL_module_ui_haptics
+local _aeL_module_ui_hideRobloxUi
+local _aeL_module_ui_icons
+local _aeL_module_ui_inlineMusic
+local _aeL_module_ui_intro
+local _aeL_module_ui_islandBar
+local _aeL_module_ui_islandCards
+local _aeL_module_ui_islandKinds_alert
+local _aeL_module_ui_islandKinds_autoexec
+local _aeL_module_ui_islandKinds_bind
+local _aeL_module_ui_islandKinds_friend
+local _aeL_module_ui_islandKinds_suggest
+local _aeL_module_ui_islandKinds_target
+local _aeL_module_ui_islandKinds_toggles
+local _aeL_module_ui_islandKinds_value
+local _aeL_module_ui_islandKinds_voice
+local _aeL_module_ui_islandRow
+local _aeL_module_ui_keybindRow
+local _aeL_module_ui_listPanel
+local _aeL_module_ui_lyricFlow
+local _aeL_module_ui_main
+local _aeL_module_ui_menu
+local _aeL_module_ui_microKit
+local _aeL_module_ui_notifications
+local _aeL_module_ui_opacity
+local _aeL_module_ui_panelDrag
+local _aeL_module_ui_panelKit
+local _aeL_module_ui_panelPlacement
+local _aeL_module_ui_panelTitleBar
+local _aeL_module_ui_placeWindowPrompt
+local _aeL_module_ui_popKit
+local _aeL_module_ui_promo
+local _aeL_module_ui_robloxUi
+local _aeL_module_ui_selectDropdown
+local _aeL_module_ui_slider
+local _aeL_module_ui_sourceMap
+local _aeL_module_ui_styles
+local _aeL_module_ui_suggested
+local _aeL_module_ui_tabDock
+local _aeL_module_ui_teamDropdown
+local _aeL_module_ui_themePresets
+local _aeL_module_ui_themeScene
+local _aeL_module_ui_themes
+local _aeL_module_ui_updateLog
+local _aeL_module_ui_widgets
+local _aeL_module_ui_windows
 
 -- Module: commands/admin
 local function _aeL_module_commands_admin()
@@ -15843,7 +15797,7 @@ local _aeLoadOk, _aeLoadResult = pcall(function()
         end
         if not gui.Parent then
             pcall(function()
-                lp = lp or players.LocalPlayerAdded:Wait()
+                lp = lp or players.PlayerAdded:Wait()
                 if lp then gui.Parent = lp:WaitForChild("PlayerGui") end
             end)
         end
@@ -19654,7 +19608,7 @@ local tween = env.tween
    elseif a.apple and a.apple() then
     local am = _G._ae_appleMusic
     local s = am.status()
-    text = (s == "off" and "Set up the helper at novoline.pro/applemusic") or (s == "outdated" and "Restart the Apple Music helper in Terminal")
+    text = (s == "off" and "Set up the helper at raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/applemusic") or (s == "outdated" and "Restart the Apple Music helper in Terminal")
      or (s == "permission" and "Allow Terminal to control Music in System Settings")
      or (s == "closed" and "Apple Music is closed") or (am.st.playing and "Playing from Apple Music") or (am.st.title and "Apple Music is paused") or "Apple Music is linked"
    end
@@ -20294,8 +20248,8 @@ local tween = env.tween
   T.cd = kit.text(actions, "", Enum.Font.GothamBold, 14, SUBTLE, 302, 18, 200, 44, Enum.TextXAlignment.Right)
   T.buy = kit.softButton(actions, 520 - 18 - 112, 22, 112, 36, function()
    local copy = type(setclipboard) == "function" and setclipboard or type(toclipboard) == "function" and toclipboard
-   local copied = copy and pcall(copy, "https://novoline.pro/purchase")
-   _aeL.notify("Aetheris Plus", copied and "Purchase link copied, novoline.pro/purchase" or "Visit novoline.pro/purchase", 4)
+   local copied = copy and pcall(copy, "https://raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase")
+   _aeL.notify("Aetheris Plus", copied and "Purchase link copied, raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase" or "Visit raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase", 4)
   end, WHITE, 18)
   kit.icon(T.buy, "sparkle", 14, 14, 11, INK).ZIndex = 22
   kit.text(T.buy, "Get Plus", Enum.Font.GothamBold, 13, INK, 34, 0, 70, 36).ZIndex = 22
@@ -20321,7 +20275,7 @@ local tween = env.tween
    local t = {cmd = cmd, sentUntil = 0, tinted = spec[2] ~= nil}
    t.button = kit.softButton(actions, 16 + col * (TW + GAP), 76 + row * (TH + GAP), TW, TH, function()
     if not S.perm then
-     _aeL.notify("Aetheris Plus", "Plus commands need Aetheris Plus. Get it at novoline.pro/purchase", 4)
+     _aeL.notify("Aetheris Plus", "Plus commands need Aetheris Plus. Get it at raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase", 4)
      return
     end
     if not t.ok or not S.selected then return end
@@ -22378,7 +22332,7 @@ local tween = env.tween
     button = "Open", run = function() if _G._ae_openSpotify then _G._ae_openSpotify() end end},
    {cat = "Music", group = "Apple Music", kind = "button", label = "Apple Music helper", desc = "Copies the command to run in Terminal on your Mac", keys = "apple music mac itunes helper bridge terminal setup",
     button = "Copy", run = function() local am = _G._ae_appleMusic; if am then am.setup() end end},
-   {cat = "Music", group = "Apple Music", kind = "button", label = "Setup guide", desc = "Steps and what the helper does, at novoline.pro/applemusic", keys = "apple music guide setup privacy help website link",
+   {cat = "Music", group = "Apple Music", kind = "button", label = "Setup guide", desc = "Steps and what the helper does, at raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/applemusic", keys = "apple music guide setup privacy help website link",
     button = "Copy link", run = function() local am = _G._ae_appleMusic; if am then am.copyGuide() end end},
    flag("Music", "Spotify", "Island lyrics", "Show the line being sung in the closed Island", "island lyrics live synced line spotify apple music dynamic",
     function() return _G._ae_islandLyrics == true end,
@@ -24143,7 +24097,7 @@ end
 local function _aeL_module_features_appleMusic()
 return function(env)
 local _aeL = env._aeL
-	local AM = {dir = "Aetheris/AppleMusic", st = {}, art = {}, queue = {}, seq = 0, ack = 0, seenT = nil, seenAt = 0, VERSION = 2, GUIDE = "https://novoline.pro/applemusic"}
+	local AM = {dir = "Aetheris/AppleMusic", st = {}, art = {}, queue = {}, seq = 0, ack = 0, seenT = nil, seenAt = 0, VERSION = 2, GUIDE = "https://raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/applemusic"}
 	_G._ae_appleMusic = AM
 	local hs = game:GetService("HttpService")
 	AM.BRIDGE = [==[#!/bin/sh
@@ -24359,17 +24313,17 @@ done
 			return false
 		end
 		if clip(AM.command()) then
-			say("Command copied. Paste it into Terminal and press Return. Guide at novoline.pro/applemusic", 9)
+			say("Command copied. Paste it into Terminal and press Return. Guide at raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/applemusic", 9)
 		else
-			say("Open novoline.pro/applemusic in your browser to finish setting it up.", 8)
+			say("Open raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/applemusic in your browser to finish setting it up.", 8)
 		end
 		return true
 	end
 	function AM.copyGuide()
 		if clip(AM.GUIDE) then
-			say("Link copied. Open novoline.pro/applemusic in your browser to set it up.", 8)
+			say("Link copied. Open raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/applemusic in your browser to set it up.", 8)
 		else
-			say("Open novoline.pro/applemusic in your browser to set it up.", 8)
+			say("Open raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/applemusic in your browser to set it up.", 8)
 		end
 	end
 
@@ -24387,7 +24341,7 @@ done
 		for _, e in AM.queue do out[#out + 1] = tostring(e.seq) .. " " .. e.cmd .. (e.arg ~= nil and (" " .. tostring(e.arg)) or "") end
 		ensureDir(AM.dir)
 		pcall(writefile, AM.dir .. "/cmd.txt", table.concat(out, "\n") .. "\n")
-		if not AM.alive() then say("Start the Apple Music helper first. Steps at novoline.pro/applemusic.") end
+		if not AM.alive() then say("Start the Apple Music helper first. Steps at raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/applemusic.") end
 	end
 	function AM.position()
 		local s = AM.st
@@ -24534,7 +24488,7 @@ done
 			AM.install()
 			local copied = clip(AM.command())
 			say("Your helper is out of date, so covers are off. In its Terminal window press Ctrl+C, then "
-				.. (copied and "paste and run the command again. It is copied." or "run the command from novoline.pro/applemusic again."), 12)
+				.. (copied and "paste and run the command again. It is copied." or "run the command from raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/applemusic again."), 12)
 		end
 		local hold = AM.ack < AM.seq and os.clock() < (AM.holdUntil or 0)
 		local s = {at = os.clock()}
@@ -30744,7 +30698,7 @@ return function(env)
 	local LY = {cache = {}, waiting = {}}
 	_G._ae_lyrics = LY
 	local hs = game:GetService("HttpService")
-	local AGENT = "Aetheris (https://gitlab.com/PrismSoftworks/novoline)"
+	local AGENT = "Aetheris (https://github.com/GrowAGarden2/Aetheris)"
 	function LY.clean(s)
 		s = tostring(s or "")
 		s = s:gsub("%b()", ""):gsub("%b[]", "")
@@ -59118,7 +59072,7 @@ local userInputService = env.userInputService
 
 		local function notifyMp3SongLimit()
 			pcall(function()
-				if setclipboard then setclipboard("https://novoline.pro/purchase") end
+				if setclipboard then setclipboard("https://raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase") end
 			end)
 			if _aeL.notify then
 				_aeL.notify("Aetheris Plus", "Song limit reached (3). Get Aetheris Plus for unlimited.", 4)
@@ -63181,12 +63135,12 @@ local tween = env.tween
         if _G._ae_pressable then _G._ae_pressable(purchaseBtn, .96) end
         purchaseBtn.MouseEnter:Connect(function() tween(purchaseBtn, TweenInfo.new(.12), {BackgroundTransparency = .12}) end)
         purchaseBtn.MouseLeave:Connect(function() tween(purchaseBtn, TweenInfo.new(.18), {BackgroundTransparency = 0}) end)
-        local link = plusText(offer, "Link", "novoline.pro/purchase", 11, C.DIM, UDim2.new(0, 18, 1, -26), UDim2.new(1, -36, 0, 16))
+        local link = plusText(offer, "Link", "raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase", 11, C.DIM, UDim2.new(0, 18, 1, -26), UDim2.new(1, -36, 0, 16))
         link.TextXAlignment = Enum.TextXAlignment.Center
         purchaseBtn.Activated:Connect(function()
             local copy = type(setclipboard) == "function" and setclipboard or type(toclipboard) == "function" and toclipboard
-            local copied = copy and pcall(copy, "https://novoline.pro/purchase")
-            _aeL.notify("Aetheris Plus", copied and "Purchase link copied." or "Visit novoline.pro/purchase", 4)
+            local copied = copy and pcall(copy, "https://raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase")
+            _aeL.notify("Aetheris Plus", copied and "Purchase link copied." or "Visit raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase", 4)
         end)
 
         local names = {}
@@ -65919,7 +65873,7 @@ return function()
 		[401] = "The provider rejected the API key", [402] = "The provider account is out of credit", [403] = "The provider refused this request",
 		[404] = "The provider does not know this model", [408] = "The provider timed out", [429] = "The provider is busy, try again in a moment",
 	}
-	local REPO = "https://gitlab.com/PrismSoftworks/novoline"
+	local REPO = "https://github.com/GrowAGarden2/Aetheris"
 	local COBALT = "https://gitlab.com/upio/cobalt/-/releases/permalink/latest/downloads/Cobalt.luau"
 	local COMPOSITE = "https://composite.mspaint.cc/decompile?encoding=base64"
 	local A = {cfg = {provider = "off", key = "", model = "", url = "", web = true, note = ""}, log = {}, chats = {}, saveAt = 0, count = 0, turn = 0, blobs = {}, sources = setmetatable({}, {__mode = "k"})}
@@ -88478,7 +88432,7 @@ local createInstance = env.createInstance
  local textService = game:GetService("TextService")
  local hs = game:GetService("HttpService")
  local DISCORD, INVITE = "https://discord.gg/prismsoftworks", "prismsoftworks"
- local PURCHASE = "https://novoline.pro/purchase"
+ local PURCHASE = "https://raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase"
  local STATE_FILE = "Aetheris/promo.txt"
  local DUR, HC, HE = 6.5, 74, 118
  local gatedRun = _G._aeDiscordHoldUi == true
@@ -88572,11 +88526,11 @@ local createInstance = env.createInstance
   {key = "plus", icon = "sparkle", btnIcon = "sparkle", chip = "Plus",
    bg = Color3.fromRGB(38, 28, 62), fg = Color3.fromRGB(168, 120, 255),
    title = "Aetheris Plus", sub = "Exclusive commands, perks and early features", btn = "Get Plus", doneBtn = "Link copied",
-   doneSub = "Open novoline.pro/purchase"},
+   doneSub = "Open raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase"},
   {key = "tags", icon = "verified", btnIcon = "link", chip = "Nametags",
    bg = Color3.fromRGB(56, 46, 12), fg = Color3.fromRGB(245, 197, 66),
    title = "Custom nametags", sub = "Stand out in every server with your own tag", btn = "Get a tag", doneBtn = "Link copied",
-   doneSub = "Open novoline.pro/purchase"},
+   doneSub = "Open raw.githubusercontent.com/GrowAGarden2/Aetheris/main/docs/purchase"},
  }
 
  function M.bottom()
@@ -89760,7 +89714,7 @@ local _safeHttpGet = env._safeHttpGet
 local _safeLoadstring = env._safeLoadstring
 	local rank = _aeL_module_core_suggestRank()
 	local http = game:GetService("HttpService")
-	local FEED = "https://novoline.pro/api/suggested"
+	local FEED = "https://raw.githubusercontent.com/GrowAGarden2/Aetheris/main/api/suggested"
 	local PREFS = "Aetheris/suggested.json"
 	local MONTHS = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"}
 	local G = {}
@@ -92763,7 +92717,7 @@ local createInstance = env.createInstance
 local makeFloatingPanel = env.makeFloatingPanel
 local makePanelTitleBar = env.makePanelTitleBar
 	local http = game:GetService("HttpService")
-	local FEED = "https://gitlab.com/PrismSoftworks/novoline/-/raw/main/public/updates.json"
+	local FEED = "https://github.com/GrowAGarden2/Aetheris/-/raw/main/public/updates.json"
 	local SEEN = "Aetheris/updates_seen.txt"
 	local BOLD, MEDIUM = Enum.Font.GothamBold, Enum.Font.GothamMedium
 	local WHITE = Color3.new(1, 1, 1)
@@ -94792,6 +94746,243 @@ end
 
 end
 
+-- Feature module lookup
+local _aeL_feature_modules = {
+    ["aimbot"] = _aeL_module_features_aimbot,
+    ["animationPlayer"] = _aeL_module_features_animationPlayer,
+    ["animationSuite"] = _aeL_module_features_animationSuite,
+    ["antiAFK"] = _aeL_module_features_antiAFK,
+    ["antiCheatDetector"] = _aeL_module_features_antiCheatDetector,
+    ["appleMusic"] = _aeL_module_features_appleMusic,
+    ["artwork"] = _aeL_module_features_artwork,
+    ["assetLogger"] = _aeL_module_features_assetLogger,
+    ["autoClicker"] = _aeL_module_features_autoClicker,
+    ["autoExecManager"] = _aeL_module_features_autoExecManager,
+    ["autoMessage"] = _aeL_module_features_autoMessage,
+    ["avatar"] = _aeL_module_features_avatar,
+    ["chatLogger"] = _aeL_module_features_chatLogger,
+    ["combatTools"] = _aeL_module_features_combatTools,
+    ["commandPalette"] = _aeL_module_features_commandPalette,
+    ["coverColor"] = _aeL_module_features_coverColor,
+    ["enhancedESP"] = _aeL_module_features_enhancedESP,
+    ["fakeBan"] = _aeL_module_features_fakeBan,
+    ["fly"] = _aeL_module_features_fly,
+    ["freecam"] = _aeL_module_features_freecam,
+    ["gameAnalyzer"] = _aeL_module_features_gameAnalyzer,
+    ["gameScripts"] = _aeL_module_features_gameScripts,
+    ["hatFly"] = _aeL_module_features_hatFly,
+    ["itemESP"] = _aeL_module_features_itemESP,
+    ["keyframeRecorder"] = _aeL_module_features_keyframeRecorder,
+    ["lyrics"] = _aeL_module_features_lyrics,
+    ["macroRecorder"] = _aeL_module_features_macroRecorder,
+    ["movement"] = _aeL_module_features_movement,
+    ["networkProfiler"] = _aeL_module_features_networkProfiler,
+    ["notificationCenter"] = _aeL_module_features_notificationCenter,
+    ["performanceOptimizer"] = _aeL_module_features_performanceOptimizer,
+    ["playerTools"] = _aeL_module_features_playerTools,
+    ["playerTracker"] = _aeL_module_features_playerTracker,
+    ["reanimBlend"] = _aeL_module_features_reanimBlend,
+    ["reanimMimic"] = _aeL_module_features_reanimMimic,
+    ["reanimPair"] = _aeL_module_features_reanimPair,
+    ["reanimTricks"] = _aeL_module_features_reanimTricks,
+    ["reanimation"] = _aeL_module_features_reanimation,
+    ["remoteSpy"] = _aeL_module_features_remoteSpy,
+    ["remoteSpyAdvanced"] = _aeL_module_features_remoteSpyAdvanced,
+    ["scriptHub"] = _aeL_module_features_scriptHub,
+    ["serverHop"] = _aeL_module_features_serverHop,
+    ["serverStats"] = _aeL_module_features_serverStats,
+    ["settingsManager"] = _aeL_module_features_settingsManager,
+    ["spotify"] = _aeL_module_features_spotify,
+    ["superfly"] = _aeL_module_features_superfly,
+    ["targetHud"] = _aeL_module_features_targetHud,
+    ["teleportHistory"] = _aeL_module_features_teleportHistory,
+    ["themeEditor"] = _aeL_module_features_themeEditor,
+    ["visuals"] = _aeL_module_features_visuals,
+    ["voiceCommands"] = _aeL_module_features_voiceCommands,
+    ["webhookLogger"] = _aeL_module_features_webhookLogger,
+    ["worldTools"] = _aeL_module_features_worldTools,
+}
+local function _aeL_require_feature(name) local func = _aeL_feature_modules[name] if func then return func() end return nil end
+
+-- Command module lookup
+local _aeL_command_modules = {
+    ["admin"] = _aeL_module_commands_admin,
+    ["antilag"] = _aeL_module_commands_antilag,
+    ["body"] = _aeL_module_commands_body,
+    ["character"] = _aeL_module_commands_character,
+    ["chat"] = _aeL_module_commands_chat,
+    ["exploit"] = _aeL_module_commands_exploit,
+    ["exploit2"] = _aeL_module_commands_exploit2,
+    ["finalize"] = _aeL_module_commands_finalize,
+    ["fun"] = _aeL_module_commands_fun,
+    ["fun2"] = _aeL_module_commands_fun2,
+    ["gameutils"] = _aeL_module_commands_gameutils,
+    ["misc"] = _aeL_module_commands_misc,
+    ["movement"] = _aeL_module_commands_movement,
+    ["objects"] = _aeL_module_commands_objects,
+    ["plugins"] = _aeL_module_commands_plugins,
+    ["runner"] = _aeL_module_commands_runner,
+    ["server"] = _aeL_module_commands_server,
+    ["targets"] = _aeL_module_commands_targets,
+    ["tools"] = _aeL_module_commands_tools,
+    ["troll"] = _aeL_module_commands_troll,
+    ["utility"] = _aeL_module_commands_utility,
+    ["view"] = _aeL_module_commands_view,
+    ["visuals"] = _aeL_module_commands_visuals,
+    ["world"] = _aeL_module_commands_world,
+}
+local function _aeL_require_command(name) local func = _aeL_command_modules[name] if func then return func() end return nil end
+
+-- UI module lookup
+local _aeL_ui_modules = {
+    ["aePop"] = _aeL_module_ui_aePop,
+    ["assistant"] = _aeL_module_ui_assistant,
+    ["commandIcons"] = _aeL_module_ui_commandIcons,
+    ["deckShell"] = _aeL_module_ui_deckShell,
+    ["dynamicIsland"] = _aeL_module_ui_dynamicIsland,
+    ["fades"] = _aeL_module_ui_fades,
+    ["floatingPanel"] = _aeL_module_ui_floatingPanel,
+    ["gameDetection"] = _aeL_module_ui_gameDetection,
+    ["glass"] = _aeL_module_ui_glass,
+    ["glassSlider"] = _aeL_module_ui_glassSlider,
+    ["haptics"] = _aeL_module_ui_haptics,
+    ["hideRobloxUi"] = _aeL_module_ui_hideRobloxUi,
+    ["icons"] = _aeL_module_ui_icons,
+    ["inlineMusic"] = _aeL_module_ui_inlineMusic,
+    ["intro"] = _aeL_module_ui_intro,
+    ["islandBar"] = _aeL_module_ui_islandBar,
+    ["islandCards"] = _aeL_module_ui_islandCards,
+    ["islandRow"] = _aeL_module_ui_islandRow,
+    ["keybindRow"] = _aeL_module_ui_keybindRow,
+    ["listPanel"] = _aeL_module_ui_listPanel,
+    ["lyricFlow"] = _aeL_module_ui_lyricFlow,
+    ["main"] = _aeL_module_ui_main,
+    ["menu"] = _aeL_module_ui_menu,
+    ["microKit"] = _aeL_module_ui_microKit,
+    ["notifications"] = _aeL_module_ui_notifications,
+    ["opacity"] = _aeL_module_ui_opacity,
+    ["panelDrag"] = _aeL_module_ui_panelDrag,
+    ["panelKit"] = _aeL_module_ui_panelKit,
+    ["panelPlacement"] = _aeL_module_ui_panelPlacement,
+    ["panelTitleBar"] = _aeL_module_ui_panelTitleBar,
+    ["placeWindowPrompt"] = _aeL_module_ui_placeWindowPrompt,
+    ["popKit"] = _aeL_module_ui_popKit,
+    ["promo"] = _aeL_module_ui_promo,
+    ["robloxUi"] = _aeL_module_ui_robloxUi,
+    ["selectDropdown"] = _aeL_module_ui_selectDropdown,
+    ["slider"] = _aeL_module_ui_slider,
+    ["sourceMap"] = _aeL_module_ui_sourceMap,
+    ["styles"] = _aeL_module_ui_styles,
+    ["suggested"] = _aeL_module_ui_suggested,
+    ["tabDock"] = _aeL_module_ui_tabDock,
+    ["teamDropdown"] = _aeL_module_ui_teamDropdown,
+    ["themePresets"] = _aeL_module_ui_themePresets,
+    ["themeScene"] = _aeL_module_ui_themeScene,
+    ["themes"] = _aeL_module_ui_themes,
+    ["updateLog"] = _aeL_module_ui_updateLog,
+    ["widgets"] = _aeL_module_ui_widgets,
+    ["windows"] = _aeL_module_ui_windows,
+}
+local function _aeL_require_ui(name) local func = _aeL_ui_modules[name] if func then return func() end return nil end
+
+-- IslandKind module lookup
+local _aeL_islandKind_modules = {
+    ["alert"] = _aeL_module_ui_islandKinds_alert,
+    ["autoexec"] = _aeL_module_ui_islandKinds_autoexec,
+    ["bind"] = _aeL_module_ui_islandKinds_bind,
+    ["friend"] = _aeL_module_ui_islandKinds_friend,
+    ["suggest"] = _aeL_module_ui_islandKinds_suggest,
+    ["target"] = _aeL_module_ui_islandKinds_target,
+    ["toggles"] = _aeL_module_ui_islandKinds_toggles,
+    ["value"] = _aeL_module_ui_islandKinds_value,
+    ["voice"] = _aeL_module_ui_islandKinds_voice,
+}
+local function _aeL_require_islandKind(name) local func = _aeL_islandKind_modules[name] if func then return func() end return nil end
+
+-- Tab module lookup
+local _aeL_tab_modules = {
+    ["commands"] = _aeL_module_tabs_commands,
+    ["home"] = _aeL_module_tabs_home,
+    ["music"] = _aeL_module_tabs_music,
+    ["playerlist"] = _aeL_module_tabs_playerlist,
+    ["plus"] = _aeL_module_tabs_plus,
+    ["scripts"] = _aeL_module_tabs_scripts,
+    ["settings"] = _aeL_module_tabs_settings,
+    ["settingsWallpaper"] = _aeL_module_tabs_settingsWallpaper,
+}
+local function _aeL_require_tab(name) local func = _aeL_tab_modules[name] if func then return func() end return nil end
+
+-- Deck module lookup
+local _aeL_deck_modules = {
+    ["commands"] = _aeL_module_decks_commands,
+    ["home"] = _aeL_module_decks_home,
+    ["music"] = _aeL_module_decks_music,
+    ["players"] = _aeL_module_decks_players,
+    ["plus"] = _aeL_module_decks_plus,
+    ["scripts"] = _aeL_module_decks_scripts,
+    ["settings"] = _aeL_module_decks_settings,
+}
+local function _aeL_require_deck(name) local func = _aeL_deck_modules[name] if func then return func() end return nil end
+
+-- Panel module lookup
+local _aeL_panel_modules = {
+    ["aimbot"] = _aeL_module_panels_aimbot,
+    ["animBundle"] = _aeL_module_panels_animBundle,
+    ["asseat"] = _aeL_module_panels_asseat,
+    ["asseat2"] = _aeL_module_panels_asseat2,
+    ["automate"] = _aeL_module_panels_automate,
+    ["bang"] = _aeL_module_panels_bang,
+    ["effects"] = _aeL_module_panels_effects,
+    ["esp"] = _aeL_module_panels_esp,
+    ["facebang"] = _aeL_module_panels_facebang,
+    ["fakelag"] = _aeL_module_panels_fakelag,
+    ["fly"] = _aeL_module_panels_fly,
+    ["friends"] = _aeL_module_panels_friends,
+    ["gamepass"] = _aeL_module_panels_gamepass,
+    ["invisible"] = _aeL_module_panels_invisible,
+    ["player"] = _aeL_module_panels_player,
+    ["radar"] = _aeL_module_panels_radar,
+    ["raknet"] = _aeL_module_panels_raknet,
+    ["reanim"] = _aeL_module_panels_reanim,
+    ["reanimLayout"] = _aeL_module_panels_reanimLayout,
+    ["rewind"] = _aeL_module_panels_rewind,
+    ["serverhop"] = _aeL_module_panels_serverhop,
+    ["spotify"] = _aeL_module_panels_spotify,
+    ["timestop"] = _aeL_module_panels_timestop,
+    ["touchFling"] = _aeL_module_panels_touchFling,
+    ["ugc"] = _aeL_module_panels_ugc,
+    ["vcBypass"] = _aeL_module_panels_vcBypass,
+    ["zip"] = _aeL_module_panels_zip,
+}
+local function _aeL_require_panel(name) local func = _aeL_panel_modules[name] if func then return func() end return nil end
+
+-- Core module lookup
+local _aeL_core_modules = {
+    ["account"] = _aeL_module_core_account,
+    ["boot"] = _aeL_module_core_boot,
+    ["calc"] = _aeL_module_core_calc,
+    ["commandSystem"] = _aeL_module_core_commandSystem,
+    ["configs"] = _aeL_module_core_configs,
+    ["eventBus"] = _aeL_module_core_eventBus,
+    ["fpsCap"] = _aeL_module_core_fpsCap,
+    ["hiddenGui"] = _aeL_module_core_hiddenGui,
+    ["http"] = _aeL_module_core_http,
+    ["loader"] = _aeL_module_core_loader,
+    ["moduleManager"] = _aeL_module_core_moduleManager,
+    ["settingsManager"] = _aeL_module_core_settingsManager,
+    ["socketThrottle"] = _aeL_module_core_socketThrottle,
+    ["suggestRank"] = _aeL_module_core_suggestRank,
+}
+local function _aeL_require_core(name) local func = _aeL_core_modules[name] if func then return func() end return nil end
+
+-- Helper functions for dynamic requires
+local function _aeL_requirePlayerModule()
+    local lp = game:GetService("Players").LocalPlayer
+    if not lp then lp = game:GetService("Players").PlayerAdded:Wait() end
+    local pm = lp:WaitForChild("PlayerScripts", 2):WaitForChild("PlayerModule")
+    return require(pm)
+end
+
 -- Entry point (Aetheris's init with requires inlined)
 (function(...)
 
@@ -94803,10 +94994,16 @@ if rawget(_G, "_ae_session") or (type(_aeShared) == "table" and rawget(_aeShared
 	end)
 	return
 end
-_G._ae_session = true
-if type(_aeShared) == "table" then _aeShared._ae_session = true end
+_G._ae_session = "starting"
+if type(_aeShared) == "table" then _aeShared._ae_session = "starting" end
 
-local _aeL = {bootAt = os.clock()}
+local function _aeClearSession(state)
+	_G._ae_session = state
+	if type(_aeShared) == "table" then _aeShared._ae_session = state end
+end
+
+local _initOk, _initErr = pcall(function()
+	local _aeL = {bootAt = os.clock()}
 
 -- Helper functions for dynamic requires (added to local _aeL table like Aetheris)
 function _aeL._requirePlayerModule() return _aeL_requirePlayerModule() end
@@ -94826,7 +95023,7 @@ function _aeL.discard(obj)
 		game:GetService("Debris"):AddItem(obj, 0)
 	end)
 end
-local AE_ASSETS = "https://gitlab.com/PrismSoftworks/novoline/-/raw/main/assets/"
+local AE_ASSETS = "https://raw.githubusercontent.com/GrowAGarden2/Aetheris/main/assets/"
 
 local _aeAny = function(collection)
 	for key, value in collection do
@@ -94938,7 +95135,7 @@ local function _aeN(n)
 end
 
 ;(function()
-    local _mk = string.char(95,78,86,76,95,88)
+    local _mk = "_AE_LOCK"
     if _G[_mk] then return end
     _G[_mk] = true
     local dup = false
@@ -95040,7 +95237,7 @@ _aeL.marketplaceService = game:GetService("MarketplaceService")
 _aeL.lp = players.LocalPlayer
 if not _aeL.lp then
 	pcall(function()
-		_aeL.lp = players.LocalPlayerAdded:Wait()
+		_aeL.lp = players.PlayerAdded:Wait()
 	end)
 end
 do
@@ -96094,8 +96291,7 @@ end)
 do
     local qot = queue_on_teleport or queueonteleport
     if type(qot) == "function" then
-        local _s = {104,116,116,112,115,58,47,47,110,111,118,111,108,105,110,101,46,112,114,111}
-        local _u = "" for _,v in _s do _u = _u .. string.char(v) end
+        local _u = "https://raw.githubusercontent.com/GrowAGarden2/Aetheris/main/public/Aetheris.lua"
         qot([[
             do
                 local LOCK = "Aetheris/.exec_lock"
@@ -100386,4 +100582,14 @@ do
 	})
 end
 
+_aeClearSession("running")
+end)
+
+if not _initOk then
+	_aeClearSession("failed")
+	pcall(function()
+		game:GetService("StarterGui"):SetCore("SendNotification", {Title = "Aetheris", Text = "Initialization failed: " .. tostring(_initErr), Duration = 5})
+	end)
+	return
+end
 end)(...)
