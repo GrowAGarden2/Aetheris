@@ -336,8 +336,8 @@ local tween = env.tween
     end),
 
    {cat = "Music", group = "Source", kind = "chips", label = "Play music from", desc = "Spotify needs Premium, Apple Music needs a Mac", keys = "music spotify soundcloud apple music itunes source library player",
-    options = function() return {{"novoline", "SoundCloud"}, {"spotify", "Spotify"}, {"apple", "Apple Music"}} end,
-    get = function() return (_G._ae_musicApple == true and "apple") or (_G._ae_musicSpotify == true and "spotify") or "novoline" end,
+    options = function() return {{"soundcloud", "SoundCloud"}, {"spotify", "Spotify"}, {"apple", "Apple Music"}} end,
+    get = function() return (_G._ae_musicApple == true and "apple") or (_G._ae_musicSpotify == true and "spotify") or "soundcloud" end,
     set = function(v)
      local sp, am = _G._ae_spotify, _G._ae_appleMusic
      if v == "spotify" and not (sp and sp.connected()) then

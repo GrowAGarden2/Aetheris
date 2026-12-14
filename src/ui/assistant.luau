@@ -275,7 +275,7 @@ return function()
 		if not table.find(A.files(), path) then return nil, "No such file. Use a path from the source file list." end
 		local body, status = A.blobs[path], nil
 		if not body then body, status = fetch(REPO .. "/raw/main/src/" .. path) end
-		if not body then return nil, "Could not download this file, GitLab answered " .. tostring(status) .. "." end
+		if not body then return nil, "Could not download this file, GitHub answered " .. tostring(status) .. "." end
 		if type(body) == "string" then
 			body = string.split(body, "\n")
 			A.blobs[path] = body
@@ -706,7 +706,7 @@ return function()
 			'{"type":"read","path":"panels/vcBypass.luau","line":1} returns up to 400 lines of a Aetheris source file, starting at that line.',
 			'{"type":"grep","path":"tabs/music.luau","find":"text"} lists the lines of that file that contain the text. Use it to find the right place in a large file.',
 			TOOL_NOTES,
-			"Aetheris source files, under src/ in its GitLab repository: " .. table.concat(A.files(), ", ") .. ".",
+			"Aetheris source files, under src/ in its GitHub repository: " .. table.concat(A.files(), ", ") .. ".",
 			"Actions you may use:",
 			'{"type":"command","text":"name and arguments"} runs one of the commands listed at the end. Player arguments accept the start of a name.',
 			'{"type":"theme","name":"' .. table.concat(_G._ae_themeNames and _G._ae_themeNames() or {}, " | ") .. '"} or {"type":"theme","color":"#RRGGBB"} changes the look.',

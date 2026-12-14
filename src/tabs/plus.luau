@@ -32,7 +32,7 @@ local tween = env.tween
             task.wait(0.25)
         end
         _plus_client_state = "missing"
-        warn("novoline: nametags_client not found for Plus tab")
+        warn("aetheris: nametags_client not found for Plus tab")
     end)
 
     local _plus_cmd_list = {
