@@ -4706,33 +4706,41 @@ end
 c.makeFloatingPanel=function(d)
 d=d or{}
 
-local e=c.createInstance("ScreenGui",{
+
+local e=game:GetService"Players"
+local f=e.LocalPlayer
+if not f then
+f=e.PlayerAdded:Wait()
+end
+local g=f:WaitForChild"PlayerGui"
+
+local h=c.createInstance("ScreenGui",{
 Name=d.title and(d.title:gsub("%s+","").."Panel")or"FloatingPanel",
 ResetOnSpawn=false,
 ZIndexBehavior=Enum.ZIndexBehavior.Sibling,
 DisplayOrder=d.displayOrder or 10,
-Parent=game:GetService"Players".LocalPlayer:WaitForChild"PlayerGui"
+Parent=g
 })
 
-local f=c.createInstance("Frame",{
+local i=c.createInstance("Frame",{
 Name="MainFrame",
 Size=d.size or UDim2.new(0,400,0,300),
 Position=d.position or UDim2.new(0.5,-200,0.5,-150),
 BackgroundColor3=c.C.Background,
 BorderSizePixel=0,
 ClipsDescendants=true,
-Parent=e
+Parent=h
 })
 
-c.createInstance("UICorner",{CornerRadius=UDim.new(0,8),Parent=f})
+c.createInstance("UICorner",{CornerRadius=UDim.new(0,8),Parent=i})
 c.createInstance("UIStroke",{
 Color=c.C.Border,
 Thickness=1,
-Parent=f
+Parent=i
 })
 
 
-local g=c.createInstance("ImageLabel",{
+local j=c.createInstance("ImageLabel",{
 Name="Shadow",
 Size=UDim2.new(1,20,1,20),
 Position=UDim2.new(0,-10,0,-10),
@@ -4743,26 +4751,26 @@ ImageTransparency=0.5,
 ScaleType=Enum.ScaleType.Slice,
 SliceCenter=Rect.new(10,10,118,118),
 ZIndex=-1,
-Parent=f
+Parent=i
 })
 
 
-local h=c.createInstance("Frame",{
+local k=c.createInstance("Frame",{
 Name="Content",
 Size=UDim2.new(1,0,1,-40),
 Position=UDim2.new(0,0,0,40),
 BackgroundTransparency=1,
-Parent=f
+Parent=i
 })
 
 
-local i=c.makePanelTitleBar{
+local l=c.makePanelTitleBar{
 title=d.title or"Panel",
-parent=f,
+parent=i,
 onClose=function()
-c.tween(f,{Size=UDim2.new(0,0,0,0),Position=UDim2.new(0.5,0,0.5,0)},0.2)
+c.tween(i,{Size=UDim2.new(0,0,0,0),Position=UDim2.new(0.5,0,0.5,0)},0.2)
 task.delay(0.2,function()
-e:Destroy()
+h:Destroy()
 if d.onClose then d.onClose()end
 end)
 end,
@@ -4770,35 +4778,35 @@ onMinimize=d.onMinimize
 }
 
 
-c.makeDraggable(f,i)
+c.makeDraggable(i,l)
 
 
-local j={
-ScreenGui=e,
-MainFrame=f,
-Content=h,
-TitleBar=i,
-Shadow=g,
+local m={
+ScreenGui=h,
+MainFrame=i,
+Content=k,
+TitleBar=l,
+Shadow=j,
 OnClose=d.onClose
 }
 
-function j.Destroy(k)
-e:Destroy()
+function m.Destroy(n)
+h:Destroy()
 end
 
-function j.SetTitle(k,l)
-i.Title.Text=l
+function m.SetTitle(n,o)
+l.Title.Text=o
 end
 
-function j.SetSize(k,l)
-f.Size=l
+function m.SetSize(n,o)
+i.Size=o
 end
 
-function j.SetPosition(k,l)
-f.Position=l
+function m.SetPosition(n,o)
+i.Position=o
 end
 
-return j
+return m
 end
 
 
@@ -4928,77 +4936,85 @@ c.notify=function(d,e,f,g)
 f=f or 4
 g=g or"info"
 
-local h=game:GetService"Players".LocalPlayer:WaitForChild"PlayerGui":FindFirstChild"AetherisNotifications"
-if not h then
-h=c.createInstance("ScreenGui",{
+
+local h=game:GetService"Players"
+local i=h.LocalPlayer
+if not i then
+i=h.PlayerAdded:Wait()
+end
+local j=i:WaitForChild"PlayerGui"
+
+local k=j:FindFirstChild"AetherisNotifications"
+if not k then
+k=c.createInstance("ScreenGui",{
 Name="AetherisNotifications",
 ResetOnSpawn=false,
 ZIndexBehavior=Enum.ZIndexBehavior.Sibling,
 DisplayOrder=100,
-Parent=game:GetService"Players".LocalPlayer:WaitForChild"PlayerGui"
+Parent=j
 })
 end
 
-local i=h:FindFirstChild"Container"
-if not i then
-i=c.createInstance("Frame",{
+local l=k:FindFirstChild"Container"
+if not l then
+l=c.createInstance("Frame",{
 Name="Container",
 Size=UDim2.new(0,350,1,-20),
 Position=UDim2.new(1,-360,0,10),
 BackgroundTransparency=1,
-Parent=h
+Parent=k
 })
 
 c.createInstance("UIListLayout",{
 VerticalAlignment=Enum.VerticalAlignment.Bottom,
 Padding=UDim.new(0,10),
-Parent=i
+Parent=l
 })
 end
 
-local j={
+local m={
 info=c.C.Accent,
 success=c.C.Success,
 warning=c.C.Warning,
 error=c.C.Danger
 }
 
-local k=c.createInstance("Frame",{
+local n=c.createInstance("Frame",{
 Name="Notification_"..#c.notifications+1,
 Size=UDim2.new(1,0,0,0),
 BackgroundColor3=c.C.Background,
 BorderSizePixel=0,
 ClipsDescendants=true,
-Parent=i
+Parent=l
 })
 
-c.createInstance("UICorner",{CornerRadius=UDim.new(0,8),Parent=k})
-c.createInstance("UIStroke",{Color=j[g],Thickness=2,Parent=k})
+c.createInstance("UICorner",{CornerRadius=UDim.new(0,8),Parent=n})
+c.createInstance("UIStroke",{Color=m[g],Thickness=2,Parent=n})
 
 
 c.createInstance("Frame",{
 Name="Bar",
 Size=UDim2.new(0,4,1,0),
-BackgroundColor3=j[g],
+BackgroundColor3=m[g],
 BorderSizePixel=0,
-Parent=k
+Parent=n
 })
 
 
-local l=c.createInstance("Frame",{
+local o=c.createInstance("Frame",{
 Name="Content",
 Size=UDim2.new(1,-20,1,-10),
 Position=UDim2.new(0,15,0,5),
 BackgroundTransparency=1,
-Parent=k
+Parent=n
 })
 
 c.createInstance("UIListLayout",{
 Padding=UDim.new(0,4),
-Parent=l
+Parent=o
 })
 
-local m=c.createInstance("TextLabel",{
+local p=c.createInstance("TextLabel",{
 Name="Title",
 Size=UDim2.new(1,0,0,20),
 BackgroundTransparency=1,
@@ -5008,10 +5024,10 @@ TextSize=14,
 Font=Enum.Font.GothamBold,
 TextXAlignment=Enum.TextXAlignment.Left,
 TextWrapped=true,
-Parent=l
+Parent=o
 })
 
-local n=c.createInstance("TextLabel",{
+local q=c.createInstance("TextLabel",{
 Name="Text",
 Size=UDim2.new(1,0,0,0),
 BackgroundTransparency=1,
@@ -5021,46 +5037,46 @@ TextSize=13,
 Font=Enum.Font.Gotham,
 TextXAlignment=Enum.TextXAlignment.Left,
 TextWrapped=true,
-Parent=l
+Parent=o
 })
 
 
 local function updateSize()
-local o=n.TextBounds.Y
-local p=m.TextBounds.Y
-local q=p+o+20
-k.Size=UDim2.new(1,0,0,q)
+local r=q.TextBounds.Y
+local s=p.TextBounds.Y
+local t=s+r+20
+n.Size=UDim2.new(1,0,0,t)
 end
 
-n:GetPropertyChangedSignal"TextBounds":Connect(updateSize)
-m:GetPropertyChangedSignal"TextBounds":Connect(updateSize)
+q:GetPropertyChangedSignal"TextBounds":Connect(updateSize)
+p:GetPropertyChangedSignal"TextBounds":Connect(updateSize)
 task.defer(updateSize)
 
 
-k.Position=UDim2.new(1,0,1,0)
-c.tween(k,{Position=UDim2.new(0,0,1,0)},0.3,Enum.EasingStyle.Back)
+n.Position=UDim2.new(1,0,1,0)
+c.tween(n,{Position=UDim2.new(0,0,1,0)},0.3,Enum.EasingStyle.Back)
 
 
 task.delay(f,function()
-if k.Parent then
-c.tween(k,{Position=UDim2.new(1,0,1,0)},0.2)
+if n.Parent then
+c.tween(n,{Position=UDim2.new(1,0,1,0)},0.2)
 task.delay(0.2,function()
-if k.Parent then k:Destroy()end
+if n.Parent then n:Destroy()end
 end)
 end
 end)
 
 
-k.InputBegan:Connect(function(o)
-if o.UserInputType==Enum.UserInputType.MouseButton1 then
-c.tween(k,{Position=UDim2.new(1,0,1,0)},0.2)
+n.InputBegan:Connect(function(r)
+if r.UserInputType==Enum.UserInputType.MouseButton1 then
+c.tween(n,{Position=UDim2.new(1,0,1,0)},0.2)
 task.delay(0.2,function()
-if k.Parent then k:Destroy()end
+if n.Parent then n:Destroy()end
 end)
 end
 end)
 
-table.insert(c.notifications,k)
+table.insert(c.notifications,n)
 end
 
 
