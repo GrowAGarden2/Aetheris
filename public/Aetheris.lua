@@ -94989,6 +94989,7 @@ end
 
 do
 	_aeL_core_socketThrottle()({
+	_aeL = _aeL,
 		_genv = _genv,
 		_nvN = _nvN,
 	})
@@ -96243,6 +96244,7 @@ function _G._nvFitText(label, maxSize, minSize)
 end
 do
 	_aeL_ui_fades()({
+	_aeL = _aeL,
 		_nvAny = _nvAny,
 		runService = runService,
 		tweenService = tweenService,
@@ -96340,6 +96342,7 @@ end
 
 do
 	_aeL_ui_microKit()({
+	_aeL = _aeL,
 		C = C,
 		createInstance = createInstance,
 		tween = tween,
@@ -96348,6 +96351,7 @@ end
 
 do
 	_aeL_ui_glassSlider()({
+	_aeL = _aeL,
 		createInstance = createInstance,
 		tween = tween,
 		userInputService = userInputService,
@@ -96387,6 +96391,7 @@ local sg = createInstance("ScreenGui", { Name = "GlassCommandBar", ResetOnSpawn 
 _G._ae_stealthParent(sg)
 if not pcall(function()
 	_aeL_ui_haptics()({
+	_aeL = _aeL,
 		container = sg,
 		userInputService = userInputService,
 	})
@@ -96920,11 +96925,13 @@ local _fixedPanels = {}
 _G._ae_glassParts = setmetatable({}, {__mode = "k"})
 do
 	_aeL_ui_glass()({
+	_aeL = _aeL,
 		createInstance = createInstance,
 	})
 end
 do
 	_aeL_ui_themePresets()({
+	_aeL = _aeL,
 		C = C,
 		createInstance = createInstance,
 		tween = tween,
@@ -97159,7 +97166,8 @@ do
 		_aeL = _aeL,
 		_safeLoadstring = _safeLoadstring,
 	})
-	_aeL_ui_commandIcons()({})
+	_aeL_ui_commandIcons()({
+	_aeL = _aeL,})
 end
 
 
@@ -97375,6 +97383,7 @@ contentArea.Visible = false
 
 do
  _aeL_features_artwork()({
+	_aeL = _aeL,
  	_genv = _genv,
  	createInstance = createInstance,
  	sg = sg,
@@ -98095,6 +98104,7 @@ end
 
 function _G._ae_utilitySlider(parent,label,initial,minimum,maximum,onChange,formatValue)
 return _aeL_ui_slider()({
+	_aeL = _aeL,
 	createInstance = createInstance,
 }, parent, label, initial, minimum, maximum, onChange, formatValue)
 end
@@ -98106,11 +98116,13 @@ do
 end
 
 do
-	_aeL_features_lyrics()({})
+	_aeL_features_lyrics()({
+	_aeL = _aeL,})
 end
 
 do
 	_aeL_ui_lyricFlow()({
+	_aeL = _aeL,
 		createInstance = createInstance,
 	})
 end
@@ -98129,6 +98141,7 @@ end
 
 function _G._ae_mountInlineMusic(panel,library,nowPlaying,header,subtitle,onOpen)
 return _aeL_ui_inlineMusic()({
+	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -98277,6 +98290,7 @@ end
 
 ;(function()
 return _aeL_ui_windows()({
+	_aeL = _aeL,
 	tween = tween,
 })
 end)()
@@ -99028,6 +99042,7 @@ _cs._nvDragOwner = nil
 _G._ae_csRef = _cs
 _cs.makePanelDraggable = function(pnl, bar, onMove, onDragStart, onDragEnd)
 return _aeL_ui_panelDrag()({
+	_aeL = _aeL,
 	_cs = _cs,
 	runService = runService,
 	userInputService = userInputService,
@@ -99043,6 +99058,7 @@ _cs.invisPanel = nil
 
 _cs.nvPop = (function()
 return _aeL_ui_nvPop()({
+	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -99087,6 +99103,7 @@ end)()
 
 ;(function()
 return _aeL_panels_invisible()({
+	_aeL = _aeL,
 	C = C,
 	_cs = _cs,
 	createInstance = createInstance,
@@ -99397,6 +99414,7 @@ _G._initReanimPanel = _initReanimPanel
 
 _G._ae_popKit = (function()
 return _aeL_ui_popKit()({
+	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -99580,6 +99598,7 @@ end
 
 _G._nvMakeTeamHideDropdown = function(parent, yOff, zBase, onHeight)
 return _aeL_ui_teamDropdown()({
+	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -99588,6 +99607,7 @@ end
 
 _G._nvMakeSelectDropdown = function(parent, yOff, zBase, opts)
 return _aeL_ui_selectDropdown()({
+	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -99642,6 +99662,7 @@ end
 
 _G._ae_popC = (function()
 return _aeL_ui_panelKit()({
+	_aeL = _aeL,
 	C = C,
 	createInstance = createInstance,
 	tween = tween,
@@ -100317,7 +100338,8 @@ end)() end
 
 
 do (function()
-return _aeL_features_coverColor()({})
+return _aeL_features_coverColor()({
+	_aeL = _aeL,})
 end)() end
 
 pcall(function()
