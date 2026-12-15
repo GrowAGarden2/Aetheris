@@ -2794,7 +2794,7 @@ function _G._ae_reveal(root,delay,rise)
  end)
 end
 _aeL._aeChrome ={Wallpaper=true,UtilitySurface=true,WpOverlay=true,PanelOverlay=true,BlueCornerGlow=true,ResizeHandle=true,ResizeGrip=true,SurfaceShine=true,Header=false}
-_aeL._NV_FADE_PX=36
+_aeL._AE_FADE_PX=36
 function _G._ae_scrollFade(scroll)
  if not(scroll and scroll:IsA("ScrollingFrame")and scroll.Parent)or scroll:GetAttribute("_aeFade")then return end
  local horizontal=scroll.ScrollingDirection==Enum.ScrollingDirection.X
@@ -2835,8 +2835,8 @@ function _G._ae_scrollFade(scroll)
   if view<=0 then return end
   local above=math.max(pos,0)
   local below=math.max(canvas-view-pos,0)
-  local topLen=math.min(above,_aeL._NV_FADE_PX)/view
-  local bottomLen=math.min(below,_aeL._NV_FADE_PX)/view
+  local topLen=math.min(above,_aeL._AE_FADE_PX)/view
+  local bottomLen=math.min(below,_aeL._AE_FADE_PX)/view
   local keys={NumberSequenceKeypoint.new(0,above>.5 and 1 or 0)}
   if topLen>.002 then keys[#keys+1]=NumberSequenceKeypoint.new(math.min(topLen,.45),0)end
   if bottomLen>.002 then keys[#keys+1]=NumberSequenceKeypoint.new(math.max(1-bottomLen,.55),0)end
