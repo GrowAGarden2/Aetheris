@@ -314,16 +314,24 @@ bundle = '''--[[
 
 '''
 
-# 1. FORWARD DECLARE ALL MODULE FACTORY LOCALS AND HELPER FUNCTIONS (global scope)
-print("Forward declaring module factories and helpers...")
+# 1. FORWARD DECLARE HELPER FUNCTIONS AND REGISTRY TABLES (global scope)
+# Use registry TABLES instead of individual locals to avoid 200-local limit
+print("Forward declaring registry tables and helpers...")
 all_module_paths = sorted([p for p in modules.keys() if p != "init"])
-bundle += "-- Forward declarations for all module factories\n"
-for path in all_module_paths:
-    func_name = m2f(path)
-    bundle += f"local {func_name}\n"
+
+# Forward declare registry tables (7 tables instead of 189 locals)
+bundle += "-- Forward declarations for registry tables\n"
+bundle += "local _aeL_feature_modules\n"
+bundle += "local _aeL_command_modules\n"
+bundle += "local _aeL_ui_modules\n"
+bundle += "local _aeL_islandKind_modules\n"
+bundle += "local _aeL_tab_modules\n"
+bundle += "local _aeL_deck_modules\n"
+bundle += "local _aeL_panel_modules\n"
+bundle += "local _aeL_core_modules\n"
 bundle += "\n"
 
-# Forward declare all helper functions so module factories can capture them as upvalues
+# Forward declare helper functions (10 helpers)
 bundle += "-- Forward declarations for helper functions (must be before module definitions)\n"
 bundle += "local _aeL_require_feature\n"
 bundle += "local _aeL_require_command\n"
@@ -337,7 +345,23 @@ bundle += "local _aeL_requirePlayerModule\n"
 bundle += "local _aeL_requireModuleScript\n"
 bundle += "\n"
 
+# Initialize registry tables as empty tables (before module definitions so helpers can reference them)
+bundle += "-- Initialize registry tables as empty tables\n"
+bundle += "_aeL_feature_modules = {}\n"
+bundle += "_aeL_command_modules = {}\n"
+bundle += "_aeL_ui_modules = {}\n"
+bundle += "_aeL_islandKind_modules = {}\n"
+bundle += "_aeL_tab_modules = {}\n"
+bundle += "_aeL_deck_modules = {}\n"
+bundle += "_aeL_panel_modules = {}\n"
+bundle += "_aeL_core_modules = {}\n"
+bundle += "\n"
+
+# Module factories will be assigned to registry tables later - no individual forward declarations needed
+# This avoids the 200 local limit (189 modules + 10 helpers + 7 tables = 206, but tables hold the factories)
+
 # 2. ALL MODULES AS LOCAL FUNCTIONS (global scope) - DEFINED BEFORE LOOKUP TABLES
+# Assign directly to registry tables to avoid 200 local limit
 print("Inlining all modules (definitions)...")
 
 for path in all_module_paths:
@@ -367,88 +391,43 @@ for path in all_module_paths:
     content = content.replace("_nv_execCmd", "_ae_execCmd")
     content = content.replace("_G._nv_execCmd", "_G._ae_execCmd")
 
-    # Add module function - ASSIGNMENT to forward-declared local (not new local declaration)
+    # Determine which registry table this module belongs to
+    if path.startswith("features/"):
+        registry = "_aeL_feature_modules"
+        key = path.split("/")[-1]
+    elif path.startswith("commands/"):
+        registry = "_aeL_command_modules"
+        key = path.split("/")[-1]
+    elif path.startswith("ui/islandKinds/"):
+        registry = "_aeL_islandKind_modules"
+        key = path.split("/")[-1]
+    elif path.startswith("ui/"):
+        registry = "_aeL_ui_modules"
+        key = path.split("/")[-1]
+    elif path.startswith("tabs/"):
+        registry = "_aeL_tab_modules"
+        key = path.split("/")[-1]
+    elif path.startswith("decks/"):
+        registry = "_aeL_deck_modules"
+        key = path.split("/")[-1]
+    elif path.startswith("panels/"):
+        registry = "_aeL_panel_modules"
+        key = path.split("/")[-1]
+    elif path.startswith("core/"):
+        registry = "_aeL_core_modules"
+        key = path.split("/")[-1]
+    else:
+        registry = "_aeL_core_modules"
+        key = path.split("/")[-1]
+
+    # Add module function - assigned to registry table
     bundle += f"-- Module: {path}\n"
-    bundle += f"{func_name} = function()\n"
+    bundle += f"local {func_name} = function()\n"
     bundle += content
-    bundle += f"\nend\n\n"
+    bundle += f"\nend\n"
+    bundle += f"{registry}[\"{key}\"] = {func_name}\n\n"
 
-# 3. LOOKUP TABLES (global scope) - REFERENCING ALREADY-DEFINED LOCALS
-print("Building lookup tables...")
-
-# Feature lookup
-bundle += "-- Feature module lookup\n"
-bundle += "local _aeL_feature_modules = {\n"
-for path in sorted(feature_modules):
-    name = path.split("/")[-1]
-    func = m2f(path)
-    bundle += f'    ["{name}"] = {func},\n'
-bundle += "}\n\n"
-
-# Command lookup
-bundle += "-- Command module lookup\n"
-bundle += "local _aeL_command_modules = {\n"
-for path in sorted(command_modules):
-    name = path.split("/")[-1]
-    func = m2f(path)
-    bundle += f'    ["{name}"] = {func},\n'
-bundle += "}\n\n"
-
-# UI lookup
-bundle += "-- UI module lookup\n"
-bundle += "local _aeL_ui_modules = {\n"
-for path in sorted(ui_modules):
-    name = path.split("/")[-1]
-    func = m2f(path)
-    bundle += f'    ["{name}"] = {func},\n'
-bundle += "}\n\n"
-
-# IslandKind lookup
-bundle += "-- IslandKind module lookup\n"
-bundle += "local _aeL_islandKind_modules = {\n"
-for path in sorted(island_kind_modules):
-    name = path.split("/")[-1]
-    func = m2f(path)
-    bundle += f'    ["{name}"] = {func},\n'
-bundle += "}\n\n"
-
-# Tab lookup
-bundle += "-- Tab module lookup\n"
-bundle += "local _aeL_tab_modules = {\n"
-for path in sorted(tab_modules):
-    name = path.split("/")[-1]
-    func = m2f(path)
-    bundle += f'    ["{name}"] = {func},\n'
-bundle += "}\n\n"
-
-# Deck lookup
-bundle += "-- Deck module lookup\n"
-bundle += "local _aeL_deck_modules = {\n"
-for path in sorted(deck_modules):
-    name = path.split("/")[-1]
-    func = m2f(path)
-    bundle += f'    ["{name}"] = {func},\n'
-bundle += "}\n\n"
-
-# Panel lookup
-bundle += "-- Panel module lookup\n"
-bundle += "local _aeL_panel_modules = {\n"
-for path in sorted(panel_modules):
-    name = path.split("/")[-1]
-    func = m2f(path)
-    bundle += f'    ["{name}"] = {func},\n'
-bundle += "}\n\n"
-
-# Core lookup
-bundle += "-- Core module lookup\n"
-bundle += "local _aeL_core_modules = {\n"
-for path in sorted(core_modules):
-    name = path.split("/")[-1]
-    func = m2f(path)
-    bundle += f'    ["{name}"] = {func},\n'
-bundle += "}\n\n"
-
-# 4. HELPER FUNCTION IMPLEMENTATIONS (assigned to forward-declared locals)
+# 3. HELPER FUNCTION IMPLEMENTATIONS (assigned to forward-declared locals)
 print("Building helper function implementations...")
 
 # Feature require helper
@@ -579,63 +558,55 @@ init_content = re.sub(r'(?<!_)(?<!nvL)(?<!nv_)_nv([A-Z_]\w*)', r'_ae\1', init_co
 init_content = init_content.replace('_nvQuietNotify', '_aeQuietNotify')
 init_content = init_content.replace('_G._nvQuietNotify', '_G._aeQuietNotify')
 
-# Replace core module requires
+# Replace core module requires - use registry helper
 for cm in core_modules:
     name = cm.split("/")[-1]
-    func = m2f(cm)
-    init_content = init_content.replace(f'require("./core/{name}")', f'{func}()')
-    init_content = init_content.replace(f'require"./core/{name}"', f'{func}()')
+    init_content = init_content.replace(f'require("./core/{name}")', f'_aeL_require_core("{name}")')
+    init_content = init_content.replace(f'require"./core/{name}"', f'_aeL_require_core("{name}")')
 
-# Replace UI requires
+# Replace UI requires - use registry helper
 for um in ui_modules:
     name = um.split("/")[-1]
-    func = m2f(um)
-    init_content = init_content.replace(f'require("./ui/{name}")', f'{func}()')
-    init_content = init_content.replace(f'require"./ui/{name}"', f'{func}()')
+    init_content = init_content.replace(f'require("./ui/{name}")', f'_aeL_require_ui("{name}")')
+    init_content = init_content.replace(f'require"./ui/{name}"', f'_aeL_require_ui("{name}")')
 
-# Replace tab requires
+# Replace tab requires - use registry helper
 for tm in tab_modules:
     name = tm.split("/")[-1]
-    func = m2f(tm)
-    init_content = init_content.replace(f'require("./tabs/{name}")', f'{func}()')
-    init_content = init_content.replace(f'require"./tabs/{name}"', f'{func}()')
+    init_content = init_content.replace(f'require("./tabs/{name}")', f'_aeL_require_tab("{name}")')
+    init_content = init_content.replace(f'require"./tabs/{name}"', f'_aeL_require_tab("{name}")')
 
-# Replace deck requires
+# Replace deck requires - use registry helper
 for dm in deck_modules:
     name = dm.split("/")[-1]
-    func = m2f(dm)
-    init_content = init_content.replace(f'require("./decks/{name}")', f'{func}()')
-    init_content = init_content.replace(f'require"./decks/{name}"', f'{func}()')
+    init_content = init_content.replace(f'require("./decks/{name}")', f'_aeL_require_deck("{name}")')
+    init_content = init_content.replace(f'require"./decks/{name}"', f'_aeL_require_deck("{name}")')
 
-# Replace panel requires
+# Replace panel requires - use registry helper
 for pm in panel_modules:
     name = pm.split("/")[-1]
-    func = m2f(pm)
-    init_content = init_content.replace(f'require("./panels/{name}")', f'{func}()')
-    init_content = init_content.replace(f'require"./panels/{name}"', f'{func}()')
+    init_content = init_content.replace(f'require("./panels/{name}")', f'_aeL_require_panel("{name}")')
+    init_content = init_content.replace(f'require"./panels/{name}"', f'_aeL_require_panel("{name}")')
 
-# Replace feature requires
+# Replace feature requires - use registry helper
 for fm in feature_modules:
     name = fm.split("/")[-1]
-    func = m2f(fm)
-    init_content = init_content.replace(f'require("./features/{name}")', f'{func}()')
-    init_content = init_content.replace(f'require"./features/{name}"', f'{func}()')
+    init_content = init_content.replace(f'require("./features/{name}")', f'_aeL_require_feature("{name}")')
+    init_content = init_content.replace(f'require"./features/{name}"', f'_aeL_require_feature("{name}")')
 
-# Replace command requires
+# Replace command requires - use registry helper
 for cm in command_modules:
     name = cm.split("/")[-1]
-    func = m2f(cm)
-    init_content = init_content.replace(f'require("./commands/{name}")', f'{func}()')
-    init_content = init_content.replace(f'require"./commands/{name}"', f'{func}()')
+    init_content = init_content.replace(f'require("./commands/{name}")', f'_aeL_require_command("{name}")')
+    init_content = init_content.replace(f'require"./commands/{name}"', f'_aeL_require_command("{name}")')
 
-# Replace islandKind requires
+# Replace islandKind requires - use registry helper
 for ik in island_kind_modules:
     name = ik.split("/")[-1]
-    func = m2f(ik)
-    init_content = init_content.replace(f'require("./ui/islandKinds/{name}")', f'{func}()')
-    init_content = init_content.replace(f'require"./ui/islandKinds/{name}"', f'{func}()')
-    init_content = init_content.replace(f'require("./islandKinds/{name}")', f'{func}()')
-    init_content = init_content.replace(f'require"./islandKinds/{name}"', f'{func}()')
+    init_content = init_content.replace(f'require("./ui/islandKinds/{name}")', f'_aeL_require_islandKind("{name}")')
+    init_content = init_content.replace(f'require"./ui/islandKinds/{name}"', f'_aeL_require_islandKind("{name}")')
+    init_content = init_content.replace(f'require("./islandKinds/{name}")', f'_aeL_require_islandKind("{name}")')
+    init_content = init_content.replace(f'require"./islandKinds/{name}"', f'_aeL_require_islandKind("{name}")')
 
 # Replace dynamic feature/command requires in init
 init_content = init_content.replace('require("./features/"..k)', '_aeL_require_feature(k)')

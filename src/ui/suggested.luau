@@ -110,7 +110,7 @@ local _safeLoadstring = env._safeLoadstring
 			local title = tostring(s.title or s.id)
 			if q == "" or title:lower():find(q, 1, true) or tostring(s.dev or ""):lower():find(q, 1, true) then
 				out[#out + 1] = {
-					provider = "novoline", id = s.id, slug = s.id,
+					provider = "aetheris", id = s.id, slug = s.id,
 					title = title,
 					about = tostring(s.desc or ""),
 					author = s.dev,
