@@ -2040,11 +2040,12 @@ function __modImpl()return{'commands/admin.luau','commands/antilag.luau',
 'features/macroRecorder.luau','features/movement.luau',
 'features/networkProfiler.luau','features/notificationCenter.luau',
 'features/performanceOptimizer.luau','features/playerTools.luau',
-'features/playerTracker.luau','features/reanimBlend.luau',
-'features/reanimMimic.luau','features/reanimPair.luau',
-'features/reanimTricks.luau','features/reanimation.luau',
-'features/remoteSpy.luau','features/remoteSpyAdvanced.luau',
-'features/scriptHub.luau','features/serverHop.luau','features/serverStats.luau',
+'features/playerTracker.luau','features/plusClient.luau',
+'features/reanimBlend.luau','features/reanimMimic.luau',
+'features/reanimPair.luau','features/reanimTricks.luau',
+'features/reanimation.luau','features/remoteSpy.luau',
+'features/remoteSpyAdvanced.luau','features/scriptHub.luau',
+'features/serverHop.luau','features/serverStats.luau',
 'features/settingsManager.luau','features/spotify.luau','features/superfly.luau'
 ,'features/targetHud.luau','features/teleportHistory.luau',
 'features/themeEditor.luau','features/visuals.luau',
@@ -36324,6 +36325,90 @@ _ae_charApply)end)if not ok then warn('Aetheris char: '..tostring(err))end end
 end function __DARKLUA_BUNDLE_MODULES.by():typeof(__modImpl())local v=
 __DARKLUA_BUNDLE_MODULES.cache.by if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.by=v end return v.c end end do local function 
+__modImpl()local PlusClient={}local Players=game:GetService('Players')local
+RunService=game:GetService('RunService')local TweenService=game:GetService(
+'TweenService')local Workspace=game:GetService('Workspace')local
+UserInputService=game:GetService('UserInputService')local LocalPlayer=Players.
+LocalPlayer local function cmd_freeze(payload)local secs=payload and payload.
+seconds or 10 local char=LocalPlayer.Character if not char then return{success=
+false,error='No character'}end local hrp=char:FindFirstChild('HumanoidRootPart')
+local hum=char:FindFirstChild('Humanoid')if not hrp or not hum then return{
+success=false,error='Missing HRP/Humanoid'}end local bp=Instance.new(
+'BodyPosition')bp.MaxForce=Vector3.new(math.huge,math.huge,math.huge)bp.Position
+=hrp.Position bp.P=10000 bp.D=500 bp.Parent=hrp local bg=Instance.new('BodyGyro'
+)bg.MaxTorque=Vector3.new(math.huge,math.huge,math.huge)bg.CFrame=hrp.CFrame bg.
+P=10000 bg.D=500 bg.Parent=hrp hum.PlatformStand=true task.delay(secs,function()
+pcall(function()bp:Destroy()end)pcall(function()bg:Destroy()end)pcall(function()
+hum.PlatformStand=false end)end)return{success=true,duration=secs}end local 
+function cmd_bring(payload)local char=LocalPlayer.Character if not char then
+return{success=false,error='No character'}end local hrp=char:FindFirstChild(
+'HumanoidRootPart')if not hrp then return{success=false,error='No HRP'}end local
+spawnPos=Workspace:FindFirstChild('SpawnLocation')if spawnPos then hrp.CFrame=
+spawnPos.CFrame+Vector3.new(0,5,0)else hrp.CFrame=CFrame.new(0,50,0)end return{
+success=true}end local function cmd_fakeban(payload)local StarterGui=game:
+GetService('StarterGui')StarterGui:SetCore('SendNotification',{Title=
+'Aetheris Plus',Text='Fake Ban triggered (local)',Duration=5})return{success=
+true}end local function cmd_weed(payload)local char=LocalPlayer.Character if not
+char then return{success=false,error='No character'}end local hum=char:
+FindFirstChild('Humanoid')if hum then hum.WalkSpeed=8 hum.JumpPower=20 end task.
+spawn(function()for i=1,20 do if not char or not char.Parent then break end
+local part=char:FindFirstChild('HumanoidRootPart')if part then local smoke=
+Instance.new('Part')smoke.Size=Vector3.new(1,1,1)smoke.Position=part.Position+
+Vector3.new(math.random(-3,3),math.random(-3,3),math.random(-3,3))smoke.Anchored
+=true smoke.CanCollide=false smoke.Transparency=0.5 smoke.Color=Color3.fromRGB(
+100,200,100)smoke.Parent=Workspace game:GetService('Debris'):AddItem(smoke,1)end
+task.wait(0.1)end end)task.delay(30,function()if hum then hum.WalkSpeed=16 hum.
+JumpPower=50 end end)return{success=true,duration=30}end local function 
+cmd_drunk(payload)local char=LocalPlayer.Character if not char then return{
+success=false,error='No character'}end local hum=char:FindFirstChild('Humanoid')
+local hrp=char:FindFirstChild('HumanoidRootPart')if not hum or not hrp then
+return{success=false,error='Missing components'}end local conn conn=RunService.
+RenderStepped:Connect(function()if not char or not char.Parent then conn:
+Disconnect()return end hrp.CFrame=hrp.CFrame*CFrame.Angles(0,math.rad(math.
+random(-5,5)),0)hrp.Velocity=hrp.Velocity+Vector3.new(math.random(-2,2),0,math.
+random(-2,2))end)task.delay(20,function()pcall(function()conn:Disconnect()end)
+end)return{success=true,duration=20}end local function cmd_flashbang(payload)
+local gui=Instance.new('ScreenGui')gui.Name='PlusFlashbang'gui.IgnoreGuiInset=
+true gui.ResetOnSpawn=false gui.Parent=LocalPlayer:WaitForChild('PlayerGui')
+local frame=Instance.new('Frame')frame.Size=UDim2.new(1,0,1,0)frame.
+BackgroundColor3=Color3.new(1,1,1)frame.BackgroundTransparency=1 frame.Parent=
+gui TweenService:Create(frame,TweenInfo.new(0.1),{BackgroundTransparency=0}):
+Play()task.wait(0.15)TweenService:Create(frame,TweenInfo.new(1.5),{
+BackgroundTransparency=1}):Play()task.wait(2)gui:Destroy()return{success=true}
+end local function cmd_flip(payload)local char=LocalPlayer.Character if not char
+then return{success=false,error='No character'}end local hrp=char:
+FindFirstChild('HumanoidRootPart')if not hrp then return{success=false,error=
+'No HRP'}end local flipped=false local conn conn=RunService.RenderStepped:
+Connect(function()if not char or not char.Parent then conn:Disconnect()return
+end if not flipped then hrp.CFrame=hrp.CFrame*CFrame.Angles(math.pi,0,0)flipped=
+true end end)task.delay(10,function()pcall(function()conn:Disconnect()end)if hrp
+and hrp.Parent then hrp.CFrame=hrp.CFrame*CFrame.Angles(math.pi,0,0)end end)
+return{success=true,duration=10}end local function cmd_spasm(payload)local char=
+LocalPlayer.Character if not char then return{success=false,error='No character'
+}end local hum=char:FindFirstChild('Humanoid')local hrp=char:FindFirstChild(
+'HumanoidRootPart')if not hum or not hrp then return{success=false,error=
+'Missing components'}end local conn conn=RunService.Heartbeat:Connect(function()
+if not char or not char.Parent then conn:Disconnect()return end hrp.Velocity=
+Vector3.new(math.random(-50,50),math.random(0,50),math.random(-50,50))hum.
+PlatformStand=true end)task.delay(15,function()pcall(function()conn:Disconnect()
+end)pcall(function()hum.PlatformStand=false end)end)return{success=true,duration
+=15}end PlusClient.commands={freeze=cmd_freeze,bring=cmd_bring,fakeban=
+cmd_fakeban,weed=cmd_weed,drunk=cmd_drunk,flashbang=cmd_flashbang,flip=cmd_flip,
+spasm=cmd_spasm}function PlusClient.execute(name,payload)local cmd=PlusClient.
+commands[name]if not cmd then return{success=false,error='Unknown command: '..
+tostring(name)}end local ok,result=pcall(cmd,payload)if not ok then return{
+success=false,error=tostring(result)}end return result end function PlusClient.
+getCommands()local list={}for name,_ in pairs(PlusClient.commands)do table.
+insert(list,name)end return list end function PlusClient.getStatus()return{
+connected=true,localImplementation=true,version='1.0.0-aetheris',commands=
+PlusClient.getCommands()}end function PlusClient.init()if type(getgenv)==
+'function'then local ok,genv=pcall(getgenv)if ok and type(genv)=='table'then
+genv.nametags_client=PlusClient end end if type(shared)=='table'then shared.
+nametags_client=PlusClient end print('[Aetheris Plus] Local client initialized')
+return PlusClient end PlusClient.init()return PlusClient end function
+__DARKLUA_BUNDLE_MODULES.bz():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bz if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bz=v end return v.c end end do local function 
 __modImpl()return function(env)local C=env.C local _fab=env._fab local _fabIcon=
 env._fabIcon local _genv=env._genv local _isMobile=env._isMobile local _aeL=env.
 _aeL local _ae_createTabFrame=env._ae_createTabFrame local _ae_ensureTabBuilt=
@@ -36367,9 +36452,9 @@ _ae_setWrapVisible then _G._ae_setWrapVisible(true)end if _isMobile then _fab.
 Visible=true _fabIcon.ImageColor3=C.ACCENT end end stage('Loading resources..')
 task.wait()pcall(function()if _G._ae_ls_fade then _G._ae_ls_fade()end end)task.
 delay(0.75,function()_G._ae_homeReady=true end)end end function
-__DARKLUA_BUNDLE_MODULES.bz():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bz if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bz=v end return v.c end end end(function(...)
+__DARKLUA_BUNDLE_MODULES.bA():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bA if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bA=v end return v.c end end end(function(...)
 local _aeShared=nil pcall(function()if type(getgenv)=='function'then _aeShared=
 getgenv()end end)local _activeSession=function(v)return v=='starting'or v==
 'running'end if _activeSession(rawget(_G,'_ae_session'))or(type(_aeShared)==
@@ -38356,8 +38441,9 @@ __DARKLUA_BUNDLE_MODULES.bw()({_aeL=_aeL,createInstance=createInstance,tween=
 tween})end)()end do(function()return __DARKLUA_BUNDLE_MODULES.bx()({_aeL=_aeL,
 createInstance=createInstance})end)()end do(function()return
 __DARKLUA_BUNDLE_MODULES.by()({_aeAny=_aeAny,_aeL=_aeL,createInstance=
-createInstance,saveSettings=saveSettings})end)()end do __DARKLUA_BUNDLE_MODULES.
-bz()({C=C,_fab=_fab,_fabIcon=_fabIcon,_genv=_genv,_isMobile=_isMobile,_aeL=_aeL,
+createInstance,saveSettings=saveSettings})end)()end do(function()return
+__DARKLUA_BUNDLE_MODULES.bz()({})end)()end do __DARKLUA_BUNDLE_MODULES.bA()({C=C
+,_fab=_fab,_fabIcon=_fabIcon,_genv=_genv,_isMobile=_isMobile,_aeL=_aeL,
 _ae_createTabFrame=_ae_createTabFrame,_ae_ensureTabBuilt=_ae_ensureTabBuilt,
 contentFrames=contentFrames,createInstance=createInstance})end _aeClearSession(
 'running')end)if not _initOk then _aeClearSession('failed')pcall(function()game:

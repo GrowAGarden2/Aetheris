@@ -5550,6 +5550,12 @@ return require("./features/avatar")({
 })
 end)() end
 
+do (function()
+return require("./features/plusClient")({})
+end)() end
+
+
+
 do
 	require("./core/boot")({
 		C = C,
