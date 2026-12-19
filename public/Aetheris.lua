@@ -34647,6 +34647,8 @@ createInstance=bx}end do a.L(){_aeL=bc,players=bD,runService=bE,reg=_G.reg,stats
 =game:GetService'Stats',makeFloatingPanel=cu,makePanelTitleBar=cv,tween=tween,C=
 bI,createInstance=bx}end do a.M(){_aeL=bc,players=bD,runService=bE,reg=_G.reg,
 makeFloatingPanel=cu,makePanelTitleBar=cv,tween=tween,C=bI,createInstance=bx}end
+_G._ae_popKit=(function()return a.aD(){C=bI,createInstance=bx,tween=tween}end)()
+_G._ae_popC=(function()return a.aT(){C=bI,createInstance=bx,tween=tween}end)()
 do local cw=a.N()if type(cw)=='table'and type(cw.Init)=='function'then local cx,
 cy=pcall(cw.Init,{_aeL=bc,createInstance=bx,players=bD,runService=bE,C=bI,
 _ae_env=_ae_env})if not cx then warn(
@@ -35076,8 +35078,7 @@ aC(){C=bI,_cs=cz,_aeAny=be,_aeL=bc,_aeMakeSliderSwitch=_aeMakeSliderSwitch,
 _ae_accentColorSequence=_ae_accentColorSequence,_safeLoadstring=by,
 createInstance=bx,font=bJ,makeFloatingPanel=cu,makePanelTitleBar=cv,runService=
 bE,sfx=bR,tween=tween,tweenService=bC,userInputService=bF}end _G.
-_initReanimPanel=_initReanimPanel _G._ae_popKit=(function()return a.aD(){C=bI,
-createInstance=bx,tween=tween}end)()a.aF(){_aeL=bc,_safeHttpGet=bz,
+_initReanimPanel=_initReanimPanel a.aF(){_aeL=bc,_safeHttpGet=bz,
 _safeLoadstring=by}a.aG(){C=bI,_cs=cz,_aeL=bc,_safeHttpGet=bz,createInstance=bx,
 makeFloatingPanel=cu,makePanelTitleBar=cv}_initTouchFlingPanel=function()return
 a.aH(){_cs=cz,_aeL=bc,bgWallpaper=b6,makeFloatingPanel=cu,makePanelTitleBar=cv,
@@ -35134,8 +35135,7 @@ createInstance=bx,makeFloatingPanel=cu,makeKeybind=makeKeybind,makePanelTitleBar
 =cv,players=bD,runService=bE,screen=cp,tween=tween,userInputService=bF}end _G.
 _initAimbotPanel=_initAimbotPanel do a.aS(){_cs=cz,_aeL=bc,createInstance=bx,
 screen=cp,tween=tween}end if _G._aeBindPanelEnable then _G._aeBindPanelEnable(
-'aimbot','_aimbotPanel','_initAimbotPanel','_aeAimbotSetEnable')end _G._ae_popC=
-(function()return a.aT(){C=bI,createInstance=bx,tween=tween}end)()_initUGCPanel=
+'aimbot','_aimbotPanel','_initAimbotPanel','_aeAimbotSetEnable')end_initUGCPanel=
 function()return a.aU(){C=bI,_cs=cz,_aeL=bc,createInstance=bx,makeFloatingPanel=
 cu,makePanelTitleBar=cv}end _G._initUGCPanel=_initUGCPanel _initFriendsPanel=
 function()return a.aV(){C=bI,_cs=cz,_genv=bA,_aeL=bc,createInstance=bx,
