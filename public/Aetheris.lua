@@ -35297,7 +35297,6 @@ _aeL=bc,createInstance=bx,players=bD,tween=tween}end)()end do(function()return a
 tween}end)()end do(function()return a.bE(){C=bI,_aeL=bc,createInstance=bx,tween=
 tween}end)()end do(function()return a.bF(){}end)()end pcall(function()a.bG(){
 _aeL=bc}end)pcall(function()a.bH(){_aeL=bc}end)do(function()return a.bU(){_aeL=
-bc,createInstance=bx,tween=tween}end)()end do(function()return a.bV(){_aeL=bc,
-createInstance=bx}end)()end do a.bW(){C=bI,_fab=b2,_fabIcon=b5,_genv=bA,
+bc,createInstance=bx,tween=tween}end)()end do(function()return a.bV(){C=bI,_fab=b2,_fabIcon=b5,_genv=bA,_isMobile=bH,_aeL=bc,_ae_createTabFrame=_ae_createTabFrame,_ae_ensureTabBuilt=_ae_ensureTabBuilt,contentFrames=cg,createInstance=bx}end)()end do a.bW(){C=bI,_fab=b2,_fabIcon=b5,_genv=bA,
 _isMobile=bH,_aeL=bc,_ae_createTabFrame=_ae_createTabFrame,_ae_ensureTabBuilt=
 _ae_ensureTabBuilt,contentFrames=cg,createInstance=bx}end end)(...)
