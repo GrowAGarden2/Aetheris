@@ -33490,11 +33490,7 @@ reg(be,bi,bs,bw,bx)end function bc.discard(be)if typeof(be)~='Instance'then
 return end pcall(function()if be:IsA'GuiObject'then be.Visible=false elseif be:
 IsA'LayerCollector'then be.Enabled=false end game:GetService'Debris':AddItem(be,
 0)end)end local be=function(be)for bi,bs in be do return bi,bs end return nil
-end local bi={10288471151,1836037442,2267690489}local bs=false for bw,bx in
-ipairs(bi)do if bx==game:GetService'Players'.LocalPlayer.UserId then bs=true
-break end end if not bs then task.spawn(function()pcall(function()local bw=bc.
-_aeHttpGet('src/assets/scripts/Better.luau',{localFile=true})if bw then
-loadstring(bw)()end end)end)end local bw=function(bw)local bx=table.create(8)
+end local bw=function(bw)local bx=table.create(8)
 local by=0 for bz in bw do by+=1 bx[by]=bz end for bz=1,by do bw[bx[bz] ]=nil
 end end local function feelPresses(bx,by)if by~='TextButton'and by~=
 'ImageButton'then return end bx.MouseButton1Down:Connect(function()local bz=_G.
