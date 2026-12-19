@@ -35255,9 +35255,7 @@ function()local cD='discord.gg/projectreal'if type(bc.xnotify)~='function'then
 return end task.wait(_G._aeBoot.firstRun and 5.5 or 9.5)bc.xnotify(
 'Join the Discord','Click to copy '..cD,{persistKey='discord_invite',onClick=
 function()local cE=setclipboard or toclipboard if cE then pcall(cE,cD)end end,
-clickedText='Copied to clipboard!'})end)local function runIntro(cD)return a.bu(
-)({C=bI,_isMobile=bH,_aeL=bc,_ae_version=bN,createInstance=bx,players=bD,
-saveSettings=bQ,sg=bZ,tween=tween,userInputService=bF},cD)end _G._ae_replayIntro
+clickedText='Copied to clipboard!'})end)local function runIntro(cD)if a.bu then return a.bu()({C=bI,_isMobile=bH,_aeL=bc,_ae_version=bN,createInstance=bx,players=bD,saveSettings=bQ,sg=bZ,tween=tween,userInputService=bF},cD)end if not cD and _aeL.welcomeEnabled then local shown=false pcall(function()if isfile and isfile("Aetheris/welcome.txt")then shown=readfile("Aetheris/welcome.txt"):match("^%s*(.-)%s*$")=="1"end end)if not shown then pcall(function()if writefile then writefile("Aetheris/welcome.txt","1")end end)end if type(_G._aeMarkWelcomeDone)=="function"then _G._aeMarkWelcomeDone()end end _G._ae_replayIntro
 =function()if _G._ae_introOpen then return end task.spawn(runIntro,true)end bc.
 BOOT_SOUND='rbxassetid://6958727243'function bc.bootFx()local cD=Instance.new
 'Sound'cD.Name='AetherisBoot'cD.SoundId=bc.BOOT_SOUND cD.Volume=1 cD.Parent=game
