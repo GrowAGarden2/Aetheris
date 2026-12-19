@@ -10,72 +10,73 @@ AutoButtonColor=false},icon={BackgroundTransparency=1,BorderSizePixel=0,
 ScaleType=Enum.ScaleType.Fit}}local f={ref=true,children=true,style=true,scale=
 true,stroke=true,corner=true,position=true,size=true,anchor=true,center=true,
 icon=true}local function copyBag(g,h)local i for j,k in g do if j=='ref'then i=k
-elseif j~='children'and type(j)=='string'then h[j]=k end end return i end local 
-function adorn(g,h,i,j)local k={}local l=copyBag(h,k)k.Parent=i local m=d(g,k)if
-l and j then j[l]=m end return m end local g=function(g,h,i)local j=1 local k={g
-}local l={h}local m while j>0 do local n=k[j]local o=l[j]k[j]=nil l[j]=nil j-=1
-local p={}local q=n.style if type(q)=='string'then local r=e[q]if r then for s,t
-in r do p[s]=t end end end if n.center then p.AnchorPoint=Vector2.new(0.5,0.5)p.
-Position=UDim2.fromScale(0.5,0.5)end if n.anchor then p.AnchorPoint=Vector2.new(
-n.anchor[1],n.anchor[2])end if n.position~=nil then local r=n.position p.
-Position=typeof(r)=='UDim2'and r or UDim2.fromOffset(r[1],r[2])end if n.size~=
-nil then local r=n.size p.Size=typeof(r)=='UDim2'and r or UDim2.fromOffset(r[1],
-r[2])end for r,s in n do if type(r)=='string'and not f[r]then p[r]=s end end p.
-Parent=o local r=d(n[1],p)if m==nil then m=r end if n.ref and i then i[n.ref]=r
-end if n.corner~=nil then local s=n.corner d('UICorner',{CornerRadius=typeof(s)
-=='UDim'and s or UDim.new(0,s),Parent=r})end if n.stroke then adorn('UIStroke',n
-.stroke,r,i)end if n.scale then adorn('UIScale',n.scale,r,i)end if n.icon~=nil
-and type(_G._ae_lazyFluent)=='function'then _G._ae_lazyFluent(r,n.icon)end local
-s=n.children if type(s)=='table'then for t=#s,1,-1 do j+=1 k[j]=s[t]l[j]=r end
-end end return m end c.ui={mount=function(h,i,j)local k=j and j.refs return g(h,
-i,k)end}end end function a.b():typeof(__modImpl())local b=a.cache.b if not b
-then b={c=__modImpl()}a.cache.b=b end return b.c end end do local function 
-__modImpl()return function(b)local c=b._aeL local d=b.createInstance local e,f=
-pcall(function()if _G._ae_ls_boot then return end _G._ae_ls_boot=true local e=
-game:GetService'Players'local f=game:GetService'RunService'local g=game:
-GetService'CoreGui'local h=e.LocalPlayer local function sweep(i)if typeof(i)~=
-'Instance'then return end local j pcall(function()j=i:GetChildren()end)if type(j
-)~='table'then return end for k,l in j do pcall(function()if l.Name==
-'AE_LoadScreen'or l.Name=='PulseEdgeLoadingScreen'or l:GetAttribute'_aeLS'==true
-then l:Destroy()end end)end end pcall(function()if typeof(_G._ae_ls)=='Instance'
-then _G._ae_ls:Destroy()end end)pcall(function()local i=h and h:FindFirstChild
-'PlayerGui'if i then sweep(i)end end)pcall(function()sweep(g)end)pcall(function(
-)local i if typeof(gethui)=='function'then i=gethui()end if typeof(i)~=
-'Instance'and typeof(hui)=='function'then i=hui()end if typeof(i)~='Instance'and
-typeof(hui)=='Instance'then i=hui end if typeof(i)=='Instance'then sweep(i)end
-end)local i={}local j=c.ui.mount({'ScreenGui',ref='gui',Name='AE_LoadScreen',
-IgnoreGuiInset=true,ResetOnSpawn=false,DisplayOrder=100000,ZIndexBehavior=Enum.
-ZIndexBehavior.Sibling,children={{'Frame',ref='root',Name='Root',Size=UDim2.
-fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,children={{'Frame',ref
-='scrim',Name='Wash',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.fromRGB(8
-,8,9),BackgroundTransparency=1,BorderSizePixel=0,Active=true,ZIndex=1},{
-'CanvasGroup',ref='card',Name='Card',AnchorPoint=Vector2.new(0.5,0.5),Position=
-UDim2.new(0.5,0,0.5,10),Size=UDim2.fromOffset(208,188),BackgroundTransparency=1,
-BorderSizePixel=0,GroupTransparency=1,ZIndex=2,children={{'UICorner',
-CornerRadius=UDim.new(0,28)},{'Frame',ref='surface',Name='Surface',Size=UDim2.
-fromScale(1,1),BorderSizePixel=0,BackgroundColor3=Color3.new(1,1,1),
-BackgroundTransparency=0,ZIndex=2,children={{'UICorner',CornerRadius=UDim.new(0,
-28)},{'UIGradient',ref='body',Name='Body',Rotation=90,Color=ColorSequence.new(
-Color3.fromRGB(8,8,9),Color3.fromRGB(26,26,28))},{'UIStroke',ref='rim',Name=
-'Rim',ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.new(1,1,1),
-Thickness=1,children={{'UIGradient',ref='rimLight',Rotation=90,Transparency=
-NumberSequence.new{NumberSequenceKeypoint.new(0,0.84),NumberSequenceKeypoint.
-new(0.5,0.92),NumberSequenceKeypoint.new(1,0.78)}}}}}},{'CanvasGroup',ref=
-'shine',Name='SurfaceShine',Position=UDim2.fromOffset(0,0),Size=UDim2.new(1,0,0,
-56),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3,Active=false,GroupColor3
-=Color3.new(1,1,1),GroupTransparency=0,children={{'UICorner',CornerRadius=UDim.
-new(0,28)},{'Frame',ref='shineFill',Name='Fill',Size=UDim2.fromScale(1,1),
-BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=0.84,
-BorderSizePixel=0,ZIndex=1,children={{'UIGradient',ref='shineGrad',Rotation=90,
-Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.14),
-NumberSequenceKeypoint.new(0.3,0.62),NumberSequenceKeypoint.new(0.62,0.94),
-NumberSequenceKeypoint.new(1,1)}}}}}},{'TextLabel',ref='title',Name='Title',
-BackgroundTransparency=1,Position=UDim2.fromOffset(16,20),Size=UDim2.fromOffset(
-176,18),Font=Enum.Font.GothamBold,TextSize=14,TextColor3=Color3.fromRGB(244,244,
-244),Text='Aetheris',TextXAlignment=Enum.TextXAlignment.Center,TextYAlignment=
-Enum.TextYAlignment.Center,ZIndex=4},{'Frame',ref='host',Name='Mark',AnchorPoint
-=Vector2.new(0.5,0.5),Position=UDim2.fromOffset(104,92),Size=UDim2.fromOffset(64
-,64),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=5,children={{'Frame',ref=
+elseif j~='children'and type(j)=='string'then h[j]=k end end return i end
+local function adorn(g,h,i,j)local k={}local l=copyBag(h,k)k.Parent=i local m=d(
+g,k)if l and j then j[l]=m end return m end local g=function(g,h,i)local j=1
+local k={g}local l={h}local m while j>0 do local n=k[j]local o=l[j]k[j]=nil l[j]
+=nil j-=1 local p={}local q=n.style if type(q)=='string'then local r=e[q]if r
+then for s,t in r do p[s]=t end end end if n.center then p.AnchorPoint=Vector2.
+new(0.5,0.5)p.Position=UDim2.fromScale(0.5,0.5)end if n.anchor then p.
+AnchorPoint=Vector2.new(n.anchor[1],n.anchor[2])end if n.position~=nil then
+local r=n.position p.Position=typeof(r)=='UDim2'and r or UDim2.fromOffset(r[1],r
+[2])end if n.size~=nil then local r=n.size p.Size=typeof(r)=='UDim2'and r or
+UDim2.fromOffset(r[1],r[2])end for r,s in n do if type(r)=='string'and not f[r]
+then p[r]=s end end p.Parent=o local r=d(n[1],p)if m==nil then m=r end if n.ref
+and i then i[n.ref]=r end if n.corner~=nil then local s=n.corner d('UICorner',{
+CornerRadius=typeof(s)=='UDim'and s or UDim.new(0,s),Parent=r})end if n.stroke
+then adorn('UIStroke',n.stroke,r,i)end if n.scale then adorn('UIScale',n.scale,r
+,i)end if n.icon~=nil and type(_G._ae_lazyFluent)=='function'then _G.
+_ae_lazyFluent(r,n.icon)end local s=n.children if type(s)=='table'then for t=#s,
+1,-1 do j+=1 k[j]=s[t]l[j]=r end end end return m end c.ui={mount=function(h,i,j
+)local k=j and j.refs return g(h,i,k)end}end end function a.b():typeof(
+__modImpl())local b=a.cache.b if not b then b={c=__modImpl()}a.cache.b=b end
+return b.c end end do local function __modImpl()return function(b)local c=b._aeL
+local d=b.createInstance local e,f=pcall(function()if _G._ae_ls_boot then return
+end _G._ae_ls_boot=true local e=game:GetService'Players'local f=game:GetService
+'RunService'local g=game:GetService'CoreGui'local h=e.LocalPlayer local function
+sweep(i)if typeof(i)~='Instance'then return end local j pcall(function()j=i:
+GetChildren()end)if type(j)~='table'then return end for k,l in j do pcall(
+function()if l.Name=='AE_LoadScreen'or l.Name=='PulseEdgeLoadingScreen'or l:
+GetAttribute'_aeLS'==true then l:Destroy()end end)end end pcall(function()if
+typeof(_G._ae_ls)=='Instance'then _G._ae_ls:Destroy()end end)pcall(function()
+local i=h and h:FindFirstChild'PlayerGui'if i then sweep(i)end end)pcall(
+function()sweep(g)end)pcall(function()local i if typeof(gethui)=='function'then
+i=gethui()end if typeof(i)~='Instance'and typeof(hui)=='function'then i=hui()end
+if typeof(i)~='Instance'and typeof(hui)=='Instance'then i=hui end if typeof(i)==
+'Instance'then sweep(i)end end)local i={}local j=c.ui.mount({'ScreenGui',ref=
+'gui',Name='AE_LoadScreen',IgnoreGuiInset=true,ResetOnSpawn=false,DisplayOrder=
+100000,ZIndexBehavior=Enum.ZIndexBehavior.Sibling,children={{'Frame',ref='root',
+Name='Root',Size=UDim2.fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0
+,children={{'Frame',ref='scrim',Name='Wash',Size=UDim2.fromScale(1,1),
+BackgroundColor3=Color3.fromRGB(8,8,9),BackgroundTransparency=1,BorderSizePixel=
+0,Active=true,ZIndex=1},{'CanvasGroup',ref='card',Name='Card',AnchorPoint=
+Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,10),Size=UDim2.fromOffset(208,
+188),BackgroundTransparency=1,BorderSizePixel=0,GroupTransparency=1,ZIndex=2,
+children={{'UICorner',CornerRadius=UDim.new(0,28)},{'Frame',ref='surface',Name=
+'Surface',Size=UDim2.fromScale(1,1),BorderSizePixel=0,BackgroundColor3=Color3.
+new(1,1,1),BackgroundTransparency=0,ZIndex=2,children={{'UICorner',CornerRadius=
+UDim.new(0,28)},{'UIGradient',ref='body',Name='Body',Rotation=90,Color=
+ColorSequence.new(Color3.fromRGB(8,8,9),Color3.fromRGB(26,26,28))},{'UIStroke',
+ref='rim',Name='Rim',ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.
+new(1,1,1),Thickness=1,children={{'UIGradient',ref='rimLight',Rotation=90,
+Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.84),
+NumberSequenceKeypoint.new(0.5,0.92),NumberSequenceKeypoint.new(1,0.78)}}}}}},{
+'CanvasGroup',ref='shine',Name='SurfaceShine',Position=UDim2.fromOffset(0,0),
+Size=UDim2.new(1,0,0,56),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3,
+Active=false,GroupColor3=Color3.new(1,1,1),GroupTransparency=0,children={{
+'UICorner',CornerRadius=UDim.new(0,28)},{'Frame',ref='shineFill',Name='Fill',
+Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.fromRGB(255,255,255),
+BackgroundTransparency=0.84,BorderSizePixel=0,ZIndex=1,children={{'UIGradient',
+ref='shineGrad',Rotation=90,Transparency=NumberSequence.new{
+NumberSequenceKeypoint.new(0,0.14),NumberSequenceKeypoint.new(0.3,0.62),
+NumberSequenceKeypoint.new(0.62,0.94),NumberSequenceKeypoint.new(1,1)}}}}}},{
+'TextLabel',ref='title',Name='Title',BackgroundTransparency=1,Position=UDim2.
+fromOffset(16,20),Size=UDim2.fromOffset(176,18),Font=Enum.Font.GothamBold,
+TextSize=14,TextColor3=Color3.fromRGB(244,244,244),Text='Aetheris',
+TextXAlignment=Enum.TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.
+Center,ZIndex=4},{'Frame',ref='host',Name='Mark',AnchorPoint=Vector2.new(0.5,0.5
+),Position=UDim2.fromOffset(104,92),Size=UDim2.fromOffset(64,64),
+BackgroundTransparency=1,BorderSizePixel=0,ZIndex=5,children={{'Frame',ref=
 'ring',Name='Ring',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5
 ,0.5),Size=UDim2.fromOffset(64,64),BackgroundTransparency=1,BorderSizePixel=0,
 Rotation=0,ZIndex=5,children={{'UICorner',CornerRadius=UDim.new(1,0)},{
@@ -167,15 +168,15 @@ local function __modImpl()return function(b)local c=b._genv local d=b._aeN local
 e=tick()local f=0 local g=0 local h=false local i={}local j=90 local k=
 'ugh.rawth.net'local function isHeavyUrl(l)l=string.lower(tostring(l or''))if l
 ==''then return false end if string.find(l,k,1,true)then return true end if
-string.find(l,'/flow/',1,true)then return true end return false end local 
-function gate(l)if not isHeavyUrl(l)then return end if(tick()-e)<j then f=tick()
-return end local m=0 while h and m<100 do m=d(m)+1 task.wait(0.05)end if f>0
-then local n=math.min(25,8+(g*4))local o=(f+n)-tick()if o>0 then task.wait(o)end
-end h=true f=tick()end local function finish(l)h=false if l then g=0 else g=math
-.min(g+1,5)end end local function wrapConnect(l)if type(l)~='function'then
+string.find(l,'/flow/',1,true)then return true end return false end
+local function gate(l)if not isHeavyUrl(l)then return end if(tick()-e)<j then f=
+tick()return end local m=0 while h and m<100 do m=d(m)+1 task.wait(0.05)end if f
+>0 then local n=math.min(25,8+(g*4))local o=(f+n)-tick()if o>0 then task.wait(o)
+end end h=true f=tick()end local function finish(l)h=false if l then g=0 else g=
+math.min(g+1,5)end end local function wrapConnect(l)if type(l)~='function'then
 return l end if i[l]then return i[l]end local m=function(m,...)gate(m)local n=
 table.pack(pcall(l,m,...))finish(n[1]==true)if not n[1]then error(n[2],0)end
-return table.unpack(n,2,n.n)end i[l]=m i[m]=m return m end local function 
+return table.unpack(n,2,n.n)end i[l]=m i[m]=m return m end local function
 patchEnv(l)if type(l)~='table'then return end pcall(function()local m=rawget(l,
 'WebSocket')if type(m)=='table'then if type(m.connect)=='function'then m.connect
 =wrapConnect(m.connect)end if type(m.new)=='function'then m.new=wrapConnect(m.
@@ -190,9 +191,9 @@ patchEnv(_G)end _G._ae_installWsThrottle=installWsThrottle end end function a.e(
 ):typeof(__modImpl())local b=a.cache.e if not b then b={c=__modImpl()}a.cache.e=
 b end return b.c end end do local function __modImpl()return function(b)local c=
 b._aeL local function _ae_pcallFn(d,...)if typeof(d)~='function'then return nil
-end local e,f,g,h=pcall(d,...)if e then return f,g,h end return nil end local 
-function _ae_cloneref(d)if typeof(d)~='Instance'then return d end local e=
-_ae_pcallFn(cloneref,d)return typeof(e)=='Instance'and e or d end local function 
+end local e,f,g,h=pcall(d,...)if e then return f,g,h end return nil end
+local function _ae_cloneref(d)if typeof(d)~='Instance'then return d end local e=
+_ae_pcallFn(cloneref,d)return typeof(e)=='Instance'and e or d end local function
 _ae_sameInst(d,e)if typeof(d)~='Instance'or typeof(e)~='Instance'then return
 false end if d==e then return true end local f=_ae_pcallFn(compareinstances,d,e)
 return f==true end c.coreGui=_ae_cloneref(game:GetService'CoreGui')local d=
@@ -205,7 +206,7 @@ end end if typeof(f)=='Instance'then f=_ae_cloneref(f)else f=c.coreGui end e=f
 return f end local function _ae_protectGui(f)if not f then return end d[f]=true
 pcall(function()if syn and type(syn.protect_gui)=='function'then syn.
 protect_gui(f)elseif type(protect_gui)=='function'then protect_gui(f)elseif
-type(protectgui)=='function'then protectgui(f)end end)end local function 
+type(protectgui)=='function'then protectgui(f)end end)end local function
 _ae_stealthParent(f,g)if not f then return f end _ae_protectGui(f)pcall(function
 ()f.Name=_ae_randGuiName()end)local h=g if typeof(h)~='Instance'then h=
 _ae_getHui()else h=_ae_cloneref(h)end if _ae_sameInst(h,c.gui)then local i=
@@ -216,7 +217,7 @@ end pcall(function()f.Parent=h end)if not f.Parent then pcall(function()f.Parent
 _ae_getHui()_G._ae_getHui=_ae_getHui _G._ae_protectGui=_ae_protectGui _G.
 _ae_stealthParent=_ae_stealthParent _G._ae_sameInst=_ae_sameInst _G._ae_cloneref
 =_ae_cloneref end end function a.f():typeof(__modImpl())local b=a.cache.f if not
-b then b={c=__modImpl()}a.cache.f=b end return b.c end end do local function 
+b then b={c=__modImpl()}a.cache.f=b end return b.c end end do local function
 __modImpl()return function(b)local c=b._aeAny local d=b.runService local e=b.
 tweenService local f={}local function propsOf(g)if g:IsA'TextLabel'or g:IsA
 'TextButton'or g:IsA'TextBox'then return'TextTransparency',
@@ -229,7 +230,7 @@ local m=j[k]if not m then m=setmetatable({},{__mode='k'})j[k]=m end m[l]=true
 end _G._ae_fadeRestOf=function(k)return i[k]end _G._ae_fadeRestSet=function(k,l,
 m)local n=j[k]if not n then return end for o in n do if o[l]~=nil then o[l]=m
 end end end local k=setmetatable({},{__mode='k'})local function fresh(l,m)local
-n=k[l]n=n and n[m]return not(n and math.abs(l[m]-n)<1e-4)end local function 
+n=k[l]n=n and n[m]return not(n and math.abs(l[m]-n)<1e-4)end local function
 restValue(l,m)local n=l[m]if fresh(l,m)then return n end local o=i[l]return o
 and o[m]or n end _G._ae_fadeRestValue=restValue local function capture(l,m)if l.
 rest[m]then return end if m.Name=='DarkGlow'and m.Parent==l.obj and l.obj:IsA
@@ -239,13 +240,13 @@ local q,r={},false local s,t=restValue(m,n),o and restValue(m,o)if s<1 or p then
 q[n]=s r=true end if t and t<1 then q[o]=t r=true end if not r then return end l
 .rest[m]=q i[m]=q track(m,q)m.Destroying:Connect(function()l.rest[m]=nil end)end
 local function paintOne(l,m,n)for o,p in m do local q=p+(1-p)*n if l[o]~=q then
-l[o]=q end local r=k[l]if not r then r={}k[l]=r end r[o]=q end end local 
-function paint(l,m)local n=m.gt for o,p in m.rest do if o==l or o.Parent then
-paintOne(o,p,n)end end end local function stateOf(l)local m=f[l]if m then return
-m end m={gt=0,rest={},anim=nil,obj=l}f[l]=m l.Destroying:Connect(function()f[l]=
-nil g[l]=nil end)capture(m,l)for n,o in l:GetDescendants()do capture(m,o)end l.
-DescendantAdded:Connect(function(n)task.defer(function()if not n.Parent or m.
-rest[n]then return end capture(m,n)local o=m.rest[n]if o and m.gt>0 then
+l[o]=q end local r=k[l]if not r then r={}k[l]=r end r[o]=q end end
+local function paint(l,m)local n=m.gt for o,p in m.rest do if o==l or o.Parent
+then paintOne(o,p,n)end end end local function stateOf(l)local m=f[l]if m then
+return m end m={gt=0,rest={},anim=nil,obj=l}f[l]=m l.Destroying:Connect(function
+()f[l]=nil g[l]=nil end)capture(m,l)for n,o in l:GetDescendants()do capture(m,o)
+end l.DescendantAdded:Connect(function(n)task.defer(function()if not n.Parent or
+m.rest[n]then return end capture(m,n)local o=m.rest[n]if o and m.gt>0 then
 paintOne(n,o,m.gt)end end)end)return m end local function step()local l=os.
 clock()for m,n in g do local o=n.anim if not o or not m.Parent then g[m]=nil
 else local p=l-o.start-o.delay if p>=0 then local q=o.time>0 and math.min(p/o.
@@ -291,7 +292,7 @@ end local function spring(x,y,z,A,B,C)local D=C/4 for E=1,4 do x.v+=(-z*(x.x-y)-
 A*x.v)/B*D x.x+=x.v*D end return x.x end f.spring=spring local function outCubic
 (x)x=math.clamp(x,0,1)return 1-(1-x)^3 end local function outQuint(x)x=math.
 clamp(x,0,1)return 1-(1-x)^5 end local function smooth(x)x=math.clamp(x,0,1)
-return x*x*(3-2*x)end local x=setmetatable({},{__mode='k'})local function 
+return x*x*(3-2*x)end local x=setmetatable({},{__mode='k'})local function
 crossfade(y,z)if not(y and y.Parent)or y.Text==z then return end if x[y]==nil
 then x[y]=y.TextTransparency end local A=x[y]e(y,TweenInfo.new(0.1,Enum.
 EasingStyle.Quad,Enum.EasingDirection.In),{TextTransparency=1})task.delay(0.1,
@@ -308,7 +309,7 @@ Disconnect()end table.clear(T)end local function geometry()local W=A.
 AbsoluteSize local X,Y=A.Size.Y,1 if X.Scale==0 and X.Offset>0 and W.Y>0 then Y=
 W.Y/X.Offset end local Z,_=W.X/Y,W.Y/Y local aa=0 local ab=A:
 FindFirstChildOfClass'UICorner'if ab then aa=math.min(ab.CornerRadius.Scale*math
-.min(Z,_)+ab.CornerRadius.Offset,_/2,Z/2)end return Z,_,aa end local function 
+.min(Z,_)+ab.CornerRadius.Offset,_/2,Z/2)end return Z,_,aa end local function
 build()if J then return end J=d('Frame',{Parent=A,Name='HoldFill',
 BackgroundColor3=D,BackgroundTransparency=E,BorderSizePixel=0,Size=UDim2.
 fromScale(1,1),Active=false,ZIndex=G})local aa=A:FindFirstChildOfClass'UICorner'
@@ -415,8 +416,8 @@ Size=UDim2.fromOffset(B-2,B-2),ImageColor3=Color3.new(1,1,1),ImageTransparency=1
 LayoutOrder=2,BackgroundTransparency=1,AutomaticSize=Enum.AutomaticSize.X,Size=
 UDim2.fromOffset(0,ah),Font=Enum.Font.GothamBold,TextSize=A,TextColor3=Color3.
 new(1,1,1),TextTransparency=1,Text='',ZIndex=aq+5})local R={phase='idle',x={x=0,
-v=0},anchor={x=0,v=0}}local S={frame=C}local T,U={},{}local V local function 
-unbind()for W,X in U do X:Disconnect()end table.clear(U)end local function 
+v=0},anchor={x=0,v=0}}local S={frame=C}local T,U={},{}local V local function
+unbind()for W,X in U do X:Disconnect()end table.clear(U)end local function
 render(W)local X=R.x.x local Y=ah+math.clamp(R.anchor.x-X,0,aj)local Z,_=1,1 if
 X<0 then local au=1-math.min(0.08,-X/110)Z,_=au,1/au end local au,av=Y*Z,ah*_ H.
 Size=UDim2.fromOffset(au,av)H.Position=UDim2.fromOffset(ag+X-(au-Y)/2,ag-(av-ah)
@@ -502,7 +503,7 @@ as==am then return true end al,am=ar,as local au={ColorSequenceKeypoint.new(0,
 colorAt(as,ar))}local av=(math.floor(ar/100)+1)*100 local aw=(av-ar)/100 if aw>
 0.001 and aw<0.999 then au[#au+1]=ColorSequenceKeypoint.new(aw,colorAt(as,av))
 end au[#au+1]=ColorSequenceKeypoint.new(1,colorAt(as,ar+100))af.Color=
-ColorSequence.new(au)return true end)return af end local ad,ae=0 local function 
+ColorSequence.new(au)return true end)return af end local ad,ae=0 local function
 useFocus(af)ad=math.max(0,ad+(af and 1 or-1))local ag=workspace.CurrentCamera if
 ad>0 and(not ae or not ae.Parent)and ag then ae=d('DepthOfFieldEffect',{Name=
 'Focus',FarIntensity=0,FocusDistance=51.6,InFocusRadius=50,NearIntensity=1,
@@ -519,7 +520,7 @@ local aj=false local function shown()local al=af:FindFirstAncestorWhichIsA
 am and am~=al do if am:IsA'GuiObject'and not am.Visible then return false end am
 =am.Parent end if ag.enabled and not ag.enabled()then return false end return af
 .AbsoluteSize.X>2,al end local function setLive(al)if al==aj then return end aj=
-al attach(al and workspace.CurrentCamera or nil)useFocus(al)end local function 
+al attach(al and workspace.CurrentCamera or nil)useFocus(al)end local function
 place(al)local am=workspace.CurrentCamera if not am then return end attach(am)if
 ae and ae.Parent~=am and not pcall(function()ae.Parent=am end)then ae=nil end if
 not ae and ad>0 then ad-=1 useFocus(true)end local an=am.CFrame local ao=an.
@@ -533,70 +534,70 @@ AbsolutePosition end local au=math.tan(math.rad(am.FieldOfView)/2)local av=au*aq
 local az=(ag.inset or 0)*ay+aq.Y/120 local aA=ag.from or 0 local aB,aC=aw.X+az,
 aw.X+ax.X-az local y,z=aw.Y+math.max(ax.Y*aA,az),aw.Y+ax.Y-az local A=type(ag.
 radius)=='function'and(tonumber(ag.radius())or 0)or ag.radius or 0 local B=math.
-clamp(A*ay-az,0,math.min((aC-aB)/2,(z-y)/2))local C=aA<=0 and B or 0 local 
-function rect(D,E,F,G,H)if G-E<0.5 or H-F<0.5 then D.Size=Vector3.new(0.001,
-0.001,0.001)D.CFrame=an return end local I,J,K=at(E,F),at(G,F),at(E,H)D.Size=
-Vector3.new((J-I).Magnitude,(K-I).Magnitude,0.001)D.CFrame=CFrame.new(at((E+G)/2
-,(F+H)/2))*ao end local function disc(D,E,F)if B<0.5 then D.Size=Vector3.new(
-0.001,0.001,0.001)D.CFrame=an return end local G=(at(E+B,F)-at(E-B,F)).Magnitude
-D.Size=Vector3.new(0.001,G,G)D.CFrame=CFrame.new(at(E,F))*ao*CFrame.Angles(0,
-math.pi/2,0)end rect(ah[1],aB+B,y,aC-B,z)rect(ah[2],aB,y+C,aB+B,z-B)rect(ah[3],
-aC-B,y+C,aC,z-B)disc(ah[4],aB+B,z-B)disc(ah[5],aC-B,z-B)if C>0 then disc(ah[6],
-aB+B,y+B)disc(ah[7],aC-B,y+B)else for D=6,7 do ah[D].Size=Vector3.new(0.001,
-0.001,0.001)ah[D].CFrame=an end end end local al=game:GetService'HttpService':
-GenerateGUID(false)g:BindToRenderStep(al,Enum.RenderPriority.Camera.Value+1,
-function()if not af.Parent then pcall(setLive,false)g:UnbindFromRenderStep(al)
-for am,an in ah do an:Destroy()end return end local am,an,ao=pcall(shown)an=am
-and an==true pcall(setLive,an)if an then pcall(place,ao)end end)return{destroy=
-function()pcall(setLive,false)pcall(function()g:UnbindFromRenderStep(al)end)for
-am,an in ah do an:Destroy()end end}end _G._ae_micro=f end end function a.h():
-typeof(__modImpl())local aa=a.cache.h if not aa then aa={c=__modImpl()}a.cache.h
-=aa end return aa.c end end do local function __modImpl()return function(aa)
-local ab=aa.createInstance local ac=aa.tween local ad=aa.userInputService local
-ae=10 local af=Vector2.new(30,18)local ag=Vector2.new(36,20)local ah=TweenInfo.
-new(0.3,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out)local aj=TweenInfo
-.new(0.14,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local al=TweenInfo.
-new(0.3,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out)local am=Color3.
-new(1,1,1)_G._ae_glassSliderSize={track=ae,thumb=af,held=ag}local an,ao={}local 
-function themed()local ap=_G._ae_themeColor return typeof(ap)=='Color3'and ap:
-Lerp(am,0.18)or am end local function tint(ap,aq)local ar=themed()an[ap]=aq ap.
-BackgroundColor3=ar aq.BackgroundColor3=ar end game:GetService'RunService'.
-Heartbeat:Connect(function()local ap=_G._ae_themeColor if ap==ao then return end
-ao=ap local aq=themed()for ar,as in an do if ar.Parent then ar.BackgroundColor3=
-aq as.BackgroundColor3=aq else an[ar]=nil end end end)function _G._ae_glassKnob(
-ap)ap.Size=UDim2.fromOffset(af.X,af.Y)ap.BackgroundColor3=am ap.
-BackgroundTransparency=0 local aq=ap:FindFirstChildOfClass'UICorner'or ab(
-'UICorner',{Parent=ap})aq.CornerRadius=UDim.new(1,0)ap:SetAttribute('NvNoTone',
-true)local ar=ab('UIStroke',{Parent=ap,Name='GlassRim',Color=am,Thickness=1,
-Transparency=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border})pcall(function()ab(
-'UIShadow',{Parent=ap,Name='KnobShadow',Color=Color3.new(0,0,0),BlurRadius=UDim.
-new(0,8),Offset=UDim2.fromOffset(0,2),Transparency=0.62})end)return function(as)
-local au=as and ag or af ac(ap,ah,{Size=UDim2.fromOffset(au.X,au.Y),
-BackgroundTransparency=as and 0.72 or 0})ac(ar,ah,{Transparency=as and 0.3 or 1}
-)end end function _G._ae_glassInset(ap,aq)return ap,aq/2-ap*aq end function _G.
-_ae_glassSlider(ap)local aq,ar=ap.min or 0,ap.max or 100 local function snap(as)
-as=tonumber(as)or aq if ap.round~=false then as=math.round(as)end return math.
-clamp(as,aq,ar)end local as=snap(ap.value)local au=ap.z or 20 local av=ap.width
-or UDim.new(1,0)local aw=ab('Frame',{Parent=ap.parent,Name='Track',AnchorPoint=
-ap.anchor or Vector2.new(0,0.5),Position=ap.position or UDim2.fromScale(0,0.5),
-Size=UDim2.new(av.Scale,av.Offset,0,ae),BackgroundColor3=am,
-BackgroundTransparency=0.88,BorderSizePixel=0,ZIndex=au})ab('UICorner',{Parent=
-aw,CornerRadius=UDim.new(1,0)})local ax=ab('Frame',{Parent=aw,Name='Fill',
-BackgroundColor3=am,BorderSizePixel=0,ZIndex=au+1})ab('UICorner',{Parent=ax,
-CornerRadius=UDim.new(1,0)})ab('UIGradient',{Parent=ax,Transparency=
-NumberSequence.new{NumberSequenceKeypoint.new(0,0.78),NumberSequenceKeypoint.
-new(1,0)}})tint(ax,aw)local ay=ab('Frame',{Parent=aw,Name='Thumb',AnchorPoint=
-Vector2.new(0.5,0.5),BorderSizePixel=0,ZIndex=au+2})local az=_G._ae_glassKnob(ay
-)local aA=ab('TextButton',{Parent=aw,Name='Adjust',Text='',
-BackgroundTransparency=1,AutoButtonColor=false,AnchorPoint=Vector2.new(0.5,0.5),
-Position=UDim2.fromScale(0.5,0.5),Size=UDim2.new(1,af.X,0,32),ZIndex=au+3})aA:
+clamp(A*ay-az,0,math.min((aC-aB)/2,(z-y)/2))local C=aA<=0 and B or 0
+local function rect(D,E,F,G,H)if G-E<0.5 or H-F<0.5 then D.Size=Vector3.new(
+0.001,0.001,0.001)D.CFrame=an return end local I,J,K=at(E,F),at(G,F),at(E,H)D.
+Size=Vector3.new((J-I).Magnitude,(K-I).Magnitude,0.001)D.CFrame=CFrame.new(at((E
++G)/2,(F+H)/2))*ao end local function disc(D,E,F)if B<0.5 then D.Size=Vector3.
+new(0.001,0.001,0.001)D.CFrame=an return end local G=(at(E+B,F)-at(E-B,F)).
+Magnitude D.Size=Vector3.new(0.001,G,G)D.CFrame=CFrame.new(at(E,F))*ao*CFrame.
+Angles(0,math.pi/2,0)end rect(ah[1],aB+B,y,aC-B,z)rect(ah[2],aB,y+C,aB+B,z-B)
+rect(ah[3],aC-B,y+C,aC,z-B)disc(ah[4],aB+B,z-B)disc(ah[5],aC-B,z-B)if C>0 then
+disc(ah[6],aB+B,y+B)disc(ah[7],aC-B,y+B)else for D=6,7 do ah[D].Size=Vector3.
+new(0.001,0.001,0.001)ah[D].CFrame=an end end end local al=game:GetService
+'HttpService':GenerateGUID(false)g:BindToRenderStep(al,Enum.RenderPriority.
+Camera.Value+1,function()if not af.Parent then pcall(setLive,false)g:
+UnbindFromRenderStep(al)for am,an in ah do an:Destroy()end return end local am,
+an,ao=pcall(shown)an=am and an==true pcall(setLive,an)if an then pcall(place,ao)
+end end)return{destroy=function()pcall(setLive,false)pcall(function()g:
+UnbindFromRenderStep(al)end)for am,an in ah do an:Destroy()end end}end _G.
+_ae_micro=f end end function a.h():typeof(__modImpl())local aa=a.cache.h if not
+aa then aa={c=__modImpl()}a.cache.h=aa end return aa.c end end do local function
+__modImpl()return function(aa)local ab=aa.createInstance local ac=aa.tween local
+ad=aa.userInputService local ae=10 local af=Vector2.new(30,18)local ag=Vector2.
+new(36,20)local ah=TweenInfo.new(0.3,Enum.EasingStyle.Exponential,Enum.
+EasingDirection.Out)local aj=TweenInfo.new(0.14,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out)local al=TweenInfo.new(0.3,Enum.EasingStyle.Exponential,Enum
+.EasingDirection.Out)local am=Color3.new(1,1,1)_G._ae_glassSliderSize={track=ae,
+thumb=af,held=ag}local an,ao={}local function themed()local ap=_G._ae_themeColor
+return typeof(ap)=='Color3'and ap:Lerp(am,0.18)or am end local function tint(ap,
+aq)local ar=themed()an[ap]=aq ap.BackgroundColor3=ar aq.BackgroundColor3=ar end
+game:GetService'RunService'.Heartbeat:Connect(function()local ap=_G.
+_ae_themeColor if ap==ao then return end ao=ap local aq=themed()for ar,as in an
+do if ar.Parent then ar.BackgroundColor3=aq as.BackgroundColor3=aq else an[ar]=
+nil end end end)function _G._ae_glassKnob(ap)ap.Size=UDim2.fromOffset(af.X,af.Y)
+ap.BackgroundColor3=am ap.BackgroundTransparency=0 local aq=ap:
+FindFirstChildOfClass'UICorner'or ab('UICorner',{Parent=ap})aq.CornerRadius=UDim
+.new(1,0)ap:SetAttribute('NvNoTone',true)local ar=ab('UIStroke',{Parent=ap,Name=
+'GlassRim',Color=am,Thickness=1,Transparency=1,ApplyStrokeMode=Enum.
+ApplyStrokeMode.Border})pcall(function()ab('UIShadow',{Parent=ap,Name=
+'KnobShadow',Color=Color3.new(0,0,0),BlurRadius=UDim.new(0,8),Offset=UDim2.
+fromOffset(0,2),Transparency=0.62})end)return function(as)local au=as and ag or
+af ac(ap,ah,{Size=UDim2.fromOffset(au.X,au.Y),BackgroundTransparency=as and 0.72
+or 0})ac(ar,ah,{Transparency=as and 0.3 or 1})end end function _G._ae_glassInset
+(ap,aq)return ap,aq/2-ap*aq end function _G._ae_glassSlider(ap)local aq,ar=ap.
+min or 0,ap.max or 100 local function snap(as)as=tonumber(as)or aq if ap.round~=
+false then as=math.round(as)end return math.clamp(as,aq,ar)end local as=snap(ap.
+value)local au=ap.z or 20 local av=ap.width or UDim.new(1,0)local aw=ab('Frame',
+{Parent=ap.parent,Name='Track',AnchorPoint=ap.anchor or Vector2.new(0,0.5),
+Position=ap.position or UDim2.fromScale(0,0.5),Size=UDim2.new(av.Scale,av.Offset
+,0,ae),BackgroundColor3=am,BackgroundTransparency=0.88,BorderSizePixel=0,ZIndex=
+au})ab('UICorner',{Parent=aw,CornerRadius=UDim.new(1,0)})local ax=ab('Frame',{
+Parent=aw,Name='Fill',BackgroundColor3=am,BorderSizePixel=0,ZIndex=au+1})ab(
+'UICorner',{Parent=ax,CornerRadius=UDim.new(1,0)})ab('UIGradient',{Parent=ax,
+Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.78),
+NumberSequenceKeypoint.new(1,0)}})tint(ax,aw)local ay=ab('Frame',{Parent=aw,Name
+='Thumb',AnchorPoint=Vector2.new(0.5,0.5),BorderSizePixel=0,ZIndex=au+2})local
+az=_G._ae_glassKnob(ay)local aA=ab('TextButton',{Parent=aw,Name='Adjust',Text=''
+,BackgroundTransparency=1,AutoButtonColor=false,AnchorPoint=Vector2.new(0.5,0.5)
+,Position=UDim2.fromScale(0.5,0.5),Size=UDim2.new(1,af.X,0,32),ZIndex=au+3})aA:
 SetAttribute('NoPress',true)local aB,aC,b=false,false local function render(c)
 local d=ar==aq and 0 or(as-aq)/(ar-aq)local e=aB and ag.X or af.X local f,g=_G.
 _ae_glassInset(d,e)local h={Size=UDim2.new(f,g,1,0)}local i={Position=UDim2.new(
 f,g,0.5,0)}if c then ac(ax,c,h)ac(ay,c,i)else ax.Size=h.Size ay.Position=i.
 Position end end local function fromX(c)local d,e=aw.AbsoluteSize.X,ay.
 AbsoluteSize.X if d<=e then return as end local f=math.clamp((c-aw.
-AbsolutePosition.X-e/2)/(d-e),0,1)return snap(aq+f*(ar-aq))end local function 
+AbsolutePosition.X-e/2)/(d-e),0,1)return snap(aq+f*(ar-aq))end local function
 update(c,d)local e=fromX(c)if e==as then return end as=e if(e==aq or e==ar)and
 _G._ae_haptic then _G._ae_haptic'tick'end render(d or aj)if ap.onChange then ap.
 onChange(as)end end local function stop()if not aC then return end aC,b,aB=false
@@ -673,87 +674,87 @@ HapticEffectType.UIHover)end)local ag={tap={preset='UIHover',light=true},toggle=
 ={preset='UIClick',wave={{0,0.7},{40,0},{75,0.5},{110,0},{145,0.32},{175,0}}},
 notify={preset='UIClick'}}local function shape(ah,aj)local al={}for am,an in aj
 do al[#al+1]=FloatCurveKey.new(an[1],an[2],Enum.KeyInterpolationMode.Constant)
-end ah.Type=Enum.HapticEffectType.Custom ah:SetWaveformKeys(al)end local 
-function make(ah)local aj=ag[ah]local al,am=pcall(Instance.new,'HapticEffect')if
-not al then return nil end am.Name='AE_Haptic'if not(aj.wave and pcall(shape,am,
-aj.wave))then local an=pcall(function()am.Type=Enum.HapticEffectType[aj.preset]
-end)if not an then am:Destroy()return nil end end if not pcall(function()am.
-Parent=ab end)then am:Destroy()return nil end ad[ah]=am return am end local 
-function able()if not af or _G._ae_haptics==false then return false end return
-ac.TouchEnabled or ac.GamepadEnabled or ac.VREnabled end local function reset()
-for ah,aj in ad do pcall(aj.Destroy,aj)ad[ah]=nil end end local function fire(ah
-,aj)local al=ag[ah]if not al or not able()then return end if typeof(aj)==
-'Instance'and aj:GetAttribute'NvNoHaptic'then return end local am=os.clock()if
-al.light then if am-ae.any<0.09 then return end if ah=='toggle'and am-ae.tap<
-0.35 then return end elseif am-ae.strong<0.3 then return end local an=ad[ah]if
-not(an and an.Parent)then an=make(ah)end if not an then return end ae.any=am if
-ah=='tap'then ae.tap=am end if not al.light then ae.strong=am end pcall(an.Play,
-an)end _G._ae_hapticsReset=function()pcall(reset)end _G._ae_haptic=function(ah,
-aj)pcall(fire,ah,aj)end end end function a.j():typeof(__modImpl())local aa=a.
-cache.j if not aa then aa={c=__modImpl()}a.cache.j=aa end return aa.c end end do
-local function __modImpl()return function(aa)local ab,ac,ad,ae=0.35,0.45,0.85,
-0.5 local af=0.4 local ag,ah=1.2,0.45 local aj=aa.createInstance local al={}
-local am _G._ae_glassParts=setmetatable({},{__newindex=function(an,ao,ap)rawset(
-an,ao,ap)if typeof(ao)=='Instance'then ao.Destroying:Connect(function()rawset(an
-,ao,nil)al[ao]=nil end)if _G._ae_toneWatch then task.defer(_G._ae_toneWatch,ao)
-end if am then task.defer(am,ao)end end end})local an,ao={k=0},{k=0}local ap,aq,
-ar=1,0 local function smooth(as)as=math.clamp(as,0,1)return as*as*(3-2*as)end
-local as=0 local function near(au,av)if typeof(au)~='Color3'or typeof(av)~=
-'Color3'then return false end return math.abs(au.R-av.R)+math.abs(au.G-av.G)+
-math.abs(au.B-av.B)<0.04 end local function same(au,av)if typeof(au)~='Color3'or
+end ah.Type=Enum.HapticEffectType.Custom ah:SetWaveformKeys(al)end
+local function make(ah)local aj=ag[ah]local al,am=pcall(Instance.new,
+'HapticEffect')if not al then return nil end am.Name='AE_Haptic'if not(aj.wave
+and pcall(shape,am,aj.wave))then local an=pcall(function()am.Type=Enum.
+HapticEffectType[aj.preset]end)if not an then am:Destroy()return nil end end if
+not pcall(function()am.Parent=ab end)then am:Destroy()return nil end ad[ah]=am
+return am end local function able()if not af or _G._ae_haptics==false then
+return false end return ac.TouchEnabled or ac.GamepadEnabled or ac.VREnabled end
+local function reset()for ah,aj in ad do pcall(aj.Destroy,aj)ad[ah]=nil end end
+local function fire(ah,aj)local al=ag[ah]if not al or not able()then return end
+if typeof(aj)=='Instance'and aj:GetAttribute'NvNoHaptic'then return end local am
+=os.clock()if al.light then if am-ae.any<0.09 then return end if ah=='toggle'and
+am-ae.tap<0.35 then return end elseif am-ae.strong<0.3 then return end local an=
+ad[ah]if not(an and an.Parent)then an=make(ah)end if not an then return end ae.
+any=am if ah=='tap'then ae.tap=am end if not al.light then ae.strong=am end
+pcall(an.Play,an)end _G._ae_hapticsReset=function()pcall(reset)end _G._ae_haptic
+=function(ah,aj)pcall(fire,ah,aj)end end end function a.j():typeof(__modImpl())
+local aa=a.cache.j if not aa then aa={c=__modImpl()}a.cache.j=aa end return aa.c
+end end do local function __modImpl()return function(aa)local ab,ac,ad,ae=0.35,
+0.45,0.85,0.5 local af=0.4 local ag,ah=1.2,0.45 local aj=aa.createInstance local
+al={}local am _G._ae_glassParts=setmetatable({},{__newindex=function(an,ao,ap)
+rawset(an,ao,ap)if typeof(ao)=='Instance'then ao.Destroying:Connect(function()
+rawset(an,ao,nil)al[ao]=nil end)if _G._ae_toneWatch then task.defer(_G.
+_ae_toneWatch,ao)end if am then task.defer(am,ao)end end end})local an,ao={k=0},
+{k=0}local ap,aq,ar=1,0 local function smooth(as)as=math.clamp(as,0,1)return as*
+as*(3-2*as)end local as=0 local function near(au,av)if typeof(au)~='Color3'or
 typeof(av)~='Color3'then return false end return math.abs(au.R-av.R)+math.abs(au
-.G-av.G)+math.abs(au.B-av.B)<0.002 end local function sameSeq(au,av)if not(au
-and av)then return false end local aw,ax=au.Keypoints,av.Keypoints if#aw~=#ax
-then return false end for ay=1,#aw do if math.abs(aw[ay].Time-ax[ay].Time)>0.001
-or not near(aw[ay].Value,ax[ay].Value)then return false end end return true end
-local function tintHue(au,av)local aw,ax=au:ToHSV()local ay=av*math.min(1,ax/0.5
-)local az=math.abs(aw-0.694)/0.111 if az>=1 or ax<=ay then return aw,ay end
-return aw-0.029*(1+math.cos(math.pi*az))*math.min(1,(1-ay/ax)/0.6),ay end local 
-function shade(au,av,aw,ax,ay)local az,aA=av.tint,av.k if not az or aA<=0 then
-return au end local aB,aC=tintHue(az,ax or ab)aC*=aA local b,c,d=au:ToHSV()local
-e=math.max(c,c+(aC*aw-c)*math.min(1,aw))local f=av.look if f and d<0.5 then
-local g=aA*(1-d*2)aB+=(f.hue-aB)*(1-ay)e+=(f.sat-e)*g d+=f.lift*g end return
-Color3.fromHSV(aB,e,d)end local function brighter(au,av)local aw={}for ax,ay in
-au.Keypoints do aw[ax]=NumberSequenceKeypoint.new(ay.Time,1-math.min(1,(1-ay.
-Value)*av))end return NumberSequence.new(aw)end local function edgeShade(au,av)
-local aw,ax=av.tint,av.k if not aw or ax<=0 then return au end if av.look then
-return au:Lerp(Color3.new(1,1,1),ax)end local ay,az=tintHue(aw,ac)local aA,aB,aC
-=au:ToHSV()return Color3.fromHSV(ay,aB+(az-aB)*ax,aC+(math.max(aC,ad)-aC)*ax)end
-local function active()return(ao.tint~=nil and ao.k>0)or(ap<1 and an.tint~=nil
-and an.k>0)end local au local function remember(av,aw)local ax=al[av]if ax then
-return ax end ax={body=av.Color,rim=aw and aw.Color,full=av:GetAttribute
-'NvTintFull'==true,tone=av:GetAttribute'NvTintTone'}al[av]=ax av:
+.G-av.G)+math.abs(au.B-av.B)<0.04 end local function same(au,av)if typeof(au)~=
+'Color3'or typeof(av)~='Color3'then return false end return math.abs(au.R-av.R)+
+math.abs(au.G-av.G)+math.abs(au.B-av.B)<0.002 end local function sameSeq(au,av)
+if not(au and av)then return false end local aw,ax=au.Keypoints,av.Keypoints if#
+aw~=#ax then return false end for ay=1,#aw do if math.abs(aw[ay].Time-ax[ay].
+Time)>0.001 or not near(aw[ay].Value,ax[ay].Value)then return false end end
+return true end local function tintHue(au,av)local aw,ax=au:ToHSV()local ay=av*
+math.min(1,ax/0.5)local az=math.abs(aw-0.694)/0.111 if az>=1 or ax<=ay then
+return aw,ay end return aw-0.029*(1+math.cos(math.pi*az))*math.min(1,(1-ay/ax)/
+0.6),ay end local function shade(au,av,aw,ax,ay)local az,aA=av.tint,av.k if not
+az or aA<=0 then return au end local aB,aC=tintHue(az,ax or ab)aC*=aA local b,c,
+d=au:ToHSV()local e=math.max(c,c+(aC*aw-c)*math.min(1,aw))local f=av.look if f
+and d<0.5 then local g=aA*(1-d*2)aB+=(f.hue-aB)*(1-ay)e+=(f.sat-e)*g d+=f.lift*g
+end return Color3.fromHSV(aB,e,d)end local function brighter(au,av)local aw={}
+for ax,ay in au.Keypoints do aw[ax]=NumberSequenceKeypoint.new(ay.Time,1-math.
+min(1,(1-ay.Value)*av))end return NumberSequence.new(aw)end local function
+edgeShade(au,av)local aw,ax=av.tint,av.k if not aw or ax<=0 then return au end
+if av.look then return au:Lerp(Color3.new(1,1,1),ax)end local ay,az=tintHue(aw,
+ac)local aA,aB,aC=au:ToHSV()return Color3.fromHSV(ay,aB+(az-aB)*ax,aC+(math.max(
+aC,ad)-aC)*ax)end local function active()return(ao.tint~=nil and ao.k>0)or(ap<1
+and an.tint~=nil and an.k>0)end local au local function remember(av,aw)local ax=
+al[av]if ax then return ax end ax={body=av.Color,rim=aw and aw.Color,full=av:
+GetAttribute'NvTintFull'==true,tone=av:GetAttribute'NvTintTone'}al[av]=ax av:
 GetPropertyChangedSignal'Color':Connect(function()if as>0 or sameSeq(av.Color,ax
 .wroteBody)then return end ax.body,ax.wroteBody,ax.key=av.Color,nil,nil if
 active()then au(av,aw)end end)if aw then aw:GetPropertyChangedSignal'Color':
 Connect(function()if as>0 or(ax.wroteRim and near(aw.Color,ax.wroteRim))then
 return end ax.rim,ax.wroteRim,ax.key=aw.Color,nil,nil if active()then au(av,aw)
 end end)end return ax end local function rgbKey(av)return math.floor(av.R*255+
-0.5)..','..math.floor(av.G*255+0.5)..','..math.floor(av.B*255+0.5)end local 
-function keyOf(av)if av.key~=nil then return av.key end if not av.tone then av.
-key=false return false end local aw={tostring(av.tone)}for ax,ay in av.body.
-Keypoints do aw[#aw+1]=math.floor(ay.Time*1000)..':'..rgbKey(ay.Value)end aw[#aw
-+1]=av.rim and rgbKey(av.rim)or'-'av.key=table.concat(aw,'|')return av.key end
-au=function(av,aw,ax)local ay=remember(av,aw)local az=ao.k>0 and ao.look or nil
-if aw and ay.look~=az then ay.look=az if ay.light==nil then ay.light=aw:
+0.5)..','..math.floor(av.G*255+0.5)..','..math.floor(av.B*255+0.5)end
+local function keyOf(av)if av.key~=nil then return av.key end if not av.tone
+then av.key=false return false end local aw={tostring(av.tone)}for ax,ay in av.
+body.Keypoints do aw[#aw+1]=math.floor(ay.Time*1000)..':'..rgbKey(ay.Value)end
+aw[#aw+1]=av.rim and rgbKey(av.rim)or'-'av.key=table.concat(aw,'|')return av.key
+end au=function(av,aw,ax)local ay=remember(av,aw)local az=ao.k>0 and ao.look or
+nil if aw and ay.look~=az then ay.look=az if ay.light==nil then ay.light=aw:
 FindFirstChildOfClass'UIGradient'or false if ay.light then ay.lightT,ay.lightC=
 ay.light.Transparency,ay.light.Color end end if ay.light then ay.light.Color=az
 and az.rim or ay.lightC ay.light.Transparency=az and brighter(ay.lightT,az.edge)
 or ay.lightT end end local aA=ax and keyOf(ay)local aB=aA and ax[aA]if aB then
 ay.wroteBody=aB[1]as+=1 av.Color=aB[1]if aw and ay.rim and aB[2]then ay.wroteRim
 =aB[2]aw.Color=aB[2]end as-=1 return end local aC={}for b,c in ay.body.Keypoints
-do local d=smooth((ap-c.Time*ah)/(1-ah))local e,f=c.Time if ay.full then e,f=1,
+do local d=smooth((ap-c.Time*ah)/(1-ah))local e,f=(c.Time)if ay.full then e,f=1,
 ae end if ay.tone then e,f=1,type(ay.tone)=='number'and ay.tone or af end local
 g=shade(c.Value,an,e,f,c.Time)local h=shade(c.Value,ao,e,f,c.Time)aC[b]=
 ColorSequenceKeypoint.new(c.Time,g:Lerp(h,d))end local b=ColorSequence.new(aC)ay
 .wroteBody=b local c if aw and ay.rim then c=edgeShade(ay.rim,an):Lerp(
 edgeShade(ay.rim,ao),smooth(ap))ay.wroteRim=c end as+=1 av.Color=b if aw and ay.
-rim then aw.Color=c end as-=1 if aA then ax[aA]={b,c}end end local av={}local 
-function paintBg(aw,ax,ay)local az=ay and ay[ax.key]if not az then local aA,aB=
-ax.base:ToHSV()if aB>0.2 then az=ax.base else az=shade(ax.base,an,1,ax.amount,
-0.6):Lerp(shade(ax.base,ao,1,ax.amount,0.6),smooth(ap))end if ay then ay[ax.key]
-=az end end ax.wrote=az as+=1 aw.BackgroundColor3=az as-=1 end _G._ae_toneBg=
-function(aw,ax)if not aw or av[aw]then return end local ay={base=aw.
+rim then aw.Color=c end as-=1 if aA then ax[aA]={b,c}end end local av={}
+local function paintBg(aw,ax,ay)local az=ay and ay[ax.key]if not az then local
+aA,aB=ax.base:ToHSV()if aB>0.2 then az=ax.base else az=shade(ax.base,an,1,ax.
+amount,0.6):Lerp(shade(ax.base,ao,1,ax.amount,0.6),smooth(ap))end if ay then ay[
+ax.key]=az end end ax.wrote=az as+=1 aw.BackgroundColor3=az as-=1 end _G.
+_ae_toneBg=function(aw,ax)if not aw or av[aw]then return end local ay={base=aw.
 BackgroundColor3,amount=ax or 0.3}ay.key='bg|'..ay.amount..'|'..rgbKey(ay.base)
 av[aw]=ay aw:GetPropertyChangedSignal'BackgroundColor3':Connect(function()if as>
 0 or(ay.wrote and same(aw.BackgroundColor3,ay.wrote))then return end ay.base,ay.
@@ -868,16 +869,16 @@ Color3.fromRGB(242,242,244),Color3.fromRGB(58,58,62)local av={at=0,dirty=false}
 av.h,av.s,av.v=af.seed():ToHSV()if av.v<0.5 then av.v=0.9 end local aw=ac(
 'Frame',{Name='ColorPicker',BackgroundTransparency=1,BorderSizePixel=0,ZIndex=am
 ,Size=UDim2.fromOffset(al,aq*2+8+an),Position=ah.position or UDim2.fromOffset(ah
-.x or 0,ah.y or 0),AnchorPoint=ah.anchor or Vector2.new(0,0),Parent=ag})local 
-function slider(ax,ay)local az=aj.text(aw,ay,Enum.Font.GothamBold,ao,ab.TEXT,0,
-ax,ap,aq)az.ZIndex=am local aA=al-ap local aB=ac('Frame',{Parent=aw,AnchorPoint=
-Vector2.new(0,0.5),Position=UDim2.fromOffset(ap,ax+aq/2),Size=UDim2.fromOffset(
-aA,_G._ae_glassSliderSize and _G._ae_glassSliderSize.track or 4),BorderSizePixel
-=0,ZIndex=am,BackgroundColor3=au})ac('UICorner',{Parent=aB,CornerRadius=UDim.
-new(1,0)})local aC=ac('Frame',{Parent=aB,BorderSizePixel=0,ZIndex=am+1,
-BackgroundColor3=as,Size=UDim2.fromScale(0,1)})ac('UICorner',{Parent=aC,
-CornerRadius=UDim.new(1,0)})local b=ac('Frame',{Parent=aB,AnchorPoint=Vector2.
-new(0.5,0.5),Size=UDim2.fromOffset(14,14),BorderSizePixel=0,ZIndex=am+2,
+.x or 0,ah.y or 0),AnchorPoint=ah.anchor or Vector2.new(0,0),Parent=ag})
+local function slider(ax,ay)local az=aj.text(aw,ay,Enum.Font.GothamBold,ao,ab.
+TEXT,0,ax,ap,aq)az.ZIndex=am local aA=al-ap local aB=ac('Frame',{Parent=aw,
+AnchorPoint=Vector2.new(0,0.5),Position=UDim2.fromOffset(ap,ax+aq/2),Size=UDim2.
+fromOffset(aA,_G._ae_glassSliderSize and _G._ae_glassSliderSize.track or 4),
+BorderSizePixel=0,ZIndex=am,BackgroundColor3=au})ac('UICorner',{Parent=aB,
+CornerRadius=UDim.new(1,0)})local aC=ac('Frame',{Parent=aB,BorderSizePixel=0,
+ZIndex=am+1,BackgroundColor3=as,Size=UDim2.fromScale(0,1)})ac('UICorner',{Parent
+=aC,CornerRadius=UDim.new(1,0)})local b=ac('Frame',{Parent=aB,AnchorPoint=
+Vector2.new(0.5,0.5),Size=UDim2.fromOffset(14,14),BorderSizePixel=0,ZIndex=am+2,
 BackgroundColor3=as})ac('UICorner',{Parent=b,CornerRadius=UDim.new(1,0)})local c
 =ac('TextButton',{Parent=aw,Text='',AutoButtonColor=false,BackgroundTransparency
 =1,BorderSizePixel=0,Position=UDim2.fromOffset(ap-10,ax),Size=UDim2.fromOffset(
@@ -911,7 +912,7 @@ _ae_glassInset(av.s,ay.knob.Size.X.Offset)ay.fill.Size=UDim2.new(i,j,1,0)ay.knob
 .Position=UDim2.new(i,j,0.5,0)b.BackgroundColor3=f if not e then d.Text=af.hex(f
 )end end local function push(e)local f=os.clock()if not e and f-av.at<0.06 then
 av.dirty=true return end av.at,av.dirty=f,false _G._ae_themeSet('Custom',color()
-,not e)if ah.onChange then pcall(ah.onChange)end end local e local function 
+,not e)if ah.onChange then pcall(ah.onChange)end end local e local function
 update()local f=e=='hue'and ax or e=='strength'and ay or nil if not f then
 return end local g=ae:GetMouseLocation().X local h,i=f.track.AbsolutePosition.X,
 f.track.AbsoluteSize.X local j=f.knob.AbsoluteSize.X local k=math.clamp((g-h-j/2
@@ -1198,12 +1199,12 @@ subtractcircle='subtract-circle-24-filled',plugconnected=
 [[https://img.icons8.com/ios-filled/100/FFFFFF/discord-logo.png]]}local ag,ah,aj
 ={},{},false local function hideGlyph(al)local am=al:FindFirstChild'NvGlyph'if
 am then am.Visible=false end end local function plain(al,am)hideGlyph(al)al.
-Image=am al.ImageRectOffset=Vector2.zero al.ImageRectSize=Vector2.zero end local 
-function glyph(al)local am=al:FindFirstChild'NvGlyph'if am then return am end am
-=Instance.new'TextLabel'am.Name='NvGlyph'am.BackgroundTransparency=1 am.
+Image=am al.ImageRectOffset=Vector2.zero al.ImageRectSize=Vector2.zero end
+local function glyph(al)local am=al:FindFirstChild'NvGlyph'if am then return am
+end am=Instance.new'TextLabel'am.Name='NvGlyph'am.BackgroundTransparency=1 am.
 BorderSizePixel=0 am.AnchorPoint=Vector2.new(0.5,0.5)am.Position=UDim2.
 fromScale(0.5,0.5)am.Size=UDim2.fromScale(1,1)am.TextScaled=true am.Text=''am.
-Visible=false am.ZIndex=al.ZIndex am:SetAttribute('NvNoTone',true)local function 
+Visible=false am.ZIndex=al.ZIndex am:SetAttribute('NvNoTone',true)local function
 sync()am.TextColor3=al.ImageColor3 am.TextTransparency=al.ImageTransparency end
 al:GetPropertyChangedSignal'ImageColor3':Connect(sync)al:
 GetPropertyChangedSignal'ImageTransparency':Connect(sync)al:
@@ -1386,12 +1387,12 @@ not(n.ay==1 and n.ah==0)then m.ay=0 end end end for l,m in g do local n=m.k if m
 .pureX and m.aw==0 and n:IsA'TextLabel'and n.TextXAlignment==Enum.TextXAlignment
 .Left and not n:GetAttribute'FlexX'then local o for p,q in g do if q~=m and q.
 pureX and q.lo>m.lo and q.top<m.bot and q.bot>m.top and(not o or q.lo<o.lo)then
-o=q end end if o and o.ax>m.ax then m.aw=o.ax-m.ax end end end end local g local 
-function place(h,i,j,k)local l=h.k if not l.Parent then return end local m,n=l.
-Position,l.Size local o,p=h.x,h.w if h.pureX then o=h.x+h.ax*i p=h.w+h.aw*i end
-local q,r=h.y,h.h if h.pureY then q=h.y+h.ay*j r=h.h+h.ah*j end local s=UDim2.
-new(m.X.Scale,o,m.Y.Scale,q)local t=UDim2.new(n.X.Scale,p,n.Y.Scale,r)if s~=m
-then l.Position=s end if t~=n then l.Size=t end if(h.aw>0 or h.ah>0)and
+o=q end end if o and o.ax>m.ax then m.aw=o.ax-m.ax end end end end local g
+local function place(h,i,j,k)local l=h.k if not l.Parent then return end local m
+,n=l.Position,l.Size local o,p=h.x,h.w if h.pureX then o=h.x+h.ax*i p=h.w+h.aw*i
+end local q,r=h.y,h.h if h.pureY then q=h.y+h.ay*j r=h.h+h.ah*j end local s=
+UDim2.new(m.X.Scale,o,m.Y.Scale,q)local t=UDim2.new(n.X.Scale,p,n.Y.Scale,r)if s
+~=m then l.Position=s end if t~=n then l.Size=t end if(h.aw>0 or h.ah>0)and
 isPicture(l)and l.ScaleType==Enum.ScaleType.Stretch and(i~=0 or j~=0)then l.
 ScaleType=Enum.ScaleType.Crop end local w=(h.pureX and h.aw*i or 0)+h.sw*i local
 x=(h.pureY and h.ah*j or 0)+h.sh*j if k<6 and(w~=0 or x~=0 or d[l])then g(l,h.bw
@@ -1592,16 +1593,16 @@ applySpots{}j.data.last=nil j.save()if ad.notify then pcall(ad.notify,'Layouts',
 ,l)if not m then return end local n=table.remove(j.data.list,m)if j.data.last==n
 .name then j.data.last=nil end j.save()if af.paintReset then task.defer(af.
 paintReset)end end}local function activeSpots()local l=j.data.last local m=l and
-i.find(j.data.list,l)return m and j.data.list[m].spots or nil end local function 
+i.find(j.data.list,l)return m and j.data.list[m].spots or nil end local function
 baseOf(l)return l:GetAttribute'BaseW'or l:GetAttribute'RestW'or l.Size.X.Offset,
-l:GetAttribute'BaseH'or l:GetAttribute'RestH'or l.Size.Y.Offset end local 
-function placeFromSpots(l,m,n,o)local p=cardKey(l)local q=p and m[p]or nil if p
-then aB[p]=q and i.copySpots{[p]=q}[p]or nil end local r,s=baseOf(l)local t,w,x,
-y=i.target(q,r,s)glideCard(l,t,w,x,y,n,o)end local l=af.resetDeck af.resetDeck=
-function(m)local n=activeSpots()if not n then return l(m)end for o,p in af.decks
-[m]or{}do if p:FindFirstChild'DragHandle'then placeFromSpots(p,n,(o-1)*0.02,af.
-deckMode~=m)end end saveLayout()if af.paintReset then task.delay(0.5,af.
-paintReset)end end function ao.resetCard(m)local n=activeSpots()if not n then
+l:GetAttribute'BaseH'or l:GetAttribute'RestH'or l.Size.Y.Offset end
+local function placeFromSpots(l,m,n,o)local p=cardKey(l)local q=p and m[p]or nil
+if p then aB[p]=q and i.copySpots{[p]=q}[p]or nil end local r,s=baseOf(l)local t
+,w,x,y=i.target(q,r,s)glideCard(l,t,w,x,y,n,o)end local l=af.resetDeck af.
+resetDeck=function(m)local n=activeSpots()if not n then return l(m)end for o,p
+in af.decks[m]or{}do if p:FindFirstChild'DragHandle'then placeFromSpots(p,n,(o-1
+)*0.02,af.deckMode~=m)end end saveLayout()if af.paintReset then task.delay(0.5,
+af.paintReset)end end function ao.resetCard(m)local n=activeSpots()if not n then
 return false end placeFromSpots(m,n,0,false)saveLayout()if af.paintReset then
 task.delay(0.5,af.paintReset)end return true end local m=af.deckIsCustom af.
 deckIsCustom=function(n)local o=activeSpots()if not o then return m(n)end for p,
@@ -1686,7 +1687,7 @@ onRecent then pcall(ao.onRecent)end end function ao.run(n,o)if o then ao.
 remember(n)end task.spawn(function()local p=0 while not _G._ae_execCmd and p<8
 do task.wait(0.1)p+=0.1 end if _G._ae_execCmd then pcall(_G._ae_execCmd,n,false)
 end end)end end end function a.n():typeof(__modImpl())local aa=a.cache.n if not
-aa then aa={c=__modImpl()}a.cache.n=aa end return aa.c end end do local function 
+aa then aa={c=__modImpl()}a.cache.n=aa end return aa.c end end do local function
 __modImpl()return{'assets/scripts/Better.luau','assets/scripts/Cobalt.luau',
 'commands/admin.luau','commands/antilag.luau','commands/body.luau',
 'commands/character.luau','commands/chat.luau','commands/exploit.luau',
@@ -1790,7 +1791,7 @@ true,['claude-fable-5-2']=true,['claude-fable-5-1']=true}local am=6 local an={[
 [[https://gitlab.com/upio/cobalt/-/releases/permalink/latest/downloads/Cobalt.luau]]
 local aq='https://composite.mspaint.cc/decompile?encoding=base64'local ar={cfg={
 provider='off',key='',model='',url='',web=true,note=''},log={},chats={},saveAt=0
-,count=0,turn=0,blobs={},sources=setmetatable({},{__mode='k'})}local function 
+,count=0,turn=0,blobs={},sources=setmetatable({},{__mode='k'})}local function
 clean(as,au)return type(as)=='string'and string.sub((string.gsub(as,
 '^%s*(.-)%s*$','%1')),1,au)or''end function ar.load()local as,au=pcall(function(
 )return isfile(ab)and aa:JSONDecode(readfile(ab))or nil end)if not as or type(au
@@ -1820,9 +1821,9 @@ _G._ae_cmdReg or{}do if av.name==as then return av end for aw,ax in av.aliases
 or{}do if string.lower(tostring(ax))==as then return av end end end return nil
 end local function commandAction(as)local au=entry(string.lower(string.match(as,
 '^(%S+)')or''))return{kind='command',label=as,note=au and au.desc or'',icon=au
-and _G._ae_cmdIcon and _G._ae_cmdIcon(au.name)or'flash',text=as}end local 
-function themeAction(as,au)if as then return{kind='theme',label='Theme: '..as,
-note='Switch the theme',icon='brush',name=as}end return{kind='theme',label=
+and _G._ae_cmdIcon and _G._ae_cmdIcon(au.name)or'flash',text=as}end
+local function themeAction(as,au)if as then return{kind='theme',label='Theme: '
+..as,note='Switch the theme',icon='brush',name=as}end return{kind='theme',label=
 'Theme colour '..string.upper(au),note='Set a custom theme colour',icon='brush',
 color=au}end local function tabAction(as)local au=ag[as]return{kind='tab',label=
 'Open '..string.upper(string.sub(as,1,1))..string.sub(as,2),note=
@@ -1893,13 +1894,13 @@ end local function fetch(as)local au=(syn and syn.request)or http_request or
 request if type(au)~='function'then return nil end local av,aw=pcall(au,{Url=as,
 Method='GET'})if av and type(aw)=='table'and aw.StatusCode==200 and type(aw.Body
 )=='string'then return aw.Body end return nil,av and type(aw)=='table'and
-tostring(aw.StatusCode)or'no reply'end function ar.files()return a.o()end local 
-function lines(as)if not table.find(ar.files(),as)then return nil,
-'No such file. Use a path from the source file list.'end local au,av=ar.blobs[as
-]if not au then au,av=fetch(ao..'/-/raw/main/src/'..as)end if not au then return
-nil,'Could not download this file, GitLab answered '..tostring(av)..'.'end if
-type(au)=='string'then au=string.split(au,'\n')ar.blobs[as]=au end return au end
-local as={}local au=table.concat({
+tostring(aw.StatusCode)or'no reply'end function ar.files()return a.o()end
+local function lines(as)if not table.find(ar.files(),as)then return nil,
+'No such file. Use a path from the source file list.'end local au,av=(ar.blobs[
+as])if not au then au,av=fetch(ao..'/-/raw/main/src/'..as)end if not au then
+return nil,'Could not download this file, GitLab answered '..tostring(av)..'.'
+end if type(au)=='string'then au=string.split(au,'\n')ar.blobs[as]=au end return
+au end local as={}local au=table.concat({
 [[The next tools look inside the game being played. They work like the Roblox executor MCP tools of the same names.]]
 ,
 [[{"type":"get-game-info"} returns the place name, ids, creator and player count.]]
@@ -1929,8 +1930,8 @@ local as={}local au=table.concat({
 ar.permit(av)==true)end local function window(av,aw)local ax,ay,az=math.max(1,
 math.floor(tonumber(aw)or 1)),{},0 for aA=ax,math.min(#av,ax+399)do local aB=aA
 ..': '..av[aA]az+=#aB if az>16000 then break end ay[#ay+1]=aB end return'Lines '
-..ax..' to '..(ax+#ay-1)..' of '..#av..'\n'..table.concat(ay,'\n')end local 
-function resolve(av)local aw=tostring(av or'game')aw=string.gsub(aw,
+..ax..' to '..(ax+#ay-1)..' of '..#av..'\n'..table.concat(ay,'\n')end
+local function resolve(av)local aw=tostring(av or'game')aw=string.gsub(aw,
 ':GetService%(%s*["\'](%w+)["\']%s*%)','.%1')aw=string.gsub(aw,
 ':%a+Child%(%s*["\']([^"\']+)["\']%s*%)','.%1')aw=string.gsub(aw,
 '%[%s*["\']([^"\']+)["\']%s*%]','.%1')aw=string.gsub(aw,'^workspace',
@@ -1956,14 +1957,14 @@ ay,az=pcall(getscriptbytecode,av)if not ay or type(az)~='string'or az==''then
 return nil end local aA,aB=pcall(aw,{Url=aq,Method='POST',Headers={[
 'Content-Type']='text/plain'},Body=ax(az)})local aC,b=pcall(aa.JSONDecode,aa,aA
 and type(aB)=='table'and aB.Body or'')return aC and type(b)=='table'and b.ok==
-true and type(b.source)=='string'and b.source or nil end local function 
+true and type(b.source)=='string'and b.source or nil end local function
 decompiled(av)local aw=ar.sources[av]if aw==nil then local ax if type(decompile)
 =='function'then local ay,az=pcall(decompile,av)ax=ay and az or nil end if
 unusable(ax)then ax=hosted(av)end aw=not unusable(ax)and string.split(ax,'\n')or
 false ar.sources[av]=aw end return aw or nil end local function readable()return
-type(decompile)=='function'or type(getscriptbytecode)=='function'end local 
-function cobalt()local av=type(getgenv)=='function'and getgenv()or{}if not av.
-Cobalt then if not allowed'Load the Cobalt remote spy'then return nil,
+type(decompile)=='function'or type(getscriptbytecode)=='function'end
+local function cobalt()local av=type(getgenv)=='function'and getgenv()or{}if not
+av.Cobalt then if not allowed'Load the Cobalt remote spy'then return nil,
 'The user did not allow this.'end local aw,ax=pcall(function()loadstring(game:
 HttpGet(ap))()end)if not aw then return nil,'Cobalt did not load: '..string.sub(
 tostring(ax),1,100)end local ay=os.clock()while not av.Cobalt and os.clock()-ay<
@@ -2056,8 +2057,8 @@ end local aB=(ay=='block'or ay=='unblock')and'Blocked'or(ay=='ignore'or ay==
 d.Instance)=='Instance'and d.Instance.Name==av.remoteName then if(d[aB]==true)~=
 (ay=='block'or ay=='ignore')then if aB=='Blocked'then d:Block()else d:Ignore()
 end end return'Updating the remote spy',ay..' applied to '..d.Instance.Name..'.'
-end end end return'remote-spy','That remote has not been logged yet.'end local 
-function code(av)local aw=tostring(av.code or av.source or'')local ax,ay=
+end end end return'remote-spy','That remote has not been logged yet.'end
+local function code(av)local aw=tostring(av.code or av.source or'')local ax,ay=
 loadstring(aw)if not ax then return nil,'The code does not compile: '..string.
 sub(tostring(ay),1,160)end local az=select(2,string.gsub(aw,'\n','\n'))+1 if not
 allowed('Run '..az..(az==1 and' line'or' lines')..' of code')then return nil,
@@ -2113,7 +2114,7 @@ then return tostring(av.type),'The tool failed: '..string.sub(tostring(ay),1,120
 az,'[\128-\255]','?')end return tostring(ay),az end local function folder(av)
 local aw={}pcall(function()for ax,ay in listfiles(av)do local az=string.match(ay
 ,'([^/\\]+)$')if az and string.sub(az,1,1)~='.'and#aw<40 then aw[#aw+1]=az end
-end end)return#aw>0 and table.concat(aw,', ')or'nothing yet'end local function 
+end end)return#aw>0 and table.concat(aw,', ')or'nothing yet'end local function
 people()local av={}for aw,ax in game:GetService'Players':GetPlayers()do if#av<30
 then av[#av+1]=ax.Name..(ax.DisplayName~=ax.Name and(' ('..ax.DisplayName..')')
 or'')end end return table.concat(av,', ')end function ar.brief()local av={}for
@@ -2248,58 +2249,59 @@ if#ax==0 then tagged(aw,ax)end if#ax==0 and not(az and type(aA)=='table')and not
 string.find(aw,'</?[%a_|]+[=>%s]')then local aB=string.match(aw,
 '"say"%s*:%s*"(.-[^\\])"')ay.say=aB and string.gsub(aB,'\\"','"')or string.gsub(
 aw,'```%w*','')end ay.tools,ay.actions={},{}for aB,aC in ax do local b=as[aC.
-type]and ay.tools or ay.actions b[#b+1]=aC end return ay end local function 
+type]and ay.tools or ay.actions b[#b+1]=aC end return ay end local function
 claims(aw,ax)for ay,az in ax do if az.kind=='plugin'or az.kind=='script'then
 return false end end local ay=string.lower(aw)local az=string.find(ay,'script')
 or string.find(ay,'menu')or string.find(ay,'plugin')local aA=string.find(ay,
 'saved')or string.find(ay,'wrote')or string.find(ay,'written')or string.find(ay,
-'created')or string.find(ay,'made ')return az~=nil and aA~=nil end local 
-function store()if#ar.log==0 then return end local aw,ax for ay,az in ar.chats
-do if az.id==ar.id then aw,ax=az,ay end end if ax then table.remove(ar.chats,ax)
-end aw=aw or{id=ar.id,title=string.sub(clean((string.gsub(ar.log[1].text,'%s+',
-' ')),200),1,48)}aw.at,aw.log=os.time(),{}for ay,az in ar.log do local aA=az.
-rows if aA and#aA>160 then aA=table.move(aA,1,160,1,{})end aw.log[ay]={role=az.
-role,text=az.text,rows=aA}end table.insert(ar.chats,1,aw)while#ar.chats>25 do
-table.remove(ar.chats)end pcall(function()if not isfolder'Aetheris'then
-makefolder'Aetheris'end writefile(ae,aa:JSONEncode(ar.chats))end)end function ar
-.note(aw,ax,ay)ar.log[#ar.log+1]={role=aw,text=ax,rows=ay}while#ar.log>40 or(ar.
-log[1]and ar.log[1].role~='user')do table.remove(ar.log,1)end ar.count+=1 ar.
-saveAt=os.clock()task.delay(0.6,function()if os.clock()-ar.saveAt>=0.55 then
-store()end end)end function ar.fresh()ar.stop()store()table.clear(ar.log)ar.id,
-ar.pending=aa:GenerateGUID(false),nil ar.count+=1 end function ar.open(aw)ar.
-stop()store()for ax,ay in ar.chats do if ay.id==aw then table.clear(ar.log)for
-az,aA in ay.log do ar.log[az]={role=aA.role,text=aA.text,rows=aA.rows,old=true}
-end ar.id,ar.pending=aw,nil ar.count+=1 return true end end return false end
-function ar.list(aw)local ax,ay,az=string.lower(aw or''),{},os.time()for aA,aB
-in ar.chats do if aB.id~=ar.id and(ax==''or string.find(string.lower(aB.title),
-ax,1,true))then local aC=math.max(0,az-(tonumber(aB.at)or az))local b=aC<90 and
-'just now'or aC<5400 and(math.floor(aC/60)..' min ago')or aC<129600 and(math.
-floor(aC/3600)..' h ago')or(math.floor(aC/86400)..' d ago')ay[#ay+1]={id=aB.id,
-title=aB.title,note=#aB.log..' messages, '..b}end end return ay end function ar.
-restore()local aw,ax=pcall(function()return isfile(ae)and aa:JSONDecode(
-readfile(ae))or nil end)for ay,az in aw and type(ax)=='table'and ax or{}do if
-type(az)=='table'and type(az.id)=='string'and type(az.title)=='string'and type(
-az.log)=='table'then local aA={}for aB,aC in az.log do if type(aC)=='table'and
-type(aC.role)=='string'and type(aC.text)=='string'then aA[#aA+1]={role=aC.role,
-text=aC.text,rows=type(aC.rows)=='table'and aC.rows or nil}end end if#aA>0 and#
-ar.chats<25 then ar.chats[#ar.chats+1]={id=az.id,title=az.title,at=tonumber(az.
-at),log=aA}end end end end ar.clear=ar.fresh function ar.ask(aw,ax,ay,az)if not
-ar.ready()then ax(nil,ar.missing()..' in Settings, AI Agent')return end local aA
-=ax ax=function(...)ar.busy=false aA(...)end ar.busy=true task.spawn(function()
-local aB={}ar.turn+=1 local aC=ar.turn ar.permit=az for b,c in ar.log do if c.
-role=='user'or c.role=='assistant'then aB[#aB+1]={role=c.role,content=c.text}end
-end aB[#aB+1]={role='user',content=aw}ar.note('user',aw)local function fail(b)ar
-.note('assistant',b)ax(nil,b)end local b,c=pcall(function()local b=ar.brief()for
-c=1,am do local d,e,f=send(b,aB)if not d and f and ar.turn==aC then task.wait(
-1.5)d,e=send(b,aB)end if ar.turn~=aC then return end if not d then return fail(e
-)end local g=parse(d)local h=clean(g.think,200)if h~=''then ar.note('note',h)if
-ay then ay(h)end end local i,j=ar.check(g.actions)local k if#g.tools>0 and c<am
-then local l={}for m=1,math.min(#g.tools,4)do local n,o=ar.tool(g.tools[m])if ar
-.turn~=aC then return end ar.note('note',n)if ay then ay(n)end l[m]=n..'\n'..o
-end k='Tool results:\n'..table.concat(l,'\n\n')elseif#j>0 and c<am then if ay
-then ay'Fixing its answer'end k='Aetheris could not use that reply: '..table.
-concat(j,'; ')..'. Send the corrected JSON reply.'elseif c<am and claims(g.say,i
-)then if ay then ay'Asking for the script'end k=
+'created')or string.find(ay,'made ')return az~=nil and aA~=nil end
+local function store()if#ar.log==0 then return end local aw,ax for ay,az in ar.
+chats do if az.id==ar.id then aw,ax=az,ay end end if ax then table.remove(ar.
+chats,ax)end aw=aw or{id=ar.id,title=string.sub(clean((string.gsub(ar.log[1].
+text,'%s+',' ')),200),1,48)}aw.at,aw.log=os.time(),{}for ay,az in ar.log do
+local aA=az.rows if aA and#aA>160 then aA=table.move(aA,1,160,1,{})end aw.log[ay
+]={role=az.role,text=az.text,rows=aA}end table.insert(ar.chats,1,aw)while#ar.
+chats>25 do table.remove(ar.chats)end pcall(function()if not isfolder'Aetheris'
+then makefolder'Aetheris'end writefile(ae,aa:JSONEncode(ar.chats))end)end
+function ar.note(aw,ax,ay)ar.log[#ar.log+1]={role=aw,text=ax,rows=ay}while#ar.
+log>40 or(ar.log[1]and ar.log[1].role~='user')do table.remove(ar.log,1)end ar.
+count+=1 ar.saveAt=os.clock()task.delay(0.6,function()if os.clock()-ar.saveAt>=
+0.55 then store()end end)end function ar.fresh()ar.stop()store()table.clear(ar.
+log)ar.id,ar.pending=aa:GenerateGUID(false),nil ar.count+=1 end function ar.open
+(aw)ar.stop()store()for ax,ay in ar.chats do if ay.id==aw then table.clear(ar.
+log)for az,aA in ay.log do ar.log[az]={role=aA.role,text=aA.text,rows=aA.rows,
+old=true}end ar.id,ar.pending=aw,nil ar.count+=1 return true end end return
+false end function ar.list(aw)local ax,ay,az=string.lower(aw or''),{},os.time()
+for aA,aB in ar.chats do if aB.id~=ar.id and(ax==''or string.find(string.lower(
+aB.title),ax,1,true))then local aC=math.max(0,az-(tonumber(aB.at)or az))local b=
+aC<90 and'just now'or aC<5400 and(math.floor(aC/60)..' min ago')or aC<129600 and
+(math.floor(aC/3600)..' h ago')or(math.floor(aC/86400)..' d ago')ay[#ay+1]={id=
+aB.id,title=aB.title,note=#aB.log..' messages, '..b}end end return ay end
+function ar.restore()local aw,ax=pcall(function()return isfile(ae)and aa:
+JSONDecode(readfile(ae))or nil end)for ay,az in aw and type(ax)=='table'and ax
+or{}do if type(az)=='table'and type(az.id)=='string'and type(az.title)=='string'
+and type(az.log)=='table'then local aA={}for aB,aC in az.log do if type(aC)==
+'table'and type(aC.role)=='string'and type(aC.text)=='string'then aA[#aA+1]={
+role=aC.role,text=aC.text,rows=type(aC.rows)=='table'and aC.rows or nil}end end
+if#aA>0 and#ar.chats<25 then ar.chats[#ar.chats+1]={id=az.id,title=az.title,at=
+tonumber(az.at),log=aA}end end end end ar.clear=ar.fresh function ar.ask(aw,ax,
+ay,az)if not ar.ready()then ax(nil,ar.missing()..' in Settings, AI Agent')return
+end local aA=ax ax=function(...)ar.busy=false aA(...)end ar.busy=true task.
+spawn(function()local aB={}ar.turn+=1 local aC=ar.turn ar.permit=az for b,c in
+ar.log do if c.role=='user'or c.role=='assistant'then aB[#aB+1]={role=c.role,
+content=c.text}end end aB[#aB+1]={role='user',content=aw}ar.note('user',aw)
+local function fail(b)ar.note('assistant',b)ax(nil,b)end local b,c=pcall(
+function()local b=ar.brief()for c=1,am do local d,e,f=send(b,aB)if not d and f
+and ar.turn==aC then task.wait(1.5)d,e=send(b,aB)end if ar.turn~=aC then return
+end if not d then return fail(e)end local g=parse(d)local h=clean(g.think,200)if
+h~=''then ar.note('note',h)if ay then ay(h)end end local i,j=ar.check(g.actions)
+local k if#g.tools>0 and c<am then local l={}for m=1,math.min(#g.tools,4)do
+local n,o=ar.tool(g.tools[m])if ar.turn~=aC then return end ar.note('note',n)if
+ay then ay(n)end l[m]=n..'\n'..o end k='Tool results:\n'..table.concat(l,'\n\n')
+elseif#j>0 and c<am then if ay then ay'Fixing its answer'end k=
+'Aetheris could not use that reply: '..table.concat(j,'; ')..
+'. Send the corrected JSON reply.'elseif c<am and claims(g.say,i)then if ay then
+ay'Asking for the script'end k=
 [[You said you made a script, but the reply has no script action, so nothing was saved. Send the full source now as a script action.]]
 elseif#i==0 and not string.find(g.say,'%S')and c<am then if ay then ay
 'Asking again'end k=
@@ -2350,43 +2352,44 @@ brief(aw),nil local az=ax.open('assistant',{live=true,priority=85,view={icon=
 'sparkle',title='Thinking',sub=ar.status}})ar.card,az.busy=az,true az.opts.tap=
 function()if ay then ay.show{chat=true}end end if ax.ping then ax.ping()end
 pcall(ar.glow,az)local function shown()return ay~=nil and ay.chatOpen~=nil and
-ay.chatOpen()end local function chat()if ay then ay.show{chat=true}end end local 
-function rest(aA,aB,aC)if shown()then az:close()return end az.opts.tap=aC or
-chat az:set(aA)az:setHold(aB)az:bump(36,6)end ar.ask(aw,function(aA,aB)ar.busy,
-az.busy=false,false local aC=brief(aB)if ay and ay.stay then ay.stay(math.clamp(
-10+#aB/25,14,60))end if not aA or#aA==0 then rest({icon=aA and'sparkle'or'info',
-title=aA and'Assistant'or'Could not answer',sub=aC~=''and aC or'Nothing to do'},
-aA and 12 or 8)return end local b,c=aA[1]for d,e in aA do if e.kind=='plugin'or
-e.kind=='script'then c=c or e end end local d=b.label..(#aA>1 and(' and '..(#aA-
-1)..' more')or'')local function go()ar.pending=nil az.opts.tap=chat task.spawn(
-function()local e=ar.run(aA)if not c then return end local f=#e>0 and(
-'New commands: '..table.concat(e,', '))or('Saved to '..string.sub(c.path,10))ar.
-note('note',f)if az.alive then az:set{icon='check',title=d,sub=f}az:setHold(8)
-end end)end if not c then go()rest({icon='check',title=d,sub=aC~=''and aC or
-'Done'},aC~=''and 10 or 3)return end ar.note('code',string.sub(c.path,10),c.rows
-)ar.pending={label=d,note=c.note..'. Tap or press Enter to run',icon=c.icon,go=
-go}if ay and ay.stay then ay.stay(60)end rest({icon=c.icon,title=d,sub=c.note..
-'. Tap to run'},30,go)end,function(aA)ar.status=brief(aA)if az.alive then az:set
-{icon='sparkle',title='Thinking',sub=ar.status}end end,function(aA)local aB={
-what=aA}ar.asking=aB az.opts.tap=function()aB.answer=true end az:set{icon='code'
-,title='Allow this?',sub=aA..'. Tap to allow'}az:bump(36,6)local aC=os.clock()
-while aB.answer==nil and os.clock()-aC<30 do task.wait(0.1)end ar.asking,az.opts
-.tap=nil,function()if ay then ay.show{chat=true}end end ar.status=aB.answer and
-'Allowed'or'Skipped'if az.alive then az:set{icon='sparkle',title='Thinking',sub=
-ar.status}end return aB.answer==true end)return true end ar.load()ar.id=aa:
-GenerateGUID(false)ar.restore()_G._ae_assist={tool=ar.tool,fault=function()
-return ar.fault end,state=ar.state,act=ar.act,stop=ar.stop,thread=function()
-return ar.log end,rev=function()return ar.count end,clear=ar.fresh,chats=ar.list
-,open=ar.open,fresh=ar.fresh,run=ar.run,ask=ar.ask,present=ar.present,ready=ar.
-ready,missing=ar.missing,label=ar.label,get=ar.get,set=ar.set,check=ar.check,
-brief=ar.brief,providers=function()return{{'off','Off'},{'openrouter',
-'OpenRouter'},{'openai','OpenAI'},{'anthropic','Anthropic'},{'custom','Custom'}}
-end}end end function a.p():typeof(__modImpl())local aa=a.cache.p if not aa then
-aa={c=__modImpl()}a.cache.p=aa end return aa.c end end do local function 
-__modImpl()return function(aa)local ab=aa.createInstance local ac=aa.pill local
-ad=aa.runService local ae=aa.tween local af=aa.wrapSg local ag=Color3.new(1,1,1)
-local ah,aj,al=Color3.fromRGB(28,18,112),Color3.fromRGB(86,18,114),Color3.
-fromRGB(255,122,208)local am={{name='frond_1',w=512,h=359,stem=0.095,data=
+ay.chatOpen()end local function chat()if ay then ay.show{chat=true}end end
+local function rest(aA,aB,aC)if shown()then az:close()return end az.opts.tap=aC
+or chat az:set(aA)az:setHold(aB)az:bump(36,6)end ar.ask(aw,function(aA,aB)ar.
+busy,az.busy=false,false local aC=brief(aB)if ay and ay.stay then ay.stay(math.
+clamp(10+#aB/25,14,60))end if not aA or#aA==0 then rest({icon=aA and'sparkle'or
+'info',title=aA and'Assistant'or'Could not answer',sub=aC~=''and aC or
+'Nothing to do'},aA and 12 or 8)return end local b,c=(aA[1])for d,e in aA do if
+e.kind=='plugin'or e.kind=='script'then c=c or e end end local d=b.label..(#aA>1
+and(' and '..(#aA-1)..' more')or'')local function go()ar.pending=nil az.opts.tap
+=chat task.spawn(function()local e=ar.run(aA)if not c then return end local f=#e
+>0 and('New commands: '..table.concat(e,', '))or('Saved to '..string.sub(c.path,
+10))ar.note('note',f)if az.alive then az:set{icon='check',title=d,sub=f}az:
+setHold(8)end end)end if not c then go()rest({icon='check',title=d,sub=aC~=''and
+aC or'Done'},aC~=''and 10 or 3)return end ar.note('code',string.sub(c.path,10),c
+.rows)ar.pending={label=d,note=c.note..'. Tap or press Enter to run',icon=c.icon
+,go=go}if ay and ay.stay then ay.stay(60)end rest({icon=c.icon,title=d,sub=c.
+note..'. Tap to run'},30,go)end,function(aA)ar.status=brief(aA)if az.alive then
+az:set{icon='sparkle',title='Thinking',sub=ar.status}end end,function(aA)local
+aB={what=aA}ar.asking=aB az.opts.tap=function()aB.answer=true end az:set{icon=
+'code',title='Allow this?',sub=aA..'. Tap to allow'}az:bump(36,6)local aC=os.
+clock()while aB.answer==nil and os.clock()-aC<30 do task.wait(0.1)end ar.asking,
+az.opts.tap=nil,function()if ay then ay.show{chat=true}end end ar.status=aB.
+answer and'Allowed'or'Skipped'if az.alive then az:set{icon='sparkle',title=
+'Thinking',sub=ar.status}end return aB.answer==true end)return true end ar.load(
+)ar.id=aa:GenerateGUID(false)ar.restore()_G._ae_assist={tool=ar.tool,fault=
+function()return ar.fault end,state=ar.state,act=ar.act,stop=ar.stop,thread=
+function()return ar.log end,rev=function()return ar.count end,clear=ar.fresh,
+chats=ar.list,open=ar.open,fresh=ar.fresh,run=ar.run,ask=ar.ask,present=ar.
+present,ready=ar.ready,missing=ar.missing,label=ar.label,get=ar.get,set=ar.set,
+check=ar.check,brief=ar.brief,providers=function()return{{'off','Off'},{
+'openrouter','OpenRouter'},{'openai','OpenAI'},{'anthropic','Anthropic'},{
+'custom','Custom'}}end}end end function a.p():typeof(__modImpl())local aa=a.
+cache.p if not aa then aa={c=__modImpl()}a.cache.p=aa end return aa.c end end do
+local function __modImpl()return function(aa)local ab=aa.createInstance local ac
+=aa.pill local ad=aa.runService local ae=aa.tween local af=aa.wrapSg local ag=
+Color3.new(1,1,1)local ah,aj,al=Color3.fromRGB(28,18,112),Color3.fromRGB(86,18,
+114),Color3.fromRGB(255,122,208)local am={{name='frond_1',w=512,h=359,stem=0.095
+,data=
 '\137PNG\r\n\26\n\0\0\0\rIHDR\0\0\2\0\0\0\1g\b\3\0\0\0\231\191\1\183\0\0\0000PLTE\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255N\175\184@\0\0\0\16tRNS\0\17"3DUfw\136\153\170\187\204\221\238\255v\149\1\21\0\0;3IDATx\218\237]\215v\236:\174\148\152\163\250\255\255vZ\153\4J\193i\206\150Zz\184\235N\31\219\219\22\192B\161\16\2164\207\243<\207\243<\207\243<\191\244\200\254Q\174\127\188sVJ\241\188\147\207xZ\161\172O\249E\159.\231\224\189~\252\224\198\143\208&\196\238\181\255\228\199\tn\138\249\246\208\246\203\147\188\17\228y^\224\165\31e\211\235gO\142V\139\246y\147W\f\250\202\231=\211v)\5k\173\v\249\216\v\1463r\252\161RY\27S\245x\251\230\146\187\191\201c\140\255\0\249\1956\240\231\183\225\229p\172\133\246\233l\128\200\233\205!7\1918\231\232\156Rm\233\128}\182\241\254\30\246\132w\250\161\148|\140\244\135\208\0316\207}\180S\\Wg\206\254W\159wN\225\181\245>\230|\232XoW\240\239\252C\169\135h\252\242\163\211\166\241\167#\218\154\243\204\240\239\159\238\rI\250\137\19\127m\254\176\224\179t\2498\232\191\15\241\255\217\vz\186\249\152\239\167\204o\131\246w3\2407\194\164\3\218\239\180\20\198\197\238\20F|\29HJ60\209\200\213\213\222\188T\t\245\228\160\2236?\182G\182\243\225\215;\220\176K\193\r\212l\143@\150_\31\1724\190;\149K\190\25\162\237\147\133\247Sb}\175JC}r\206S\166<\227\205/\229C\26\191\v\254I\207\135\223\165\29kNQX\250\3\232\239\222y\159r}\128\232\252I\149\193\v\154\161*\227\222?\226kA\230\141\23C\250\240\0\195\198\241\199\204?\204\230W\241\132\245\247\133\163"N\203\131\163\159c0F\246"\244\240\19\147\17\147*\253\206=\242\15\th\215E\247\184\1}0\250\135\0258E8\180\1900qW\'^\152\186\208\251\214\127\219\167\4ziF\184\232\157\161;m\227\249I\161|\242\248\225\244\175<\26\229\154\248\167}\240\223\178\216b\253V\237\25\245\253e\243\143j\245~\6\153<\200\232T<\205\16\147\247F\169v~\132x\255\159\18\231\198G)\229\223\238\144\131\127\148\234M\244\239\204\252\159\221\150\249gr\216\218\188W\'4\v\222\234]\134\144\3O\228\222\t\197\137s?\b\137\26\171\131\237\142\129[\241\254&\253\233\t\131\129F94n:c\254\236WyW\238\144\200!\'`\198W\'hb\207+\30\134\255\131G\196\221\224\191i\254\5\211\183\205\159\138X\190\175\31\4\223i\202\244\143O\254;\235\127\180\159\31\31\127\244\150\147\220\229\6\231\204\31V\147\238K\199\169W\153dLj5\190=\1683t\143\237\2550\250/\193_np\175x\194\252~\133\229\221\148//\26\163N~\1680\154\3\29\169{\167\243A?\182\251\21\242\143\236\23g\139\216\141\147-\15\205\159\139x\174w\24|v\170B\163`\220\209\201w\3\167h\173{\202??\127\28$\127\243\185\221\208\5\23\243\155m\243\183G\234\226H\251\20qG\155\15;\206\n\221\210\200\199\5~\159\253\205\246m\253k75l6\205\159\138\208\191s\158#9\193\a%\198\183\241y\146\240d\240?R\254Q\164\245\237Nlx\163\1918`\a%\243\19n;\150\135\218\154\194\238*=\209|\145\239\181\141T\227\163\245\244\255\200\167\179\172~E\b\254\179\158\133\191\3\234\239\142\237\186S\18\236\156\248\130\245\147;c\253\182\149Z\251\16\187B\236E\234p~\231\15^k\217~\184;\200=\246\167\177\233\220R\19\206\135\224/\195\182AM\251\21\235\31i<\162U\198\134\208}\177@\212u1X\163\219OM%[\192\205\166\240\190Q\246\137\242\192\182\157=\195\252bE\252\246;\a:\175vM\175L\136?l[\239^)\6\243\137\165A\1457\224_A\147\2285\243\223\202\251W\1977mc\127u\158\247\18\196~\210h\27\165\133\180\231\219\145O\141\180\244\157D75\181u\211\163\228\248L\5\249\250\253e1\145$\209\237\145\191\rrX\4\255\237\186\241*\249\140\158\148vi\223\150\245[y\170:\244\0294H\222\222q\2145\131\214\235\254\193\226\15\243\140\254\209\a\198]\131\255VS\217\219\252\149I\247\197\193\141\192\255\230y_j5}S\190\24}\223W\130\30e\222\143\141\253\147W\6\209eo\213\189\bb:\211x\153s\223.\225\6zL\171\3Y\237\0277\219\253\212r\4\255\246,\246G\f\253B\159\30C\24\186@\172\214\237i\170\223\1381\133\232f\137\202\136\27#\192!=\2386r\255\163\224\191\205\253\202L\174\221+\vv\30\29\254\1902x\178!\228\157\227}?\197k[\173\236\27d\186\161B\165\238\146\241)\242\140\203\29\252I\135(\130\131\221S\134w2\191\146\249\239\n~\tD\254\246\228x\242\128\221\191\213\23 \135\145\183\236\205}\211\131\182Fa\235\170\246\250:QJ\206\234\129\29\133mm`S\27\170\205\239\247:B\184\249\132\241\'\0l\152=\253}S\1377\227\136\160M\229\150B\144\25#\161\208\214n\208\1797\161r~\131\0294\141\219\230~\231\204_\167\bc\198q\6\247\211\31\239\165\144o\166x\1999\212\180U\3\220\18\2v\163\191H?4\127d\241V\158\216L\144\131\249\191\152\166\189a\209\137\229z\157\194BOg\\\216\232\195\143\203{i\243!\245\255\146\249\143\198\207\134\166\238\167\26\252\203\0300\190N\205\162\252@\196\148\241\129\15\226\228w\150=\152A\28\204\243l\234\135\192\252\173:\154,\235\231:\30\227\255\2441\204\16\227\231a\163D\128\190e\238\202U\194n\139\199\251]\195\212\252\234\136\245%\247\244\2\254\146D\140i@\027144\141\223\153\235M\155\233\193W\204\127\24\248\177L\240<\191\228\1\18\a\244\t\26"k\253p\155\181\184\162\193\247\180\249\133\tG\214\255J\27\224\19#\190\238\1\169\197\244\192\225\0 \135\\\217\242\136\189\246\141\237\165\20\1640|4\'\190]\30*\132<\161z)\175\167+\185[6\n\249\233\209\195\196\216c\246\29\15\240\27\154\175B!\224\149\219EH\15t\200g\153\3\237N\153_\133\163\192/\246\149|;\14~\158\152\25\r}C\208\227\t\27\30`\240\199\163\169\25;p\203\241\141\128\169\143\5\21ul\254\246h\231\200NW\144\144\230[\187h\222\158\208\23\n\31FA,\215M\a\205AS\179\227\172\14T\224\190\143\27\0247\151\230\223k\29\221\v\252\173\212\246\167\253@\211\30\203\199\3\n\147\225\143\'SK\140\f\29=\252y+Y\24\25B{\26\2513\172\198\180\210\254jOH\n\246\131E\165\136%a\236\02446\132\209\138,\144\188\1299\29W\134[\189\127\130#\146{\228\169\250\208w\218\129>4 \208\243\1710{\179X&\210\200/\198@\130\182\136\150\21\191\246`\14\bt\132\182\218\167\215\31>9\152\15D\2\222\28\b\147\193\233\227\0043\129\4\149\131^\214\205\184\181xc*\25\14\23\206\209\194~}9\229\180&&Wkb\194\198\224\192\220\f\244q@\160\17\172\179\143#F\6\a\201\193\246j\153e\t\136\220\v\202\148\248\t\243\197\181\180\253\22Y\173\196\180\16\134\233\5\253\238\152\1779\198\131Uc\201~\152\15\24,\254[\24\4\f\204\27,\4\6\189\165\233H +\160\233\178\209U\\\250J,\143\206|i\'`+\223n@\131U\178\31\149\27\4\136\246\132\bn\164\136X(\246\144\29V\185\189\236N\140\14\188\153B<mzg\213\183\217|\159U\214K\200\146S\159\227\1\17\230\130\164*\144\176\187h\200%%\18\15\179.:\2Q\151Agk\3\234s;G\199\149o\191\193\136E\149\190\228\143\241\0012\'4\a\1\5\131\0\241\139\t\238\r\170+\208\194\146\234\183\191l\15\14\213\230\23\238T\220\239~;\139\23\218\173t3\217\207\200\v$\174\0[\248\177\130\138\176GL\130\176\128<\165\242\225\240\244\183\230L\224\255\179)\142V-N\144\253G\208\1\0033\1\18\27\2\246\v\185\3\f\1\235L-m"/\183\138\156h\n\26\f\243\199\t\219\178\170\138\1732\185\229\227p\30\151\225\199\t\145\3\133x I\27\23l\161\vF\202\246\193\19\208\223\249\195\147/d\127?\145\245vzd5\26y\154\27\218\1805\177p\235T`.\245\18\171\206\246\0190q\244(k0(^\160\25\211e\rH<\142\250\155\3\27\239\156N\154\225\166\161\237\b\242\213Dq\220\127\158\221\237#A\2\173\1\20\238\177J4\249\5Y:\128\19D\t\28h\237\244\21\a\18\209vg\200p\179\233\23\22\200\231~k\253\201~\239\233\2\181x\243HP\163\181\1944@\194\\\16w\146(\132\22\1V\149*\31\216\169\16B\145\174U\218\135\239U\a\251K.\244\153$b\164%\249\222\145@\195 P\211\128\132kH\18\17\137\f\149\163\241K3\201\0\138\184\31\252\233\2\193\208\v\244\243\202\240\185ko\219\190\241\169\187u$\240pVHA\30\168\161H\148\0167@\148QQ=\241\240\158JV\29lu\248\205\166\1283\t\229\176\213\194~\n\r\1440AXx|@\182\134z\130B\210a\228\225b\199\aXy\232w\173\191JJ\199\129\210U\3ow\163\1\232T\19cY(\20\207~\225\1435\162\241\231\146R@\\\232\22@t\154\135\255\133\245\207G\131\214\228|[\20\1760\b\212\1_\192\208\224\161[@\141H#j\176\216\152\14.\211\252K\216\191\190\1802\30\238\1663\233\182\25A\0\245?\18\240\3\164\f\179_(t\176\17a ^1}%[3\145\21\177\2547:\128c\224O\234\246\186\200\15\167\16T\188\233\194\242\202,\1\171D\n\6\129\0\221B\161\\R#\137H\1\194\248\170T\184\246\171\214\207\217\247\23Ro\180\21\1437\a\r\247\20gT\151VG\250\208=\231\212\170\216\172\160F\144\176L(\144[d\1641$\148\29DD\24\171&\129\246tcH\151\131\251\202^\135a\247\\\222\244\188\173Weo\217:d!\0154\144\28X\4\1\234x\214D#coB\192\224\30}\26\160\207\245\133|\179-d\240\2\154\23\236\195\1280w\236\28\138\1603\160\254t%\a\t\133\134\128\210\3$\'\249c\bp\139B\2446F{\164\244\254|a\140P6\164/4\135\tq\191\145\130\146\243g,\20/\149\2\137\242\198\26\239\29\128\144\tCH\169P\225\192\176n\21Li\215\248;;\189Z\169\149\174\30\243\254@n\140\b\nU\222qt\0\0037\1562Th\254\175\2\241N\194 \160P\188\152\1916\2\\\176\199\0160\204 \31\21\136\187\176u\242\219V\235\205%7\227\176h0hZT\148>\240)}A\200\170\203\139\173(X\132YC\130\202Q\0\236r\222F\145\207@\192\190\244\179\213\18&d\191\b\246\236\26\249~Z\212\17\b)} \127\150\v$\128\2465\220\27X)\2080\bH\16\241\161J\140&\205\22\190\129\a\201\162\133\227c!}o~\140\142\t\22W\152}\148\vH\148\nV\218]\198\210Q\139\130@@\249\161E\129A\0\209\192-\14\192\151T\129\210\156\208?\157\29$-\198\171\15|\146\vX\128\2465\147w\144\29\218\189\178\18*7\v\212F\6\139\202\f\203#\184j\246\215\166\134s0\170e\177\224\131\\ \161TP\195T\208\162.\2\137\20\130\4 \192\3\b\240@Ip\175\253\243\143\203H?\131\130\162\241PL\221\236\31\227\2\18\161}e\25\143\156eC#\146\128/t\167!\0\142\24\140\n\225<\201j\255\168<X\222}\173?\203\5,J\5K+\172\16 !0\160\244\192\31B@\187YO\1603\232\19\184HPV\248\237\2\241\2k\225\147\\ qjW\a\1\183\15\f(=\16\160\174\\\127f\0\4\4\240\217\203N\164`\232\20j\255\182@\188\250\128\24/\205\248\b\23\144\200\212%C_\253\162|\255+\4\4\0\1\22\180\16X\192\r\143\153AZ\229\161\160\26w\190\v4\189S\189bL\160\127\2444:\224\183\165\198\197\a\166\145\165l\239\239\1\14t\135U\231\213C`X>\21\135#%\130\185\15\134\0\184\163\170\255\157\230\241\146t|\253E\234o\135;\190lv\146\143v\187\18Gm:\222~\137@\17\240#V\t%\228\129\2E\134\132\2\195Y\b\152>\139\128/\234\19-\2]\248\234\236\240x\135\16\23\144\227\220\250\216s\206\238\246q@\241\3\\+\194\17\2CD\145a\249\t\1@@>\154&@\229\227eT5\28\217\254\251W\b)\2036GL=\2\195v\187t\247\153A\143RA\5!\192!\237P\163\1692PU\212\1607\204\131\207`\211\249\230\162\194\228\205n\167w+\1645.\146\199\245W\132\148\177\130*\139s\2389\\\176\236\218O\t\2\26\138\1X%\140\187\n\129\5]D\233\b\2\4\128\128eF\197\1280\176s\233\176\232\135FC:\144\141F\182\232l_ \170*\131\235\206\242>+\204\250C\130@\1\1\229\25\150\144\a*\168\16\180 0\156\133\0\207\181\133\249\31\231\171f\186-\235\v\229b\254\242\162\185.Z)\132\174\186\133\166uw\1896t\239\245\1\30\b\194\27\133\130\128>\245\0\2\2047 \0\246\15\248\6K\132\14f\181\250GRq\246F+W\236*\155nK\213\185\\\142~\231 P\168A-,\20\148\192\160\160B\208\130\192\224\183\147\131\196\3>\28F\225\131\166\132\156\181\234\171[\2306\156 \249\202\5\6>\216\223\167\26\197\'\4\1\ay`>\0\6\r @\3\b\0\243\b\n\4|\212[\138f\205\151\141\164B\255\238\28I\213`2\222\138\213\134\r\208\185\199\19\0\4\148\200n`\161@\237J\135\0\2$\168\18\160\184\208\129*#\25U\207\133\v\180\127\177W\184\154Y\156\216`\190\173,$\16\4\20\200^@\128A\16 \1\4\200\3\b@\139\199\194v\233\168N\14\236|\201u\216]G\249ksdrb\131\183\5\1\203U\254\2026\26\22\n\20"\135p\178\24A\128\6\17\191\5\16\128\190.\175\27j\223. _\127\254\140i\128\233\210M\153\192\250z\3\172\21b\141(!\1808\r\1(\226\163}\229\129\171P\163\239\t?s\129\252\229 \191<\167\191e\248\213\222T\224\166\154\128\2Y\127iB\3!\0^7\184@\128;\128\0000U\140v\145u\168\162\236V\161\238\5.\172\1926\239\231G\251q\129y\191t\255\204\19\4!\0285\23\167\225\175\213\157\1919\15\fG2\177\0\205a\149|cQ\153@l\198\5\a\n\138 ;\172\203D\243\239#N\196\255\225\210\249\246\248\n\169\182\149\253j\241\144\183&\f\134\225\1456\164[rA\1"{iB}\144\30\200o@\0008\218\17\232Hp\252|1\194\238}D\131\237\191\30\182\133\234\229\196-*\160\239\185=\196\242\200^\26\2\203\196\5\4\4\0\1\160\185,\236\247\139u\168}\0\213\19\23>\222\234n\179\253_\253\132\178\181\210rii(\15\139\224oX\31Z\223\175\134<PC5h\31\2\244>\4\160\150Q\212Dh@\172\152\28Ra\5(}\199\246-*&\178\139\145\134-r&\2200\f(\4\1\18A@\v! \130\182\225\3\b\0\209=5\220)"\248l\174\18!\212?\232\fi\251V\16=\222=Z>\195=\164i\188\128t\228\138\211\191k\\\229f}\171\186\b7\f\3\1A\128G\16`\14\234\4\29\218.\1 \0\145~\180n\4U\147\28\248\186\215n\245\190\149\186\191}\244\v\163\132183\181\t\170\242b\156.\202\198\220\175M`\177`\t\1\235iOX!X_\131\3\16\16\247\19\1`m\15h\160\1\159e\240YY\194#\172\206\132\239\150\v\186\28\1311\239\212\177Zp\23\164\188\223\234\16\139 \192!\133@\193:\1\128\0 \18K.\242(\144\224e\30\3\218\195\134sR%\26\254\185\223\184|tn>*\25\129\127\231\n7\3\129\165\4\140! \162pQr\3\4\1\129\171\6a\159\224k@\249\4\160\134h\242t\174\18M\r\28\218\165\223-\20\229\232\253\242#\187\31\\_\244\143>\26A\128E\16 \14J\133\v\4\0\145X\242Hn8*TG\219\1\178\128$\131\151\153\170DcS\223\159\f\19u\171N\212\221\238\190\161\0 `\5\227\r\bh\0179\180\0\22\210f\233\b\245\148\132\131\184\0\190u\248\'\166*Q\223\195#\254x\219\228\253\246J/oLC5H\30\137\132\0\2@\19\145\228\128\2399\229\3u\3(\27\243U\150\211M\247\2014\233\245\250{\23\184U\24p\136\5@\b\176\168gP\127\25\2\210fr\1366\21\136\215>\131\\\166\v&\23\248?8\192\235^{\165[\4\1\154\15\4U\16\160P\169pe\1\153\29d\185\159\t\n\30\221s\195\165\128\140b\192\\\2032_f\127}\143\184w\252I\253\2439.\128 `\181\142\131n\17\144r\184B\128aI~\t\1\224\28[\144\245I\166B/\190\1317\221\183\167\\\224m\219h\1735R\238\19z\209\207\151\154\237\132\242>\243C\203y\213H%.\27\134\214\211X~z\0\1\130\23\14\4\3\252\4\170\137(\6\192Kl\20"\170p\18\224\157\215\127\163P(\141\139\168^\236\239\226\2\26\244\5\28A\128\135\16\160\207A\0\184\176\26\144\197\f\140\n\1750\153W\218\239l\156\2397D\253H\195\233\251H\2\219W\146\204=2\130\204)\255:\153S\182\rc\b\240\160c\140\'\a\146\153\177\237v\221\4.\161BW]\'\242\27\147h\29\172\254-\245\166U\134\142\20z}W\b\240\251\16`\27T\19R;\201A\218K\2412\255\190\249\31n\187}q\25W\142&\227\255\1935\164\146,-K7\16\6"\128\128\197\172\21\v\136@\f*  \2360\3\189[\237U\220\218\232^\243\bJNs\228\161\179D\1278\220\213J_\246%F}qe@\238B\128mP\1927\16\2\228N\241(\1773\27y2\2318YD\227\232\230\144\26\14\248\220\30A\186R\214\185\144S\217%0e\134jx6\17D\229TL\23wN\222\23\2\202\195\190\30G\220G\230\1\4$\206\f\185\210\143\23807<\167\152?\171$\223\249\23L\167\210\245\190\19\212z\239\243f+h\253#r\192\23\148\1801\188\169\225\186\240:\234\187A\128A\133"\t[I\193\176)_D\2\218\1382\207 \192F\2\180\174,\190\14$\131W\164\133\226\182U\218\158\239\14\161\189"\253m\164\245^\18\223cT\161>\\y\251\184\a\16\176\15256\231!\192\129\156\28,\19S\f\20\144\181\193\141U\185\0011\0^o\168\166\222\209\209**~\211\242\172<l\215\25433\180\162\20.p\221Es\243\233\196\16\0\243\195\234\211\204\155\00583(  \242\243\206\21#\24\3\20\136\1pi\173k\218\209\153\134\27\202~u\152l\241\0021\206\142\180\166{u1\140.p\209\156\192q\237\127}\241\30}e\245\169\1\149B\158\28xF\240\220n\186\136P\193\129\220 \163\251-{\220\145\227\15\v\130\174!\249%/h\27;M,\185\238e\2290\176\208]s\185\200l\236j\26V!1h=\199\2\177\12852\b\198\240\196^\146\31y\160\152\221D\0001P\0035\24l-\158\186E\236\190J\252\237\202p4~*\14\v\255z\147\194a\223\2285]\192\0[/\167\209@\b\176\16\2$\128\0\203\142-\232\22\147\220\218 \131\\\238\177\3\253Cp3\221\248[\196\191\154(\239\222\169\198\180Z\168\235\212\212L|t/\217\191\f\1\22A@F|\161\202\15\209\180\241\26\1673\3\5\160\254;N\240\1*,N\129\244!\143F\137\212\31\175\147\24$\199\129\19\184!,\142\251\205\174w\v\173\1U\225\229\232\169/@\128\0\16\192w\202F\246\t\144\131;\192\fc\179\173\15\161\2533\253\198\193/\242\255.\243\231\232Gt\201\1717)\28\215\t\200\30\6\174\22\b\230\14a\141  \194\234QF\140\177\160\17\130\141\24(\134\248\230\181\147,\160e\196p1\29P\17\202hv\n\4r\202\161W\0%\172\27\182\1632h\156\139y\235\167e\167\2204\1640\192\192\197\146B\0052\193\229\205\vT=\170\128A\131J\161g\204 \177*n\183G\240\3\136\1\232&K\143b\192\28e\14n\156\201\169/\24\202\175h\185\219[)\223\159-\161\'\190\186k\169\131\145\231\247\203\145\245\16\2p\23\17\26\30\v\f\184y\238\6\202F\160\152\188\252*\26\192\189\2$@\30\180\136\252\224\152\182\253\20!S\160\151\141\2272\\\171qh\15\2\234\236@#1\b\205\154z\6\220lO-\208\140\243n\fH\r\143\1\29\186\227\26\245\154\174\17\251g\166\175\240@\155P\131A\156\135\200d\232\130\184\26\4\212\182V\128\240\173\239\212A\b\208\0\2\28\3s\174\6\130\187\234Q\f\144\188r\b\215\150\207\127\b\221:\157\237\31Lx\181di\233\\"\22.]\167\141\\\1\171\206g\175\202\4\23\b\168*\133\n\180\141{\202\241\139s+\168m\1\153G1\1924\219q\193\0\18\160\191Z&\254\1\22\20N\144\167\237\211\173;\186\177\254\26\16\160 \4\24\b\1\18\200\129\154\29o\207\196\1\211lV\t\209\133\6y?.\192\158\162\241/\252CrV.\160\142\163\229\133\189J\3\169\2\153\224\252\234#\132\128\132|\165\164\17\158\154M\236\180}F\14\238\14(\196h%\145\2242\210\242k\212\23\153\142\255\233\240L\182\191\226\4y\236\20i\141\186\18\4d\4\1\157\128\16\160\16\4\20\24"X\245\144\201CzO\252\207\224J\n\5b\128\6da\2545\170F\1298^V[^\t\208\14Y\190\239\231\128\201\250\144\190\29\164\127\236\215\a\195\151\203i\131\185\144\28\160\16\220\'D\3a\'\169\2\157\164\158\134iIOhA\221\183\219\199\202c\236A\f\240\\m^\203\vU\f\24\246@O5\194\247\223\17|\236\242\169\189\131\169\223$#\218\243\230\1567L\228\v5\140E\144\t*@\248\214\151/\144n\132\22\141.\16\146\182\187\188A\239\b\184\144`\137;\1|\134\2383\161\v\170G\16\24\186F\245\215{\131\190tc\145\28\167\21.\179cJ\0011\168A"\241\242\230`\1\25.\26\181L\173\177\236\212\242Y\194\216\240c,\129\22$\128\24\b8\197\248\171M \16%\\K\255\213\206\160\227\220 _\199\5"\200\4\21\170\19a\137\b\172\28Q\172[(\209c\27\25\231\0037\156F\206\fQ\217@\129N\17\197\167I\199;\131\187\31\r\148\159\247\130\182\191\5\237\26w\18*\196\248\18\162\6\246\181S=\130\3\196\154\1619\155\254\201<\6\240\239Z3\18@\f*1\16\212\151\150\193\164\17\22\226O\139\197\209\157\227\135}\235`4\151\129\0{,\18\207o\21\23\144\195\142@\196\154\a\218n\'\0068\30\3\22\255< \6\160\19\165\\i\247[\203\4\186pnHP\186.\153\139@@Fp_\163\253\18Ya\245\b\14\16Kz\190\187vC\29B\155\235#G\133\146\24\b@\f\226\142@\184y5\225\183| \249S@\160B\252\231\179\194\200%\190\217\172\22B\128\135\16\128n#\242\204n\154\30x0\251\3\142\187k\1825\195\18\2393J\14\139?M\255\234\205C\241\f\16\b\243\175\203\130j\155\241\17\\p\175\29\233\184\204\26\153@\228\183\a\190y\2237\216F\159\26\206\239=@\138\151\0\137\224ROv\233\183wJ\157\244\129K@\128D\140OC\b\176\16\2\204Nv(hk\177\217\153\253\t\220\178K\128\145\128\4X \16\162+\175\15\27\133\211\198s\16\f.\191PT\1`\159x[\128\16\144P\184\168\138\a\145\26)n\22l2\139\1\vn\152]\188_\156B\0\22\168\0\v\212\219\2318Z\171\196\230A\21Bhk}\220\204 \174\238\3\17d\130\22\232~\203\171\134\213\163\18CX\a\137\218\238\15\231\250\173\226\214v\r?\218\26\16\131\136\170\132h\186hl\6\141\222\24\241\133F\17\177\185@&\153\246\234\16\0\25\31\185F-\160J!h#\227CFq\1791\136\183\135{.\243.P\2\182\209\148N\129d$\1606M?\244\155\193\185m\181\r\140O\\yd<\2\198\231\17\r\148\168 \176\188\216\226\f\152\205\f\222\211c\203\199\2013\136\238\0\239S\3\240^\0005\24t\30M\255\208O\250\4Z\197.2\14\250\210\16Pg+\19`j\b\1P:\174R\201L)}\222\28\19\228\242\29\160|z\135\25"\133\24\237\159\2$\224\167\23E\182\228\238\161\171\142\140G\192\248<@\251\249\189\214\153\224l\220\f  3\2366\244(\243\24\0.$\241\205\182h\\b\187\3\n\241\210vPwr\214-\189?x\164\tE-\195\203\171B@\a\25\159\132\16P\235F\134\23\4\218\188\197\232\152\20\192\229\187\192\163{j\248\209FN\17\145B\172\16\t\176r-\18\255\252\17z\221*w\197\229!\t\224!*\20\206\239?\161\164\177\250\212m\26\147\206\bul\254\19]J%v\152!\186\207\202\130\228\208\215U\194\169H<\245\140\246\23\15\138~\26H\27\165\149\26."\252\18\158\183\171\15\\\207\5\fh\1\153\n\133\r\132\0\168\27\149\228p\198\2195]\239\182f\132\248\252\167\226\218\191\230b\224\nY|[1\186\183\164&\1}p2\195\207\31.\138\244\244\162\217\225\127\15\139b\206\251\193\234\3\151s\129\f\24\31\170\18\204\140\15\234F\213\167\158\6\244@\14i\160\176\1738\184\aN\2154(\243\28\168\3\176D0\184\187H\211>\129\189\187\'\198K\133N\174\159\\|\224b\243\194\0060>X%\152+\133P7*\201\225|z3\203\214\216~\a6\231\3\210\254\245\215\224U\131\210)\144d\4K\4\211\175\225\167\174\225\227\1652]t\231\22Q\190}\224z(0\190|\129\2065\241d\r+\133`\221\128\167\2314\214\'\158\223d\233w\128|\245\184\200\25_\251\218\149\140`\137`\225"c\0240\231\nE9:u\194\v\196\184O\238J.`\0\2273\0\237\231\216M$"\203\a\138\4\165\129jK\n\b,\6\24N\2494\231\252+\224\160\29\230\224\198{\141\202\196"~\181\b\152\206\172\134RC(\184N \24\222\23\161\129\227\25%}!\179\221\20\132\0\rJB-\r\203t\207\27\223\1\0\18A\a8\191\4\137\160\2\234\0l"wM\3d\195_\172\3\v\27\151v\244\v<\0300>\135h\224d\166\0! \0\133\208R3\177u!\f\1623\191\154\20\237&7\192)\f0+l"/\187\216\190\209)\216\157Y\25<l\18\187\200M\212\3iK\2243F\3\3j\24\155!\0\236\154\230\247K\137\141\2\129bg\187\16\a\4G\133\208p\188\247\160D\192;S\202\220\192\184\240\189V\209|\162\217\167\223\29\210\217\235@\128Dz\176\130b\144E_Z}\170h\248\14d@\160\219\156%6<\17\212\156\243\167fG3l\193t\153\6\14\240\163\165\146g\232\128\138?+;\253_!\192#\b\b\16\2(Z\128\185\242H\216\186\220\26\16`\131\132\129[\2195\\\30\18\156\243\175\200\148\0\225\3i\192\15\151Jv\'`@\132\238\nS\2\0300\190\0\146\254\217(\nB\0\186\139\136\233\184t-\176\163v\\H\128\0\199\29\164\6\232\26\v\a\226}:\24.\250\222\172\192q7H\235\210\191\191FL\1`G\205"\243k\196\149\194\b\136\129\163\a\149v\134efGN\230W7\180\\\n*,k\1\tHH\0302@1\24\127\155\20\222\143\213F\23\143\ta{\168\244L7\136\142\246\n\29\226\t|F\147\254\t\2(0\128\173S\134\196\133\150\200\131\180B\196\'\v\139s\172\185e#H\229\0163D\229\165\229\159`$`\147\179\181R;\31\177\31\156\200\248\149\188\2\4(\4\1\18f\130\16-j5\137\202\3D\30\148\155\1671rk;n\2175b\241q\179j\226P\2\18\224\1[D\149\14\238\a\202\162\188!^\255b\185\b\24_Bo\196"5\16\173\1561\228T\202\141\2060\214\205\2171\249\1688\238\129KA\2\228\139n\191F\196{\150\151\149"\'\218\5%i\6\186\133\v(@\3\rR\3\5j\15\158\173\1739\v\232(\r\164\19A\29[\f\193K}\235/a\192\216O\226,P\237w\144&\180{\230\229\199&\233Sy[+\f\185\188\240\234.\144\129\240\135*\197\211\25\f\232Kkr\2326\nw\154@2\139\1\160\254\171\184\240\23\154\29f\b\182\211\195\29\3\170&\0\225K\237\130m\177%\234\250.`\0\rt\128\241\207&\16\16\2\192eTL\158\161\27\157\2\181-\16t,\205.\202(\164\128S\20$\0\228\139h\0a\192\138\1772\24\207\167m\178\186\1974\202\139C\128@b\144\128\153\160\133\228\208q\172X\157\130L\24\178[*\18\v\229\137[\214\243\128\207\135\141p\247P\2l?\17\129P\22\139\165\148\153\30!\246\129 \254^\179\241\127\248X\240\235\a\148\26iT\16\152\f\211\1\172\240\20\190\r\177\27\219\251\197\235\191\25p~\221p*\'\0\t@\221C\22\169\3\3\242L\237\130\182v\142\20\189\213;#d\190\251\149\137\131\255\\\15\206\b\2383\194\n\198\r\2084\1\221E\23\241\204\166\1631\192\243\136/\249q\247\128\4h@\2,\255\1785\174\149R\208\132\21v\234\20\2:a\n[\253a\227\229\17\175/\6\144\127\235q\\\n\24\15\129\132\153`B\21\165\1541\232\141Z\14\185)4\211\24\0\234\191\134\31\247\216\236\b\6|]}\133\n\177AR\208,S\143a@\226\153\210\1566:\131\244\2360\157\185.\4\4@\r\217\135\19\17\147P\f\18\28+"ep\150\156RA\143\168`i?\232\225\232\26~\220\145>\24\247\244AtS]\211\142\249\224\206T9\190O^\206\215\139\166k\230\3\129k\188C\31&\r\247\211\203uP\fr\28+^T\159I\196H\134\30Q^\255M\224\184K.\15ep\161i\6\\\225%\144\20d\129\251l\175\vB\155bZ;wI_qPLr)`|\19\148\215\136\23\24&\152\167\t\218\29\225x\206\196\136\28\156\232q\f\r\213o\v\207\204\220^f\143+\160~\0184lP\209\2213\157B\25\206\130\233i\199\202\21A \242\172_ )`z\147\26\230\135\134\127a\166G\149\202\193\180<\155y\207\167\230\199\2217<\146\239\234\131\250\181\215cR\255\157\231z\197`9xr\1\127M=X\130L\144\5\6\137\212\192\233\28&\144\t\210\203\23039~l\247#\239\249\4\199=5\\\30\242\0\197m\195\235A\30\177\192\181t|~\167Pv\128\r\140\227\1\233z\178P\230\145]By\3\173\22\153\15\180\228b\144\167\248Mb@\160\134\228=\159\145\31\247"\218\132=\174\224\184\159pb\186\185|\232\f\27\0\2254\236V\151\255\213G\243\200>@in\160\24d \4\248=\213\200\194\24\144i\148\14,\226\23\214\206\f\219\139y\211\150\147\128\4X\224\250u\1\148\b\190\186X\26E\130a;e\184\218\149\130\29\143\236\6I\1\227\185\137\r\18\131\208NaCh ]\20\171\200\177\205\220>\138\31w\vP\1\144\197\f\194B\215"\22\136\182O\157l\17\5(\208\239&\188\216}r\253\219\136\192)X\184\31-\199b\128\227\228\208\224\130>Y\223\196\150BKv\182\29?\238\1\144\0t\169\249\174@\172^\a5\162\179( @R\216]-!\236\255rdU\22\24F\2039\248i\4U"IX\183\195\234\240\2\210\0202JkK~\180\145bd\184\177\197k\183\169\20\215\136\198J\175T\242\253(\169\157\v\25rDtEUO\5\174\149\16:\206\\$\n\247\184cp\178\131\216Q\141\230>\17r\201\v])\197\v\187\25\28w\177\135\n\226\\\3i\217)d\0161@9\157\144\22\236\14\204\160\247SE\240\242\254m1\bZ5\162\148\145\215\14$/\21K\28\135u}\254\232>H\16\183\129\240gvQ\1\\r\28@\235@|\237\214\141\230\159\203\17^\24\151NP\1\147/U$\14\156\241i\20\238\199\195\20\224\167\25\160\2\133\225P\159I\214\190/Y\1406\205\14/h2g\129\158\167\1\22\136>\254\181\223=\244r~,\14\193\2\138%\19\198 \14\180~\237A\187\4\4xdU\230\196\176cp\178\141\228\153\160\'\'\142\180\6\178\r?\134\1\190\231\224\30\1\tP{\138\145z\237\181\25\174?\143,\29\2470\235\157\191\182\216\18\181\209\16\160\186\238:\162P\226\140\207\130\234\239\180\175C7H\f\2W\146\178\23\174k\204W\228\213\af\218\212\176P^\248\159\225@!x\26 ^{\29eX\30\234\127\21}05\160\195\254\n\1947\b\\F\20\210\220\170\195\235P\176 \16\27\148\t\162\27\168\r\201\v\2.\0150mh5-\0w\197I\128o\184\20$\1\v\4m\229p\239\196\232y\26\142JV\177\160\216q\15\228\31\149\252u \0\22\127\216\239\143;\6[\14\fm\135\130.Y\229\205\196@\201N\173nX\1366\156\4\164f\143,\242}dU\210\15\229\161\2257\23y1\173xg\132\168\20l\214Y6\20-\252UZ\1334\143\236\178\3R\192xJ\f\204\4\3\208\135$9\172$\6\208Nm^\215s\28\220=\183vn\1543\149\164\2263$\16kV#\18a\142\240r\216\0316\236\f"\239D\239\246\133\169\139\244\141\191-\2\179~\5\v\2\169\129\153`\245\247\v\216\174Eb\0\189.$\176D0r\18\144\26nZ\201\195\2\16\145\n\223\241\175\189\249\131\245\223\r\147c\150\219)\3\185JL\134\29.\216\186kx\128\229\177N\163\02402%\t3A\195Q!\17[\145\24@W\189r\150V`\144\231I\159\228\145b\1\247\bxA\0\168\192\136J\141\v\227\23:r\253\0\185Jlq\129\139v\6\14\a\150e\253\189\173Y`\128\251\197&\131\162\139\5(\237\210U\244f\215\133HF\201%\'\1\138\147\0\183\155-$\158\6\160>\17\184N\224\157\206\r\158\2045\192Tv\5\200x\225\182\176\233\fZD\238\r\164\129\204/\198\195\3\238\164\245$^\a\168\r\210\241\129"\188\131\f\207r\18\16\26\174"r\236(\240\164\5\b\0\183M\174\182\5Oye\192\212\19\148\174\218 \174xd\23(\229\27\223\146\130\153\160\227XAA\157\140\b\209\235B\28#s\158\159\237\192I@\6\188@\3\188_\17&\189v\227BEh\252v\1610\23[\131\166\vk\175:-\152Xv\215\211@\30\3$\236}\19\188etDqC\224\218V\255+\01910\177\240\158\26v@s\195I\128\224@\1\138\6\5F\129{\203\170*\241\250\167\180\173\220].\25\214/\181\221\133G\197\f\143\1\26\210\154\136b\192\b\198\154\163\2\237\218\'w~\211{\166\4%\1\197\191\164yt\aT\161\201\188s\128\175#C;F\224\29\230\141\233\142\26\5\186\181 8\186J\184$\17h\187\132(\127l \2253<\1320`\16\181\181$\218\24E\175\v\225\141\192\138\219Qq\18`9P\128\f\18v\14\20\184\213\189v\183Rn\a\2S\131@\186\164\a8\30\3\28:\235\131\173b\1312A\146ID4\224U\199\0\154\b\242\225?\203\237hx\196\247\\\n\234\0\vt ,\160ta#9\220i\15[\155M\226f\25\241\159\207\4-\138\236\166\129\132O\194\252\16\\J\156\b\132\2151\128\238sJ,\150\3\130\239\155=\170 w\170FH\28@\142\130\135\rv\1595\1\236A\160\187\162\a\196\140\226}D\178!\168\146\r\159F\142\21lp\167\142\1\166\193\234\240\242\226S\195HZj\152\29K\254\153\183\171F\160\186X:\128C\14\16\2069@Q\f\232/\166\232.82\174x\f\2080\6\4X*v<\6\0244}W\199\0\218\21\194\27<\5\1836\r3u\218\150\182\229AT5*\28E!\a\176l& \198\b;\4\151\169\144\225\234z{=\15\200P\249\2291@\194\24\208W\143H\nD\182\210K \179\211D\2083\210\175\185i%\143\248f/R\160\142B\176`\0\238\153\170w\n-\30\220Jm\249.\201u9R\190\162\a\232\14\29\235\212@\194g\207\0\3Q\141\18X\21@\174\140J,)s\220\180\154\135\5\199?\2e\195\194\1\20@\0\180g\170N\3\134\191 \174\130\162\178\190\18\137\151\255\212o\29\t\215\203\4\21R~E\131\b_\194\249\161\226\153\160\'d\172^\21@\18A>\229\17v\173-x\2107\1551q\156(\\\a5\16C\a\168\214K\183\174\246\128\254\155L@a\160\231\130\241r\153`@\199\218b\26\168 0x\174\26e2\186U\175\139I\r.\15\176\5S\r*\27/a\161d\129\137}\163\2\198\206\\\tB7\20\213\14\160P\221k\221\18Q\237\28\20\233r\30 y\a\136\1301\0\182\v\r\231\f]GH\212\157\186&\220\145\174\16\199\172&\185\181\155f\135+\242\6\163\181\246\3T\5\24*J\211\197z\229\180BS\192\173\201/\180\217\228j\30\0n\196\206(\6H49\132\250\b\135\143\168\218^\247\5\145D0\177\243\14\248\157h\246\184\162\230\193\29\20\146\252k[D\170\28\192U\14\208NW\2392\18\172"#\2\239\152w1\15\208\1\29k\139i\160\2\192\208Q`0\181\1892\239\v"\247Fra\206s\18\1608\t0\\\nr\252h\163v\162\196]gK\29\24\255\149\161E\0H=j.\27\174\205a\242j\30\192\27\26\2224\16\196\0\3c\128\228u"\162\0269\16\3HW\136\162o\30\232>\182iv\184\226\252U\224hG\238&\229\162C(\16+\234\0\227\21\164\168\238+<\217W\254\142\170\215\218\26b\f\162\129\2\210@\30\3\134pi8]\160\2o\29\3\200rwK\223|\199E\30\223\176\195\157\184:\148\249\209.~\22\187\195\168\228\n\251\0140\133\20\211/\23K\206\150}\162S (\132\192t)\15\16\30\b\132(\6x\24\3\204\v_IK\154\244\235\24\224j\235r\189^5;\160\192\230\140\214\243^x\168\0\141\30\153;\0\20\136[P$\28s\b;\253\183\236\139\22AE\247\234\134K5\b\128{\177\18\159\29\29\193\146;\v\234#\140\\\n\168c\0I\4\139\239\143|\147\23\a\5\201y\129\230i\0h\28\b\188Mde\252]\v\243\192\181H\24\198\255\185\204\'\22\151K\142\235\167\139\213EW\242\0\169\17\rT\144\6\2\191p/\214`n\2349\239\142\197\128\142liQ\244${\30\222K7\237X\26 xf\16\183%c\1280\181\3\4T"\24\179\136B\0(n\20\27\239\167\141{\129\245\223}\20\138\247\30\211@\254\181}`\141<\145\164\203^\234\24`\234\168\204\182\192\0\1406<\226{\254Un\183f\128\218\140\r\168\16l8\0\186\127,\21\23!\148B\224U;E\151\23\144\27H\3\129\216\29\241\245\195\164\182\146+\27\196#\18 \216\17u\r\179m\228\196\16\180\143\2a\185t\0\137\28\192`\a\128\187E\231\245a2\193\182\153k>\n\198\0\15K\197\138\231\1\162\230ce\147@[\175\152r\27[`x\241\'6\156\23pb\b\218D@\205\0\149\22\160\176Tw\169K)\252^g\136\187\145\a$\20\3$\154\20\31\216\22\186~\152H\252\174:\243\170\182\146\164\135\2192\171\149\1747\27Rr\159\224T>q\5\1\5\143\154Rt\'\218\4\138\14\193\233\207Q\2496\30`Q\f\232\223U@4\144\245\nh\190\199\167\222\25G\22\134\177\134\238\200-$\248Gj\151+&\214\239\205./\216r\128\0229\128<n\15\235\245\162{x\192\251\b(H\3A\f\16\160W s\133W\150\144\155k>\199\26\186K\201\137\21\r!/`\253E\160\182\bVT\22\204N#\175(\28`\183Yt\6\129p\23\15\136H\vB+&G#\162\155\168\200\160N\21\3\186\250\246\128\204\246\193\n\134\238\182a1\218s;Z\158\6\0\185 sFY\187S@$p\191W\208.\127\171\187\131\3hT\15\232\223r\192\220@\238e\fc\163X\245\194mm]F\0028\30\135\1341\183\204Y \224\252\160\155(7 5\b\144\238\155\221,\176J\aF\167U\221\133G\134+j\'\160\169A\fh@;\\\224k\158\171\24@6G\179H\203\139?\137\16O\18($\163|\130\23\151Q\147\169D\14\160\145\3\208\229\194\180OtZ2\247\206\a\229\r<\192\193\22\199\4c\128\197\23K\152\250\148U1 7\184:0\219(2t\175<\207\1794\160\201[\221\226\1299N%,\243\v,\182\28@1\230\'L\181Jr^3\24_\226\250\14 `\f00\6\244g\r\220DEV\253\167\n\228e\5\221\172{\1874$\19\140A!y\145\a\197\1588\180\132q\t\b_\249u-r\128j\159\196\194AZ\185\222%6{@\200\183\160\129\2\210\192N \229\16\222?-\234\152*\202\24`\234p.h\248\229\197\31\205\3\183\227a[\178O2H\3$\247\156\218\1:\164\4\230rQ@\249-b\222&:{\128K\215w\0\3c\128\135\165b\197c@\255\n\137\198oK\204\r\245[e\173\250\154\129\180\231\6\242\28\181y\204\2388\152T\14\0\182\19\21EB\3s\131\247\191l^\213U\1j\\$9{\128\181\151w\0000<<Z2an\1608*\144q\221\234\0301B\2\216\226?\203\172\1\f\148xf`\25\v,\29\0d\6\235\r\231\237\145\3\212\247\213\27\178]X\184\174\248@\182\151\247\0\255j\177\169\5\164\129\30\212\b\200\162oQB\186\218"\1q#)\235\26\254Q\203\0\186t\19^6nA\206/\145\3X\228\0\164D`:\178_zp\129|\3\0028\191\24\141i \150\1362p\21\178\239\167\26\18\172\213`\182\254\25\164\234\146\31[\193\0:\242c\\*\198\233\'\14@K\4\146z\192\208"x\31\15\232"\140\f0\6\4\158\31Z\182\238\165j\n %a\186\254\185\202\2128\231\23\28\202\237\150\242\203\163I\237\195\0258\0ZS\202K\4\220\3\250\5r\233.\14`a\f\240\175\r\137(\0\225XV\167\184j\f#%aKm\203\207\173\227V\179\f\'\0\229\3\202\127<r\0\129\228\161bbd\250\195\128\a4\186\v7q\0\0015M\249\218\144\136\152F\232+\129\'\211\1980U\153\137Mf\241V\28`\v\207\1Z2p\247<t\164\134\147\251\174A\14\128s\131\229o]<\160]\255]\145\252M< \194\194V\130C\176\134\199\0UErW\204\144\132\242@\v\188\182#0\179\229\134\1~\226\'\153W\17@/Ij8*\212\2\a\146\135\1384@Tn\247\246\0Q\6(\167\239\225\0\n\198\0\v\235\1\239\19\30\184\150Dv\250V\5\161\3\18\144\24O\171,\164\152\200C\250\r\215\208\209\241\147\141\28\160v`\232\0\6\\\\7`@\167\218*\rno\2\1p\237\201\219\2315\228\6\232f\17\178\210\181\188H\142\220\31B;C\171\22 ~]\169\232X\26`7\148\223\220\176\159\4\t\159B^\17\26\142\31D\168\28~\19+\155\27>>`\1458`n\160Ar\216V1\160\186H\174\190H\146u\134*fI\203\227\177b\230\225\161\163\178v\226)\165B\14`\145\3\180`\211\220\220\19n\238\232\0`z\188\129w\rlp\3_-h\232HA\200\215J@\187cn\203\211\0\191\145\165\1\225O\241\147]\173\254\238N;@B\212prF}G\15\136\26K\1\n\210@~\a\5[\198P\22\132\200E\146\180)\196\179C\154x<\246\140\5V\161\131\31w\203\29\128\\v]\203C\161Ai@}mf;:\134\22R\168\1559\128\tX$v\216/4\143\22dy_\181=\190\238\v\163M!i\247p\147\5T\197\233V\f\240\129\156\171\128\190s\194\1P\225Hj\173\199(\224\164ho\230\0\2\238@\149\175\140%\162\176\155\28\138\142l\143\215\213\249\166\245\160\142\247\1KF\231*\1590\27M\2\158\167\1\128N\212\159\161\2294+_\140\192\251/\1887|\231\t\26K\1\n\250\5\186V TTn\254\n\201/\17K{\4\15\\\234\23h\2117\184\210\148s\a\193\139\1413/\240\r\200\3C\131\244\161\1368\240-y\128\130\162\150\193\157\175\145\191\0O\183\127\171\194\230\169\182%m\n\225}\192\150\195\177f\167\1507\t\132}\r\153\175-\222v\128n\235\214\192ig\208\253<\0^\137\130\251\197\222~\17v\147\195\222@\165\24\216\137\r\236V\204  \226\171\r\245&\178\19\1559\222[\160\239x\20\238C\131\220\130\231|o\2\216\221\210\3\f\140k\1\182=\182]\a\174\157\171\23\247TS\162f\3\187\197\134\206[Q\15~\222G,\239\24Q\200\220\176\17D\2463\14\0166\29@M\233\228\221<@\192\222&\141\215\162z\254\231[:\176)\n\243\213}a\129\28\180\142W\251y\246\198\165\218\204Nl\230\149~\128%\196\1\ft\0\251\218\184_\182/\6\221\211\3l\v\207:\140\1\146\199\12870\214\151{\216\194\162u_X\218K\232\220\134Z\1559\v\228\r\127r?\152\128\14\195%\15\f\rr\139\r#\223\210\3pj\235p\235{BW\203\212\187\127S\249*\235\230p\177\195\249\20\135^\195\138\184u\157y\253\193\220\1\18p\128\218\167\21t\0\tt\164\187{\0\254K\241_ix~(\201\157O\179\139\f\156\201l$Q\162\195\141\218\190\217=\239#\226\219\253\175\201[\181\223\174\1^\17\26\148\6lv}}\142\a$\216+\208\130\189\2\137\172~5\5\29\175I\128#VJ\187\f\127bx<*x\2465\160\3LpjG\186\0263r\0\244\221\159\233\1\184_\172\241\29\248\202zs\143/\208\185&\1\145\152\132O\131\213\ndd)\185a0\145\216\215\132\0319@\130w)\127\160\a\224~\1777\228\170]\194(\214\247,\25\t\200\244\210\31As\181\154b8\28\0212\195\4\160\251\181\156\218e\148\241\5F~\14\28\224c<\0\247\139\129KH\234!\179X\139\129f#VseU\2424@a>\207\211~\144\245\171C\a\240\223t\128O\241\0\213a\225\168\3\162A=\175\229\138wY\143\137\211u\28<v\155\134\234|\153#4\235\246H\205~>!\145\0038\232\0\234\216\1>\197\3p\237\171\5u\162\174\222\254\156\138w\185\160~ p\30\217\201\rX\175\175\151x{\152\245%N\228M\253K\3\aP\208\1$\250\2403=\0\247\1395!\236\139\6\161^\25W\145\0\186\179?1\t/p\148\230\141<\134\2G\157\244\1\a\232x\182\136\nI\243\207;\156\252\252\b\15\192\253b\141\226\31\v\18\3la\191\138\4\176\141\221-=\145\29\'o\134\29[\183\27\20\184X\128\234\207\179\17\191\231\0\171\a\by_\15H\216\1953\143\0011U\153y,\206X\2160\212x(%=\166\245Y\150\204\220\162\131\189\131<\233\139\156:\208\224\133\29 \156\187!p\246\128;;\128\197\235\176l\0\2a\181\246\173\20\3\23\188\240\232\134\31^\236U\f\186#;\160\137q9\205\\"\2\198\175\128\20\b\26]\187S{\192F\15PB\221\215\1\4N\4A\27Y\219\213\171\186T\129\188\178\f\185aG\212\27Mi\24tgv@9\233\183,\184\199\134\231\129\n\b\1\168\203\237\\\v\24881\226\197}\29\160\t\216\187A\27Y\136\213!\245\133I\205FN\167q\177\151\23\237k\206aa\211\183a\14\16\190\235\0\n]\162\186\135\1w\166\129\248E\12862YOm\167"\134W$\160\188\224\133\213g\228F\147\166d\a\158\145~\207\213\162\150)\n\212V\14:\128<\237\0\141\200\251u\131\251"\3O\15R}\199W\209\21\1467r\186A\26\170I\127f\128?p>\205>Q\148:\128\234\239\177\3h\156\242w\'\29@ie\aW\211J\169\207\242\2\205a\207\214\235\159Ma\244\138\4X\130\192\138F|\210p\144Y\135fF-\159\177\217\2559\160\1768\129I\224|\0067\197sI\236\253L\211\227\239\255\175\249\240\167M\213\21O\161x\199\213\245!\145\196e\203\226\187dq\218\179O\28\253\174t\224\0 \195\160]k\197w\127a\5\200\224\1\233\227\205O\152\161\168\18\193\138\4d\18\242=;\146\154\177\183\218\30\204\222\154\5b\203C3\151\1396\29\192\191\190\178\6Rw\199\181\131\207\b\v\245%\rE"\1527$\155\182\131*\190c0]#\178\162\136?|\151`\156_7\251jACZV\138\239\254\202Bx\171:x\221\218g3\195\181G\196\210;\196\244^\146\159\152EZf\221\150\226;\255\18\181\225\0\254\148\3\168/\237\131\247c\20x<\160\177U\f(\187B\244\198\1w\f\150=\175\217E\2505\3\159\19\244K4\245\17\226\0\26\205\2518\232\0\237\215\28@\140?\251\241\128\182^\211 \214C\2377\0186\205\236dX5`\240\t\203X\160\164\31\240\226\159f\217=3\172\193\149\223/]\14\172\176\130\245\241\140`\177H\209(>\24\179@o\30\242E\a\139\182\150\176@re\131\133\n\178\255\182\3\164//\3y<\128\195h\145\b\214$@\238\133\252\204l)Y\150\175\144\244k\143\130{\6\14 \176\3\248\175\171\187\246\241\0\202\175\186\2\142+\18`\246B~d\182l\217\205\165\130\190k\193|\196\254\200\1\1967d=\251)\227\2\231c\128\\m\234K\251:\18\242Y\169\135\239\231!\170^\2\157\162\135\14\16\207;\192\183\30\243x\192\6\1496\2286\241H\0023+\245$N\213[\202\2Y\187Gdq#\208\31\3\202\252\191y\r`x<\160>q\1698\159\162\176/\189\198\157\241w\146\6h\166\225Z\138\t\236\206[\30\20\176\3\196\223\188\3\238\241\0\2\137E"\16874\155\192\172\146\152\136+\16/d\129\1318@\199\138\1\n\237\253H\191j\177\240\161\197\225\141\24\1764\tYB\2\200\229\159\188wK3\22\200y\161&\198\229\181\1593\14\224~w\255cx\221\2336\129\31\191\141\184\190\250\138\4\184\189\144o\222\152`\25N\199\253\131+X\148\224w\222\139\14\228i\230\151\23\128\166\199\3\n\227.\137`\174I\0\189\239]\28\2107\234\0\244f\171\254_\208\2514a\224\27\25$o\191\234\0\130\247"}\240\179L\22\133\154\4\148/(\178>`~C;\191\210\218\128\5\159\172\246C\29 \1\a\208\191\189\2X,\21\230\199\v\154\224\214\215\\\145\0Q\158\229\142\171\184\20\188Yb \193\130OC-K\29\192\3\a\16\191\190\3z\241\0\245x\128\142\235\177\175H\128\174s<\222\a,\216;e\1880\183\187\144 y\255\15r\0\249\251K\192\231\210\160\127\28\160Mb9\213\203q$d\156\'\236\154\'\211\t|\210\237C\2\184\236\214\0\ax\a\156_\223\2?\141\179\153\230y\188Y\185\150*H\0\185\237\1537p\27vv\3\253\164\14\n\162\3\v\31y\vh\6\180\253\247\r5z\128z\236\191\206\15\200\226\212\199:\241\v\172\225\'\163\221}|\153\155"\20\159\239\1279\227\0\225/\238\129\b\175s\227\133\31@\3\219\197\168a\131\159[\134\248<\237\151,\181\146\212\188\129r>\143z\128\185\3\216?\209n\31Ah~\189j1G.\181\31U\1795{\144\193\245W\1543c:\242M|\253\ah\2\23\28\174\127\29\1\250\235\5\222\248\211\25\169\164\148\159M\5\151.1\189\22\253\136\178K8ASw\144\172\156O\210O<\249&^B\178\252\\J\158\6\200\191\248\179ENJ\f\207\131\2\179\153u\1\241u\a9\17\131\5O\3<\200\233\252~L\144\\\248E\14 \186\1911Q+\229c\245:\176\251\2\156sm\22>\rf\25\2313\244\19\2\249\221\177\00384\243\151\254\232\140\138\199\1\b\217J\27\16o^\156\208Q\210\175\1525%\239\30W4\r\240\\\162\249?:\192\147\6\18\168]\140^\2239]\r\14,\137Ab\17\132\184D\203\151\254\185#\aP\200\1\220\31\157T\245 \0\181\135*H\128\169\243~\207X \211k\136\189\223\223%IL\240\251,ap\163\255\163\3<J0\r\192\182\136\197\174f\129L\198\165\164\159\207k\6bL6\207u\210\1\254\234\164\202\199\1(\254\198\226\132\167\154\155ez\222\129\142/)\169 \27\159x\17\153\201>\t8\1923\216\255\127K\4sq\18s}\253+W\241\28\229|\212v\244\196\183]G\191 \243T\228\t\204\255e"(\v\18 \235\188_\209\243\238\25z\27\202\2\137\143\196\238 O\224a\227y\254\159O!\186\146\246\r\150\247K\190q!\178\134\206L\27\199(q\236:\254+<\14\240\31&\130\235\169V5\196Gz\224A\217\1981\a\160\'^S\161??\14\240\143%\130%\tHu\222\207\187~%5/\197\4\155)\228\211-\128\204\1\228\227\0\255m"(\2143OX \191\202AQ\252\160\14\160Y\201\1449\0\187\232\248q\128\255\242\209\171Q]U\152\237\171\189\130\178@\130\248m\166\230\20\212\154t\181\181f;<\197\227\0\255m"\232\1383\175k\22\200\22\185\251C\6\159\200\a\209S\a`\230N\143@\255_>)\21g\222\238\229\253\132$\140D\129Vm\232\137\183\158\158w\2458\192?\245\216\21\197cE\2514\203\251#\27\175\145\172\191\195\211\19O\163\6w\0\2558\192\127\155\b\202\149\4\148\6\150h\'\0]\234\200\28\192\16\131\179\229\246\252b\v\2518\192\127\155\b\218\130\4\180u\222\223\146\248\205\2xf\183;Q\181\144:@|\28\224\31{\214[\168\218\186\129\'R{\v\208\209G\181\161\150z\4%\t\129M\131?}Z\255\237\163rarS#\190!Y\31G|>\216w\1969\248"\240\167G\243\191M\4sA\2B\141\248l\'\0\191\207\239\171\2143\207\218\182\127\237\137f%\1\177F|\182\209\'1\239\249\170\3\136g<\239\159K\4\253J\2Je\239\141\248\196\222\154\175YH\143=\175\159\b\174\231<W\136\30\192f(z\224\189{^\224\245c\192r\172}\149\6X\154\6\176\166O.\244<\207\5\31\167V\140/\237\169\216\228GdC{2>\239\239\242\207z\138EE\243[\182\26\2041\ah\31R\127\131Dp\197\245\\\229\245\137\166\1\154\239t\243O\22\127\167\'T\v\128=\189yK\240%\190\230q\128;=u\131\158\225;\1X\30\248L[\221\234\145U\144\151`\'\0u\0\241,b\190\213\211UA>\211\157\0\142K\191\207\16\207\1894\129\188\155\246\233g\243\250\205\31\219\213\a>\208\16\2418\192\221I\128\172\14<\221\0\208=y\255\2055\129J\f\22\29\219\238\253(\1277\127\146\171Y q\128\144\159Wt\239\199WG<\240\157\0\15\235\191\247\163\171#ni\26\160\158\235w\238N\2\170\30\31\201v\2<i\192\237I\128\170\236M\187\0\243\227\0007\127BU\2Nt\156;<y\224\205\159\186m7P\210g\195\243\138\238\253\212=>\134-\248O\207+\186\249\19\2033\207\166y\219G\b\184\189\18PU\248\217R\136\248\228\129w\'\1U\234\159h\204\15O\26p\243GU\14\224i\26`\31\a\184\249\211V\160O\215>5\250\201\3\239\254\216\154\5\210\165\16\2078\255\237I\128\168X\255c\240\143S\2\1703\159\158\225\175\143#\1U\162\231\158\152\255\225I\193#\253}\246#\158&\176\15\127\2103\251\243\217Ox\210\128\15\207\n\159+\183?\156\5>y\224\135g\133O\v\200\167\231\1\207+x\158\231y\158{=\255\0035n\153\220\153\155\\\181\0\0\0\0IEND\174B`\130'
 },{name='frond_2',w=512,h=318,stem=0.138,data=
 '\137PNG\r\n\26\n\0\0\0\rIHDR\0\0\2\0\0\0\1>\b\3\0\0\0\204>X\136\0\0\0000PLTE\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255\255N\175\184@\0\0\0\16tRNS\0\17"3DUfw\136\153\170\187\204\221\238\255v\149\1\21\0\0004SIDATx\218\237]\233\130\163<\14\140\239\155\188\255\219.$!\177\173\146\161{f\191!\t\252\216\163\167O$\151J\165\195\151\203\249\156\207\249\156\207W=B\182\207\249F\190\227\145Z\25\239C\206\229\218>%\231\224\189\209Z\nq\190\166\15<\239\198\197\152Jo\246\245\153\150\231\254\2239\231\232\189:\223\217\27ZY5\207\227 K\229|\154\144\213\239\166\246Z\235\218\220\226\254\156\175\243-L.\230\163m\140\v!\228R:+\151\146BH\232\204O9:\171\207\176\255\230\199\221\206\a\251\14\220{\159i*9\4\163\207\227\253\246L\206\167r\253\2493\249\243\212\191\189\237g2\199\218~*\f L\217\207\236\223\132\16\163w3\207?\223\227{\162\190\246\153\181}\156\227}.\192\254SrJT\233\128\214F\169\203\t\5\199=\227\243c\236\252\196\249I\241\246\184\229\255\'\230t\151\232\181T\22\1\195l|&\224\159 pPb\23\243\143\130\250\195\192:\160\163\31\237\142s.\149v\1390\212<\193\205\145\226\149I\158\207\143p\218,\207\156\152\1338\167aa\254\223\186N\171oy\219\243y\133ciB\250\t\163\191\150x7\1900\17\2\191\21\195\252q\2545|\136e\204%\167RJ\fg\226\176\27\189-\150\\\22}-Z\165f\2\151\167\158\158%\239\140\251\5\169O\139Q\132F\214/a`0q\19\134\166\159&\16s\0029\19\201\211\15\6\4-\254&3\251M2\2474^\n\229G\214\159\185E\200\211P\'\152\211\4k\181\164\207\28)\156\r\222\26\163N\2\209?\202\229\233\175\155\153\139\250F\b=\135m\15?ab\172/\164\157Q\134\253%\167\229x\207\231{\143e\165<\29\160\183\254 /\255\149\241Kp\152\ff\183\210:\133\28 \227\184/\205H:H\206\158\200\254{\224\15\204\171-\201{\174\b\179\205\237a\2027\133\181f#l\130\208\143CS\226\220,\a{\146\187?:\251\140\245K4b6R\156\216S\199C1\139\211\233\153\211)\152\243]\147\4\164\148;\250e\230\164\167\1\255\208\252\17\155\208-\aQ\0066\134;N\203\157\253f\182\161E\255X\158\245ya\18\196\6i\210L\15:\217p:\141\255\223\154\191\132\2191\133F\186g\238j\166\f\5\179\183[ 6\25F\254\21\168\165/(\242\223\207\190t9=>\147=\250\1884x>?J\248\3\178\239\253\237K\198\194\241\134\f\0166V\246\134\204_\157k\b+\169\142\252:D+\1776p\26\255/\154\0311\240\135\1574\198\254\251)\197\2000%ugv\144\248Oz\183\249o\223%2\f\227\22_\206\231\255l~\155\152\228\1567pqR-\156\17\226FT\202\151lw\155_1q\255\149>\158\207\159>\14\188\225G\2\166F\185;4\240=.0\177}6\255\237\31M\242:\\\183\205\175\152bq9\173\255\247\30\r\222\241#=\23\1"\239\221J\144\220\173\150\129\167\191\234\222\145\144\25\218.\227c\136\167\215\167\213\254\158\238\3l\156\31/\24\166oY\r2\198\240`d\6}\165\23C\194\217\153_3\194p\220\178\190\144\202\222\31\127\239<xt ,\0311\231\192H\247\0\27Ov\144\21\230\a\127\135\214\t\143W\171\18\15\254\\\236\239\205\31\25\233hX\16V\218\251\188]\191\202\209\155S6\224,\181Z\17\17\131b\6\208\176\198o|\188\205ON\191\193\145?h\246\208\27\27\210\207\170\20%\a\163\190\27\f\0048\198+\250#b0=$\25x\192W\223\184X\2288\238\2493\145_M\190\249\181p%jbx\1594\254\247u\203e\154\224ksI\r\208\223\241\196`\r\225\240\223\214/\188h\168\234\138\225\209\142\178\225\2538\2333\2\26?\252\141\162u\254JV\233yK \n\247\140\f\144\222\201\1\188\'5\1388\0217`\169\229\21\17\191E\26\2226~\190\205\135j\2408\31\243\203{\202\183\137J"\178\228\15\29\241\21\224\135&\132\169_\214\227\224_\23{\24U\145\142~(\0276\168\222\210\18`\183\t\191\148\218\218\152\242\131a~\0153\4\250\206#\189\131\210O\20\219\196\16\171\254/r\a\185\129\221d~\133\240~a\211\134\237\253\143O\2432\1514\221%\134\175(-\0c\4\254\159V+\194\170\207\234\27\144\26\188\234\249\186\240\164r\0\254So~\161\195\168\0010\133\223\159b\161\221Rq\154\146\253\248`@\195\255\180\30\227\192[\17\217\240u\252\203\232\248\195\200\17\228\166\249{\240W\190\fz\206\254B\27\152P\183\206\134\248\209\164\16Xc\181\177\4\134r\188k<\133?x\252\159\228^l\21}\228.\243K\155\a\214\255\139&\1476M\229s\215Ihj\r\207\31\227\149\25 \237~\231\241\135\255\234\198rD\159\0282\163"\255\183\218\192\252\227J\182\159H\a\132\227\225\223\243G\0281\184}\209\31\254kV\155\230W\151mq\224^\152T\3e\216\181\143w\206\170\157\242\1590!\6\243y\248O\207\15\15\255E\1799\227\235\248#j\240\140\27\184*T\29\127\183\195\252L]\128\183\190\16z\182\30\175\18\148RB\240\203\20\219\22-\244\193}Z(\208\140\253E\254\17\251{F\127?:\224\200s*a\232\130\163z\163\rpu\1l}\185\236\26\216?$6\229\173\140Qh\251\190\234\128\232\158\199K\1358N=\227\26\249\200\240\f\240\184d\1763\250k\156\248\155\237\186\0\20\a\249\158\225M\'P\227\215\248\166\246\151S\247\148{u|j\14\249\171@\222\177\195g\129\134\6\241\162x\223\168\142\255X\23\198\205&U\211\0#-\222i\159\4\194\240\31T\3J\252\192\228_\238\158\214[\246\232e\223\190\237*N\2478\158\196\224\4\251\157\209\31\254s\29\30\240\176\b\154\22\27m\25\249\209\240\218\1359\129\252\179\215\145o]43Q\146\29=x\214\246P\225\207\236;\2542a\217\1836?\243\139um\131\146\159V\162\212/\199\231\147\202\253!c\170\31\148\241y\244\184\176c^\183\127sX\221\151\228\16g\185/\250\227\172\174B\127\157\184S*\219\2440o\135\248\176,\142TJ1\169\162\241)7?\193|x5 \181\239|\161\0\250\214?\151vNy\134\176\224\194B\141\228\132\235\tP\217{\18\a\134\215W\232\207\20\133\171q\162{\162\1586#\251\206n\15\209\2362\153>y\169\172\2340\175Rd\26\179xm\231\131\147\248\6\187iJ)$\172\253\185A\209\bW\133k`a\216a\151\29\234qA\24r{\177,4q>\165\156\218\231\238\'B\185\245\155~n\139\136\237\15\201j\23\213\158\230\252\180\151\148~\0314\216\215\146\133\200\219\215B\244\175\144\2210\227\159\174\182\164\205\195\158\207\174,$\180[\22\204\14\251G\230Pq\1552S\235\24{\250\208\209\3\199Pz\211\191\240\23h\180\208\224\217W9M\243\201rV\205\225!3\220\0\150\5\171\166\17F\27Xg\20\215\195?\176d_\197\153\143\245\0156\26L\201\27\189\238\173\156\146\254\6\15\b\f6\172:P\231\25\249\142\vJ9\199\1384\165\139\28\225\130\191W\15992\225\161n*\\\230\133G\153\\\211\2071\159\252_\173\159M\222>d\133\143t\129\222\3,#\248X\200\26\174\137\225\19<[x\197n5\141\nC\2\135\135:>\232A\2067\197\218\250\143\246\142\223+C\203\166\193\15u\129\222\3\20\227\1\6k\196\30\203\128Q)\235\\\164\180qf\139~\221\198\166\217N$\166\170\212d\a2\f\172_\1718\194\166?_o6\231;\183\253\213\31\232\2\142!\130\29w\155$\6n\139c\198\218S*\181\129\157\227\183\164\172\255\17\175\150\209\184%\251\2000\168\t\215\200o\226Ny\163,\2\24927\22n\15\168$\148\220\247.}\164\a\196\v\174\b&\134\30(\140\24\138\2015\249@\241j\26\242[\153\159p\236z\162\166x\172\253\142\179\159\147o\22\200-\155\140\233\194\203\154\132\200\207\246\0\199x\128\199\193a\18\0161V$\233\221\2032\181\249J\26\148\27\218\0\30F\187\1716\213\225\0312\196g\219\232\235^\17\185\236\191Me\135\203L\183I2\241\177\30\176\2\173(\187\232A\194\254\18!`\148{6\166\253|\196\166\190\222\224\fG\14\234\158\176AO\128\216\173\fN\203H\168x\165\135\155\179\5L\215\177\248D\15X\207t_\19.\23\\\248qk\197\25~\216\163\204\145\21\249\238\187\253"\127\252\21g\216z\164T\143\3\127\211\240\255\232\253\253-9\204\159\225\5\14\'w\157\a\4&8H\248\217+b$\28Id\228\223\234\196\29\127\1740\208\180\132\152<<\183\149\168\247\135\233\225\235{\190\127\237\216c5F\195\\\176\15\14Y\140\18\n&\146t\231\223-\133\184i\220\21$\252\182\249\197\200\252\183\r\151Og\250\197\2\228\137\187\197jJ\222\222\150\17\191-\26$hi.8\168i\151\26\0?\25\251\197\131\28\24r\15\\5\14&\167\173\145\1\182mhq\211Z\25\220\26){e\135\241\2092\186\152V,\21\1648P\147o{\243c\176\214\190\223\182\129\140\178\254\189\193Acv`\160v\176\250\5\'*\146\131\158\195\227V 5\30\25\24\152\127\170\135E\198#e/\249\175\185yp&\138.\229\31\220C0\167\151oE\15\218\142\142\204@\131\197\193\225)\31\21\136\24\30\210C\139Uh\\#\188KGaP:\26\152\191i\27T\155\132\2556QZ\t\3\202\248\248\203\189\232\203\133G\239\1461\182\0\251Re\203\30h\240\208\141\158\170R\1324 "\173Q\164\129Z4\177m\133\3\179\214m\131[mC=\171W.\253\133\173\19\203\173vo\224\4\6\162:\v\r\30~\186\198\146pF\185`\207%!;\244\210p[\233_\170\159\226\v\0035A\220\154%o;\192\164\249\1458\176\246[\175G\159\182\153\30\190\183\200AT\239l\234\25\214 \160T\188"F\199\223\28\164\1\30\18\t\185JG\253\173\145\142\163\176u\232\175\186\156\236\208\156m\223\207\156 \238;\249%\20741\223`\230\254,\155jn\220\213(mC\b\165j\152\200G\2391\f8\bX\172\242\183\208\16\2257yr;\r\131\128E\26\164`\250\145z\233hz]\b\1617;G\228\168,\176\220=Y\31\253]\205\197SN\171t\185H\15u\23\243M\133.Oq@,\157\150ky)\31z\190,\193 \208\218\148\131\134g\234\24!\183sP\16\140\136Kj\28\232\161\b\248\24\232\242\168xT\155\127\26P>\219.\166\218\158+\152\15}\207\236\220\212\186\192M\138\14\234>k#\228"\16,\243\16977(\225\176>\208\196\234\151\165[\180g\160\225\25\4\4\166\141\17YU\192v!\15\195Hw\132\167\218\tH\230P\183\r\142\204\31\219\176\191)\15,;\233\177\249\230\31\146\151\214\217\229)W\154/\230\0251\156\211\198-\193\236\176M\134\r\252\6\252\225\n\26"\204\228[\229\'a\1YA\26\160\128\195\173\223\193P\237\144\133\245\176\235\244O\205Q\20&n\29|\156\216\207y\162\141qw\182P\238W \31t\238DCTo?\1561b\1882y\3\131@K\0043$\24\25rF\139\216Ey\148\241\242\176q\136\31\'o\155K/\27\226P\198\247\208\220\238\202\252uv\184\212?\15\135\4\14f\253m\b\247X<x}z\128A\192\192\208\30Q&`v\168\199\207\209\147\190\150k\25Z\203\245\151\\\184{n^\233!5\211\226{\127\161\215l\145\138\14VJ\138\136\218wqYahH\24\02526\135\1304@\162O\r\163T\130L\23.w\5>\176\218\237h\28\26\247\14L\145n\135\153\211\132\189\128\127\187\170\218\151iN\n\235\199x\127\187\209\186<\171T\199q\130\198 \22g\b\153q\f\139i\128\135d2\15)C\217.!&\220\208\242\212\242\23\'\200[\202\240X\30\160\214\23&\228]\a;\197e;\229\26\232\146c\244W)oE\134k)\254(N\160p\16h\136 \227\24\147\1924@A\26\224\161\1-r\v\172\29Z$\3U\252{J\150:G\179mr\148 \208\148]\168\29We\150\28B=\25\181V*\130\29\30;i\\\b\aQ\140\29\14\2\154q\140\2?\221\195 \128\253""\202`\145\202\160Q\177\169\205Q&\163\a\243?M\219\224\168s\136\236\134S\219k\'\166\a\236\204\223\24X\219\184\205\158r!\143G\3,v\140T\189\153\t&\14\17\6\129\128\252\162\181 \172 \173\216\18\182\27\15\211\163\215\167\140\139\199\151Q\206\223/\157\217\213aj\234\2024\232\29\22Z\191I\151@}\168\171\179\222`m\221\165\v\131@\v\215\18\210C\15\129\193 \26\16`\16\208H7X+P\164\219\1752\255\200\162\221\226\129mix\2\2\129D3\197B\201\247(\r+\28\4\234\147Z\233\132\205\177\140\27\t\130\220\2384^\157H\161O\213\219\186\193\235W\235VZ>\147\0030\179\204\200\3\183U\161c\158\207\220h\127\209\136\212\189K\135\136\131\194_sR#\211N\164\177v`\161~\156!\\D\244\r2\204%\r\18\143\3\211ZT%\\z\143<\176P\254q\127\241p\171\188x\231m\227\17\230|\205\219\175^\149\196%\132\0cCDr\144\134\221\5Hh\20e3=X{K\184\139\202\253\f\4q\220ap\175\vm\21\1447\r|\171\15\191\30\245>M\163\245\27u\184Z4\t\140\24\1+\197\17\146\131\'\197\240\b\196\21\233\27\229\138\144zG\245\160\222\252\18\2H\16v\238$\189\243\132\209\209_\150\143\184\152R\234\155\136\239k\19\246\239\168=\6\r\168y`M\249=SHV\27\t\130\130\228\0V\28=\162\140\176:\29\183\155\206\252\2\233\252XY\211\2:\30.\224\194\254\140\250K\255\224.\133\184\164\224\244\1459\161\197\225\222bvP\195m\198\159\253\138\r\22q~\181\169\19\175\142(\208\18C\129\244\196\174\168$\249|\1905\191\27v\143\224\205\225s\174\144~\222::-{T\14\138\6\tZ\186>Uu&`p\179V\132\177!n6\147\229Q*\161Q\206\0\251\150\28,\31-\r_\237?4-!#\226\151\145\181~\185}d\1702\137#6\fV\199\1670-\3\142Q\143\20\214\t5$\a\1\133\17\188\171\196\140xd\218.)<\127\129\14\225\171\130\220(\244\163\155#\228\140\249\127a\188l\161\166\135\187\171\204`Kk\204\14jSg, g(4<\205\210\0\246\138.\2}\176\173B\239\151\r\214If\160\1\174m\129zP\26 \208\175l\218\191\140<\231\224\232sk!ZCG\246\199\234\18\137\208\21053\vL/\t# ;X*(P:\130*!\172\31A\198\152\160l\0\149\195W^\167x\137(\25B\245\221\174\178\224\237>R9f{\203&\21\27\227-e8\210\29E\213\161\142;\216\129\223\22\144%\252\168\131\149\2T*z~\223\140t\230\178\217n\144\144\28y}\21x\231\220\30-\175j\23\143\220\162\254\246\204@\201\222\253T\252WK\r\131\213\22\255i\16\208\152\29\164\v\22\4\19&\r\t}\143\151Y\27k%T*\138\b,\194\1361Z\4\1\190+\30Tu^\202\228\251\133\244bG]0\253A\247\183\178\193\187\131\204\147y\208\158\223:\134eJ\b\140\128la\134\24!70\200\132\26\129\133D<P\r\200a\167\28\138Ay\168\191\173rs\182\240\175\f\130I}\16\169(C\30X\179\3\129K\b\25\23\139\170O\135Eg\1438c\218*!\'$<%X~\210H$\244\171\246K8]g~i\243V\231\240\135\221;\1720\15\172\0\2203\236\192\226\4\1\247\154\191\252"\3n\208\144~\141\200\161\30\145\bH\14\211\21\22*\186\246B\223F\196\141\177\242\242\137k\165=\230\129\175\179>)\236\02454\224\216`\144\24\160\1824"\136\vi\132\v-9\212(i\244+\179\239\18\196\244\226c\210\141\161?\187\15]*\158 \15\172>\28\25\218\2327cCD~\225\145[@\\@\16`\17\4\232\205\252\0166\151=A]\140\5\130JE\248\196\231u\168\27\198/q\130P\189\215\6\26\18\20\149\160vT\128\t\21\170)\248\173\154R\130\21h\141\138\a\30e\a\175,p\241\129\200\183\144H6\169\243y}\202\243\127E\247^\27d,\234\0`\19\4F;\168>\\\197\6\141\194-\212\14=\146\rP\31\138\190n\248\15\206\15\'4{R^\139fK\208zb\156\2277E\193\169\164`\223\133/&T\18\168O\170c\170\136\26\199\134\176\161\29\161\174\147\166MQ\0c\195\211\158\160\194\4\219M\28\202\14d]@F\165>p\248\165\249\193\165\0049\188\131\19\188\192\210\227p\223\164\130\21\218\23\140\24\149c\212U!\2161\242\196{\200\24\227VEA\r\147F\212n\146ho\26\187p:\246\249\190\21875\242\247e\131\255J\16l-\29`I\160\182\128\193\146B\134\159\252\250l\141\240>\1\176\144Hd\132\212\192o&\141fPRBc\227\228\240\171\240\235Q\193\233\232w\210$\b\1\213I\213L\138(\176N\136kE\25)GO\149\175\22y\2\146\0195:\237\nQ\203\132\148\231\130\188\226Ec\186\253\181}iP\186?\189\175\242\208>\240:i\n\135\251\180G>\f\176\147\4\229\a\181e":\196\18\240@8~\148.#=\217\161\211\14\21\162~\134\172\189\180\206\166\191\210\18p`!\201\193\164\1912^\3\246\213a\149\0241\2\172\21\189x\160Fq\188\0\187B\137\t6(\230-\b\128\179\166\30\213\14\238ob-\221\203\184\191\aP\245\207r\193y\217\23299VaXcd(b\135|\168\161\174\f\243\131\176q\178\145\177\161W$\228SX7BUef\215e%\15\176\221\231\149\148\228\205\168.\188t\142\135\151\23\197C\186\128FS\2\245i\177{\216A\1301#\130\243Z\191U;2\182F^\17\16\4\164-\221(\160*\131G\178\2093\197\159\150\246\r\243W\234\194\213$\219!] @\176\127\189\192\22\0024\28+a\18\132\234\229f\132\v\207o-7\140\253\252j\177Ue\128*1\2366\129\16\144\197k\176x\14\220\211\223\202\242\197\218\178\156\204q\197\128\214\210\nC@u\170-\166\141\5\139D\22\225\130\a<\176\160DR\131\220\226\n\5&(%x\228*\22A\128\217\30\25\253my@\220\23\213\229\195\241A\v\153\253\235\173\22F<j\29&ot\20\0231*,\214\\\204\142 \224\130\n\208\18\5|8\213\22@z\bF\151\248\173r8\167[6\137.\251a\204\252\31bt\183\128v\169\31S<\192\147Qc@e\19\139\197\163V;x%\b\245\183\129\237\5\168\176h\246B\128E\197~\216\159\26\183\n\141\22\21\149\159U\6\160\251f\212=\174mL\245u\19\183[\234\2_\21Z\132\133t,.\160q*h\240Q\127q\174\214ap\130`P~\144\198L\206\142\180$\136\21\176\5EN[\16\128&O\170;S\211F./F\v\r\151\174a\207\244\255\1690\197C\137C\1%\247\149M,#\30\5&AP0\b$Tq\142\224\184\23dl\4\1x&\r^p\15\213D\184\176b\221\130\221\5\129\169\195\237}\23\211p\141d\194\'\127\160:\193\243\173\180\16\160\24\b\176\24\2p\130P\189q=\172\31y`B\187\193\2\220e$\28\194\177F\183U?\246 X\220\255\218g\0\152\143\254\254\234\0\147/\n\27\236q\\\192`\b\b\24\2^o;\224Oo>\223\128\252\0\229\135\213q/b/\4 ^\241JD\205\134\236\248\252\158{\21\162t\23\138\229O\165`8xx1\a\154\27L\16\2\152\f\241\5\r\29m\156`\173\b\229\afl.\180\1556\15\3\3\30]@\149\aTP0\155\233\225\243\190\136\219|\143\255yY\16\206\5\29\135\b<#\176\196z\160eHC`\18\4\a9\3l\29\1279\23\2347\200c\b\128\250\210\139\131\152\173\218\1\0261\128\203\142\243\171*\152\157\148\191)\17\129\17\196\3=\30B\192\243eu\16\240|\1-\4\188\204\218|\220\129\146@\245\n\29\248\24\186\195\n\30l\131\\%\162|\3e\156x\244\b\5\134\229\131z-\28N\27\r\2\211\218\'XZ\162x\232\235\169\v\132\0\205@\128\195\16\192$\b\t\228\a\168\183\0\149\1493P\254\160W\24\212\132\166\144j\1446F\143"\n\f\225\206\254\134\235e\166\229Z2\213\204\139v\171\167\15\236\2\6C@\196\16\192\136G\21l6\211&(?(CE\207\2\19\134\161\144P\187\138G\159\233P\237\0\238\178B^\241\188$\137I\0\150\21\241\220\164\176\144\230u]\201a] A\bx\158i\203\136GaO\130\224\0k\211\224h;\0\1hXM#\184\175\215\27\128\146F\229|\17\228\17ig\233\224\130\174\184\217\211\253\'\215\201\211\163\162\128\194\16\224\25\b\136\176\149\168zg\184\\\\\16\15\f\128\224\27\0\vn7\4X\244\153p\153\149A\213C1\224\134d\140\16\2238!\1495\214.{\197\235;\173\31\240\225\14\233\1\17\245\135\190\160\186\131\0\137\155\198^q<ar\224\16\15\4\4?\1y\161\160\211\30\208\a\203n\bH\b\2\236\160\208\220_s;\5\178b\192\181\18q\206\233\137\16\226\238=\249\136\141\1\18\22\5\159\228\160\135\0\15\143zeV\220OZP`H\0\0024P\141\f8\216\147\24\230\140\16,\20\b\248zkL\209\1294\242\241\235?5=\169\185\189\243\211\179\135\224~\135\205\17A\192c\bH\24\2\158\182JLu9C \169\b\26\2|\r \0008Jm.\131\18\129\132  !\b\240\200\216h\242\b\2387{\194\128&\223\3\17\197\187\167\220\198Q\211\1A\160@\bX\v\189=\4\24\204\2^\'\196br \193\199P\218\135 @\129\131\157\145\232X}f\4lSm\140#\193\5gp\240\200\199\167\220+\198Md\181\167\220\22\22\30\15\4,\134\128\128!\224\249"\18\147 \148M\2450\140\148\1594T\146\244u\156Y\132\2030\145\140\227\206\196\225\220\146n\'\207\212K\31RbG\145\232\222\15\178\184\192\241\152@\134\16 \25\bP\152\5\188^\174\195\229b\r\170\a\5\152\6@\0l*\b\b\2\160\236\f\21"\184\203\204\0\213\241\249-\251[8_\151W\239[+y\23\133\133\157\174\246`\14\1601\4X\6\2\2\134\128\167\189\218\239cA~`\2339\148C\bp\224\180W^\161a\222\142\18\201\184\179\19\221l\164\140\143X\163\194\143\202\3\247\vn\132\155\2261SA\135\145\161\135\128\'\227\215\f;\240\152\28h\2401\164\252\0\b\168~\133\132JOpN1\142\211\195\136 @R\2\242\250\196\fT#\177y;m\219*rsP\153\242\177T!\137!@3\16\2240\4<m3\225F\227\140\184\161\165\137$\130\0\vN{\185 \bP\200\216z\24\24\210\184a\25\242\197\202%%\168\20\148\28\253\235^\129z\185\192=\r\176\ak\17\245?\130\128g\132\212\f;\bX:\176\224t\150\145p\252:\135\25\213\152\16\164\212\146f\28\167\135h\133\197\171a\25\1419g\16\24D\127\15\197\148\209}\212B\173z\224\253"d\25\253\145\28\224\241\231\150\203>\b0\f\4x\152">y`}j\166A\139g\218YM\128w\224M(\223\172\146\208qK\194\203\216~#X\196\v\'\17\178\245\129u\27m\185\2531\230H\237\129\235\1556;! a\bx\154:n\146\3O\205\224\168\r_N\17QAQ!\b\128\212\192\15\3\3\1702\201\141\146\242\196\222W\213\14\132\138\199\216\232\186\2;<!\242X\183Kd\b\1\146\129\0\201@\128\197)" \a`\254@\128\154\162\3g\216\162\17\0058\163\132\26\19+\131E\224S\175\159\19\199\189j\204\205\24\143?`\189\223 <\23\209\148\28\220\1734p\v\25\199\211\2\f\134\128\136\244\221*\21\212\f4d\1567 \139\21p?-\128\0\15 \0:\20\166\6\6@\192\132\250\203\0173\128\141\137p\26\173\172\247\19\164\155\177=\236\21\190\t\130G\211\2\30\166\203\204Q\215\1524\16\bPx\230\212\1\208\6\243\a\153\194\184\3\198\134{\206\28\162\6\6\141/\163hQ@\30\137\186\146Po\178j\187JV\137\176X\217L\181\214z\144p\2115\29\172WPA\133\159\133\0\199xF\128\16\240|\153\136\183\21\218\241Q]X\n*\202/s%$9\214\237J\25\240\5\20\24\208.4t\193F\r\1\nA\192\242\153\242\209\b4y\149\176\0304\187F\184\150\131\133\129\b\143\244\22\4D\230\227\29\4h\128\207a0B\f \0\222q\175P\133\193!j\16\198^Q\134}*\25y\138C\204 \183\191!\167\17G1\'\130\147~\a\b\240\f\4X\216\29\248z\27\25W\n2\245\173\n\2\128h\244\130\0\3\146\200\0\136F\205\248\224\208\130\1^a\175\131\180\164\138\1\240n\133\ff\2046\166\136\166\153k\152\226\222\0\2\214W\168\153\18R`>\222A\128\156\6a\27@\128\161\159\21\1\4Lp\139=\164\6\22@\0\n5H\156\132\213\132I \bx%5\27\171\166\178\190\136x(\15x\252\189\nG\251\204\228\r\4\2\20\134\0K?\fF\144\134\16 \193\199,\130\0x\191IF\220\208\130\176\18\129Ke\164:\155\203\168r\1285\226n\30\241Xj\144\135G\154\133\128\196@@\132\16\128\144\193\f \0\204\18@\29\233\1302|\137 \0\201Fy\24,\212\184\3\r\201\21\213\158\131~\227H\142^\175\143\191\245\ngu9\212\237\195\247w@\1424\a\1\138\129\128\245$\230md\200<\4D %\3\254P\251\165F\n\145@|\193\f[\136P\0272\bI\245\216k\25\23\20o\239\169\131\251\219m\151\ak\15b \1600\16\16\25\b\240\24\2\0002\168]\16\128\26Q#\128\\\216\134^a\187\0\16\1284\226<\172;H\212\170\1821\229\190j\196\221Y\145~P98\16\4\1521\4\\%\2271y\27\25\226\30\b@\189\232\168\217\176\250\160A`\225\0\4L\168\211@Ruz\26w$\200\141a\198k\193\205\228\23k\15\229\1vH\236\21#\b;&E\236!\192\1\235L,\4T~\24\128\196\19Q\19jF\184\16\174\131\224\3\187\139=\192{\3`!\1\240\193\2\243\164\158\26\241\237o8\222\218\184\218i\251\198\144\245\213D\140\24\180X\184\190\142\140\190{\251a\207C\128\167\175\220\129\211\158Q\221\177YY\133\248\130\25i\196e\204 \n\b*\230:T\151\22\255y\244\143\221f\196\236Q\175\164\177\176\248\247x5\1961\184F\146\167u\f\22\137\fPp\237\232\188\'\192\249\19j>\128;\206\224^\131L\191\220\142:\136*/G\176 \208}\27}\141\233\161\14\205. \244\161!\1600\16\224\24\b\160\158\193\148\16\18\229h\150\188`A\195\130\185\14rH\15\130O\163gI$\27\25j\175\151\17#\160\21z,D\194ui\165\143\22\194\222]\192\223~\1708\224]C\f\4D\216.\240|\225\1963$\134\128u\218\196\129\147L5\25\144fEp\218k\179\n\184\b?\141\248\2\154ZCi\127@\217\6"\160\5\149"^;\208\238.\176\\O"\245\17\a\134\19\132\0\133\219\5V+P\b\b\24\2\2\181\153\218\3\1v$\241\192\27\175=*E\229\203\240\203%\168;\216a\163\t*o\215\252\3u/\173.0\29sZXcKG\156\t\178\16\176\158Y\131S\193}\16\0t:\vN;\132\251\130T\200\218\127\208\150\1880\144\161j\19N\195\158$s\25\210\138e_\224\131=\187\195B\0\151\243S\238\146\199\193!\227\15#\b\0\230\214\3\159\168\216\162@z\176F\212\192\143\191\28\177\5\132)aXu\240\136\149V\154\193\178YxE\129\3^(\161q\206\31q&\200\a\135<\2363u\192\18\212\220i\228\19\175\176\235\16\220\135\203\6_x\2\190\0038n\168S\228\r\25*"\2\234\233\175s\223\29!\194\227g\29o\149|\130b\144\194\194?\215K\246\180D\198\31F\150\0\16@\165z$\253f\4\247\r.\192\181\6\160G\1-PN\163\216n\192\215\214\fJ\226\177\249\229\211/:\212s\163\199yn\246\2242;\207\25\154BY\28\246\153\238\131\0:\237;\129\20\178\249\225\22\181%J\180\22W\131/\aP\129v\166\193}i\5\192\0023.\181\252A\234\2136\146\143%\b\135\129\184CU\191\199\159H\131\131\188\142\250L\155\228\173p\16\0$x\aT\164\0\232g\219\218\0027c\131NE\a\220\a\228\160\240`{\228z\220>\133\139x\206\139\223\249\224\129\\@bL\143X"XO\b\r\14\30C\0\144\15-\v\1t\207,z\229\205\241\130\220\16\242\5\v\218\203\'\190\255hB\183\227!\2059\\\0007\228p\254\233\2\183?\254\24\183\142\6\248\v+&\216?^\6\r\14\204\192\25\144\15y\b\0\139@4@v\b\247\2382\14\248p\21V\28\228\6H\1354[\156$\192\153\233\22\v\238\127\218r\185\148:\132F|{\133\137\129\0\205@\0\224\135\22\251\190\253\t\4h\130\206\17\152\21\194}\190\160\128\143d#Tg6\212\245\208\245\136\1hK\r\246\232+SJk\180\246\167\v\28\131\16\6\136\233\138\251C\18\19\28\30o.\239\168-e"\192L\220G\144\134\208\252\178\26}\16Y\17e\27h\133\186\25\244\159\193[\0184\248\193e\252\202W\23\184\31\139\127\221)v\131\128\192@\128d\180\0\240\0232\3g\138O\223%9\157r\192\v^fu\160\230\132oG\135\178\145\31~\30\242\19\r\146C\244\237\2165l\156\v$+\165\250\231\131\163\1\254\198\n\203\190\235\27\a\232U\176k\196\29\16 \201\203\148\224 \162\195\t*\140\28\27\163\133\136W\22ahPq\128?\152-\184WW.Q&.\144\170\r\2\a\128\0\139!\0\184\178\134#\5\1757\194\204\21\141! \18\219\128\145Tt8\153\r\22\14Q\0030\232\238\24816$D#\197\177}Ei\156\0064E\1305)\252\231\nq\128\132_q\193>1\252\144\1536y\192"BcZ\138\167{\159"0k\0\168\219\221o\133\174\1990\252\136Q\253\219\129/\213#\202\175@\240\217\\\t"\213\156\4>Q@\29\0\0024\182\'\200\4\21\a\1\204\192\153\164\144*9\b\160\157wHG\158\16\220\183\'\17\0019\218\129\145(\184\163Fgt\215\130\130\v\21\nn\181$\239\252\254;\4n\224\226\191\135\128\192\216Ss\16 wC\128c\5\1568\b\158hgMD\239\28\14\167Htf\29/\234\199\203\16{`\247;\28\152s\156\130\2\31}y4\144\254\219\26\129\196\6\141\195\147\30vC\192\133nP\167\2\17y\155+AK\128<$D\188\226\5\5|\5\192"R+Nb\b\20\18Q~\135\246&HNE\135\207R$P\ap\129\0\t\191\226Nz\234g/\218\131\146\176H\212@\128c\212_\176\27B\141\205\197|P#\147\5\190\200\4:;\192\15N\27\149\142\17>ba\240\246\162\227S\29\252\135,\0\16\254\200\240\0256EdfN\197\15 \192\145\243\138\26A\29\202\250Q0nsF\201O+\128\234\143\163\14\v=O\1=\228\135*o\235\2\242\223@\128\193\134Fh\150\184\127\240X@\212,\4\144V@\186\27\162\2499h\22\17O\'9D\210\19;K\2\170?\168\253L\131\4\196\129\180\247\199k\129\30\vFn.\160\213?\129\128\196\24\218p\16\0\254\129\0258{\188R7\146\142\233d\178\26(\250\ne\130\18\160\17\148\b\145\194l\134\159\181\158v\15\194L\0\218\250/\246B=\146\194 \31\129\225\191\135\0\133\229]\224\24L3\225\133\1559E\16`\152Q\2208<\175\n\197\0\212~\250<\218\5\129\133\27\146\249\213\23\205\22\227+\136\242\235\205r\208\216\5&/\255\1\25X\222!\224\245\153!4l\138\248\0248\1478C\244\20\2\232@\128$\'\17t\221d\240\221\187\15\170\129D\bf\204\n\133\148\176\197\248<\170\141\222\254\142_\238\b\191\215\b\166x\2190\251\223\142\146\4H\3\r\'k%\206\205\153\153S\201B\0\169\n\211-\129\0140>u\25j\203\176\228P\129\133\164\168@[PQ\187\185\6?WQg\255\237\146\248G\203H\209B\255\199\163D\18\6\174\27\24"\182\167\216\154\a\3\1\129\131\12848d\142/\195\6D\249\253e#\224\195)g\207\182\252)\138\29\30(\206\150\158\129\242\251\26\207\210E>\253\131A\162\4\131\186\227J\27\137S0\127\f\1\1707\142\25\16C\156\27\172\214)\23T\0160 0d\138\ne\148\163<\1910mE\182\251\207\157~\237\0\203\174\241\233_H\195\n\6u114P\177u\239\132!\192q\16@\22r$\18\220\253Vh_\145]\1F\138%BE)\132&\17?R\254\136\238H\1\151)\252\218\1\148Vb\153\'\249\a\30\144a\228\n\156\174\149\0241\232\17\24\153\233b\208A5\145\146\16\185\b\2%d\1\209@\127\217\148\234\f\253r\205M\148\163y\3M\127B\6\190\254g\22\20\255b\189\176\133\189~\183\179\2299;\151\203e\183L\4  v/^s\195\185\134\170\129\5Q\254\130r\1436\6\160\246\213\194M\178k\234&~[\21\151\127\236\0\255\166]\16_t\0239JS\184LP\227N\2Q\152\6n2\16@7}\166\173\208\142eY\141\226\182c\231\ti\243\137\163n\18\1937S\20L\255p\28X\255\139\186\128\131\'Zs\194\22\171\18q\157\4\134k\224&\183\4\145m\28\r4\5\20\218-\236\199-H"\164\'\25\152\27\140H{\22y\f}\147\127xK\204\191\208\130n\175\129)\255\231\v\a\1\146I)\217\233\226L\223_\17lj\136\178/D\f\152\5&\22\149\137\0025d \230\6\253\239p*\166 \165D\254^\b\248\167\143\135\191\183\2302~\195\246\178\4\f\14\134\30\151\136KB\138\228h\128\6\26\164\252\26\148\t&\20\0244\245)I\192\195P<\209\244\199F\234\234\229\29\29@\226\244\165pv.\\&x\1599e\166\139\1\4\228\254%\211\249|\189\5\247\18\198\128\192K\132 #\181c\229\ne\253\152\v\187\221=A\199z"\140]\150\179\179g\235^a\180`@\209\151\218\235\193\213\143S %\159\144\6\159P\fP(\6X\26\3\0283O\156)\130%\1381\196\215\1974\137wt\0\133\t\127a\236|\251\227\243\133e\1{\186\204\238\198$Uar\25\16\162\129\14)\191\6\128\0142Z\183\201e\234\3\205\131~\202\177\148\241\248\1`\181\174|K\bHP\247\245\156\157=\219\252\130\199\206Q\151\153\135\171x\0191\172\29\235\185L\188_\191Z\130\192\16\168\163\208\157\18\134~\146\162pb)\221yO\a00\177\187\189Z\197A@d!\128\2352\3-\252\253\148\208D.\f@\171A$R~%r\v\a\252\176PG\241\228#\129\198\14C\191\23\165H\147zK\aX\222\172\196\'=p\16\128\163\29\211\23\163h\240\246pA\140#\153 X\r\226\182\227=\204\222\31\14\4b\192\240#\143\148$\208\239\0056,\248\247t\0,aH\206\206\138\29\131\145\f?\136LM5\240\218\0\154,\153x\2297\161\168\3;7\195\200\15\225|l\2?\0\31\2e\222\211\1f\234\131h`\228\232~d\135\161\241\230\t\212h\234a\127\176\30\170r\1457kO\201A\210\135N7\29\1333\20P<\136lz\2234\232\27\137AL\23(O\247\r\251/iOl\232\251h\r3\175\169\168\152\227\145\242\v\2503\136\151zf\182?\r\216\201\133\233\131)\215\3^\14\250{1h\130\150\206\156\151G\174 p\127\199jO\238\232\145\24Dgu@e\6\1545]\16\rT O\165\f\143\206\176\22\234b\150\190\130\2401\14\176\156P\133e\223p\225X\128b\162\tL\17h\238x7Q\191 \134\208@\160\220t9\168\132;\172\2\2\vZ\179\150\204\214/I\190W\160\239&}\142\3Hl\233\204\209\253\204\250\191\195z0\a\1\253\206\222L8\159\222J\239\128\162{a\150\154\128\1\158\216#\190\164\223M\131B\231\242\171\148\207q\128\249l K;.\214k6\19\20L\17\129\198\134^O%\140<r\202\r\188\1770^\144[(\250\203\181\223\209\16P\160\189\207\2m\214\252\147\22\176\3>\26R\0261q8\151Y\14\228\176o\0\249\200\163\0051\161\231|ElI|P\172}\184\133\an\b\166FH\'p\161\161C\211\239\175?\b\0022\20\247\2\196\243\135q\202\133\133\0\187\27\2\250\0051tu\147&\230\234c@D\245\0\144\244\173a\133\206\250\209E\22\1468\19\1361\230\131\28\192BK//\f\171[\133=\0\14\183\147\t\186\152\204\183v#I9\0249\v(\6\24\24\3\0027\191\209~G\141\215\nYB(\2\5A\255A\0140[\212\225\132/\179f\142<\4\24\156S\1808\173\208\130\24\178\180\189\128\173\140\18H\1}\f\128+-4\149\164\200$\156\163\238\148\241\229(\225\147\28\0\1833h\238\160\223\204\172X\223H\fh8z\30eg]r\0050\216\202h\208a\1357\23\244n\145\t,\184\254\192K\26;\208V=}}\211\6\16\230\153!Zb\182\23\152\152\193A\160`\194\131\193\221\149\253\133}\228\150\150@\165\128\136\14{\188 \26\168\169wvc\198\228k\19\158CT\228\133\21\241I\30\224a\f\176\163|\143\201\131\184\240@cC\4\vb\202\144\223\203\137=\215\253\aa\25\15\212\171r\31\21\28\22\174-=\27\242\147\28@aZ_\184|\207\1794\248\6\1b7\4\244\155\251\205\144\223\195\165\165\150\191\186\2\228\239\157\225L\15\20\20\19n\223\202S?\255\164<p\249#\21\1823\150\2$+\18\220\142\144\219\149:D\176 &\245\156/R[C\233?\2\2\131}\197\141\243\19\218\20o\1\175Q\159T\14\186\191/\207\216\25#\29+\18\220 \0\193\t\21\208\187\211G\186-\v\179#\18\158k\18\145\n\136\0017x\202#/|\196\0002X\210\127\251\249;}T\0308\a5\24\211#7\242\164\174\2360\20\167!\23\216\173\221_\236G*B`\170@#)\0\f\235PO\164\147\175\132\226)\250\205P\210\19>\169\28t\127\139\6\219\153\169z$\246_\150c\150\24\b\160\v\29\170#\175\250\138\16\141\1\6\229\247\2\17\190\199G\21H\25,\1\5Rw\14\155\140\199|\154\3\136\tJ;\153#;\154\151\195-3@VH\216\232\170\n\189\236N\177]@\217\'\192Y\141\132\186\2152\tD\161\255\bm\137\214\200\191>\170\28t\135L\129\143m\224\212Cn\28N0\26\178!\233\148\1\215\246\134!\182{\20\3\240\6+\131\220\194\193\r\163d\130\185u\212\229\15\2\195`\226\211 \192b;3\158n\248\146h`\254\169\144BA\1664\176\f\249=^[\f\a6i\173o\r+\150\252\14f,Y\160x\231?,\15\156\tVa(\157a\2079\147\t\201\137\159/\215\228@\246\147\193\253e\30\19\189\29(\3Y\2\153\b(8\137\196\0\223;\153\191N\157\139\161U\26\250\163\234\129w\179Il\231\196\169\135\172\30\30\248\249r:\220S\253X9\161E\238\142\144{x\174\201\137\132\141\234\184,E\218\1333\249\254\134\188\152\240a\14pI\1421\166d!@\241\16\192\205\151+\2\1\161M\243j?\164\231]^9nGyG\2\197CA/\203H\253G\168\208\141\202\1919~\154\3\152\204d\252\142S\15\217\173\b\145\225\142\164\188tk\175\235\174\242u\189\244GG5\224\197\245\164<c\209\188"\189,\195\206\144O\174\2\211=\218\145\191\199\151\203\199A\128\198\25?\243\151*\158\6r\255d\200\145t\244\26\199\212\1618\218\21\175v$\253x\229\157"1\128\232\218\n-\5 \167C}\158\3\216\192d\252\154=\231\156 \158\24\220 {\169D\203\vlw\226\233\246!1\161s\29\225p\178\2314b\18\3\136\226Lv\15\209\149\0Y~\154\3\136(\176\209\24\186\163\249\246x\197\208@\154<vk\203\'t\211#\237\212O(\233\207\224\183\192\26q\24g\'\1M!\18R\19\245\231A\128\193\202\30\215\252\144\249\25\185\196\224F\238QC\182\22\247\29\'/\228h\235+\199\237h\212\201\160N(\225\162\1290&\171\6\128\157\179\31\231\00020t\159\249Sy\157p1Sd\190$\143d#\213%t\158Y\218o\1\183\0036Bn\145\136y\251\238\199\133\21\184>\175!\127\1692\31\231\0\23\'q\198\207 \2532Z\204}\171\194\212\139IuA\209+\222C\151\246\129\165\253\137:\28\bHbb4b\178lf\234S\141\208{M\186|\193#%\14\232L\237\127\225l\22010L\219 \221I\210\174-\215hN\148\238\255\6\5z\20\3"S\'L\228\139M\247w\229\254\16|Z\241\231G\249!\23\3x\157\240\182:O\236"\14]a\177\27.\177\184Q\1558^\128\235\139\224\16K@\203fB\207\19d\127\b\212\247:\128\25\137\190\146\135\0\189\1438\180\242PW\31\0\244\206\177=`\1\229\157\228\215\208\132.(00\160{\144\208\223\235\0\179\17x\209\215\243,\128\155-\236"\138%SaS/\5\152\158\163\209s]\152\149\229\2247,h\199p?0\224{Ww\223\235\0\243\251plt`i\160g\168\3M\169Zy\168\187\214T3w@(\20\3\20\240P\n_\142\208\5\223\253N\18\204\160\133/v\0\201\198\0\197\247G\139\137yg\132\29X2\21\150\187\163\r\238\237\0\v\155\17\239L\192-\232e)\179\159\196>\137\17;_\193W<q\160\248D\03070\r4=\133\235\170\135\157\205\2\1900\166 \213\a\239\172w\192+\200\2\145\210\2235\213\253\197\185|\179\3h6\6X6G\\ \1920\16@7\175\197\246\128\135.\237\v4\6H\160\250P?\133{\14,\161\v\142^\16\231\250\223Q~\179\a\148\137O\247,\207\2\18\151 (b%\217\164\229\165;\218\133\28k\226\146\18\175\170\fp\1833X"\229\198\t\174\190\170ov\0\199\134\250\193\166t\197\213\nH}\169\29@\240\224zw\186e*\161\24\144.H\n0@ "\155&\250\v\226:\200\23_\157\6\204\'$\2528G\\\222\162g\156\134ny/\237Y\142\157\185\3\161\252D\154c6\212\20|\1831a\249\228\178\177~\1\165\255f\a\184$6\6\f2d\201\208@Z_\138\253\170\208\218\28\244\30+x\177\209\205Q\f\bD U%,\191\',\148\192\248\175N\3\230W\174Y\160\231g\229#\187K\134^\193\29Y\216\2148\6D\148\242\225[+\20\240\n;F\171\212\251\181.\226\171=\160D\158\6j\222m\210\206\184\145\251n\208q\f\240\\\19 \142\1\14\bD\228\162\129~(\152l\159\251\2344\128\25\29\186\191:^$\203L\242\228\192\250\205v0\180\182d\192w\197k\20\0034\138\1\t\232\23\133\196\0009\14_\209|\181\3\b6\221\19\133/\149r\2\2\189d\167\244CA\1823\183\234\1435\245\187\4\197@\133\134\21i\173*\146\171)\187/\250\192\22\160\31=1\241\224\192\159\rN@#_\227\250\253 \189\28\236i\f\0\2\15"$\t\221k:Q\f\234\127B\247\27*\247\221\14\160\217\24 \a\2372\134!\bb\2347\240\150~?\136l3\188\220\aq\166\17\156&\165\22q\195HW\0\247Q\166\191&\254\203\29\224R,O\246\217\24\192\204\157/q]\146P\173jw\168\131\a07\132\251p\157@\204\153\191z\2\254\220\v\132\253_Qz\183\182\223\157\6\\\220@\242s?&\143\18,\241j\219\131\243\208\220hu\207\r8\192o\t{\148K\31\23\250%\25\161\247\154/\183\255|\152\217<\168\fD\146\137\27-\163\139\30\186\139\131dkn:\177IE~\188\192\206\162f!\223\199\5A\230\5\228\229|\26\147\177b\168\29\188+n\136N\246$K\246\251A\\\27\221\193\205\161\150\198\0T\16\18\232Z\20\186\27\175\155\144\23\1479m\222\2l\230sD>\6H\174V\0163A\234\216\228i\185\t\208h\191\b\140\1\1\145\20\240K\16\1Kwn\156\194i\243\206Bl\217\199O\3\224\136;=C7\240]\154\24\160\224\133\176\4\238\153-uh\178\a4\186uG\222\229\211\228\221+\243\2521\231\155f%\167\19E\186\134\2216\169\159\235\164\0\217\31k*@\4\238\230\170\4`+\141]U\22q\218\188}e\137}##\184\140L|P\244\170\143vM\\n\133"\16\3"\138\1\14\197\128\t\tD\253\22\240~&T\1576\239\206\23K\139\244`r\134\229\14d)I\233.\14R-\235\143$\6\16\184g\214\20\194)\5\178\28Q\148n`\196\158&\239L\233\127!\19\241\220\193\208uO\237\1548\223\196\a4Z\174A\f@\247\22\161!w*R\5\187\247\207\253\218 \192g{\131\233I\195\197\135LV}\148\198h\165\139\1\154\192\189G1\0\240\17\143\184a\1566~\209S\b\248\129k\148\193\219\n\140\227\24O\206\175\169\141\214\199\0zu,\141.\5\142\165j\196\r5\2173\16OC\254\31d\162\217\208\\|\136\228\182\159\216\152\188\139\1\244\234X\n\247\1\1751\134\23#\149\254c\246<\243\191~\212 \6\b\2069\f\189\233A\2144\189t\172_u\238\2\242{\141w\21\195\30\245pf\250\255\137L4\27\143\2497Rbm:H\218\1\2A\22w\192\142_Q`"\168\0167T\211\153\233\255\189\199\f\164\0\193\229\143\186\247\140\186\174\212\221\203@/\178\139\168\1$\224\2454\176u1\235\211n\127\143\6\198\193qR\204\191\t\186\193Eq\220\157\174\0254H\247\211\176-h\206"@\28r\167\220\255\23\31\255\155\234\0251\213\212\206\5\1546\6\152.mD"?\190\229@"n(\211i\182\191\247\200\191r\156\\\29\151\219\225c\186\1576"\221\207\227\253D\176C9\156j\239\223d\1\127\131R5ex\219P7z\147!\188\182\128YS\233P_\179:\243\190\227\t\n\185\193\248.\6h\18\3\f8\235\168yI\\O\153\231="Im\189\208X\141\222\218\f\23\1473\215\\\1643\233{\19A\193q\233\187&*\159\185\194n/x\216\205\245L\250\222\131J\180\235!L#\f\fwK\188\190\b\169\193\226zV\247\222\4\2tM\252\186\24@\182\251\192n/\216\136\24\203\249n\223\226\177\205hp\23\3\186\180\2072#\225\168\vI\159\141\222\239\2414\173g\177\139\1\29\193_\198~\4\136\1P\225\153\220\249r\223\226\169\aqu\31\3,\137\1\26\196\0|\25\242)\252\189I&\200\198\0J\240-\130{f\129\165\158\206w\251\30\143W\245i6\r\184\247;<\209\216\207\252iP\151.g"\248&\16\160\235\211\28Z\130oz[\3\221\143\217^\23\206D\240\r\159f\201\132"\137\160G\137\160\194\139\236\213\217\2\244\142Ya\147\212\19\145G\193q\192\140\215\150\2283\17|\195\172\176\143\1d\195\24\16x\28&\1\231\172\199;>M\255\190\2{\156\129\238\167\240M\6\242l\1z\195\167]\212\156z~\au?Q\240Xz8+\130o\2484w\181[\186\198\23\182|\227\189v\234t\1287|\154u=r\162+\230\128\238\167\207\254\143\15\146\5\26]\143\220R\130u\191\233\236\255\248\156\167\1801\160_\245\r/\184\14\215\179\225\243c\30\215\197\0\221\219:#\234x\166|\31$\5\1801\160_\229\14\27@\166\179\246\2479O\138M\f\160{f-\138\1\'\t\248\28)\160\141\1}\249\' \202\175\207&\208O\146\2\218\24\208%\130\6\234~\211Y\251\251 )\160\205\3:\214\143\175\174Jg\237\239s\158\166\144+\232\154WD\2\204I\2>\232\201m=@\246\182\142(w8\183\253~\144\20\224\155\24\224\250\24\128v\2\164S\r\254\156\167\25\229\167k^3"\1\246\156\4\249$\26\216\196\128\190\191\215\161Q\144\193\21\a\231\243v\143mc@\151\227\227\139\139\210\169\6\127\206\211\236 \162\131\158\25Q~{\146\128O\130\128\26\2073\2213\140\22\3\1653\17\252To\232\19A|sU:\213\224O\r\bD\249\1297W\249s\28\244S\159Lv\189\163\14 u\146\128\143\141\1d\215;,\254\197\147\4|j\f\152\250\203\6\224(\136;I\192\199\198\128>\188\195\r0\226l\f\252\212\135\220\234v^\245\249]\15\185\213\237,\254}\217\147z{\231s\240\239\187b@\159\226\185\179\248\247]1\160\'\1\242,\254}\215\19{{\151\179\248\247]1\160O\4\195\169\251}W\f\232I\159:\175{\254\174\135l{(\167\236\243U\143\237u\222x\22\255\190\234Q\189\189\205I\2\190\140\6v\255_\156\29@\223\245\232>\17\fg\241\239\203Y\193I\2\206\204\240|\190\218\3\206Wp>\231s>o\250\252\15\168/>\230RD\\V\0\0\0\0IEND\174B`\130'
@@ -2612,9 +2615,9 @@ _ae_paintGlass(f,false)end end local g=ad('ImageLabel',{Parent=d,Position=UDim2.
 fromOffset(18,70),Size=UDim2.fromOffset(76,76),BackgroundColor3=Color3.fromRGB(
 40,40,44),BorderSizePixel=0,ZIndex=21})_G._ae_setThumb(g,aj.UserId,
 'AvatarHeadShot',150)ad('UICorner',{Parent=g,CornerRadius=UDim.new(1,0)})local h
-=ad('UIStroke',{Parent=g,Color=Color3.fromRGB(12,12,14),Thickness=4})local 
-function ringLayer(i,j,k)local l=ad('Frame',{Parent=d,AnchorPoint=Vector2.new(
-0.5,0.5),Position=UDim2.fromOffset(56,108),Size=UDim2.fromOffset(i,i),
+=ad('UIStroke',{Parent=g,Color=Color3.fromRGB(12,12,14),Thickness=4})
+local function ringLayer(i,j,k)local l=ad('Frame',{Parent=d,AnchorPoint=Vector2.
+new(0.5,0.5),Position=UDim2.fromOffset(56,108),Size=UDim2.fromOffset(i,i),
 BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=k,BorderSizePixel=0,
 Visible=false,ZIndex=j})l:SetAttribute('NvNoTone',true)ad('UICorner',{Parent=l,
 CornerRadius=UDim.new(1,0)})return l,ad('UIGradient',{Parent=l})end local i,j=
@@ -2665,70 +2668,70 @@ _ae_mp3Next)end end}}do local C=A==2 local D=C and 40 or 34 local E=({64,110,162
 )or nil,D/2)local G=C and 16 or 14 local H=ah.icon(F,B[1],G,(D-G)/2,(D-G)/2,C
 and Color3.fromRGB(18,18,20)or ab.TEXT)H.ZIndex=22 if C then y=H end z[A]=F end
 local function splitName(A)A=tostring(A or''):gsub('%.%w+$','')local B,C=A:match
-'^(.-)%s+%-%s+(.+)$'if B and B~=''then return C,B end return A,''end local 
-function refreshMusic()local A=tonumber(_G._ae_mp3NowIndex)or 0 local B=A>0 and
-_G._ae_mp3NowName or nil local C=_G._ae_mp3IsPlaying==true if B then local D,E=
-splitName(B)w.Text=D x.Text=E~=''and E or(C and'Playing'or'Paused')local F if
-type(_G._ae_musicTrackArt)=='function'then local G,H=pcall(_G._ae_musicTrackArt,
-A)if G and type(H)=='string'and H~=''then F=H end end s.Image=F or''t.Visible=F
-==nil else w.Text='Nothing playing'x.Text='Pick a song from your library's.Image
-=''t.Visible=true end _G._ae_lazyFluent(y,C and'pause'or'play')z[1].Visible=B~=
-nil z[3].Visible=B~=nil end local A=ah.card(am,'Game','br',314,0,230,360)local B
-=ad('ImageLabel',{Parent=A,Name='Thumbnail',Position=UDim2.fromScale(0,0),Size=
-UDim2.fromScale(1,0.35555555555555557),BorderSizePixel=0,ZIndex=3,
-BackgroundColor3=Color3.fromRGB(30,30,33),ScaleType=Enum.ScaleType.Crop,Image=
-'rbxthumb://type=Asset&id='..game.PlaceId..'&w=768&h=432'})B:SetAttribute(
-'NoFlex',true)ad('UIGradient',{Parent=B,Rotation=90,Transparency=NumberSequence.
-new{NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.6,0.15),
-NumberSequenceKeypoint.new(1,1)}})local C=ad('ImageLabel',{Parent=A,Position=
-UDim2.fromScale(7.82608695652174E-2,0.26666666666666666),Size=UDim2.fromOffset(
-52,52),ZIndex=21,BackgroundColor3=Color3.fromRGB(40,40,44),BorderSizePixel=0,
-Image='rbxthumb://type=GameIcon&id='..game.GameId..'&w=150&h=150'})ad('UICorner'
-,{Parent=C,CornerRadius=UDim.new(0,14)})ad('UIStroke',{Parent=C,Color=Color3.
-fromRGB(12,12,14),Thickness=3})local D=ah.text(A,'This game',Enum.Font.
-GothamBold,16,ab.TEXT,18,158,194,20)local E=ah.text(A,'',Enum.Font.GothamMedium,
-12,al,18,180,194,16)D.Position=UDim2.fromScale(7.82608695652174E-2,
-0.4388888888888889)E.Position=UDim2.fromScale(7.82608695652174E-2,0.5)task.
-spawn(function()local F,G=pcall(function()return game:GetService
-'MarketplaceService':GetProductInfo(game.PlaceId)end)if F and type(G)=='table'
-then D.Text=tostring(G.Name or'This game')local H=type(G.Creator)=='table'and G.
-Creator.Name E.Text=H and('By '..tostring(H))or''end end)local function 
-copyButton(F,G,H,I,J)local K=ah.softButton(A,H,252,I,32,function()pcall(function
-()(setclipboard or toclipboard)(J())end)if ac.notify then ac.notify(F,'Copied',3
-)end end)K.Position=UDim2.fromScale(H/230,0.7)ah.icon(K,G,14,12,9,ab.TEXT).
-ZIndex=22 ah.text(K,F,Enum.Font.GothamBold,12,ab.TEXT,32,0,I-38,32).ZIndex=22
-end local F=ah.text(A,'Place '..game.PlaceId,Enum.Font.GothamMedium,12,ab.SUB,18
-,214,194,16)F.Position=UDim2.fromScale(7.82608695652174E-2,0.5944444444444444)
-copyButton('Copy link','link',18,94,function()return
+'^(.-)%s+%-%s+(.+)$'if B and B~=''then return C,B end return A,''end
+local function refreshMusic()local A=tonumber(_G._ae_mp3NowIndex)or 0 local B=A>
+0 and _G._ae_mp3NowName or nil local C=_G._ae_mp3IsPlaying==true if B then local
+D,E=splitName(B)w.Text=D x.Text=E~=''and E or(C and'Playing'or'Paused')local F
+if type(_G._ae_musicTrackArt)=='function'then local G,H=pcall(_G.
+_ae_musicTrackArt,A)if G and type(H)=='string'and H~=''then F=H end end s.Image=
+F or''t.Visible=F==nil else w.Text='Nothing playing'x.Text=
+'Pick a song from your library's.Image=''t.Visible=true end _G._ae_lazyFluent(y,
+C and'pause'or'play')z[1].Visible=B~=nil z[3].Visible=B~=nil end local A=ah.
+card(am,'Game','br',314,0,230,360)local B=ad('ImageLabel',{Parent=A,Name=
+'Thumbnail',Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,
+0.35555555555555557),BorderSizePixel=0,ZIndex=3,BackgroundColor3=Color3.fromRGB(
+30,30,33),ScaleType=Enum.ScaleType.Crop,Image='rbxthumb://type=Asset&id='..game.
+PlaceId..'&w=768&h=432'})B:SetAttribute('NoFlex',true)ad('UIGradient',{Parent=B,
+Rotation=90,Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0),
+NumberSequenceKeypoint.new(0.6,0.15),NumberSequenceKeypoint.new(1,1)}})local C=
+ad('ImageLabel',{Parent=A,Position=UDim2.fromScale(7.82608695652174E-2,
+0.26666666666666666),Size=UDim2.fromOffset(52,52),ZIndex=21,BackgroundColor3=
+Color3.fromRGB(40,40,44),BorderSizePixel=0,Image='rbxthumb://type=GameIcon&id='
+..game.GameId..'&w=150&h=150'})ad('UICorner',{Parent=C,CornerRadius=UDim.new(0,
+14)})ad('UIStroke',{Parent=C,Color=Color3.fromRGB(12,12,14),Thickness=3})local D
+=ah.text(A,'This game',Enum.Font.GothamBold,16,ab.TEXT,18,158,194,20)local E=ah.
+text(A,'',Enum.Font.GothamMedium,12,al,18,180,194,16)D.Position=UDim2.fromScale(
+7.82608695652174E-2,0.4388888888888889)E.Position=UDim2.fromScale(
+7.82608695652174E-2,0.5)task.spawn(function()local F,G=pcall(function()return
+game:GetService'MarketplaceService':GetProductInfo(game.PlaceId)end)if F and
+type(G)=='table'then D.Text=tostring(G.Name or'This game')local H=type(G.Creator
+)=='table'and G.Creator.Name E.Text=H and('By '..tostring(H))or''end end)
+local function copyButton(F,G,H,I,J)local K=ah.softButton(A,H,252,I,32,function(
+)pcall(function()(setclipboard or toclipboard)(J())end)if ac.notify then ac.
+notify(F,'Copied',3)end end)K.Position=UDim2.fromScale(H/230,0.7)ah.icon(K,G,14,
+12,9,ab.TEXT).ZIndex=22 ah.text(K,F,Enum.Font.GothamBold,12,ab.TEXT,32,0,I-38,32
+).ZIndex=22 end local F=ah.text(A,'Place '..game.PlaceId,Enum.Font.GothamMedium,
+12,ab.SUB,18,214,194,16)F.Position=UDim2.fromScale(7.82608695652174E-2,
+0.5944444444444444)copyButton('Copy link','link',18,94,function()return
 'https://www.roblox.com/games/'..game.PlaceId end)copyButton('Job ID','copy',118
 ,94,function()return game.JobId end)local G=ah.card(am,'Server','br',0,187,300,
 173)ah.header(G,'This server','server')local H={}for I,J in{'Players','Ping',
 'Uptime'}do local K=18+(I-1)*94 H[J]=ah.text(G,'',Enum.Font.GothamBold,20,ab.
-TEXT,K,44,90,24)ah.text(G,J,Enum.Font.GothamMedium,11,al,K,68,90,14)end local 
-function chip(I,J,K,L,M,N)local O=ah.softButton(I,L,97,M,30,N)ah.icon(O,K,14,12,
-8,ab.TEXT).ZIndex=22 ah.text(O,J,Enum.Font.GothamBold,12,ab.TEXT,32,0,M-38,30).
-ZIndex=22 end chip(G,'Rejoin','rejoin',18,124,function()ah.run'rejoin'end)chip(G
-,'Server hop','hop',150,132,function()ah.run'serverhop'end)local I=ah.card(am,
-'Friends','br',0,0,300,173)ah.text(I,'Friends online',Enum.Font.GothamBold,14,ab
-.TEXT,18,16,200,18)local J=ah.text(I,'',Enum.Font.GothamBold,14,al,200,16,82,18,
-Enum.TextXAlignment.Right)local K={}for L=1,6 do local M=ad('ImageLabel',{Parent
-=I,Position=UDim2.fromOffset(18+(L-1)*27,48),Size=UDim2.fromOffset(36,36),
-BackgroundColor3=Color3.fromRGB(40,40,44),BorderSizePixel=0,ZIndex=20+(7-L),
-Visible=false})ad('UICorner',{Parent=M,CornerRadius=UDim.new(1,0)})ad('UIStroke'
-,{Parent=M,Color=Color3.fromRGB(14,14,16),Thickness=3})K[L]=M end local L=ah.
-text(I,'',Enum.Font.GothamBold,12,al,0,48,70,36)local M=ah.text(I,
-'Looking for your friends',Enum.Font.GothamMedium,12,ab.SUB,18,104,264,16)local 
-function uptime(N)N=math.floor(N or 0)if N>=3600 then return string.format(
-'%dh %dm',N//3600,(N%3600)//60)end return string.format('%dm',math.max(1,N//60))
-end local function ping()local N,O=pcall(function()return game:GetService'Stats'
-.Network.ServerStatsItem['Data Ping']:GetValue()end)if N and tonumber(O)then
-return math.floor(O+0.5)end local Q,R=pcall(function()return aj:GetNetworkPing()
-end)return Q and math.floor(R*1000+0.5)or 0 end local N,O=-1E9,false local 
-function loadFriends()if os.clock()-N<30 then return end N=os.clock()task.spawn(
-function()local Q,R=pcall(function()return aj:GetFriendsOnline(50)end)if not Q
-or type(R)~='table'then M.Text='Friends could not be loaded'return end local S=0
-for T,U in R do if U.PlaceId==game.PlaceId then S+=1 end end for T,U in K do
-local V=R[T]U.Visible=V~=nil if V then U.Image=
+TEXT,K,44,90,24)ah.text(G,J,Enum.Font.GothamMedium,11,al,K,68,90,14)end
+local function chip(I,J,K,L,M,N)local O=ah.softButton(I,L,97,M,30,N)ah.icon(O,K,
+14,12,8,ab.TEXT).ZIndex=22 ah.text(O,J,Enum.Font.GothamBold,12,ab.TEXT,32,0,M-38
+,30).ZIndex=22 end chip(G,'Rejoin','rejoin',18,124,function()ah.run'rejoin'end)
+chip(G,'Server hop','hop',150,132,function()ah.run'serverhop'end)local I=ah.
+card(am,'Friends','br',0,0,300,173)ah.text(I,'Friends online',Enum.Font.
+GothamBold,14,ab.TEXT,18,16,200,18)local J=ah.text(I,'',Enum.Font.GothamBold,14,
+al,200,16,82,18,Enum.TextXAlignment.Right)local K={}for L=1,6 do local M=ad(
+'ImageLabel',{Parent=I,Position=UDim2.fromOffset(18+(L-1)*27,48),Size=UDim2.
+fromOffset(36,36),BackgroundColor3=Color3.fromRGB(40,40,44),BorderSizePixel=0,
+ZIndex=20+(7-L),Visible=false})ad('UICorner',{Parent=M,CornerRadius=UDim.new(1,0
+)})ad('UIStroke',{Parent=M,Color=Color3.fromRGB(14,14,16),Thickness=3})K[L]=M
+end local L=ah.text(I,'',Enum.Font.GothamBold,12,al,0,48,70,36)local M=ah.text(I
+,'Looking for your friends',Enum.Font.GothamMedium,12,ab.SUB,18,104,264,16)
+local function uptime(N)N=math.floor(N or 0)if N>=3600 then return string.
+format('%dh %dm',N//3600,(N%3600)//60)end return string.format('%dm',math.max(1,
+N//60))end local function ping()local N,O=pcall(function()return game:GetService
+'Stats'.Network.ServerStatsItem['Data Ping']:GetValue()end)if N and tonumber(O)
+then return math.floor(O+0.5)end local Q,R=pcall(function()return aj:
+GetNetworkPing()end)return Q and math.floor(R*1000+0.5)or 0 end local N,O=-1E9,
+false local function loadFriends()if os.clock()-N<30 then return end N=os.clock(
+)task.spawn(function()local Q,R=pcall(function()return aj:GetFriendsOnline(50)
+end)if not Q or type(R)~='table'then M.Text='Friends could not be loaded'return
+end local S=0 for T,U in R do if U.PlaceId==game.PlaceId then S+=1 end end for T
+,U in K do local V=R[T]U.Visible=V~=nil if V then U.Image=
 'rbxthumb://type=AvatarHeadShot&id='..tostring(V.VisitorId)..'&w=48&h=48'end end
 local T=math.min(#R,#K)L.Position=UDim2.fromOffset(18+math.max(T-1,0)*27+36+10,
 48)L.Text=#R>#K and('+'..(#R-#K))or''J.Text=tostring(#R)n.Online.Text=tostring(#
@@ -2785,120 +2788,120 @@ true end local aq=(type(ao)=='string'and ao:match'^%s*(%S+)'or''):lower()if aq==
 ''then return false end for ar,as in ap do if type(as)=='table'then if type(as.
 name)=='string'and as.name:lower():sub(1,#aq)==aq then return true end if type(
 as.aliases)=='table'then for au,av in as.aliases do if type(av)=='string'and av:
-lower()==aq then return true end end end end end return false end local function 
+lower()==aq then return true end end end end end return false end local function
 validSlot(ao)return type(ao)=='number'and ao==math.floor(ao)and ao>=0 and ao<am.
 MAX end function am.assignSlots(ao)local ap,aq={},false for ar,as in ao do if
 validSlot(as.slot)and not ap[as.slot]then ap[as.slot]=true elseif as.slot~=nil
 then as.slot=nil aq=true end end for ar,as in ao do if as.slot==nil then local
 au=0 while ap[au]do au+=1 end as.slot=au ap[au]=true aq=true end end return aq
 end function am.freeSlot(ao)local ap={}for aq,ar in ao do if ar.slot~=nil then
-ap[ar.slot]=true end end local aq=0 while ap[aq]do aq+=1 end return aq end local 
-function u16(ao,ap)local aq,ar=ao:byte(ap,ap+1)return(aq or 0)*256+(ar or 0)end
-function am.imageInfo(ao)if type(ao)~='string'then return nil,'unknown'end if ao
-:sub(1,8)=='\137PNG\r\n\26\n'then if#ao<24 then return nil,'unknown'end local ap
-,aq=u16(ao,17)*65536+u16(ao,19),u16(ao,21)*65536+u16(ao,23)if ap==0 or aq==0
-then return nil,'unknown'end return'png',ap,aq end if ao:sub(1,2)=='\255\216'
-then local ap=3 while ap+8<=#ao do if ao:byte(ap)~=255 then return nil,'unknown'
-end local aq=ao:byte(ap+1)if aq==255 then ap+=1 elseif aq==1 or(aq>=0xd0 and aq
-<=0xd7)then ap+=2 else if aq>=0xc0 and aq<=0xcf and aq~=0xc4 and aq~=0xc8 and aq
-~=0xcc then local ar,as=u16(ao,ap+5),u16(ao,ap+7)if as==0 or ar==0 then return
-nil,'unknown'end return'jpg',as,ar end local ar=u16(ao,ap+2)if ar<2 then return
-nil,'unknown'end ap+=2+ar end end return nil,'unknown'end if ao:sub(1,4)=='GIF8'
-then return nil,'gif'end if ao:sub(1,4)=='RIFF'and ao:sub(9,12)=='WEBP'then
-return nil,'webp'end return nil,'unknown'end function am.classifySrc(ao)if type(
-ao)~='string'then return nil end ao=trim(ao)if ao:match'^https?://%S+$'then
-return'url',ao end local ap=ao:match'^%d+$'or ao:match'^rbxassetid://(%d+)$'if
-ap then return'id',ap end return nil end function am.hash(ao)local ap=2166136261
-for aq=1,#ao do ap=bit32.bxor(ap,ao:byte(aq))ap=(bit32.lshift(ap,24)+ap*403)%
-4294967296 end return string.format('%08x',ap)end function am.imageFile(ao,ap)
-return'Aetheris/images/'..am.hash(ao)..'.'..ap end function am.imageSize(ao,ap)
-if not(type(ao)=='number'and type(ap)=='number'and ao>0 and ap>0)then return 200
-,200 end local aq=math.clamp(ao/ap,0.3333333333333333,3)if aq>=1 then return 240
-,math.floor(240/aq+0.5)end return math.floor(240*aq+0.5),240 end local function 
-validDim(ao)return type(ao)=='number'and ao==math.floor(ao)and ao>=1 and ao<=
-16384 end function am.clock(ao)ao=math.max(0,math.floor(tonumber(ao)or 0))if ao<
-3600 then return(ao//60)..'m'end return string.format('%dh %02dm',ao//3600,(ao%
-3600)//60)end local function cleanButtons(ao,ap)local aq={}if type(ao)~='table'
-then return aq end for ar,as in ao do if#aq>=ap then break end if type(as)==
-'table'then local au=clip(am.cleanCmd(as.cmd),60)if au~=''then local av=clip(
-type(as.label)=='string'and trim(as.label)or'',14)if av==''then av=clip(au:match
-'^(%S+)',14)end aq[#aq+1]={label=av,cmd=au}end end end return aq end function am
-.sanitizePiece(ao)if type(ao)~='table'or not am.PIECES[ao.type]then return nil
-end if ao.type=='heading'or ao.type=='text'then local ap=clip(type(ao.text)==
-'string'and trim(ao.text)or'',ao.type=='heading'and 40 or 400)if ap==''then
-return nil end return{type=ao.type,text=ap}elseif ao.type=='image'then local ap=
-type(ao.src)=='string'and trim(ao.src)or''if#ap>500 or not am.classifySrc(ap)
-then return nil end local aq={type='image',src=ap}if validDim(ao.iw)and
-validDim(ao.ih)then aq.iw,aq.ih=ao.iw,ao.ih end return aq elseif ao.type==
-'buttons'then local ap=cleanButtons(ao.buttons,3)if#ap==0 then return nil end
-return{type='buttons',buttons=ap}elseif ao.type=='stat'then local ap={type=
-'stat',stat=am.statInfo(ao.stat)and ao.stat or'fps'}if type(ao.label)=='string'
-then local aq=clip(trim(ao.label),40)if aq~=''then ap.label=aq end end return ap
-end return{type='divider'}end local function migrate(ao)local ap={}local aq=
-type(ao.title)=='string'and trim(ao.title)or''if aq~=''and ao.type~='image'then
-ap[#ap+1]={type='heading',text=aq}end if ao.type=='note'then ap[#ap+1]={type=
-'text',text=ao.text}elseif ao.type=='stat'then ap[#ap+1]={type='stat',stat=ao.
-stat}elseif ao.type=='image'then ap[#ap+1]={type='image',src=ao.src,iw=ao.iw,ih=
-ao.ih}elseif ao.type=='shortcuts'then local ar=cleanButtons(ao.buttons,4)for as=
-1,#ar,3 do ap[#ap+1]={type='buttons',buttons={ar[as],ar[as+1],ar[as+2]}}end end
-return ap end function am.sanitize(ao,ap)local aq,ar={},{}local as=type(ao)==
-'table'and ao.list if type(as)~='table'then return aq end for au,av in as do if#
-aq>=am.MAX then break end if type(av)=='table'then local aw=type(av.pieces)==
-'table'and av.pieces or(type(av.type)=='string'and migrate(av))or{}local ax={}
-for ay,az in aw do if#ax>=am.MAX_PIECES then break end local aA=am.
-sanitizePiece(az)if aA then ax[#ax+1]=aA end end local ay=type(av.id)=='string'
-and#av.id<=16 and av.id:match'^%w+$'and av.id or nil if#ax>0 and not(ay and ar[
-ay])then if not ay then repeat ay=ap()until not ar[ay]end ar[ay]=true local az={
-id=ay,pieces=ax}if validSlot(av.slot)then az.slot=av.slot end aq[#aq+1]=az end
-end end return aq end local function oneLine(ao)return type(ao)=='string'and
-trim((ao:gsub('%s+',' ')))or''end function am.nameOf(ao)local ap=type(ao.pieces)
-=='table'and ao.pieces or{}for aq,ar in ap do if ar.type=='heading'and oneLine(
-ar.text)~=''then return clip(oneLine(ar.text),40)end end for aq,ar in ap do if
-ar.type=='text'and oneLine(ar.text)~=''then return clip(oneLine(ar.text),24)end
-end return ap[1]and am.summaryOf(ap[1])or'Empty widget'end function am.summaryOf
-(ao)local ap=am.PIECES[ao.type]if ao.type=='heading'or ao.type=='text'then local
-aq=oneLine(ao.text)return aq~=''and clip(aq,24)or ap.name elseif ao.type==
-'buttons'then local aq=type(ao.buttons)=='table'and ao.buttons or{}if#aq==1 then
-local ar=aq[1]local as=oneLine(ar.label)if as~=''then return as end local au=
-type(ar.cmd)=='string'and ar.cmd:match'^%s*[;:/!%.]?(%S+)'return au or'1 button'
-end return#aq..' buttons'elseif ao.type=='stat'then local aq=am.statInfo(ao.stat
-)return aq and aq.name or ap.name end return ap and ap.name or'Piece'end
-function am.outline(ao)local ap=type(ao.pieces)=='table'and ao.pieces or{}if#ap
-==0 then return'Empty'end local aq=1 for ar,as in{'text','heading'}do for au,av
-in ap do if av.type==as and oneLine(av.text)~=''then aq=au break end end end
-local ar,as={},0 for au,av in ap do if au~=aq then if#ar<3 then ar[#ar+1]=am.
-summaryOf(av)else as+=1 end end end if#ar==0 then return am.PIECES[ap[aq].type].
-name end return table.concat(ar,', ')..(as>0 and(', +'..as)or'')end local ao={
-heading=20,buttons=34,stat=52,divider=9}function am.pieceHeight(ap)if ap.type==
-'image'then if validDim(ap.iw)and validDim(ap.ih)then return math.clamp(math.
-floor(194*ap.ih/ap.iw+0.5),64,260)end return 120 end return ao[ap.type]or 0 end
-function am.stackHeight(ap)if#ap==0 then return 100 end local aq=36+10*(#ap-1)
-for ar,as in ap do aq+=as end return math.max(aq,56)end function am.sameSrc(ap,
-aq)local ar,as=am.classifySrc(ap)local au,av=am.classifySrc(aq)return ar~=nil
-and ar==au and as==av end function am.isFullBleed(ap)local aq=type(ap.pieces)==
-'table'and ap.pieces or{}return#aq==1 and aq[1].type=='image'end local ap={}ap.
-list={}local aq=false local ar,as=ae.kit,af.LocalPlayer local au=ar.SUBTLE local
-av=game:GetService'HttpService'local aw='Aetheris/widgets.json'local function 
-newId()return(av:GenerateGUID(false):gsub('-','')):sub(1,8):lower()end function
-ap.load()local ax,ay=false pcall(function()if isfile and isfile(aw)then ay=av:
-JSONDecode(readfile(aw))end end)ap.list=am.sanitize(ay,function()ax=true return
-newId()end)aq=type(ay)=='table'and ay.seededFps==true for az,aA in ap.list do if
-aA.id=='nvfps'then for aB,aC in aA.pieces do if aC.type=='stat'and aC.label==
-'FPS Counter'then aC.label='FPS'ax=true end end end end if not aq then local az=
-false for aA,aB in ap.list do if aB.id=='nvfps'then az=true break end end if not
-az and#ap.list<am.MAX then ap.list[#ap.list+1]={id='nvfps',pieces={{type=
-'heading',text='Aetheris'},{type='stat',stat='fps',label='FPS'}}}end aq=true ax=
-true end local az=type(ay)=='table'and ay.v~=2 if am.assignSlots(ap.list)or ax
-or az then ap.save()end end function ap.save()local ax={}for ay,az in ap.list do
-if#az.pieces>0 then ax[#ax+1]=az end end pcall(function()if isfolder and not
-isfolder'Aetheris'then makefolder'Aetheris'end writefile(aw,av:JSONEncode{v=2,
-seededFps=aq,list=ax})end)end function ap.find(ax)for ay,az in ap.list do if az.
-id==ax then return az,ay end end return nil,nil end function ap.add(ax)if#ap.
-list>=am.MAX then return nil end ap.list[#ap.list+1]=ax ap.save()return ax end
-function ap.update(ax)local ay,az=ap.find(ax.id)if az then ap.list[az]=ax ap.
-save()end end function ap.remove(ax)local ay,az=ap.find(ax)if az then table.
-remove(ap.list,az)ap.save()end end local ax,ay={},{}local az={}local aA=game:
-GetService'ContentProvider'local aB={gif=
+ap[ar.slot]=true end end local aq=0 while ap[aq]do aq+=1 end return aq end
+local function u16(ao,ap)local aq,ar=ao:byte(ap,ap+1)return(aq or 0)*256+(ar or
+0)end function am.imageInfo(ao)if type(ao)~='string'then return nil,'unknown'end
+if ao:sub(1,8)=='\137PNG\r\n\26\n'then if#ao<24 then return nil,'unknown'end
+local ap,aq=u16(ao,17)*65536+u16(ao,19),u16(ao,21)*65536+u16(ao,23)if ap==0 or
+aq==0 then return nil,'unknown'end return'png',ap,aq end if ao:sub(1,2)==
+'\255\216'then local ap=3 while ap+8<=#ao do if ao:byte(ap)~=255 then return nil
+,'unknown'end local aq=ao:byte(ap+1)if aq==255 then ap+=1 elseif aq==1 or(aq>=
+0xd0 and aq<=0xd7)then ap+=2 else if aq>=0xc0 and aq<=0xcf and aq~=0xc4 and aq~=
+0xc8 and aq~=0xcc then local ar,as=u16(ao,ap+5),u16(ao,ap+7)if as==0 or ar==0
+then return nil,'unknown'end return'jpg',as,ar end local ar=u16(ao,ap+2)if ar<2
+then return nil,'unknown'end ap+=2+ar end end return nil,'unknown'end if ao:sub(
+1,4)=='GIF8'then return nil,'gif'end if ao:sub(1,4)=='RIFF'and ao:sub(9,12)==
+'WEBP'then return nil,'webp'end return nil,'unknown'end function am.classifySrc(
+ao)if type(ao)~='string'then return nil end ao=trim(ao)if ao:match
+'^https?://%S+$'then return'url',ao end local ap=ao:match'^%d+$'or ao:match
+'^rbxassetid://(%d+)$'if ap then return'id',ap end return nil end function am.
+hash(ao)local ap=2166136261 for aq=1,#ao do ap=bit32.bxor(ap,ao:byte(aq))ap=(
+bit32.lshift(ap,24)+ap*403)%4294967296 end return string.format('%08x',ap)end
+function am.imageFile(ao,ap)return'Aetheris/images/'..am.hash(ao)..'.'..ap end
+function am.imageSize(ao,ap)if not(type(ao)=='number'and type(ap)=='number'and
+ao>0 and ap>0)then return 200,200 end local aq=math.clamp(ao/ap,
+0.3333333333333333,3)if aq>=1 then return 240,math.floor(240/aq+0.5)end return
+math.floor(240*aq+0.5),240 end local function validDim(ao)return type(ao)==
+'number'and ao==math.floor(ao)and ao>=1 and ao<=16384 end function am.clock(ao)
+ao=math.max(0,math.floor(tonumber(ao)or 0))if ao<3600 then return(ao//60)..'m'
+end return string.format('%dh %02dm',ao//3600,(ao%3600)//60)end local function
+cleanButtons(ao,ap)local aq={}if type(ao)~='table'then return aq end for ar,as
+in ao do if#aq>=ap then break end if type(as)=='table'then local au=clip(am.
+cleanCmd(as.cmd),60)if au~=''then local av=clip(type(as.label)=='string'and
+trim(as.label)or'',14)if av==''then av=clip(au:match'^(%S+)',14)end aq[#aq+1]={
+label=av,cmd=au}end end end return aq end function am.sanitizePiece(ao)if type(
+ao)~='table'or not am.PIECES[ao.type]then return nil end if ao.type=='heading'or
+ao.type=='text'then local ap=clip(type(ao.text)=='string'and trim(ao.text)or'',
+ao.type=='heading'and 40 or 400)if ap==''then return nil end return{type=ao.type
+,text=ap}elseif ao.type=='image'then local ap=type(ao.src)=='string'and trim(ao.
+src)or''if#ap>500 or not am.classifySrc(ap)then return nil end local aq={type=
+'image',src=ap}if validDim(ao.iw)and validDim(ao.ih)then aq.iw,aq.ih=ao.iw,ao.ih
+end return aq elseif ao.type=='buttons'then local ap=cleanButtons(ao.buttons,3)
+if#ap==0 then return nil end return{type='buttons',buttons=ap}elseif ao.type==
+'stat'then local ap={type='stat',stat=am.statInfo(ao.stat)and ao.stat or'fps'}if
+type(ao.label)=='string'then local aq=clip(trim(ao.label),40)if aq~=''then ap.
+label=aq end end return ap end return{type='divider'}end local function migrate(
+ao)local ap={}local aq=type(ao.title)=='string'and trim(ao.title)or''if aq~=''
+and ao.type~='image'then ap[#ap+1]={type='heading',text=aq}end if ao.type==
+'note'then ap[#ap+1]={type='text',text=ao.text}elseif ao.type=='stat'then ap[#ap
++1]={type='stat',stat=ao.stat}elseif ao.type=='image'then ap[#ap+1]={type=
+'image',src=ao.src,iw=ao.iw,ih=ao.ih}elseif ao.type=='shortcuts'then local ar=
+cleanButtons(ao.buttons,4)for as=1,#ar,3 do ap[#ap+1]={type='buttons',buttons={
+ar[as],ar[as+1],ar[as+2]}}end end return ap end function am.sanitize(ao,ap)local
+aq,ar={},{}local as=type(ao)=='table'and ao.list if type(as)~='table'then return
+aq end for au,av in as do if#aq>=am.MAX then break end if type(av)=='table'then
+local aw=type(av.pieces)=='table'and av.pieces or(type(av.type)=='string'and
+migrate(av))or{}local ax={}for ay,az in aw do if#ax>=am.MAX_PIECES then break
+end local aA=am.sanitizePiece(az)if aA then ax[#ax+1]=aA end end local ay=type(
+av.id)=='string'and#av.id<=16 and av.id:match'^%w+$'and av.id or nil if#ax>0 and
+not(ay and ar[ay])then if not ay then repeat ay=ap()until not ar[ay]end ar[ay]=
+true local az={id=ay,pieces=ax}if validSlot(av.slot)then az.slot=av.slot end aq[
+#aq+1]=az end end end return aq end local function oneLine(ao)return type(ao)==
+'string'and trim((ao:gsub('%s+',' ')))or''end function am.nameOf(ao)local ap=
+type(ao.pieces)=='table'and ao.pieces or{}for aq,ar in ap do if ar.type==
+'heading'and oneLine(ar.text)~=''then return clip(oneLine(ar.text),40)end end
+for aq,ar in ap do if ar.type=='text'and oneLine(ar.text)~=''then return clip(
+oneLine(ar.text),24)end end return ap[1]and am.summaryOf(ap[1])or'Empty widget'
+end function am.summaryOf(ao)local ap=am.PIECES[ao.type]if ao.type=='heading'or
+ao.type=='text'then local aq=oneLine(ao.text)return aq~=''and clip(aq,24)or ap.
+name elseif ao.type=='buttons'then local aq=type(ao.buttons)=='table'and ao.
+buttons or{}if#aq==1 then local ar=aq[1]local as=oneLine(ar.label)if as~=''then
+return as end local au=type(ar.cmd)=='string'and ar.cmd:match
+'^%s*[;:/!%.]?(%S+)'return au or'1 button'end return#aq..' buttons'elseif ao.
+type=='stat'then local aq=am.statInfo(ao.stat)return aq and aq.name or ap.name
+end return ap and ap.name or'Piece'end function am.outline(ao)local ap=type(ao.
+pieces)=='table'and ao.pieces or{}if#ap==0 then return'Empty'end local aq=1 for
+ar,as in{'text','heading'}do for au,av in ap do if av.type==as and oneLine(av.
+text)~=''then aq=au break end end end local ar,as={},0 for au,av in ap do if au
+~=aq then if#ar<3 then ar[#ar+1]=am.summaryOf(av)else as+=1 end end end if#ar==0
+then return am.PIECES[ap[aq].type].name end return table.concat(ar,', ')..(as>0
+and(', +'..as)or'')end local ao={heading=20,buttons=34,stat=52,divider=9}
+function am.pieceHeight(ap)if ap.type=='image'then if validDim(ap.iw)and
+validDim(ap.ih)then return math.clamp(math.floor(194*ap.ih/ap.iw+0.5),64,260)end
+return 120 end return ao[ap.type]or 0 end function am.stackHeight(ap)if#ap==0
+then return 100 end local aq=36+10*(#ap-1)for ar,as in ap do aq+=as end return
+math.max(aq,56)end function am.sameSrc(ap,aq)local ar,as=am.classifySrc(ap)local
+au,av=am.classifySrc(aq)return ar~=nil and ar==au and as==av end function am.
+isFullBleed(ap)local aq=type(ap.pieces)=='table'and ap.pieces or{}return#aq==1
+and aq[1].type=='image'end local ap={}ap.list={}local aq=false local ar,as=ae.
+kit,af.LocalPlayer local au=ar.SUBTLE local av=game:GetService'HttpService'local
+aw='Aetheris/widgets.json'local function newId()return(av:GenerateGUID(false):
+gsub('-','')):sub(1,8):lower()end function ap.load()local ax,ay=false pcall(
+function()if isfile and isfile(aw)then ay=av:JSONDecode(readfile(aw))end end)ap.
+list=am.sanitize(ay,function()ax=true return newId()end)aq=type(ay)=='table'and
+ay.seededFps==true for az,aA in ap.list do if aA.id=='nvfps'then for aB,aC in aA
+.pieces do if aC.type=='stat'and aC.label=='FPS Counter'then aC.label='FPS'ax=
+true end end end end if not aq then local az=false for aA,aB in ap.list do if aB
+.id=='nvfps'then az=true break end end if not az and#ap.list<am.MAX then ap.list
+[#ap.list+1]={id='nvfps',pieces={{type='heading',text='Aetheris'},{type='stat',
+stat='fps',label='FPS'}}}end aq=true ax=true end local az=type(ay)=='table'and
+ay.v~=2 if am.assignSlots(ap.list)or ax or az then ap.save()end end function ap.
+save()local ax={}for ay,az in ap.list do if#az.pieces>0 then ax[#ax+1]=az end
+end pcall(function()if isfolder and not isfolder'Aetheris'then makefolder
+'Aetheris'end writefile(aw,av:JSONEncode{v=2,seededFps=aq,list=ax})end)end
+function ap.find(ax)for ay,az in ap.list do if az.id==ax then return az,ay end
+end return nil,nil end function ap.add(ax)if#ap.list>=am.MAX then return nil end
+ap.list[#ap.list+1]=ax ap.save()return ax end function ap.update(ax)local ay,az=
+ap.find(ax.id)if az then ap.list[az]=ax ap.save()end end function ap.remove(ax)
+local ay,az=ap.find(ax)if az then table.remove(ap.list,az)ap.save()end end local
+ax,ay={},{}local az={}local aA=game:GetService'ContentProvider'local aB={gif=
 "GIFs can't show in Roblox. Use a PNG or JPG",webp=
 "WebP can't show in Roblox. Use a PNG or JPG",unknown=
 "That link isn't a PNG or JPG image"}local function resolveImage(aC,b)task.
@@ -2925,49 +2928,49 @@ pcall(getcustomasset,e)if not j or type(k)~='string'or k==''then b(false,nil,nil
 ,nil,"Couldn't load that image")return end b(true,k,h,i,h..' x '..i..' '..g:
 upper())end)end local function resolveCached(aC,b)local c=az[aC]if c then task.
 defer(b,true,c.asset,c.iw,c.ih,c.note)return end resolveImage(aC,function(d,e,f,
-g,h)if d then az[aC]={asset=e,iw=f,ih=g,note=h}end b(d,e,f,g,h)end)end local 
-function srcsOf(aC)local b={}for c,d in aC and aC.pieces or{}do if d.type==
-'image'and type(d.src)=='string'and d.src~=''then b[d.src]=true end end return b
-end local function dropImageCache(aC)local b,c=am.classifySrc(aC)if b~='url'then
-return end for d,e in ap.list do for f in srcsOf(e)do if am.sameSrc(f,aC)then
-return end end end az[aC],az[c]=nil,nil if type(delfile)~='function'then return
-end for d,e in{'png','jpg'}do local f=am.imageFile(c,e)pcall(function()if
-isfile(f)then delfile(f)end end)end end local aC,b,c,d=0,os.clock(),0 local 
-function statsChanged()local e=false for f,g in ax do for h,i in g.stats do if i
-[2]=='fps'then e=true end end end if e and not d then aC,b=0,os.clock()d=ag.
-RenderStepped:Connect(function()aC+=1 end)elseif not e and d then d:Disconnect()
-d=nil end end local function ping()local e,f=pcall(function()return game:
-GetService'Stats'.Network.ServerStatsItem['Data Ping']:GetValue()end)if e and
-tonumber(f)then return math.floor(f+0.5)end local g,h=pcall(function()return as:
-GetNetworkPing()end)return g and math.floor(h*1000+0.5)or 0 end local function 
-rootPart()local e=as.Character return e and(e:FindFirstChild'HumanoidRootPart'or
-e.PrimaryPart)end local function statValue(e)if e=='fps'then return tostring(c)
-end if e=='ping'then return ping()..'ms'end if e=='players'then return#af:
-GetPlayers()..'/'..af.MaxPlayers end if e=='session'then return am.clock(time())
-end local f=rootPart()if not f then return'-'end if e=='speed'then return
-tostring(math.floor(f.AssemblyLinearVelocity.Magnitude+0.5))end local g=f.
-Position return string.format('%d, %d, %d',math.floor(g.X+0.5),math.floor(g.Y+
-0.5),math.floor(g.Z+0.5))end local e=game:GetService'TextService'local function 
-textHeight(f)local g,h=pcall(function()return e:GetTextSize(f,13,Enum.Font.
-GothamMedium,Vector2.new(194,4000)).Y end)return math.max(16,math.ceil(g and h
-or 16))end local function heightOf(f)if f.type=='text'then return textHeight(f.
-text~=''and f.text or'Text')end return am.pieceHeight(f)end local function 
-sizeOf(f)local g=f.pieces if am.isFullBleed(f)then return am.imageSize(g[1].iw,g
-[1].ih)end local h={}for i,j in g do h[#h+1]=heightOf(j)end return 230,am.
-stackHeight(h)end local function runButton(f)local g=am.cleanCmd(f.cmd)if g==''
-then return end if am.knownCmd(g,_G._ae_cmdReg)then ar.run(g)elseif ac.notify
-then pcall(ac.notify,'Widgets','No command called '..(g:match'^(%S+)'or g),3)end
-end local function fill(f)f.Position=UDim2.new()f.Size=UDim2.fromScale(1,1)
-return f end local f={}function f.heading(g,h)local i=fill(ar.text(g,h.text~=''
-and h.text or'Heading',Enum.Font.GothamBold,15,ab.TEXT,0,0,10,20))if h.text==''
-then i.TextTransparency=0.6 end end function f.text(g,h)local i=fill(ar.text(g,h
-.text~=''and h.text or'Text',Enum.Font.GothamMedium,13,ab.SUB,0,0,10,16))i.
-TextWrapped=true i.TextYAlignment=Enum.TextYAlignment.Top if h.text==''then i.
-TextTransparency=0.6 end end local function picture(g,h,i,j)local k=ad(
-'ImageLabel',{Parent=g,Name='Picture',BackgroundColor3=Color3.fromRGB(30,30,33),
-BorderSizePixel=0,Size=UDim2.fromScale(1,1),ScaleType=Enum.ScaleType.Crop,Image=
-'',ZIndex=4})k:SetAttribute('NvNoTone',true)if i then ad('UICorner',{Parent=k,
-CornerRadius=UDim.new(0,i)})end local l=ar.icon(g,'image',22,0,0,au)l.
+g,h)if d then az[aC]={asset=e,iw=f,ih=g,note=h}end b(d,e,f,g,h)end)end
+local function srcsOf(aC)local b={}for c,d in aC and aC.pieces or{}do if d.type
+=='image'and type(d.src)=='string'and d.src~=''then b[d.src]=true end end return
+b end local function dropImageCache(aC)local b,c=am.classifySrc(aC)if b~='url'
+then return end for d,e in ap.list do for f in srcsOf(e)do if am.sameSrc(f,aC)
+then return end end end az[aC],az[c]=nil,nil if type(delfile)~='function'then
+return end for d,e in{'png','jpg'}do local f=am.imageFile(c,e)pcall(function()if
+isfile(f)then delfile(f)end end)end end local aC,b,c,d=0,os.clock(),0
+local function statsChanged()local e=false for f,g in ax do for h,i in g.stats
+do if i[2]=='fps'then e=true end end end if e and not d then aC,b=0,os.clock()d=
+ag.RenderStepped:Connect(function()aC+=1 end)elseif not e and d then d:
+Disconnect()d=nil end end local function ping()local e,f=pcall(function()return
+game:GetService'Stats'.Network.ServerStatsItem['Data Ping']:GetValue()end)if e
+and tonumber(f)then return math.floor(f+0.5)end local g,h=pcall(function()return
+as:GetNetworkPing()end)return g and math.floor(h*1000+0.5)or 0 end
+local function rootPart()local e=as.Character return e and(e:FindFirstChild
+'HumanoidRootPart'or e.PrimaryPart)end local function statValue(e)if e=='fps'
+then return tostring(c)end if e=='ping'then return ping()..'ms'end if e==
+'players'then return#af:GetPlayers()..'/'..af.MaxPlayers end if e=='session'then
+return am.clock(time())end local f=rootPart()if not f then return'-'end if e==
+'speed'then return tostring(math.floor(f.AssemblyLinearVelocity.Magnitude+0.5))
+end local g=f.Position return string.format('%d, %d, %d',math.floor(g.X+0.5),
+math.floor(g.Y+0.5),math.floor(g.Z+0.5))end local e=game:GetService'TextService'
+local function textHeight(f)local g,h=pcall(function()return e:GetTextSize(f,13,
+Enum.Font.GothamMedium,Vector2.new(194,4000)).Y end)return math.max(16,math.
+ceil(g and h or 16))end local function heightOf(f)if f.type=='text'then return
+textHeight(f.text~=''and f.text or'Text')end return am.pieceHeight(f)end
+local function sizeOf(f)local g=f.pieces if am.isFullBleed(f)then return am.
+imageSize(g[1].iw,g[1].ih)end local h={}for i,j in g do h[#h+1]=heightOf(j)end
+return 230,am.stackHeight(h)end local function runButton(f)local g=am.cleanCmd(f
+.cmd)if g==''then return end if am.knownCmd(g,_G._ae_cmdReg)then ar.run(g)elseif
+ac.notify then pcall(ac.notify,'Widgets','No command called '..(g:match'^(%S+)'
+or g),3)end end local function fill(f)f.Position=UDim2.new()f.Size=UDim2.
+fromScale(1,1)return f end local f={}function f.heading(g,h)local i=fill(ar.
+text(g,h.text~=''and h.text or'Heading',Enum.Font.GothamBold,15,ab.TEXT,0,0,10,
+20))if h.text==''then i.TextTransparency=0.6 end end function f.text(g,h)local i
+=fill(ar.text(g,h.text~=''and h.text or'Text',Enum.Font.GothamMedium,13,ab.SUB,0
+,0,10,16))i.TextWrapped=true i.TextYAlignment=Enum.TextYAlignment.Top if h.text
+==''then i.TextTransparency=0.6 end end local function picture(g,h,i,j)local k=
+ad('ImageLabel',{Parent=g,Name='Picture',BackgroundColor3=Color3.fromRGB(30,30,
+33),BorderSizePixel=0,Size=UDim2.fromScale(1,1),ScaleType=Enum.ScaleType.Crop,
+Image='',ZIndex=4})k:SetAttribute('NvNoTone',true)if i then ad('UICorner',{
+Parent=k,CornerRadius=UDim.new(0,i)})end local l=ar.icon(g,'image',22,0,0,au)l.
 AnchorPoint=Vector2.new(0.5,0.5)l.Position=UDim2.fromScale(0.5,0.5)l.ZIndex=5 if
 j then local m=az[h]if m then k.Image=m.asset l.Visible=false end elseif h~=''
 then resolveCached(h,function(m,n)if m and k.Parent then k.Image=n l.Visible=
@@ -2990,7 +2993,7 @@ k.Text=o end i.stats[#i.stats+1]={k,j.key}end function f.divider(g)ad('Frame',{
 Parent=g,BorderSizePixel=0,BackgroundColor3=Color3.new(1,1,1),
 BackgroundTransparency=0.9,Position=UDim2.fromOffset(0,4),Size=UDim2.new(1,0,0,1
 ),ZIndex=20})end local function cardRadius(g)local h=g:FindFirstChildOfClass
-'UICorner'return h and h.CornerRadius or UDim.new(0,28)end local function 
+'UICorner'return h and h.CornerRadius or UDim.new(0,28)end local function
 renderContent(g,h,i)local j={stats={},icons={}}local k=ae.revealPlate[g]if not(k
 and k.Parent==g)then k=nil end local l=k or g for m,n in{g,k}do for o,p in{
 'Content','PictureRim'}do local q=n:FindFirstChild(p)if q then q:Destroy()end
@@ -3017,20 +3020,20 @@ Vertical})local p={}for q,r in n do local s=heightOf(r)local t=ad('Frame',{
 Parent=o,Name='Piece',BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(
 1,0,0,s),LayoutOrder=q,ZIndex=3})t:SetAttribute('NoFlex',true)local w,x=pcall(f[
 r.type],t,r,j,i)if w then p[#p+1]=s else warn('Aetheris widget piece: '..
-tostring(x))t:Destroy()end end j.w,j.h=230,am.stackHeight(p)return j end local 
-function mount(g)local h=ae.decks[1]if not h or ax[g.id]then return nil end
-local i=g.slot or 0 local j,k=sizeOf(g)local l=g.id=='nvfps'if l then j=230 end
-local m=l and ar.card(h,'Widget_'..g.id,'bl',0,374,j,k)or ar.card(h,'Widget_'..g
-.id,'tl',520+i*18,96+i*18,j,k)m:SetAttribute('WidgetId',g.id)if l then m:
-SetAttribute('LayoutRev',1)end local n=renderContent(m,g,false)ax[g.id]={card=m,
-spec=g,stats=n.stats,icons=n.icons}if l then ar.rebase(m,230,n.h)elseif n.w~=j
-or n.h~=k then ar.rebase(m,n.w,n.h)end local o=m:FindFirstChild'DragHandle'if o
-then o.MouseButton2Click:Connect(function()if ay.open then ay.open('edit',g.id)
-end end)end if ae.deckPrepared(1)then ae.prepareCard(m)end if ae.deckMode==1
-then m.Visible=true ae.deckRise({m},0,false)end statsChanged()return m end local 
-function refresh(g,h,i)local j=ax[g]if not j then return end local k=
-renderContent(j.card,h,i)j.spec,j.stats,j.icons=h,k.stats,k.icons if h.id==
-'nvfps'then ar.rebase(j.card,230,k.h)else ar.rebase(j.card,k.w,k.h)end
+tostring(x))t:Destroy()end end j.w,j.h=230,am.stackHeight(p)return j end
+local function mount(g)local h=ae.decks[1]if not h or ax[g.id]then return nil
+end local i=g.slot or 0 local j,k=sizeOf(g)local l=g.id=='nvfps'if l then j=230
+end local m=l and ar.card(h,'Widget_'..g.id,'bl',0,374,j,k)or ar.card(h,
+'Widget_'..g.id,'tl',520+i*18,96+i*18,j,k)m:SetAttribute('WidgetId',g.id)if l
+then m:SetAttribute('LayoutRev',1)end local n=renderContent(m,g,false)ax[g.id]={
+card=m,spec=g,stats=n.stats,icons=n.icons}if l then ar.rebase(m,230,n.h)elseif n
+.w~=j or n.h~=k then ar.rebase(m,n.w,n.h)end local o=m:FindFirstChild
+'DragHandle'if o then o.MouseButton2Click:Connect(function()if ay.open then ay.
+open('edit',g.id)end end)end if ae.deckPrepared(1)then ae.prepareCard(m)end if
+ae.deckMode==1 then m.Visible=true ae.deckRise({m},0,false)end statsChanged()
+return m end local function refresh(g,h,i)local j=ax[g]if not j then return end
+local k=renderContent(j.card,h,i)j.spec,j.stats,j.icons=h,k.stats,k.icons if h.
+id=='nvfps'then ar.rebase(j.card,230,k.h)else ar.rebase(j.card,k.w,k.h)end
 statsChanged()end local function unmount(g,h)local i=ax[g]if not i then return
 end ax[g]=nil ar.removeCard(i.card,h)statsChanged()end task.spawn(function()
 local g=-1 while al.Parent do local h=os.clock()if d then c=math.floor(aC/math.
@@ -3065,79 +3068,80 @@ BorderSizePixel=0,ZIndex=5,Position=UDim2.fromOffset(0,52),Size=UDim2.new(1,0,1,
 -60),ScrollBarThickness=0,ScrollingDirection=Enum.ScrollingDirection.Y,
 CanvasSize=UDim2.new()})local w=ad('Frame',{Parent=p,Name='Foot',
 BackgroundTransparency=1,BorderSizePixel=0,AnchorPoint=Vector2.new(0,1),Position
-=UDim2.fromScale(0,1),Size=UDim2.new(1,0,0,64),ZIndex=5,Visible=false})local 
-function centered(x,y,z,A,B,C,D)local E=e:GetTextSize(B,D,Enum.Font.GothamBold,
-Vector2.new(400,z)).X local F=math.floor((y-(A and 20 or 0)-E)/2)local G if A
-then G=ar.icon(x,A,14,F,math.floor((z-14)/2),C)G.ZIndex=22 end local H=ar.text(x
-,B,Enum.Font.GothamBold,D,C,F+(A and 20 or 0),0,E+4,z)H.ZIndex=22 return H,G end
-local function roundButton(x,y,z,A,B)local C=ar.softButton(x,y,z,30,30,B,nil,15)
-ar.icon(C,A,12,9,9,ab.TEXT).ZIndex=22 return C end local function chip(x,y,z,A,B
-,C,D,E)local F=ar.softButton(x,y,z,A,34,E,D and h or nil,12)centered(F,A,34,B,C,
-D and g or ab.TEXT,12)return F end local function primary(x,y,z,A,B,C)local D=ar
-.softButton(x,y,z,A,40,C,h,20)return D,centered(D,A,40,nil,B,g,13)end local 
-function field(x,y,z,A,B,C,D,E,F,G)local H=ad('Frame',{Parent=x,Position=UDim2.
-fromOffset(y,z),Size=UDim2.fromOffset(A,B),BorderSizePixel=0,ZIndex=22,
-BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0.94,ClipsDescendants=
-true})ad('UICorner',{Parent=H,CornerRadius=UDim.new(0,10)})local I=ad('UIStroke'
-,{Parent=H,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.new(1,1,1),
-Transparency=0.92})local J=ad('TextBox',{Parent=H,BackgroundTransparency=1,
-BorderSizePixel=0,Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=ab.TEXT,
-PlaceholderColor3=i,PlaceholderText=D,Text=C or'',ClearTextOnFocus=false,
-MultiLine=E,TextWrapped=E,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment
-=E and Enum.TextYAlignment.Top or Enum.TextYAlignment.Center,Position=UDim2.
-fromOffset(10,E and 8 or 0),Size=UDim2.new(1,-20,1,E and-16 or 0),ZIndex=23})J.
-Focused:Connect(function()ah(I,TweenInfo.new(0.15),{Transparency=0.7})end)J.
-FocusLost:Connect(function()ah(I,TweenInfo.new(0.15),{Transparency=0.92})end)J:
-GetPropertyChangedSignal'Text':Connect(function()local K=clip(J.Text,F)if K~=J.
-Text then J.Text=K return end G(K)end)return J end local function clearView()s:
-ClearAllChildren()t:ClearAllChildren()w:ClearAllChildren()end local function 
-setPanelHeight(x,y,z)local A=52+(y and 64 or 8)local B=math.min(A+x,400)t.Size=
-UDim2.new(1,0,1,-A)t.CanvasSize=UDim2.fromOffset(0,x)w.Visible=y p:SetAttribute(
-'RestW',300)p:SetAttribute('RestH',B)if z then p.Size=UDim2.fromOffset(300,B)
-else ah(p,k,{Size=UDim2.fromOffset(300,B)})end end ay.isOpen,ay.view=false,
-'list'local x,y,z,A=false local B=false local C=setmetatable({},{__mode='k'})
-local D,E local function copySpec(F)local G={}for H,I in F.pieces do local J={}
-for K,L in I do J[K]=L end if I.buttons then J.buttons={}for K,L in I.buttons do
-J.buttons[#J.buttons+1]={label=L.label,cmd=L.cmd}end end G[#G+1]=J end return{id
-=F.id,slot=F.slot,pieces=G,seen={}}end local function newPiece(F)if F=='heading'
-or F=='text'then return{type=F,text=''}end if F=='image'then return{type='image'
-,src=''}end if F=='buttons'then return{type='buttons',buttons={{label='',cmd=''}
-}}end if F=='stat'then return{type='stat',stat='fps'}end return{type='divider'}
-end local function schedule()local F={}A=F task.delay(0.12,function()if A==F and
-y then refresh(y.id,y,true)end end)end local function refreshNow()A=nil if y
-then refresh(y.id,y,true)end end local function paintPreview(F)local G=C[F]if
-not(G and G.ui and G.ui.pic.Parent)then return end G.ui.pic.Image=G.ready and G.
-asset or''G.ui.mark.Visible=not(G.ready and G.asset)G.ui.status.Text=G.status or
-''end local function queuePreview(F)local G=C[F]or{}C[F]=G local H,I=F.src,y
-local J={}G.token=J G.ready=H~=''and H==G.loadedSrc G.asset=nil G.status=H==''
-and''or'Loading...'paintPreview(F)if H==''then return end task.delay(0.5,
-function()if G.token~=J or F.src~=H then return end resolveCached(H,function(K,L
-,M,N,O)if G.token~=J or F.src~=H then return end G.ready,G.asset,G.status=K,K
-and L or nil,O if K then G.loadedSrc=H F.iw,F.ih=M,N if I then I.seen[H]=true
-end if y==I then refreshNow()end end paintPreview(F)end)end)end local function 
-finishDraft()local F=y y,z,x,A=nil,nil,false,nil if not F then return nil,{}end
-local G=srcsOf(ap.find(F.id))for H in F.seen do G[H]=true end for H,I in F.
-pieces do if I.type=='image'and type(I.src)=='string'and I.src~=''then G[I.src]=
-true end end return F,G end local function commit()local F,G=finishDraft()if not
-F then return end local H={id=F.id,slot=F.slot,pieces={}}for I,J in F.pieces do
-local K=C[J]if not(J.type=='image'and K and not K.ready)then H.pieces[#H.pieces+
-1]=J end end local I=am.sanitize({v=2,list={H}},newId)[1]if I then I.slot=F.slot
-ap.update(I)refresh(F.id,I,false)local J=ax[F.id]if J then ar.saveCard(J.card)
-end else ap.remove(F.id)unmount(F.id,false)end for J in G do dropImageCache(J)
-end if ae.paintReset then ae.paintReset()end end local function deleteDraft()
-local F,G=finishDraft()if not F then return end ap.remove(F.id)unmount(F.id,
-false)for H in G do dropImageCache(H)end if ae.paintReset then ae.paintReset()
-end end local function newWidget(F)if#ap.list>=am.MAX then return end local G=
-copySpec{id=newId(),slot=am.freeSlot(ap.list),pieces=F or{}}G.seen=nil ap.list[#
-ap.list+1]=G if not mount(G)then table.remove(ap.list)return end ay.open('edit',
-G.id)end local function pieceFields(F,G,H)local function touch()if H.Parent then
-H.Text=am.summaryOf(F)end schedule()end if F.type=='heading'then field(t,12,G,
-276,36,F.text,'Heading',false,40,function(I)F.text=I touch()end)return G+44
-elseif F.type=='text'then field(t,12,G,276,96,F.text,'Text',true,400,function(I)
-F.text=I touch()end)return G+104 elseif F.type=='image'then field(t,12,G,276,36,
-F.src,'Paste an image link or Roblox id',false,500,function(I)F.src=I F.iw,F.ih=
-nil,nil queuePreview(F)schedule()end)local I=ad('Frame',{Parent=t,Position=UDim2
-.fromOffset(12,G+44),Size=UDim2.fromOffset(276,110),BorderSizePixel=0,ZIndex=22,
+=UDim2.fromScale(0,1),Size=UDim2.new(1,0,0,64),ZIndex=5,Visible=false})
+local function centered(x,y,z,A,B,C,D)local E=e:GetTextSize(B,D,Enum.Font.
+GothamBold,Vector2.new(400,z)).X local F=math.floor((y-(A and 20 or 0)-E)/2)
+local G if A then G=ar.icon(x,A,14,F,math.floor((z-14)/2),C)G.ZIndex=22 end
+local H=ar.text(x,B,Enum.Font.GothamBold,D,C,F+(A and 20 or 0),0,E+4,z)H.ZIndex=
+22 return H,G end local function roundButton(x,y,z,A,B)local C=ar.softButton(x,y
+,z,30,30,B,nil,15)ar.icon(C,A,12,9,9,ab.TEXT).ZIndex=22 return C end
+local function chip(x,y,z,A,B,C,D,E)local F=ar.softButton(x,y,z,A,34,E,D and h
+or nil,12)centered(F,A,34,B,C,D and g or ab.TEXT,12)return F end local function
+primary(x,y,z,A,B,C)local D=ar.softButton(x,y,z,A,40,C,h,20)return D,centered(D,
+A,40,nil,B,g,13)end local function field(x,y,z,A,B,C,D,E,F,G)local H=ad('Frame',
+{Parent=x,Position=UDim2.fromOffset(y,z),Size=UDim2.fromOffset(A,B),
+BorderSizePixel=0,ZIndex=22,BackgroundColor3=Color3.new(1,1,1),
+BackgroundTransparency=0.94,ClipsDescendants=true})ad('UICorner',{Parent=H,
+CornerRadius=UDim.new(0,10)})local I=ad('UIStroke',{Parent=H,ApplyStrokeMode=
+Enum.ApplyStrokeMode.Border,Color=Color3.new(1,1,1),Transparency=0.92})local J=
+ad('TextBox',{Parent=H,BackgroundTransparency=1,BorderSizePixel=0,Font=Enum.Font
+.GothamMedium,TextSize=13,TextColor3=ab.TEXT,PlaceholderColor3=i,PlaceholderText
+=D,Text=C or'',ClearTextOnFocus=false,MultiLine=E,TextWrapped=E,TextXAlignment=
+Enum.TextXAlignment.Left,TextYAlignment=E and Enum.TextYAlignment.Top or Enum.
+TextYAlignment.Center,Position=UDim2.fromOffset(10,E and 8 or 0),Size=UDim2.new(
+1,-20,1,E and-16 or 0),ZIndex=23})J.Focused:Connect(function()ah(I,TweenInfo.
+new(0.15),{Transparency=0.7})end)J.FocusLost:Connect(function()ah(I,TweenInfo.
+new(0.15),{Transparency=0.92})end)J:GetPropertyChangedSignal'Text':Connect(
+function()local K=clip(J.Text,F)if K~=J.Text then J.Text=K return end G(K)end)
+return J end local function clearView()s:ClearAllChildren()t:ClearAllChildren()w
+:ClearAllChildren()end local function setPanelHeight(x,y,z)local A=52+(y and 64
+or 8)local B=math.min(A+x,400)t.Size=UDim2.new(1,0,1,-A)t.CanvasSize=UDim2.
+fromOffset(0,x)w.Visible=y p:SetAttribute('RestW',300)p:SetAttribute('RestH',B)
+if z then p.Size=UDim2.fromOffset(300,B)else ah(p,k,{Size=UDim2.fromOffset(300,B
+)})end end ay.isOpen,ay.view=false,'list'local x,y,z,A=false local B=false local
+C=setmetatable({},{__mode='k'})local D,E local function copySpec(F)local G={}for
+H,I in F.pieces do local J={}for K,L in I do J[K]=L end if I.buttons then J.
+buttons={}for K,L in I.buttons do J.buttons[#J.buttons+1]={label=L.label,cmd=L.
+cmd}end end G[#G+1]=J end return{id=F.id,slot=F.slot,pieces=G,seen={}}end
+local function newPiece(F)if F=='heading'or F=='text'then return{type=F,text=''}
+end if F=='image'then return{type='image',src=''}end if F=='buttons'then return{
+type='buttons',buttons={{label='',cmd=''}}}end if F=='stat'then return{type=
+'stat',stat='fps'}end return{type='divider'}end local function schedule()local F
+={}A=F task.delay(0.12,function()if A==F and y then refresh(y.id,y,true)end end)
+end local function refreshNow()A=nil if y then refresh(y.id,y,true)end end
+local function paintPreview(F)local G=C[F]if not(G and G.ui and G.ui.pic.Parent)
+then return end G.ui.pic.Image=G.ready and G.asset or''G.ui.mark.Visible=not(G.
+ready and G.asset)G.ui.status.Text=G.status or''end local function queuePreview(
+F)local G=C[F]or{}C[F]=G local H,I=F.src,y local J={}G.token=J G.ready=H~=''and
+H==G.loadedSrc G.asset=nil G.status=H==''and''or'Loading...'paintPreview(F)if H
+==''then return end task.delay(0.5,function()if G.token~=J or F.src~=H then
+return end resolveCached(H,function(K,L,M,N,O)if G.token~=J or F.src~=H then
+return end G.ready,G.asset,G.status=K,K and L or nil,O if K then G.loadedSrc=H F
+.iw,F.ih=M,N if I then I.seen[H]=true end if y==I then refreshNow()end end
+paintPreview(F)end)end)end local function finishDraft()local F=y y,z,x,A=nil,nil
+,false,nil if not F then return nil,{}end local G=srcsOf(ap.find(F.id))for H in
+F.seen do G[H]=true end for H,I in F.pieces do if I.type=='image'and type(I.src)
+=='string'and I.src~=''then G[I.src]=true end end return F,G end local function
+commit()local F,G=finishDraft()if not F then return end local H={id=F.id,slot=F.
+slot,pieces={}}for I,J in F.pieces do local K=C[J]if not(J.type=='image'and K
+and not K.ready)then H.pieces[#H.pieces+1]=J end end local I=am.sanitize({v=2,
+list={H}},newId)[1]if I then I.slot=F.slot ap.update(I)refresh(F.id,I,false)
+local J=ax[F.id]if J then ar.saveCard(J.card)end else ap.remove(F.id)unmount(F.
+id,false)end for J in G do dropImageCache(J)end if ae.paintReset then ae.
+paintReset()end end local function deleteDraft()local F,G=finishDraft()if not F
+then return end ap.remove(F.id)unmount(F.id,false)for H in G do dropImageCache(H
+)end if ae.paintReset then ae.paintReset()end end local function newWidget(F)if#
+ap.list>=am.MAX then return end local G=copySpec{id=newId(),slot=am.freeSlot(ap.
+list),pieces=F or{}}G.seen=nil ap.list[#ap.list+1]=G if not mount(G)then table.
+remove(ap.list)return end ay.open('edit',G.id)end local function pieceFields(F,G
+,H)local function touch()if H.Parent then H.Text=am.summaryOf(F)end schedule()
+end if F.type=='heading'then field(t,12,G,276,36,F.text,'Heading',false,40,
+function(I)F.text=I touch()end)return G+44 elseif F.type=='text'then field(t,12,
+G,276,96,F.text,'Text',true,400,function(I)F.text=I touch()end)return G+104
+elseif F.type=='image'then field(t,12,G,276,36,F.src,
+'Paste an image link or Roblox id',false,500,function(I)F.src=I F.iw,F.ih=nil,
+nil queuePreview(F)schedule()end)local I=ad('Frame',{Parent=t,Position=UDim2.
+fromOffset(12,G+44),Size=UDim2.fromOffset(276,110),BorderSizePixel=0,ZIndex=22,
 BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0.955,ClipsDescendants
 =true})ad('UICorner',{Parent=I,CornerRadius=UDim.new(0,12)})local J=ad(
 'ImageLabel',{Parent=I,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.
@@ -3201,78 +3205,79 @@ pieces[K-1],G.pieces[K]if z==K then z=K-1 elseif z==K-1 then z=K end refreshNow(
 G.pieces[K+1]=G.pieces[K+1],G.pieces[K]if z==K then z=K+1 elseif z==K+1 then z=K
 end refreshNow()E()end)end if z~=K then M.MouseEnter:Connect(function()ah(M,
 TweenInfo.new(0.15),{BackgroundTransparency=0.97})end)M.MouseLeave:Connect(
-function()ah(M,TweenInfo.new(0.15),{BackgroundTransparency=1})end)end local 
-function toggleOpen()z=z~=K and K or nil x=false E()end M.Activated:Connect(
-toggleOpen)N.Activated:Connect(toggleOpen)I+=48 if z==K then I=pieceFields(L,I,Q
-)local R=ar.softButton(t,12,I,276,30,function()table.remove(G.pieces,K)z=nil
-refreshNow()E()end,nil,15)centered(R,276,30,'delete','Remove piece',j,12)I+=38
-end end local K=J>=am.MAX_PIECES local L=ar.softButton(t,12,I+4,276,36,function(
-)if J>=am.MAX_PIECES then return end x=not x z=nil E()end,nil,18,K)local M=
-centered(L,276,36,'add',K and'8 pieces max'or'Add piece',ab.TEXT,13)if K then M.
-TextTransparency=0.5 end I+=48 if x and not K then for N,Q in am.PIECE_ORDER do
-local R,S=(N-1)%3,(N-1)//3 chip(t,12+R*94,I+S*40,88,am.PIECES[Q].icon,am.PIECES[
-Q].name,false,function()G.pieces[#G.pieces+1]=newPiece(Q)z=#G.pieces x=false
-refreshNow()E()end)end I+=80 end local N=ar.softButton(w,12,12,140,40,nil,Color3
-.fromRGB(52,22,24),20)local Q,R=centered(N,140,40,'delete','Hold to delete',j,12
-)_G._ae_micro.hold(N,{z=21,label=Q,ink=Color3.new(1,1,1),inkFrom={Q,R},done=
-'Deleted',glow=true,after=0.45,onHold=function()deleteDraft()ay.open'list'end})
-primary(w,160,12,128,'Done',function()ay.close()end)setPanelHeight(I+8,true,F)
-task.defer(function()if t.Parent then t.CanvasPosition=H end end)end function ay
-.open(F,G)if not(ae.expanded and ae.deckMode==1)then return end if y and not(F==
-'edit'and G==y.id)then commit()end if F=='edit'then local H=ap.find(G)if not(H
-and ax[G])then F='list'elseif not y then y=copySpec(H)for I,J in y.pieces do if
-J.type=='image'then C[J]={ready=true,loadedSrc=J.src}end end z,x=nil,#y.pieces==
-0 end end local H=not ay.isOpen ay.isOpen,ay.view=true,F p:SetAttribute(
-'_aeClosing',nil)if F=='edit'then E(H)else D(H)end if H then q.ZIndex=r+1 ae.
-deckRise({p},0,false)end end function ay.close()if not ay.isOpen then return end
-ay.isOpen=false commit()pcall(function()local F=aj:GetFocusedTextBox()if F and F
-:IsDescendantOf(p)then F:ReleaseFocus()end end)p:SetAttribute('_aeClosing',true)
-for F,G in p:GetDescendants()do if G.Name=='Lift'and G:IsA'GuiObject'then ah(G,
-TweenInfo.new(0),{BackgroundTransparency=1})end end ae.playFade(p,1,TweenInfo.
-new(0.14,Enum.EasingStyle.Quad,Enum.EasingDirection.Out))task.delay(0.18,
-function()if ay.isOpen then return end local F=ae.cardFade[p]if F then pcall(
-function()F:Cancel()end)ae.cardFade[p]=nil end p.Visible=false if p:IsA
-'CanvasGroup'then p.GroupTransparency=0 end p:SetAttribute('_aeClosing',nil)q.
-ZIndex=r clearView()end)end n.Activated:Connect(function()if ay.isOpen then ay.
-close()else ay.open'list'end end)local F=false local function paintPill()local G
-=ae.expanded and ac.wrap and ac.wrap.Visible and ae.deckMode==1 or false if not
-G and ay.isOpen then ay.close()end if G==F then return end F=G if G then m.
-Visible=true m.Position=UDim2.fromOffset(0,100)ae.setFade(m,1)ah(m,TweenInfo.
-new(0.4,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.
-fromOffset(0,92),GroupTransparency=0})else ah(m,l,{Position=UDim2.fromOffset(0,
-98),GroupTransparency=1})task.delay(0.22,function()if not F then m.Visible=false
-end end)end end local G=ae.paintReset ae.paintReset=function()if G then G()end
-paintPill()end ap.load()local function mountOne(H)local I,J=pcall(mount,H)if not
-I then warn('Aetheris widget: '..tostring(J))end end for H,I in ap.list do if I.
-id=='nvfps'then mountOne(I)end end for H,I in ap.list do if I.id~='nvfps'then
-mountOne(I)end end end end function a.s():typeof(__modImpl())local aa=a.cache.s
-if not aa then aa={c=__modImpl()}a.cache.s=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local ab=aa.C local ac=aa._aeClear local
-ad=aa._aeL local ae=aa.createInstance local af=aa.pill local ag=aa.players local
-ah=aa.tween local aj=aa.tweenService local al=aa.userInputService local am=aa.
-wrapSg local function build()local an,ao=af.kit,ag.LocalPlayer local ap=an.
-SUBTLE local aq={}af.decks[2]=aq local ar,as=an.title(aq,'Commands',
-'Loading your commands')local function registry()return type(_G._ae_cmdReg)==
-'table'and _G._ae_cmdReg or{}end local au={character='person',movement='walk',
-troll='laugh',exploit='flash',misc='apps',custom='code',plugins='puzzle'}local
-av={character={Color3.fromRGB(13,40,51),Color3.fromRGB(64,186,255)},movement={
-Color3.fromRGB(14,46,40),Color3.fromRGB(56,224,186)},troll={Color3.fromRGB(62,36
-,16),Color3.fromRGB(255,150,50)},exploit={Color3.fromRGB(38,28,62),Color3.
-fromRGB(168,120,255)}}local aw=Color3.fromRGB(36,36,39)local function lookup(ax)
-for ay,az in registry()do if az.name==ax then return az end end for ay,az in
-registry()do for aA,aB in az.aliases or{}do if tostring(aB):lower()==ax then
-return az end end end return nil end local function humanoid()local ax=ao.
-Character return ax and ax:FindFirstChildOfClass'Humanoid'end local ax={{'Speed'
-,function()local ax=humanoid()return ax and ax.WalkSpeed end,function(ax)local
-ay=humanoid()if ay then ay.WalkSpeed=ax end end,4,0,500},{'Jump',function()local
-ax=humanoid()return ax and(ax.UseJumpPower and ax.JumpPower or ax.JumpHeight)end
-,function(ax)local ay=humanoid()if ay then if ay.UseJumpPower then ay.JumpPower=
-ax else ay.JumpHeight=ax end end end,5,0,1000},{'FOV',function()local ax=
-workspace.CurrentCamera return ax and ax.FieldOfView end,function(ax)local ay=
-workspace.CurrentCamera if ay then ay.FieldOfView=ax end end,5,30,120}}local ay=
-{}for az,aA in ax do local aB=an.card(aq,aA[1],'tr',(3-az)*158,0,148,46)an.text(
-aB,aA[1],Enum.Font.GothamMedium,10,ap,18,7,60,12)local aC=an.text(aB,'',Enum.
-Font.GothamBold,16,ab.TEXT,18,19,60,20)ay[az]=aC for b,c in{-1,1}do local d=an.
+function()ah(M,TweenInfo.new(0.15),{BackgroundTransparency=1})end)end
+local function toggleOpen()z=z~=K and K or nil x=false E()end M.Activated:
+Connect(toggleOpen)N.Activated:Connect(toggleOpen)I+=48 if z==K then I=
+pieceFields(L,I,Q)local R=ar.softButton(t,12,I,276,30,function()table.remove(G.
+pieces,K)z=nil refreshNow()E()end,nil,15)centered(R,276,30,'delete',
+'Remove piece',j,12)I+=38 end end local K=J>=am.MAX_PIECES local L=ar.
+softButton(t,12,I+4,276,36,function()if J>=am.MAX_PIECES then return end x=not x
+z=nil E()end,nil,18,K)local M=centered(L,276,36,'add',K and'8 pieces max'or
+'Add piece',ab.TEXT,13)if K then M.TextTransparency=0.5 end I+=48 if x and not K
+then for N,Q in am.PIECE_ORDER do local R,S=(N-1)%3,(N-1)//3 chip(t,12+R*94,I+S*
+40,88,am.PIECES[Q].icon,am.PIECES[Q].name,false,function()G.pieces[#G.pieces+1]=
+newPiece(Q)z=#G.pieces x=false refreshNow()E()end)end I+=80 end local N=ar.
+softButton(w,12,12,140,40,nil,Color3.fromRGB(52,22,24),20)local Q,R=centered(N,
+140,40,'delete','Hold to delete',j,12)_G._ae_micro.hold(N,{z=21,label=Q,ink=
+Color3.new(1,1,1),inkFrom={Q,R},done='Deleted',glow=true,after=0.45,onHold=
+function()deleteDraft()ay.open'list'end})primary(w,160,12,128,'Done',function()
+ay.close()end)setPanelHeight(I+8,true,F)task.defer(function()if t.Parent then t.
+CanvasPosition=H end end)end function ay.open(F,G)if not(ae.expanded and ae.
+deckMode==1)then return end if y and not(F=='edit'and G==y.id)then commit()end
+if F=='edit'then local H=ap.find(G)if not(H and ax[G])then F='list'elseif not y
+then y=copySpec(H)for I,J in y.pieces do if J.type=='image'then C[J]={ready=true
+,loadedSrc=J.src}end end z,x=nil,#y.pieces==0 end end local H=not ay.isOpen ay.
+isOpen,ay.view=true,F p:SetAttribute('_aeClosing',nil)if F=='edit'then E(H)else
+D(H)end if H then q.ZIndex=r+1 ae.deckRise({p},0,false)end end function ay.close
+()if not ay.isOpen then return end ay.isOpen=false commit()pcall(function()local
+F=aj:GetFocusedTextBox()if F and F:IsDescendantOf(p)then F:ReleaseFocus()end end
+)p:SetAttribute('_aeClosing',true)for F,G in p:GetDescendants()do if G.Name==
+'Lift'and G:IsA'GuiObject'then ah(G,TweenInfo.new(0),{BackgroundTransparency=1})
+end end ae.playFade(p,1,TweenInfo.new(0.14,Enum.EasingStyle.Quad,Enum.
+EasingDirection.Out))task.delay(0.18,function()if ay.isOpen then return end
+local F=ae.cardFade[p]if F then pcall(function()F:Cancel()end)ae.cardFade[p]=nil
+end p.Visible=false if p:IsA'CanvasGroup'then p.GroupTransparency=0 end p:
+SetAttribute('_aeClosing',nil)q.ZIndex=r clearView()end)end n.Activated:Connect(
+function()if ay.isOpen then ay.close()else ay.open'list'end end)local F=false
+local function paintPill()local G=ae.expanded and ac.wrap and ac.wrap.Visible
+and ae.deckMode==1 or false if not G and ay.isOpen then ay.close()end if G==F
+then return end F=G if G then m.Visible=true m.Position=UDim2.fromOffset(0,100)
+ae.setFade(m,1)ah(m,TweenInfo.new(0.4,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out),{Position=UDim2.fromOffset(0,92),GroupTransparency=0})else
+ah(m,l,{Position=UDim2.fromOffset(0,98),GroupTransparency=1})task.delay(0.22,
+function()if not F then m.Visible=false end end)end end local G=ae.paintReset ae
+.paintReset=function()if G then G()end paintPill()end ap.load()local function
+mountOne(H)local I,J=pcall(mount,H)if not I then warn('Aetheris widget: '..
+tostring(J))end end for H,I in ap.list do if I.id=='nvfps'then mountOne(I)end
+end for H,I in ap.list do if I.id~='nvfps'then mountOne(I)end end end end
+function a.s():typeof(__modImpl())local aa=a.cache.s if not aa then aa={c=
+__modImpl()}a.cache.s=aa end return aa.c end end do local function __modImpl()
+return function(aa)local ab=aa.C local ac=aa._aeClear local ad=aa._aeL local ae=
+aa.createInstance local af=aa.pill local ag=aa.players local ah=aa.tween local
+aj=aa.tweenService local al=aa.userInputService local am=aa.wrapSg
+local function build()local an,ao=af.kit,ag.LocalPlayer local ap=an.SUBTLE local
+aq={}af.decks[2]=aq local ar,as=an.title(aq,'Commands','Loading your commands')
+local function registry()return type(_G._ae_cmdReg)=='table'and _G._ae_cmdReg or
+{}end local au={character='person',movement='walk',troll='laugh',exploit='flash'
+,misc='apps',custom='code',plugins='puzzle'}local av={character={Color3.fromRGB(
+13,40,51),Color3.fromRGB(64,186,255)},movement={Color3.fromRGB(14,46,40),Color3.
+fromRGB(56,224,186)},troll={Color3.fromRGB(62,36,16),Color3.fromRGB(255,150,50)}
+,exploit={Color3.fromRGB(38,28,62),Color3.fromRGB(168,120,255)}}local aw=Color3.
+fromRGB(36,36,39)local function lookup(ax)for ay,az in registry()do if az.name==
+ax then return az end end for ay,az in registry()do for aA,aB in az.aliases or{}
+do if tostring(aB):lower()==ax then return az end end end return nil end
+local function humanoid()local ax=ao.Character return ax and ax:
+FindFirstChildOfClass'Humanoid'end local ax={{'Speed',function()local ax=
+humanoid()return ax and ax.WalkSpeed end,function(ax)local ay=humanoid()if ay
+then ay.WalkSpeed=ax end end,4,0,500},{'Jump',function()local ax=humanoid()
+return ax and(ax.UseJumpPower and ax.JumpPower or ax.JumpHeight)end,function(ax)
+local ay=humanoid()if ay then if ay.UseJumpPower then ay.JumpPower=ax else ay.
+JumpHeight=ax end end end,5,0,1000},{'FOV',function()local ax=workspace.
+CurrentCamera return ax and ax.FieldOfView end,function(ax)local ay=workspace.
+CurrentCamera if ay then ay.FieldOfView=ax end end,5,30,120}}local ay={}for az,
+aA in ax do local aB=an.card(aq,aA[1],'tr',(3-az)*158,0,148,46)an.text(aB,aA[1],
+Enum.Font.GothamMedium,10,ap,18,7,60,12)local aC=an.text(aB,'',Enum.Font.
+GothamBold,16,ab.TEXT,18,19,60,20)ay[az]=aC for b,c in{-1,1}do local d=an.
 softButton(aB,72+(b-1)*36,6,34,34,function()local d=tonumber(aA[2]())if not d
 then return end aA[3](math.clamp(math.floor(d+c*aA[4]+0.5),aA[5],aA[6]))aC.Text=
 tostring(math.floor((tonumber(aA[2]())or 0)+0.5))end,nil,17)local e=an.icon(d,c<
@@ -3362,9 +3367,9 @@ y=ae('Frame',{Parent=x,Name='Paper',Size=UDim2.fromScale(1,1),BackgroundColor3=
 Color3.fromRGB(242,242,244),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=21
 })ae('UICorner',{Parent=y,CornerRadius=UDim.new(0,14)})pressGlow(x)local z=an.
 text(x,t[2],Enum.Font.GothamBold,12,ab.TEXT,0,0,w,28,Enum.TextXAlignment.Center)
-z.ZIndex=22 n[t[1] ]={button=x,label=z,paper=y}end paintCats(false)local 
-function query()return(f.Text:match'^%s*(%S*)'or''):lower()end local s={path=
-'Aetheris/pinned_cmds.json'}s.set=type(_G._ae_pinnedCmds)=='table'and _G.
+z.ZIndex=22 n[t[1] ]={button=x,label=z,paper=y}end paintCats(false)
+local function query()return(f.Text:match'^%s*(%S*)'or''):lower()end local s={
+path='Aetheris/pinned_cmds.json'}s.set=type(_G._ae_pinnedCmds)=='table'and _G.
 _ae_pinnedCmds or{}_G._ae_pinnedCmds=s.set function s.load()pcall(function()if
 not(isfile and isfile(s.path))then return end local t=game:GetService
 'HttpService'local w,x=pcall(t.JSONDecode,t,readfile(s.path))if w and type(x)==
@@ -3760,99 +3765,100 @@ deckMode==2 then pcall(af.deckRefresh[2])else t.away=true end task.wait(0.5)end
 end)task.spawn(function()local y=game:GetService'RunService'while am.Parent do y
 .RenderStepped:Wait()if af.deckMode==2 then pcall(t.track)end end end)end _G.
 _ae_queueTab(2,build)end end function a.t():typeof(__modImpl())local aa=a.cache.
-t if not aa then aa={c=__modImpl()}a.cache.t=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local ab=aa.C local ac=aa.ICONS local ad=
-aa._globalBg local ae=aa._globalOv local af=aa._isMobile local ag=aa._aeAny
-local ah=aa._aeClear local aj=aa._aeL local al=aa._ae_createTabFrame local am=aa
-._ae_ensureTabBuilt local an=aa._tabBuilt local ao=aa.builders local ap=aa.
-contentArea local aq=aa.contentFrames local ar=aa.createInstance local as=aa.
-hideMusicCover local au=aa.logo local av=aa.main local aw=aa.players local ax=aa
-.runService local ay=aa.saveSettings local az=aa.tween local aA=aa.tweenService
-local aB=aa.userInputService local aC,b=540,350 local c={closedW=304,closedH=52,
-openW=580,openH=476,expanded=false,token=0,hoverToken=0,motion=TweenInfo.new(0.3
-,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),openMotion=TweenInfo.new(0.24,
-Enum.EasingStyle.Quint,Enum.EasingDirection.Out),closeMotion=TweenInfo.new(0.18,
-Enum.EasingStyle.Quad,Enum.EasingDirection.Out),fadeMotion=TweenInfo.new(0.18,
-Enum.EasingStyle.Quad,Enum.EasingDirection.Out),hoverMotion=TweenInfo.new(0.12,
-Enum.EasingStyle.Quad,Enum.EasingDirection.Out)}local d=ar('ScreenGui',{Name=
-'AE_WrapBar',IgnoreGuiInset=true,ResetOnSpawn=false,ZIndexBehavior=Enum.
-ZIndexBehavior.Sibling,DisplayOrder=55})_G._ae_stealthParent(d)d.Destroying:
-Connect(_G._ae_previewCleanup)aj.wrap=ar('Frame',{Parent=d,Name='Wrap'})aj.wrap:
-SetAttribute('Expanded',false)aj.wrap.AnchorPoint=Vector2.new(0.5,1)aj.wrap.
-Position=UDim2.new(0.5,0,1,-24)aj.wrap.Size=UDim2.fromOffset(c.closedW,c.closedH
-)aj.wrap.BackgroundColor3=Color3.new(1,1,1)aj.wrap.BackgroundTransparency=0.06
-aj.wrap.BorderSizePixel=0 aj.wrap.ClipsDescendants=false aj.wrap.Active=true aj.
-wrap.ZIndex=11 aj.wrap.Visible=false c.corner=ar('UICorner',{Parent=aj.wrap,
-CornerRadius=UDim.new(1,0)})c.gradient=ar('UIGradient',{Parent=aj.wrap,Rotation=
-90,Color=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(18,18,18))
-,ColorSequenceKeypoint.new(0.45,Color3.fromRGB(12,12,12)),ColorSequenceKeypoint.
-new(1,Color3.fromRGB(8,8,8))}})c.edge=ar('UIStroke',{Parent=aj.wrap,
-ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.fromRGB(90,90,90),
-Transparency=0.75,Thickness=1})c.gradient:Destroy()c.edge:Destroy()c.edge=_G.
-_ae_glass(aj.wrap,26)c.corner.CornerRadius=UDim.new(1,0)local e=ar('UIScale',{
-Parent=aj.wrap})_G._currentScale=1 _G._getScale=function()return tonumber(_G.
-_currentScale)or 1 end c.clampPosition=function()local f=workspace.CurrentCamera
-local g=f and f.ViewportSize or Vector2.new(1280,720)local h=_G._getScale()local
-i=c.openW*h local j=c.openH*h local k=aj.wrap.Position local l,m=k.X.Scale*g.X+k
-.X.Offset,k.Y.Scale*g.Y+k.Y.Offset l=math.clamp(l,i/2+8,math.max(i/2+8,g.X-i/2-8
-))m=math.clamp(m,j+8,math.max(j+8,g.Y-8))aj.wrap.Position=UDim2.new(k.X.Scale,l-
-k.X.Scale*g.X,k.Y.Scale,m-k.Y.Scale*g.Y)end aj._updateScale=function()local f=
-workspace.CurrentCamera local g=f and f.ViewportSize or Vector2.new(1280,720)
-local h=math.max(0.1,math.min(1,(g.X-24)/c.openW,(g.Y-116)/c.openH))_G.
-_currentScale=h e.Scale=h c.clampPosition()if c.onScale then c.onScale(h)end if
-_G._floatingPanelScales then for i=#_G._floatingPanelScales,1,-1 do local j=_G.
-_floatingPanelScales[i]if type(j)=='table'and j.instance then if j.instance.
-Parent then j.instance.Scale=j.recompute()else table.remove(_G.
-_floatingPanelScales,i)end elseif j and j.Parent then j.Scale=h else table.
-remove(_G._floatingPanelScales,i)end end end end aj._updateScale()c.watchCamera=
-function()if c.cameraConnection then c.cameraConnection:Disconnect()end local f=
-workspace.CurrentCamera if f then c.cameraConnection=f:GetPropertyChangedSignal
-'ViewportSize':Connect(aj._updateScale)end aj._updateScale()end c.watchCamera()
-workspace:GetPropertyChangedSignal'CurrentCamera':Connect(c.watchCamera)c.deck=
-ar('Frame',{Parent=d})c.deck.Name='Deck'c.deck.AnchorPoint=Vector2.new(0,1)c.
-deck.Size=UDim2.fromOffset(1000,600)c.deck.BackgroundTransparency=1 c.deck.
-BorderSizePixel=0 c.deck.ZIndex=12 ar('UIScale',{Parent=c.deck})local f=ar(
-'CanvasGroup',{Parent=c.deck,GroupTransparency=1,Name='ContentPanel',AnchorPoint
-=Vector2.new(0,1),Position=UDim2.new(0,0,1,0)})f:SetAttribute('RestX',0)f:
-SetAttribute('RestY',0)f.Size=UDim2.fromOffset(aC+40,b+42)f.BackgroundColor3=
-Color3.new(1,1,1)f.BackgroundTransparency=1 local g=ar('Frame',{Parent=f,Name=
-'PanelSurface',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.new(1,1,1),
-BackgroundTransparency=aj.wrap.BackgroundTransparency,BorderSizePixel=0,Active=
-false,ZIndex=12})ar('UICorner',{Parent=g,CornerRadius=UDim.new(0,26)})ar(
-'UICorner',{Parent=f,CornerRadius=UDim.new(0,26)})local h=ar('UIGradient',{
-Parent=g,Color=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(26,
-26,26)),ColorSequenceKeypoint.new(0.45,Color3.fromRGB(19,19,19)),
-ColorSequenceKeypoint.new(1,Color3.fromRGB(12,12,12))},Rotation=90})local i=ar(
-'UIStroke',{Parent=f,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.
-new(1,1,1),Transparency=0.36,Thickness=c.edge.Thickness})ar('UIGradient',{Parent
-=i,Rotation=90,Color=ColorSequence.new(Color3.fromRGB(139,139,139),Color3.
-fromRGB(42,42,42))})pcall(function()ar('UIShadow',{Name='SurfaceGlow',BlurRadius
-=UDim.new(0,20),Color=Color3.new(1,1,1),Offset=UDim2.fromOffset(0,-8),Spread=
-UDim2.fromOffset(-4,-16),Transparency=0.9,ZIndex=-1,Parent=f})end)h:Destroy()i:
-Destroy()pcall(function()f.SurfaceGlow:Destroy()end)f.BackgroundTransparency=1 g
-.BackgroundTransparency=1 _G._ae_glass(f,32)f.BorderSizePixel=0 f.
-ClipsDescendants=true f.Visible=false f.ZIndex=12 ap.Parent=f ap.Position=UDim2.
-fromOffset(20,22)ap.Size=UDim2.fromOffset(aC,b)ap.Visible=false ap.ZIndex=16 ad.
-Parent=ap ae.Parent=ap av:Destroy()aj.shadow:Destroy()pcall(function()au.Visible
-=false aj._activeTabLabel.Visible=false aj._tdiv.Visible=false end)local j=ar(
-'Frame',{Parent=aj.wrap,Name='Navbar',AnchorPoint=Vector2.new(0.5,1),Position=
-UDim2.new(0.5,0,1,0),Size=UDim2.fromOffset(c.closedW,c.closedH),
-BackgroundTransparency=1,BorderSizePixel=0,ZIndex=50})aj.navIcons={}c.dragHandle
-=ar('TextButton',{Parent=f,Name='WindowDragHandle',Text='',AutoButtonColor=false
-,BackgroundTransparency=1,Position=UDim2.fromOffset(12,0)})c.dragHandle.Size=
-UDim2.new(1,-24,0,32)c.dragHandle.ZIndex=20 c.dragHandle.Visible=false local k=
-ar('Frame',{Parent=c.dragHandle,Name='Grip',AnchorPoint=Vector2.new(0.5,0.5),
-Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(34,3),BackgroundColor3=
-Color3.fromRGB(165,170,181),BackgroundTransparency=0.58,BorderSizePixel=0,ZIndex
-=21})ar('UICorner',{Parent=k,CornerRadius=UDim.new(1,0)})c.restOf=function(l)
-return UDim2.new(l:GetAttribute'RestXS'or 0,(l:GetAttribute'RestX'or 0)+(l:
-GetAttribute'DragDX'or 0),l:GetAttribute'RestYS'or 1,(l:GetAttribute'RestY'or 0)
-+(l:GetAttribute'DragDY'or 0))end c.setFade=function(l,m)if l:IsA'CanvasGroup'
-and not l:GetAttribute'NvFade'then l.GroupTransparency=m else _G._ae_frameFade(l
-,m)end end c.fadeOf=function(l)if l:IsA'CanvasGroup'and not l:GetAttribute
-'NvFade'then return l.GroupTransparency end return _G._ae_frameFadeOf(l)end c.
-snap=function(l,m)if not l then return end pcall(function()az(l,TweenInfo.new(0)
-,m)end)local n=l:GetAttribute'NvFade'for o,p in m do if not(n and o==
+t if not aa then aa={c=__modImpl()}a.cache.t=aa end return aa.c end end do
+local function __modImpl()return function(aa)local ab=aa.C local ac=aa.ICONS
+local ad=aa._globalBg local ae=aa._globalOv local af=aa._isMobile local ag=aa.
+_aeAny local ah=aa._aeClear local aj=aa._aeL local al=aa._ae_createTabFrame
+local am=aa._ae_ensureTabBuilt local an=aa._tabBuilt local ao=aa.builders local
+ap=aa.contentArea local aq=aa.contentFrames local ar=aa.createInstance local as=
+aa.hideMusicCover local au=aa.logo local av=aa.main local aw=aa.players local ax
+=aa.runService local ay=aa.saveSettings local az=aa.tween local aA=aa.
+tweenService local aB=aa.userInputService local aC,b=540,350 local c={closedW=
+304,closedH=52,openW=580,openH=476,expanded=false,token=0,hoverToken=0,motion=
+TweenInfo.new(0.3,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),openMotion=
+TweenInfo.new(0.24,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),closeMotion=
+TweenInfo.new(0.18,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),fadeMotion=
+TweenInfo.new(0.18,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),hoverMotion=
+TweenInfo.new(0.12,Enum.EasingStyle.Quad,Enum.EasingDirection.Out)}local d=ar(
+'ScreenGui',{Name='AE_WrapBar',IgnoreGuiInset=true,ResetOnSpawn=false,
+ZIndexBehavior=Enum.ZIndexBehavior.Sibling,DisplayOrder=55})_G.
+_ae_stealthParent(d)d.Destroying:Connect(_G._ae_previewCleanup)aj.wrap=ar(
+'Frame',{Parent=d,Name='Wrap'})aj.wrap:SetAttribute('Expanded',false)aj.wrap.
+AnchorPoint=Vector2.new(0.5,1)aj.wrap.Position=UDim2.new(0.5,0,1,-24)aj.wrap.
+Size=UDim2.fromOffset(c.closedW,c.closedH)aj.wrap.BackgroundColor3=Color3.new(1,
+1,1)aj.wrap.BackgroundTransparency=0.06 aj.wrap.BorderSizePixel=0 aj.wrap.
+ClipsDescendants=false aj.wrap.Active=true aj.wrap.ZIndex=11 aj.wrap.Visible=
+false c.corner=ar('UICorner',{Parent=aj.wrap,CornerRadius=UDim.new(1,0)})c.
+gradient=ar('UIGradient',{Parent=aj.wrap,Rotation=90,Color=ColorSequence.new{
+ColorSequenceKeypoint.new(0,Color3.fromRGB(18,18,18)),ColorSequenceKeypoint.new(
+0.45,Color3.fromRGB(12,12,12)),ColorSequenceKeypoint.new(1,Color3.fromRGB(8,8,8)
+)}})c.edge=ar('UIStroke',{Parent=aj.wrap,ApplyStrokeMode=Enum.ApplyStrokeMode.
+Border,Color=Color3.fromRGB(90,90,90),Transparency=0.75,Thickness=1})c.gradient:
+Destroy()c.edge:Destroy()c.edge=_G._ae_glass(aj.wrap,26)c.corner.CornerRadius=
+UDim.new(1,0)local e=ar('UIScale',{Parent=aj.wrap})_G._currentScale=1 _G.
+_getScale=function()return tonumber(_G._currentScale)or 1 end c.clampPosition=
+function()local f=workspace.CurrentCamera local g=f and f.ViewportSize or
+Vector2.new(1280,720)local h=_G._getScale()local i=c.openW*h local j=c.openH*h
+local k=aj.wrap.Position local l,m=k.X.Scale*g.X+k.X.Offset,k.Y.Scale*g.Y+k.Y.
+Offset l=math.clamp(l,i/2+8,math.max(i/2+8,g.X-i/2-8))m=math.clamp(m,j+8,math.
+max(j+8,g.Y-8))aj.wrap.Position=UDim2.new(k.X.Scale,l-k.X.Scale*g.X,k.Y.Scale,m-
+k.Y.Scale*g.Y)end aj._updateScale=function()local f=workspace.CurrentCamera
+local g=f and f.ViewportSize or Vector2.new(1280,720)local h=math.max(0.1,math.
+min(1,(g.X-24)/c.openW,(g.Y-116)/c.openH))_G._currentScale=h e.Scale=h c.
+clampPosition()if c.onScale then c.onScale(h)end if _G._floatingPanelScales then
+for i=#_G._floatingPanelScales,1,-1 do local j=_G._floatingPanelScales[i]if
+type(j)=='table'and j.instance then if j.instance.Parent then j.instance.Scale=j
+.recompute()else table.remove(_G._floatingPanelScales,i)end elseif j and j.
+Parent then j.Scale=h else table.remove(_G._floatingPanelScales,i)end end end
+end aj._updateScale()c.watchCamera=function()if c.cameraConnection then c.
+cameraConnection:Disconnect()end local f=workspace.CurrentCamera if f then c.
+cameraConnection=f:GetPropertyChangedSignal'ViewportSize':Connect(aj.
+_updateScale)end aj._updateScale()end c.watchCamera()workspace:
+GetPropertyChangedSignal'CurrentCamera':Connect(c.watchCamera)c.deck=ar('Frame',
+{Parent=d})c.deck.Name='Deck'c.deck.AnchorPoint=Vector2.new(0,1)c.deck.Size=
+UDim2.fromOffset(1000,600)c.deck.BackgroundTransparency=1 c.deck.BorderSizePixel
+=0 c.deck.ZIndex=12 ar('UIScale',{Parent=c.deck})local f=ar('CanvasGroup',{
+Parent=c.deck,GroupTransparency=1,Name='ContentPanel',AnchorPoint=Vector2.new(0,
+1),Position=UDim2.new(0,0,1,0)})f:SetAttribute('RestX',0)f:SetAttribute('RestY',
+0)f.Size=UDim2.fromOffset(aC+40,b+42)f.BackgroundColor3=Color3.new(1,1,1)f.
+BackgroundTransparency=1 local g=ar('Frame',{Parent=f,Name='PanelSurface',Size=
+UDim2.fromScale(1,1),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=
+aj.wrap.BackgroundTransparency,BorderSizePixel=0,Active=false,ZIndex=12})ar(
+'UICorner',{Parent=g,CornerRadius=UDim.new(0,26)})ar('UICorner',{Parent=f,
+CornerRadius=UDim.new(0,26)})local h=ar('UIGradient',{Parent=g,Color=
+ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(26,26,26)),
+ColorSequenceKeypoint.new(0.45,Color3.fromRGB(19,19,19)),ColorSequenceKeypoint.
+new(1,Color3.fromRGB(12,12,12))},Rotation=90})local i=ar('UIStroke',{Parent=f,
+ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.new(1,1,1),Transparency
+=0.36,Thickness=c.edge.Thickness})ar('UIGradient',{Parent=i,Rotation=90,Color=
+ColorSequence.new(Color3.fromRGB(139,139,139),Color3.fromRGB(42,42,42))})pcall(
+function()ar('UIShadow',{Name='SurfaceGlow',BlurRadius=UDim.new(0,20),Color=
+Color3.new(1,1,1),Offset=UDim2.fromOffset(0,-8),Spread=UDim2.fromOffset(-4,-16),
+Transparency=0.9,ZIndex=-1,Parent=f})end)h:Destroy()i:Destroy()pcall(function()f
+.SurfaceGlow:Destroy()end)f.BackgroundTransparency=1 g.BackgroundTransparency=1
+_G._ae_glass(f,32)f.BorderSizePixel=0 f.ClipsDescendants=true f.Visible=false f.
+ZIndex=12 ap.Parent=f ap.Position=UDim2.fromOffset(20,22)ap.Size=UDim2.
+fromOffset(aC,b)ap.Visible=false ap.ZIndex=16 ad.Parent=ap ae.Parent=ap av:
+Destroy()aj.shadow:Destroy()pcall(function()au.Visible=false aj._activeTabLabel.
+Visible=false aj._tdiv.Visible=false end)local j=ar('Frame',{Parent=aj.wrap,Name
+='Navbar',AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,0),Size=
+UDim2.fromOffset(c.closedW,c.closedH),BackgroundTransparency=1,BorderSizePixel=0
+,ZIndex=50})aj.navIcons={}c.dragHandle=ar('TextButton',{Parent=f,Name=
+'WindowDragHandle',Text='',AutoButtonColor=false,BackgroundTransparency=1,
+Position=UDim2.fromOffset(12,0)})c.dragHandle.Size=UDim2.new(1,-24,0,32)c.
+dragHandle.ZIndex=20 c.dragHandle.Visible=false local k=ar('Frame',{Parent=c.
+dragHandle,Name='Grip',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
+fromScale(0.5,0.5),Size=UDim2.fromOffset(34,3),BackgroundColor3=Color3.fromRGB(
+165,170,181),BackgroundTransparency=0.58,BorderSizePixel=0,ZIndex=21})ar(
+'UICorner',{Parent=k,CornerRadius=UDim.new(1,0)})c.restOf=function(l)return
+UDim2.new(l:GetAttribute'RestXS'or 0,(l:GetAttribute'RestX'or 0)+(l:GetAttribute
+'DragDX'or 0),l:GetAttribute'RestYS'or 1,(l:GetAttribute'RestY'or 0)+(l:
+GetAttribute'DragDY'or 0))end c.setFade=function(l,m)if l:IsA'CanvasGroup'and
+not l:GetAttribute'NvFade'then l.GroupTransparency=m else _G._ae_frameFade(l,m)
+end end c.fadeOf=function(l)if l:IsA'CanvasGroup'and not l:GetAttribute'NvFade'
+then return l.GroupTransparency end return _G._ae_frameFadeOf(l)end c.snap=
+function(l,m)if not l then return end pcall(function()az(l,TweenInfo.new(0),m)
+end)local n=l:GetAttribute'NvFade'for o,p in m do if not(n and o==
 'GroupTransparency')then pcall(function()l[o]=p end)end end end c.rimTo=function
 (l,m,n)local o=l:FindFirstChild'Rim'if not o then return end if n then pcall(
 function()az(o,n,{Transparency=m})end)else c.snap(o,{Transparency=m})end end c.
@@ -4043,8 +4049,8 @@ function()local m={}for n=1,7 do if aj.tabHidden[n]then m[#m+1]=n end end return
 m end aj.firstTab=function()local m=aj.startTab if m>=1 and not aj.tabHidden[m]
 then return m end return c.tabList()[1]or 6 end c.paintNavigation=function(m)
 local n=TweenInfo.new(0.38,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local
-o,p,q,r=c.dock.pad for s,t in aj.navIcons do t.button.Visible=not aj.tabHidden[s
-]end for s,t in c.tabList()do local w=aj.navIcons[t]local x=t==aj.activeIndex
+o,p,q,r=(c.dock.pad)for s,t in aj.navIcons do t.button.Visible=not aj.tabHidden[
+s]end for s,t in c.tabList()do local w=aj.navIcons[t]local x=t==aj.activeIndex
 and c.expanded local y=x and w.wide or c.dock.w if w.layoutTween then w.
 layoutTween:Cancel()end local z={Size=UDim2.fromOffset(y,c.dock.h),Position=
 UDim2.fromOffset(o,c.dock.pad)}if m then w.button.Size=z.Size w.button.Position=
@@ -4135,9 +4141,9 @@ _G._ae_lazyFluent(E,({'home','apps','people','note','code','settings','sparkle'}
 Parent=D,BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=12,Text=B,
 TextColor3=p,TextTransparency=1,TextXAlignment=Enum.TextXAlignment.Left,
 AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,36,0.5,0),Size=UDim2.
-fromOffset(C+4,16),ZIndex=54})local G,H,I=false,false,false local J={}local 
-function animate(K,L,M,N,Q)if J[K]then J[K]:Cancel()end if Q then local R=_G.
-_ae_propertyTweens[L]if R then for S in N do local T=R[S]if T then pcall(
+fromOffset(C+4,16),ZIndex=54})local G,H,I=false,false,false local J={}
+local function animate(K,L,M,N,Q)if J[K]then J[K]:Cancel()end if Q then local R=
+_G._ae_propertyTweens[L]if R then for S in N do local T=R[S]if T then pcall(
 function()T:Cancel()end)for U,V in R do if V==T then R[U]=nil end end end end
 end for S,T in N do L[S]=T end else J[K]=az(L,M,N)end end local function paint(K
 )local L=(H or I)and not G animate('fill',D,r,{BackgroundTransparency=L and 0.92
@@ -4160,7 +4166,7 @@ return a.q(){createInstance=ar,pill=c,runService=ax,tween=az,wrapSg=d}end)();(
 function()return a.r(){C=ab,_aeL=aj,createInstance=ar,pill=c,players=aw,wrapSg=d
 }end)()xpcall(function()return a.s(){C=ab,_aeL=aj,createInstance=ar,pill=c,
 players=aw,runService=ax,tween=az,userInputService=aB,wrapSg=d}end,function(m)
-warn('Aetheris widgets: '..tostring(m))end)do local m,n,o={},{},{}local function 
+warn('Aetheris widgets: '..tostring(m))end)do local m,n,o={},{},{}local function
 warmPanel(p)if an[p]or not ao[p]then return end if not aq[p]or not aq[p].Parent
 then al(p,false)end am(p)local q=aq[p]if q and aj.activeIndex~=p then q.Visible=
 false end end _G._ae_buildTab=function(p)if type(p)~='number'or p<=1 then return
@@ -4241,7 +4247,7 @@ menuWall,TweenInfo.new(0),{ImageTransparency=1})end)end if c.decks then for m,n
 in c.decks do for o,p in n do p.Visible=false pcall(function()c.shadowTo(p,1,
 TweenInfo.new(0.05))end)end end end local m={}for n in aq do m[#m+1]=n end for n
 ,o in m do aj._ae_unloadTab(o)end aj.activeIndex=0 end end)do local m,n,o local
-p={}local function stop()m=nil n=nil o=nil c.dragging=false end local function 
+p={}local function stop()m=nil n=nil o=nil c.dragging=false end local function
 begin(q)if not aj.wrap.Visible or(_cs and _cs._aeDragOwner)then return end if q.
 UserInputType~=Enum.UserInputType.MouseButton1 and q.UserInputType~=Enum.
 UserInputType.Touch then return end m=q n=Vector2.new(q.Position.X,q.Position.Y)
@@ -4261,8 +4267,8 @@ stop))table.insert(p,aj.wrap:GetPropertyChangedSignal'Visible':Connect(function(
 __modImpl())local aa=a.cache.u if not aa then aa={c=__modImpl()}a.cache.u=aa end
 return aa.c end end do local function __modImpl()return function(aa)local ab=aa.
 _isMobile local ac=aa._aeL local ad=aa.userInputService local ae=24 local af=999
-local ag=0.35 local ah local aj=false local al=0 local am=false local function 
-canSetFps()return not ab and typeof(setfpscap)=='function'end local function 
+local ag=0.35 local ah local aj=false local al=0 local am=false local function
+canSetFps()return not ab and typeof(setfpscap)=='function'end local function
 sanitizeCap(an)if typeof(an)~='number'or an~=an or an==math.huge or an==-math.
 huge then return nil end if an<=0 then return af end if an>1000 then return af
 end return math.floor(an+0.5)end local an local function readFpsCap()if typeof(
@@ -4401,15 +4407,15 @@ Parent then local az=ad.wrap.Parent:FindFirstChild'Corner_bl'addGui(az and az:
 FindFirstChild'ContentPanel',av,an)addGui(ad.wrap,av,an)end local az=ae and ae:
 FindFirstChild'NotifyContainer'if az then for aA,aB in az:GetChildren()do if aB:
 IsA'GuiObject'then addGui(aB,av,an)end end end for aA,aB in ac do addGui(aB,aw,0
-)end local aA=math.max(ah-aq-al,al)local aB=math.max(aj-au-al,am)local function 
+)end local aA=math.max(ah-aq-al,al)local aB=math.max(aj-au-al,am)local function
 farCorner(aC,b)local c=aC<ah*0.14 local d=aC+aq>ah*0.86 local e=b<aj*0.14 local
 f=b+au>aj*0.86 return(c or d)and(e or f)end local function pageOverlap(aC,b)
-local c=0 for d=1,#av do c=c+overlapArea(aC,b,aq,au,av[d])end return c end local 
-function softOverlap(aC,b)local c=0 for d=1,#aw do c=c+overlapArea(aC,b,aq,au,aw
-[d])end return c end local aC,b=al,ah-al local c=aj for d=1,#av do local e=av[d]
-if e.y<aj*0.78 then c=math.min(c,e.y)local f=e.x+e.w*0.5 if f<ah*0.5 then aC=
-math.max(aC,e.x+e.w)else b=math.min(b,e.x)end end end local d=math.clamp((aj-au)
-*0.4,am,aB)local e=(ah-aq)*0.5 if b-aC>48 then e=aC+(b-aC-aq)*0.5 end e=math.
+local c=0 for d=1,#av do c=c+overlapArea(aC,b,aq,au,av[d])end return c end
+local function softOverlap(aC,b)local c=0 for d=1,#aw do c=c+overlapArea(aC,b,aq
+,au,aw[d])end return c end local aC,b=al,ah-al local c=aj for d=1,#av do local e
+=av[d]if e.y<aj*0.78 then c=math.min(c,e.y)local f=e.x+e.w*0.5 if f<ah*0.5 then
+aC=math.max(aC,e.x+e.w)else b=math.min(b,e.x)end end end local d=math.clamp((aj-
+au)*0.4,am,aB)local e=(ah-aq)*0.5 if b-aC>48 then e=aC+(b-aC-aq)*0.5 end e=math.
 clamp(e,al,aA)local f=#aw local g=f%4 local h=(math.floor(f/4)%2==0)and 1 or-1
 local i=math.clamp(e+h*g*36,al,aA)local j=math.clamp(d+(f%3)*28,am,aB)local k={}
 local function push(l,m)l=math.clamp(tonumber(l)or e,al,aA)m=math.clamp(
@@ -4418,14 +4424,14 @@ push(i,j)push(e,d)if c<aj then push(e,c-au-an)push(i,c-au-an)end push(e,d-72)
 push(e,d+64)push(e-72,d)push(e+72,d)push(e-36,d-48)push(e+36,d+40)local l=math.
 max(al,ah*0.18)local m=math.max(al,aj*0.16)local n=math.min(aA,ah*0.82-aq)local
 o=math.min(aB,aj*0.72-au)if n<l then l,n=al,aA end if o<m then m,o=al,aB end for
-p=0,4 do for q=0,4 do push(l+(n-l)*(q/4),m+(o-m)*(p/4))end end local function 
+p=0,4 do for q=0,4 do push(l+(n-l)*(q/4),m+(o-m)*(p/4))end end local function
 apply(p,q)ab.AnchorPoint=Vector2.new(0,0)ab.Position=UDim2.new(0,math.floor(p+
 0.5),0,math.floor(q+0.5))end for p=1,#k do local q=k[p]if pageOverlap(q.x,q.y)<=
 8 then apply(q.x,q.y)return end end local p,q,r=k[1]or{x=e,y=d},math.huge,math.
 huge for s=1,#k do local t=k[s]local w=pageOverlap(t.x,t.y)local x=softOverlap(t
 .x,t.y)if w<q-24 or(math.abs(w-q)<=24 and x<r)then p,q,r=t,w,x end end apply(p.x
 ,p.y)end end function a.y():typeof(__modImpl())local aa=a.cache.y if not aa then
-aa={c=__modImpl()}a.cache.y=aa end return aa.c end end do local function 
+aa={c=__modImpl()}a.cache.y=aa end return aa.c end end do local function
 __modImpl()return function(aa)local ab=aa._globalBg local ac=aa._globalOv local
 ad=aa._aeL local ae=aa.createInstance local af=aa.saveSettings local ag=0.35
 local ah=ad.uiOpSaved or{}local aj={main=math.clamp(tonumber(ah.main)or 0.92,ag,
@@ -4474,14 +4480,14 @@ Offset)if aq<8 or ar<8 then return end if ao:IsA'Frame'or ao:IsA'GuiButton'then
 local as=ao:FindFirstChildOfClass'UIGradient'if as then if as.Name~='Body'then
 local au=as.Color.Keypoints if lum(ao.BackgroundColor3)*math.max(lum(au[1].Value
 ),lum(au[#au].Value))<0.35 then paintGrad(as,aj[ap]or 1)end end else an(ao,
-'BackgroundTransparency',ap,lum(ao.BackgroundColor3)<0.35)end end end local 
-function apply()if aj.main>=0.999 and aj.pop>=0.999 and not aj.touched then
-return end aj.touched=true for ao in aj.orig do if not ao.Parent then aj.orig[ao
-]=nil end end for ao,ap in aj.own do if not ao.Parent or not ap.Parent then aj.
-own[ao]=nil end end for ao in ad.popRoots do if not ao.Parent then ad.popRoots[
-ao]=nil end end local ao={}for ap in(_G._ae_glassParts or{})do local aq=ap.
-Parent if aq then local ar=groupOf(aq)if ar then paintGrad(ap,aj[ar])ao[#ao+1]={
-aq,ar}end end end local ap={}for aq,ar in ao do local as=ar[1].Name==
+'BackgroundTransparency',ap,lum(ao.BackgroundColor3)<0.35)end end end
+local function apply()if aj.main>=0.999 and aj.pop>=0.999 and not aj.touched
+then return end aj.touched=true for ao in aj.orig do if not ao.Parent then aj.
+orig[ao]=nil end end for ao,ap in aj.own do if not ao.Parent or not ap.Parent
+then aj.own[ao]=nil end end for ao in ad.popRoots do if not ao.Parent then ad.
+popRoots[ao]=nil end end local ao={}for ap in(_G._ae_glassParts or{})do local aq
+=ap.Parent if aq then local ar=groupOf(aq)if ar then paintGrad(ap,aj[ar])ao[#ao+
+1]={aq,ar}end end end local ap={}for aq,ar in ao do local as=ar[1].Name==
 'UtilitySurface'and ar[1].Parent or ar[1]if as and not ap[as]then ap[as]=true
 for au,av in as:GetChildren()do if al[av.Name]and av:IsA'GuiObject'then
 paintLayer(av,aj[ar[2] ])end end end end for aq,ar in ao do local as=ar[1]:
@@ -4513,8 +4519,8 @@ _G._ae_applyUiOpacity=queue _G._ae_applyUiOpacitySoon=aj.soon local ao,ap=_G.
 _ae_glass,_G._ae_utilitySurface _G._ae_glass=function(...)local aq=ao(...)queue(
 )return aq end _G._ae_utilitySurface=function(...)local aq=ap(...)queue()return
 aq end queue()end end function a.z():typeof(__modImpl())local aa=a.cache.z if
-not aa then aa={c=__modImpl()}a.cache.z=aa end return aa.c end end do local 
-function __modImpl()return function(aa,ab,ac,ad,ae,af,ag,ah)local aj=aa.
+not aa then aa={c=__modImpl()}a.cache.z=aa end return aa.c end end do
+local function __modImpl()return function(aa,ab,ac,ad,ae,af,ag,ah)local aj=aa.
 createInstance local al=_G._ae_cfg local am=al and al.key(ab,ac)local an=ag
 local ao=ad if am then ad=math.clamp(tonumber(al.read(am,ad))or ad,ae,af)ag=
 function(ap)if an then an(ap)end al.write(am,ap)end end local ap=math.clamp(math
@@ -4542,25 +4548,25 @@ return aa.c end end do local function __modImpl()return function(aa)local ab=aa.
 _aeL local ac=aa.players local ad=aa.runService local ae=aa.reg local af=aa.
 getRootPart local ag=aa.makeFloatingPanel local ah=aa.makePanelTitleBar local aj
 =aa.tween local al=aa.C local am=game:GetService'HttpService'local an={locations
-={},maxLocations=50,autoSave=true}local ao='Aetheris/teleports.json'local 
-function loadLocations()pcall(function()if isfile and isfile(ao)then local ap=
-readfile(ao)local aq,ar=pcall(am.JSONDecode,am,ap)if aq and type(ar)=='table'
+={},maxLocations=50,autoSave=true}local ao='Aetheris/teleports.json'
+local function loadLocations()pcall(function()if isfile and isfile(ao)then local
+ap=readfile(ao)local aq,ar=pcall(am.JSONDecode,am,ap)if aq and type(ar)=='table'
 then an.locations=ar end end end)end local function saveLocations()if not an.
 autoSave then return end pcall(function()if not isfolder'Aetheris'then
-makefolder'Aetheris'end writefile(ao,am:JSONEncode(an.locations))end)end local 
-function addLocation(ap,aq,ar)if#an.locations>=an.maxLocations then table.
+makefolder'Aetheris'end writefile(ao,am:JSONEncode(an.locations))end)end
+local function addLocation(ap,aq,ar)if#an.locations>=an.maxLocations then table.
 remove(an.locations,1)end local as={id=#an.locations+1,name=ap,position={aq.X,aq
 .Y,aq.Z},description=ar or'',timestamp=os.time(),gameId=game.PlaceId,gameName=
 game:GetService'MarketplaceService':GetProductInfo(game.PlaceId).Name or
-'Unknown'}an.locations[#an.locations+1]=as saveLocations()return as end local 
-function removeLocation(ap)for aq,ar in ipairs(an.locations)do if ar.id==ap then
-table.remove(an.locations,aq)saveLocations()return true end end return false end
-local function teleportTo(ap)for aq,ar in ipairs(an.locations)do if ar.id==ap
-then local as=ac.LocalPlayer.Character local au=as and af(as)if au then local av
-=CFrame.new(ar.position[1],ar.position[2],ar.position[3])au.CFrame=av ab.notify(
-'TeleportHistory','Teleported to '..ar.name)return true end end end return false
-end local function getCurrentPosition()local ap=ac.LocalPlayer.Character local
-aq=ap and af(ap)if aq then return aq.Position end return nil end
+'Unknown'}an.locations[#an.locations+1]=as saveLocations()return as end
+local function removeLocation(ap)for aq,ar in ipairs(an.locations)do if ar.id==
+ap then table.remove(an.locations,aq)saveLocations()return true end end return
+false end local function teleportTo(ap)for aq,ar in ipairs(an.locations)do if ar
+.id==ap then local as=ac.LocalPlayer.Character local au=as and af(as)if au then
+local av=CFrame.new(ar.position[1],ar.position[2],ar.position[3])au.CFrame=av ab
+.notify('TeleportHistory','Teleported to '..ar.name)return true end end end
+return false end local function getCurrentPosition()local ap=ac.LocalPlayer.
+Character local aq=ap and af(ap)if aq then return aq.Position end return nil end
 _initTeleportHistoryPanel=function()if _G._teleportHistoryPanel then return end
 local ap=ag(340,420,0.5,0.45)ap.Name='TeleportHistoryPanel'ap.
 BackgroundTransparency=0 _G._teleportHistoryPanel=ap local aq=ah(ap,
@@ -4648,17 +4654,17 @@ then return'ammo'elseif aq:find'med'or aq:find'health'or aq:find'heal'or aq:find
 'vest'or aq:find'helmet'or aq:find'shield'then return'armor'elseif aq:find'coin'
 or aq:find'money'or aq:find'cash'or aq:find'gold'or aq:find'gem'or aq:find
 'currency'then return'currency'end return'tools'elseif ap:IsA'VehicleSeat'then
-return'vehicles'elseif ap:IsA'Seat'then return'seats'end return'custom'end local 
-function shouldTrack(ap)if not ap or not ap.Parent then return false end local
-aq=getCategory(ap)if aq=='custom'then for ar,as in ipairs(am.filters.custom)do
-if ap.Name:lower():find(as:lower(),1,true)then return true end end return false
-end return am.filters[aq]==true end local function createESP(ap)if am.espObjects
-[ap]then return end local aq=getCategory(ap)local ar=an[aq]local as=ao[aq]local
-au=ap:IsA'Model'and ap:FindFirstChildWhichIsA'BasePart'or ap if not au or not au
-:IsA'BasePart'then return end local av=ah('BillboardGui',{Name='AE_ItemESP',
-Adornee=au,Size=UDim2.fromOffset(120,40),StudsOffset=Vector3.new(0,3,0),
-AlwaysOnTop=true,MaxDistance=am.settings.maxDistance,Enabled=true})local aw=ah(
-'Frame',{Parent=av,BackgroundColor3=Color3.fromRGB(20,20,20),
+return'vehicles'elseif ap:IsA'Seat'then return'seats'end return'custom'end
+local function shouldTrack(ap)if not ap or not ap.Parent then return false end
+local aq=getCategory(ap)if aq=='custom'then for ar,as in ipairs(am.filters.
+custom)do if ap.Name:lower():find(as:lower(),1,true)then return true end end
+return false end return am.filters[aq]==true end local function createESP(ap)if
+am.espObjects[ap]then return end local aq=getCategory(ap)local ar=an[aq]local as
+=ao[aq]local au=ap:IsA'Model'and ap:FindFirstChildWhichIsA'BasePart'or ap if not
+au or not au:IsA'BasePart'then return end local av=ah('BillboardGui',{Name=
+'AE_ItemESP',Adornee=au,Size=UDim2.fromOffset(120,40),StudsOffset=Vector3.new(0,
+3,0),AlwaysOnTop=true,MaxDistance=am.settings.maxDistance,Enabled=true})local aw
+=ah('Frame',{Parent=av,BackgroundColor3=Color3.fromRGB(20,20,20),
 BackgroundTransparency=0.2,BorderSizePixel=0,Size=UDim2.fromScale(1,1),ZIndex=10
 })ah('UICorner',{Parent=aw,CornerRadius=UDim.new(0,6)})local ax=ah('UIStroke',{
 Parent=aw,Color=ar,Thickness=1.5,Transparency=0})local ay=ah('ImageLabel',{
@@ -4687,10 +4693,10 @@ Color3.fromHSV(aw,1,1)au.stroke.Color=ax au.iconLabel.ImageColor3=ax au.
 nameLabel.TextColor3=ax else au.stroke.Color=au.color au.iconLabel.ImageColor3=
 au.color au.nameLabel.TextColor3=au.color end else au.billboard.Enabled=false
 end end end end local function scanWorkspace()for ap,aq in ae:GetDescendants()do
-if shouldTrack(aq)and not am.espObjects[aq]then createESP(aq)end end end local 
-function startItemESP()if am.renderConn then return end am.enabled=true am.conn=
-ae.DescendantAdded:Connect(function(ap)task.wait(0.1)if shouldTrack(ap)then
-createESP(ap)end end)am.renderConn=af.RenderStepped:Connect(updateESP)
+if shouldTrack(aq)and not am.espObjects[aq]then createESP(aq)end end end
+local function startItemESP()if am.renderConn then return end am.enabled=true am
+.conn=ae.DescendantAdded:Connect(function(ap)task.wait(0.1)if shouldTrack(ap)
+then createESP(ap)end end)am.renderConn=af.RenderStepped:Connect(updateESP)
 scanWorkspace()ab.notify('ItemESP','Enabled')end local function stopItemESP()if
 am.conn then am.conn:Disconnect()am.conn=nil end if am.renderConn then am.
 renderConn:Disconnect()am.renderConn=nil end for ap in pairs(am.espObjects)do
@@ -4769,7 +4775,7 @@ FindFirstChild'Received'and aq.Received:GetValue()or 0 ap.ping=aq:FindFirstChild
 'ServerStatsItem'and aq.ServerStatsItem:FindFirstChild'Data Ping'and aq.
 ServerStatsItem['Data Ping']:GetValue()or 0 ap.packetLoss=aq:FindFirstChild
 'ServerStatsItem'and aq.ServerStatsItem:FindFirstChild'Packet Loss'and aq.
-ServerStatsItem['Packet Loss']:GetValue()or 0 end)return ap end local function 
+ServerStatsItem['Packet Loss']:GetValue()or 0 end)return ap end local function
 getPerformanceStats()local ap={}pcall(function()local aq=an.Performance ap.fps=1
 /ae.RenderStepped:Wait()ap.frameTime=ae.RenderStepped:Wait()*1000 ap.memory=an:
 GetTotalMemoryUsageMb()if aq then ap.heartbeat=aq:FindFirstChild'HeartbeatTime'
@@ -4780,7 +4786,7 @@ aq.RenderTime:GetValue()or 0 end end)return ap end local function getPlayerList(
 MembershipType.Name,team=ar.Team and ar.Team.Name or'None',teamColor=ar.Team and
 ar.TeamColor.Color or Color3.new(1,1,1)}pcall(function()as.friends=ar:
 IsFriendsWith(ac.LocalPlayer.UserId)end)table.insert(ap,as)end table.sort(ap,
-function(aq,ar)return aq.name<ar.name end)return ap end local function 
+function(aq,ar)return aq.name<ar.name end)return ap end local function
 refreshAll()ao.serverInfo=getServerInfo()ao.gameInfo=getGameInfo()ao.playerList=
 getPlayerList()ao.networkStats=getNetworkStats()ao.performanceStats=
 getPerformanceStats()end local function copyJobId()local ap=game.JobId if
@@ -4859,15 +4865,15 @@ _serverStatsPanel.Visible=not _G._serverStatsPanel.Visible end end)af('jobid',
 'List all players in server','',{'plist'},function()for ap,aq in ac:GetPlayers()
 do ab.notify('PlayerList',aq.DisplayName..' (@'..aq.Name..') - '..aq.AccountAge
 ..' days',5)end end)end end function a.D():typeof(__modImpl())local aa=a.cache.D
-if not aa then aa={c=__modImpl()}a.cache.D=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local ab=aa._aeL local ac=aa.players
-local ae=aa.runService local af=aa.userInputService local ag=aa.reg local ah=aa.
-makeFloatingPanel local aj=aa.makePanelTitleBar local al=aa.C local am=aa.tween
-local an={enabled=false,conn=nil,renderConn=nil,clickInterval=0.1,clickType=
-'left',holdMode=false,randomize=false,minInterval=0.05,maxInterval=0.2,keybind=
-nil,keybindConn=nil,clickCount=0,targetPosition=nil,followMouse=true}local 
-function doClick()local ao=game:GetService'VirtualInputManager'if not ao then
-return end local ap=an.targetPosition if an.followMouse then local aq=ac.
+if not aa then aa={c=__modImpl()}a.cache.D=aa end return aa.c end end do
+local function __modImpl()return function(aa)local ab=aa._aeL local ac=aa.
+players local ae=aa.runService local af=aa.userInputService local ag=aa.reg
+local ah=aa.makeFloatingPanel local aj=aa.makePanelTitleBar local al=aa.C local
+am=aa.tween local an={enabled=false,conn=nil,renderConn=nil,clickInterval=0.1,
+clickType='left',holdMode=false,randomize=false,minInterval=0.05,maxInterval=0.2
+,keybind=nil,keybindConn=nil,clickCount=0,targetPosition=nil,followMouse=true}
+local function doClick()local ao=game:GetService'VirtualInputManager'if not ao
+then return end local ap=an.targetPosition if an.followMouse then local aq=ac.
 LocalPlayer:GetMouse()ap=Vector2.new(aq.X,aq.Y)end if not ap then return end if
 an.clickType=='left'then ao:SendMouseButtonEvent(ap.X,ap.Y,0,true,game,0)task.
 wait(0.01)ao:SendMouseButtonEvent(ap.X,ap.Y,0,false,game,0)elseif an.clickType==
@@ -4876,9 +4882,9 @@ SendMouseButtonEvent(ap.X,ap.Y,1,false,game,0)elseif an.clickType=='middle'then
 ao:SendMouseButtonEvent(ap.X,ap.Y,2,true,game,0)task.wait(0.01)ao:
 SendMouseButtonEvent(ap.X,ap.Y,2,false,game,0)end an.clickCount=an.clickCount+1
 end local function getInterval()if an.randomize then return math.random()*(an.
-maxInterval-an.minInterval)+an.minInterval end return an.clickInterval end local 
-function startAutoClicker()if an.enabled then return end if not game:GetService
-'VirtualInputManager'then ab.notify('AutoClicker',
+maxInterval-an.minInterval)+an.minInterval end return an.clickInterval end
+local function startAutoClicker()if an.enabled then return end if not game:
+GetService'VirtualInputManager'then ab.notify('AutoClicker',
 'VirtualInputManager not available')return end an.enabled=true an.clickCount=0
 if an.holdMode then an.renderConn=ae.RenderStepped:Connect(function()if not an.
 enabled then return end doClick()task.wait(getInterval())end)else an.conn=task.
@@ -4950,7 +4956,7 @@ local aq=tonumber(ao[3])if ap and aq and ap>0 and aq>=ap then an.minInterval=ap
 an.maxInterval=aq an.randomize=true ab.notify('AutoClicker','Random interval: '
 ..ap..'s - '..aq..'s')else ab.notify('AutoClicker','Usage: acrandom <min> <max>'
 )end end)end end function a.E():typeof(__modImpl())local aa=a.cache.E if not aa
-then aa={c=__modImpl()}a.cache.E=aa end return aa.c end end do local function 
+then aa={c=__modImpl()}a.cache.E=aa end return aa.c end end do local function
 __modImpl()local function antiAFK(aa)local ab=aa._aeL local ac=aa.players local
 ae=aa.runService local ag=aa.reg local ah=aa.userInputService local aj=aa.
 makeFloatingPanel local al=aa.makePanelTitleBar local am=aa.tween local an=aa.C
@@ -4973,7 +4979,7 @@ Connect(function()if tick()-lastActivity>=as then simulateActivity()end end)aq=
 true updateStatus()end local function stopAntiAFK()if au then au:Disconnect()au=
 nil end aq=false updateStatus()end local function updateStatus()if ax then ax.
 Text='Status: '..(aq and'ACTIVE'or'INACTIVE')ax.TextColor3=aq and Color3.
-fromRGB(100,255,100)or Color3.fromRGB(255,100,100)end end local function 
+fromRGB(100,255,100)or Color3.fromRGB(255,100,100)end end local function
 createPanel()aw=aj{title='Anti AFK',size=UDim2.new(0,320,0,280),position=UDim2.
 new(0.5,-160,0.5,-140),_aeL=ab}local aA=aw.Content local aB=ao('Frame',{Name=
 'StatusFrame',Size=UDim2.new(1,-20,0,50),Position=UDim2.new(0,10,0,10),
@@ -5173,21 +5179,21 @@ local function networkProfiler(aa)local ab=aa._aeL local ac=aa.players local ag=
 aa.runService local ah=aa.reg local aj=aa.stats local am=aa.makeFloatingPanel
 local ao=aa.makePanelTitleBar local ap=aa.tween local aq=aa.C local ar=aa.
 createInstance local as=ac.LocalPlayer local au=true local av=120 local aw={ping
-={},sent={},received={},packetLoss={}}local ax,ay,az,aA,aB,aC local b={}local 
-function addToHistory(c,d)table.insert(c,d)if#c>av then table.remove(c,1)end end
-local function drawGraph(c,d,e,f)for g,h in ipairs(c:GetChildren())do if h:IsA
-'Frame'then h:Destroy()end end if#d<2 then return end local g=c.AbsoluteSize.X
-local h=c.AbsoluteSize.Y if g<10 or h<10 then return end local i=g/(av-1)for j=2
-,#d do local k=(j-2)*i local l=(j-1)*i local m=h-(d[j-1]/f)*h local n=h-(d[j]/f)
-*h local o=ar('Frame',{Size=UDim2.new(0,math.max(1,l-k),0,2),Position=UDim2.new(
-0,k,0,math.min(m,n)),BackgroundColor3=e,BorderSizePixel=0,ZIndex=2,Parent=c})if
-n<m then o.Size=UDim2.new(0,math.max(1,l-k),0,math.abs(n-m)+2)end end end local 
-function updateGraphs()if not ax or not ax.Visible then return end drawGraph(az,
-aw.ping,Color3.fromRGB(100,255,100),300)drawGraph(aA,aw.sent,Color3.fromRGB(100,
-200,255),50000)drawGraph(aB,aw.received,Color3.fromRGB(255,200,100),50000)
-drawGraph(aC,aw.packetLoss,Color3.fromRGB(255,100,100),10)end local function 
-updateStats()if not ax or not ax.Visible then return end local c=aj and aj.
-Network if c then local d=c:GetItem'ServerStatsItem'and c:GetItem
+={},sent={},received={},packetLoss={}}local ax,ay,az,aA,aB,aC local b={}
+local function addToHistory(c,d)table.insert(c,d)if#c>av then table.remove(c,1)
+end end local function drawGraph(c,d,e,f)for g,h in ipairs(c:GetChildren())do if
+h:IsA'Frame'then h:Destroy()end end if#d<2 then return end local g=c.
+AbsoluteSize.X local h=c.AbsoluteSize.Y if g<10 or h<10 then return end local i=
+g/(av-1)for j=2,#d do local k=(j-2)*i local l=(j-1)*i local m=h-(d[j-1]/f)*h
+local n=h-(d[j]/f)*h local o=ar('Frame',{Size=UDim2.new(0,math.max(1,l-k),0,2),
+Position=UDim2.new(0,k,0,math.min(m,n)),BackgroundColor3=e,BorderSizePixel=0,
+ZIndex=2,Parent=c})if n<m then o.Size=UDim2.new(0,math.max(1,l-k),0,math.abs(n-m
+)+2)end end end local function updateGraphs()if not ax or not ax.Visible then
+return end drawGraph(az,aw.ping,Color3.fromRGB(100,255,100),300)drawGraph(aA,aw.
+sent,Color3.fromRGB(100,200,255),50000)drawGraph(aB,aw.received,Color3.fromRGB(
+255,200,100),50000)drawGraph(aC,aw.packetLoss,Color3.fromRGB(255,100,100),10)end
+local function updateStats()if not ax or not ax.Visible then return end local c=
+aj and aj.Network if c then local d=c:GetItem'ServerStatsItem'and c:GetItem
 'ServerStatsItem':GetItem'DataPing'and c:GetItem'ServerStatsItem':GetItem
 'DataPing':GetValueString()or'0'local e=c:GetItem'ServerStatsItem'and c:GetItem
 'ServerStatsItem':GetItem'DataSent'and c:GetItem'ServerStatsItem':GetItem
@@ -5201,7 +5207,7 @@ math.floor(g)..' ms'end if b.sent then b.sent.Text='Sent: '..string.format(
 '%.1f KB/s',i/1024)end addToHistory(aw.ping,g)addToHistory(aw.sent,h)
 addToHistory(aw.received,i)addToHistory(aw.packetLoss,0)end)end if b.players
 then b.players.Text='Players: '..#ac:GetPlayers()end if b.jobId then b.jobId.
-Text='JobId: '..string.sub(game.JobId,1,8)..'...'end end local function 
+Text='JobId: '..string.sub(game.JobId,1,8)..'...'end end local function
 createPanel()ax=am{title='Network Profiler',size=UDim2.new(0,400,0,500),position
 =UDim2.new(0.5,-200,0.5,-250),_aeL=ab}ay=ax.Content local c=ar('Frame',{Name=
 'StatsFrame',Size=UDim2.new(1,-20,0,100),Position=UDim2.new(0,10,0,10),
@@ -5220,8 +5226,8 @@ g return g end makeStatLabel('ping','Ping: -- ms')makeStatLabel('sent',
 BorderSizePixel=0,Parent=ay})ar('UICorner',{CornerRadius=UDim.new(0,6),Parent=e}
 )local f=ar('Frame',{Name='GraphGrid',Size=UDim2.new(1,-20,1,-20),Position=UDim2
 .new(0,10,0,10),BackgroundTransparency=1,Parent=e})ar('UIGridLayout',{CellSize=
-UDim2.new(0.5,-5,0.5,-5),CellPadding=UDim2.new(0,10,0,10),Parent=f})local 
-function makeGraph(g,h)local i=ar('Frame',{BackgroundColor3=aq.bg2,
+UDim2.new(0.5,-5,0.5,-5),CellPadding=UDim2.new(0,10,0,10),Parent=f})
+local function makeGraph(g,h)local i=ar('Frame',{BackgroundColor3=aq.bg2,
 BorderSizePixel=0,Parent=f})ar('UICorner',{CornerRadius=UDim.new(0,4),Parent=i})
 ar('TextLabel',{Size=UDim2.new(1,-10,0,20),Position=UDim2.new(0,5,0,2),
 BackgroundTransparency=1,Text=g,TextColor3=h,TextSize=11,Font=Enum.Font.
@@ -5251,22 +5257,22 @@ RenderStepped:Connect(function()if au and ax and ax.Visible then updateStats()
 updateGraphs()end end)print
 'Network Profiler loaded. Use .netprofiler to open panel.'end return
 networkProfiler end function a.H():typeof(__modImpl())local aa=a.cache.H if not
-aa then aa={c=__modImpl()}a.cache.H=aa end return aa.c end end do local function 
+aa then aa={c=__modImpl()}a.cache.H=aa end return aa.c end end do local function
 __modImpl()return function(aa)local ab=aa._aeL local ac=aa.players local ag=aa.
 runService local ah=aa.reg local aj=aa.createInstance local am=aa.
 makeFloatingPanel local aq=aa.makePanelTitleBar local ar=aa.tween local as=aa.C
-local au={enabled=false,conn=nil,rules={},cooldowns={},log={}}local av=3 local 
-function addRule(aw,ax,ay)ay=ay or{}local az={id=#au.rules+1,trigger=ay.
+local au={enabled=false,conn=nil,rules={},cooldowns={},log={}}local av=3
+local function addRule(aw,ax,ay)ay=ay or{}local az={id=#au.rules+1,trigger=ay.
 caseSensitive and aw or aw:lower(),response=ax,matchType=ay.matchType or
 'contains',caseSensitive=ay.caseSensitive or false,cooldown=ay.cooldown or av,
 whitelist=ay.whitelist or{},blacklist=ay.blacklist or{},respondToSelf=ay.
-respondToSelf or false,enabled=true}au.rules[#au.rules+1]=az return az end local 
-function removeRule(aw)for ax,ay in ipairs(au.rules)do if ay.id==aw then table.
-remove(au.rules,ax)return true end end return false end local function 
+respondToSelf or false,enabled=true}au.rules[#au.rules+1]=az return az end
+local function removeRule(aw)for ax,ay in ipairs(au.rules)do if ay.id==aw then
+table.remove(au.rules,ax)return true end end return false end local function
 checkCooldown(aw)local ax=os.clock()local ay=au.cooldowns[aw.id]or 0 if ax-ay>=
-aw.cooldown then au.cooldowns[aw.id]=ax return true end return false end local 
-function matchTrigger(aw,ax,ay)local az=aw.caseSensitive and ax or ax:lower()
-local aA=aw.trigger if aw.matchType=='exact'then return az==aA elseif aw.
+aw.cooldown then au.cooldowns[aw.id]=ax return true end return false end
+local function matchTrigger(aw,ax,ay)local az=aw.caseSensitive and ax or ax:
+lower()local aA=aw.trigger if aw.matchType=='exact'then return az==aA elseif aw.
 matchType=='startswith'then return az:sub(1,#aA)==aA elseif aw.matchType==
 'endswith'then return az:sub(-#aA)==aA elseif aw.matchType=='pattern'then local
 aB,aC=pcall(function()return az:match(aA)end)return aB and aC~=nil else return
@@ -5316,7 +5322,7 @@ end)local c=aj('ScrollingFrame',{Parent=az,Name='RulesList',
 BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.new(0,0,0,58),Size=
 UDim2.new(1,0,1,-138),ScrollBarThickness=0,CanvasSize=UDim2.new(0,0,0,0),
 AutomaticCanvasSize=Enum.AutomaticSize.Y,ZIndex=21})aj('UIListLayout',{Parent=c,
-Padding=UDim.new(0,8),SortOrder=Enum.SortOrder.LayoutOrder})local function 
+Padding=UDim.new(0,8),SortOrder=Enum.SortOrder.LayoutOrder})local function
 refreshRules()for d,e in c:GetChildren()do if e:IsA'GuiObject'then e:Destroy()
 end end for d,e in ipairs(au.rules)do local f=ay.group(c,0,80)f.LayoutOrder=e.id
 ay.text(f,e.trigger,Enum.Font.GothamBold,12,as.TEXT,12,8,280,16)ay.text(f,
@@ -5394,7 +5400,7 @@ local ay=ax:FindFirstChild'Billboards'if ay then return ay end local az=am(
 UDim2.new(0,200,0,40),Position=UDim2.new(0.5,-100,0,10),BackgroundTransparency=1
 ,Font=Enum.Font.GothamBold,TextSize=20,TextColor3=getTagColor(),
 TextStrokeTransparency=0,TextStrokeColor3=Color3.new(0,0,0),Text='Aetheris',
-RichText=true,Visible=false,Parent=az})return az end local function 
+RichText=true,Visible=false,Parent=az})return az end local function
 setupLocalPlayerTags()if aj.hideNametags then clearPlayerTags()return end local
 ay=aw.Character or aw.CharacterAdded:Wait()ay:WaitForChild'Humanoid'local az=
 getStyle()local aA=getTagColor()local aB=utf8.char(0xe001)local aC=utf8.char(
@@ -5403,7 +5409,7 @@ getStyle()local aA=getTagColor()local aB=utf8.char(0xe001)local aC=utf8.char(
 '<font color="rgb(%d,%d,%d)">%s</font> %s',aA.R*255,aA.G*255,aA.B*255,b,aC)
 elseif az=='classic'then c=string.format(
 '<font color="rgb(%d,%d,%d)">%s</font> %s',aA.R*255,aA.G*255,aA.B*255,b,aC)else
-c=b..' '..aC end createNametag(ay,c)createBillboardsFolder()end local function 
+c=b..' '..aC end createNametag(ay,c)createBillboardsFolder()end local function
 installOverride()local ay=_G if type(ay._ae_env)=='function'then local az,aA=
 pcall(ay._ae_env)if az and type(aA)=='table'then ay=aA end elseif type(av)==
 'function'then local az,aA=pcall(av)if az and type(aA)=='table'then ay=aA end
@@ -5447,12 +5453,12 @@ i,j)j=j or 0 if j>3 then return'...'end local k={}for l,m in ipairs(i)do local n
 'Instance'then table.insert(k,m:GetFullName())elseif n=='string'then table.
 insert(k,'"'..string.sub(m,1,50)..(string.len(m)>50 and'...'or'')..'"')elseif n
 =='Vector3'or n=='CFrame'or n=='Color3'then table.insert(k,tostring(m))else
-table.insert(k,tostring(m))end end return'{'..table.concat(k,', ')..'}'end local 
-function refreshLog()if not e then return end for i,j in ipairs(e:GetChildren())
-do if j:IsA'Frame'then j:Destroy()end end for i,j in ipairs(ay)do if aB~=''and
-not string.find(string.lower(j.name),string.lower(aB))then continue end local k=
-aw('Frame',{Name='Log'..i,Size=UDim2.new(1,-10,0,0),AutomaticSize=Enum.
-AutomaticSize.Y,BackgroundTransparency=1,Parent=e})aw('UIListLayout',{
+table.insert(k,tostring(m))end end return'{'..table.concat(k,', ')..'}'end
+local function refreshLog()if not e then return end for i,j in ipairs(e:
+GetChildren())do if j:IsA'Frame'then j:Destroy()end end for i,j in ipairs(ay)do
+if aB~=''and not string.find(string.lower(j.name),string.lower(aB))then continue
+end local k=aw('Frame',{Name='Log'..i,Size=UDim2.new(1,-10,0,0),AutomaticSize=
+Enum.AutomaticSize.Y,BackgroundTransparency=1,Parent=e})aw('UIListLayout',{
 FillDirection=Enum.FillDirection.Vertical,Padding=UDim.new(0,2),Parent=k})local
 l=aw('Frame',{Size=UDim2.new(1,0,0,22),BackgroundTransparency=1,Parent=k})aw(
 'TextLabel',{Size=UDim2.new(0,70,1,0),BackgroundTransparency=1,Text=j.time,
@@ -5564,18 +5570,18 @@ __modImpl()}a.cache.K=aa end return aa.c end end do local function __modImpl()
 local function animationPlayer(aa)local ab=aa._aeL local ac=aa.players local aj=
 aa.runService local am=aa.reg local av=aa.makeFloatingPanel local aw=aa.
 makePanelTitleBar local ax=aa.tween local ay=aa.C local az=aa.createInstance
-local aA=ac.LocalPlayer local aB,aC,b,c,d,e local f={}local g=false local 
-function getHumanoid()local h=aA.Character return h and h:FindFirstChild
+local aA=ac.LocalPlayer local aB,aC,b,c,d,e local f={}local g=false
+local function getHumanoid()local h=aA.Character return h and h:FindFirstChild
 'Humanoid'end local function getAnimator()local h=getHumanoid()return h and h:
 FindFirstChild'Animator'end local function loadAnimation(h)local i=getAnimator()
 if not i then return nil end local j=Instance.new'Animation'j.AnimationId=
-'rbxassetid://'..h local k=i:LoadAnimation(j)j:Destroy()return k end local 
-function refreshAnims()if not b then return end for h,i in ipairs(b:GetChildren(
-))do if i:IsA'Frame'then i:Destroy()end end for h,i in pairs(f)do local j=az(
-'Frame',{Name='Anim_'..h,Size=UDim2.new(1,-10,0,60),BackgroundColor3=ay.bg,
-BorderSizePixel=0,Parent=b})az('UICorner',{CornerRadius=UDim.new(0,4),Parent=j})
-az('TextLabel',{Size=UDim2.new(1,-10,0,20),Position=UDim2.new(0,5,0,2),
-BackgroundTransparency=1,Text=i.name..' (ID: '..h..')',TextColor3=ay.text,
+'rbxassetid://'..h local k=i:LoadAnimation(j)j:Destroy()return k end
+local function refreshAnims()if not b then return end for h,i in ipairs(b:
+GetChildren())do if i:IsA'Frame'then i:Destroy()end end for h,i in pairs(f)do
+local j=az('Frame',{Name='Anim_'..h,Size=UDim2.new(1,-10,0,60),BackgroundColor3=
+ay.bg,BorderSizePixel=0,Parent=b})az('UICorner',{CornerRadius=UDim.new(0,4),
+Parent=j})az('TextLabel',{Size=UDim2.new(1,-10,0,20),Position=UDim2.new(0,5,0,2)
+,BackgroundTransparency=1,Text=i.name..' (ID: '..h..')',TextColor3=ay.text,
 TextSize=12,Font=Enum.Font.GothamSemibold,TextXAlignment=Enum.TextXAlignment.
 Left,Parent=j})local k=az('TextBox',{Size=UDim2.new(0,60,0,22),Position=UDim2.
 new(0,5,0,28),BackgroundColor3=ay.bg2,BorderSizePixel=0,Text=string.format(
@@ -5658,7 +5664,7 @@ track=k,name=j,speed=1,weight=1,looped=true}refreshAnims()end end,
 e=nil g=false if aB then refreshAnims()end end)print
 'Animation Player loaded. Use .animplayer to open panel.'end return
 animationPlayer end function a.L():typeof(__modImpl())local aa=a.cache.L if not
-aa then aa={c=__modImpl()}a.cache.L=aa end return aa.c end end do local function 
+aa then aa={c=__modImpl()}a.cache.L=aa end return aa.c end end do local function
 __modImpl()local function commandPalette(aa)local ab=aa._aeL local ac=aa.reg
 local am=aa.userInputService local av=aa.tween local ax=aa.C local ay=aa.
 createInstance local az=aa.httpService local aA,aB,aC,b,c local d=false local e=
@@ -5733,7 +5739,7 @@ IsKeyDown(Enum.KeyCode.LeftShift)then if d then closePalette()else openPalette()
 end end end)print
 [[Command Palette loaded. Use .cmdpalette or Ctrl+Shift+P to open.]]end return
 commandPalette end function a.M():typeof(__modImpl())local aa=a.cache.M if not
-aa then aa={c=__modImpl()}a.cache.M=aa end return aa.c end end do local function 
+aa then aa={c=__modImpl()}a.cache.M=aa end return aa.c end end do local function
 __modImpl()local function settingsManager(aa)local ab=aa._aeL local ac=aa.
 players local am=aa.runService local ax=aa.reg local ay=aa.httpService local az=
 aa.makeFloatingPanel local aA=aa.makePanelTitleBar local aB=aa.tween local aC=aa
@@ -5817,7 +5823,7 @@ JSONEncode(d))s.Text='Exported!'task.wait(0.5)s.Text='Export'end end)local t=b(
 BackgroundColor3=Color3.fromRGB(150,100,255),BorderSizePixel=0,Text='Import',
 TextColor3=Color3.new(1,1,1),TextSize=12,Font=Enum.Font.GothamSemibold,Parent=p}
 )b('UICorner',{CornerRadius=UDim.new(0,4),Parent=t})t.MouseButton1Click:Connect(
-function()if readfile and getfile then end end)return f end local function 
+function()if readfile and getfile then end end)return f end local function
 refreshSettings()for m,n in ipairs(i:GetChildren())do if n:IsA'Frame'then n:
 Destroy()end end local m=l[k]if not m then return end for n,o in ipairs(m)do
 local p=b('Frame',{Name=o.key,Size=UDim2.new(1,0,0,o.type=='dropdown'and 50 or o
@@ -5881,8 +5887,8 @@ loadSettings,'Load settings from file')ax('settings','reset',function()d={}
 loadSettings()if f then refreshSettings()end end,'Reset all settings')
 loadSettings()print'Settings Manager loaded. Use .settings to open panel.'end
 return settingsManager end function a.N():typeof(__modImpl())local aa=a.cache.N
-if not aa then aa={c=__modImpl()}a.cache.N=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local ab=aa._aeL local ac=aa.
+if not aa then aa={c=__modImpl()}a.cache.N=aa end return aa.c end end do
+local function __modImpl()return function(aa)local ab=aa._aeL local ac=aa.
 createInstance local ax=aa.players local ay=aa.runService local az=aa.
 userInputService local aC=aa.tween local b=aa._ae_env local c={recording=false,
 playing=false,events={},playbackSpeed=1,loopCount=1,currentLoop=0,thread=nil}
@@ -6011,7 +6017,7 @@ local function executeCommand(D)if _G.reg and _G.reg.executeCommand then _G.reg.
 executeCommand(D)return true end return false end local function relayWrite(D)if
 not(writefile and readfile and isfile)then return false,'no file functions'end t
 =t+1 local E=c:JSONEncode{id=string.format('%d-%d-%d',os.time(),t,math.random(1,
-1000000)),t=os.time(),cmd=D}return pcall(writefile,s,E)end local function 
+1000000)),t=os.time(),cmd=D}return pcall(writefile,s,E)end local function
 relayRead()if not(isfile and readfile)then return nil end if not isfile(s)then
 return nil end local D,E=pcall(readfile,s)if not D or type(E)~='string'or E==''
 then return nil end local F,G=pcall(c.JSONDecode,c,E)if F and type(G)=='table'
@@ -6019,20 +6025,20 @@ and G.id then return G end return nil end local function startListener()if p
 then return end p=true l.Text='Status: Listening (type in box below)'l.
 TextColor3=Color3.fromRGB(100,255,100)if x.commandBox and n then n.Visible=true
 end end local function stopListener()p=false l.Text='Status: Stopped'l.
-TextColor3=Color3.fromRGB(255,100,100)if n then n.Visible=false end end local 
-function startReceiver()if q then return end q=true l.Text=
+TextColor3=Color3.fromRGB(255,100,100)if n then n.Visible=false end end
+local function startReceiver()if q then return end q=true l.Text=
 'Status: Receiving from relay file'l.TextColor3=Color3.fromRGB(100,200,255)local
 D=relayRead()if D then w[D.id]=true end r=task.spawn(function()while q do task.
 wait(0.15)local E=relayRead()if E and not w[E.id]then w[E.id]=true if type(E.t)
 =='number'and math.abs(os.time()-E.t)<=12 and type(E.cmd)=='string'then
 executeCommand(E.cmd)if o then o.Text=o.Text..'\n[RELAY] '..E.cmd end end end
 end end)end local function stopReceiver()q=false if r then task.cancel(r)r=nil
-end l.Text='Status: Stopped'l.TextColor3=Color3.fromRGB(255,100,100)end local 
-function createPanel()j=d{title='Voice Commands',size=UDim2.new(0,500,0,480),
-position=UDim2.new(0.5,-250,0.5,-240),_aeL=ab}k=j.Content local D=h('Frame',{
-Size=UDim2.new(1,-20,0,100),Position=UDim2.new(0,10,0,10),BackgroundColor3=g.bg,
-BorderSizePixel=0,Parent=k})h('UICorner',{CornerRadius=UDim.new(0,6),Parent=D})l
-=h('TextLabel',{Size=UDim2.new(1,-20,0,25),Position=UDim2.new(0,10,0,5),
+end l.Text='Status: Stopped'l.TextColor3=Color3.fromRGB(255,100,100)end
+local function createPanel()j=d{title='Voice Commands',size=UDim2.new(0,500,0,
+480),position=UDim2.new(0.5,-250,0.5,-240),_aeL=ab}k=j.Content local D=h('Frame'
+,{Size=UDim2.new(1,-20,0,100),Position=UDim2.new(0,10,0,10),BackgroundColor3=g.
+bg,BorderSizePixel=0,Parent=k})h('UICorner',{CornerRadius=UDim.new(0,6),Parent=D
+})l=h('TextLabel',{Size=UDim2.new(1,-20,0,25),Position=UDim2.new(0,10,0,5),
 BackgroundTransparency=1,Text='Status: Stopped',TextColor3=Color3.fromRGB(255,
 100,100),TextSize=13,Font=Enum.Font.GothamSemibold,TextXAlignment=Enum.
 TextXAlignment.Left,Parent=D})local E=h('TextButton',{Size=UDim2.new(0,100,0,30)
@@ -6174,10 +6180,10 @@ end)applyOptimization('audio_reduce',function()t.volume=game:GetService
 ,y in ipairs(d:GetDescendants())do if y:IsA'Sound'then if not t.sounds then t.
 sounds={}end t.sounds[y]=y.Volume y.Volume=y.Volume*0.5 end end end,function()if
 t.volume then game:GetService'SoundService'.MasterVolume=t.volume end for x,y in
-pairs(t.sounds or{})do if x and x.Parent then x.Volume=y end end end)local 
-function enableAll()for x,y in pairs(s)do pcall(y.apply)end w=true ab.notify(
-'Performance','Optimizations enabled')end local function disableAll()for x,y in
-pairs(s)do pcall(y.revert)end w=false t={}ab.notify('Performance',
+pairs(t.sounds or{})do if x and x.Parent then x.Volume=y end end end)
+local function enableAll()for x,y in pairs(s)do pcall(y.apply)end w=true ab.
+notify('Performance','Optimizations enabled')end local function disableAll()for
+x,y in pairs(s)do pcall(y.revert)end w=false t={}ab.notify('Performance',
 'Optimizations disabled')end local function createPanel()n=h{title=
 'Performance Optimizer',size=UDim2.new(0,380,0,450),position=UDim2.new(0.5,-190,
 0.5,-225),_aeL=ab}o=n.Content local x=l('Frame',{Size=UDim2.new(1,-20,0,80),
@@ -6437,7 +6443,7 @@ saveCustomScripts(n)end,RemoveCustom=function(o)for p,q in ipairs(n)do if q.name
 ==o then table.remove(n,p)saveCustomScripts(n)return true end end return false
 end}g.notify('Script Hub','Loaded '..#c..' builtin + '..#n..' custom scripts',3)
 end return aa end function a.S():typeof(__modImpl())local aa=a.cache.S if not aa
-then aa={c=__modImpl()}a.cache.S=aa end return aa.c end end do local function 
+then aa={c=__modImpl()}a.cache.S=aa end return aa.c end end do local function
 __modImpl()return function(aa)local ab=aa.C local az=aa._cs local b=aa._aeL
 local c=aa._aeN local d=aa._aeMakeSliderSwitch local g=aa._orbs local h=aa.
 createInstance local j=aa.makeFloatingPanel local m=aa.makePanelTitleBar local n
@@ -6445,110 +6451,110 @@ createInstance local j=aa.makeFloatingPanel local m=aa.makePanelTitleBar local n
 .localPlayer local r=j('Animation Suite',420,560)m(r,'Animation Suite',b)local s
 =h('Frame',{Parent=r,Name='Content',BackgroundTransparency=1,Position=UDim2.
 fromOffset(10,40),Size=UDim2.new(1,-20,1,-50),ZIndex=12})h('UIListLayout',{
-Parent=s,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,8)})local 
-function makeSection(t)local w=h('TextLabel',{Parent=s,BackgroundTransparency=1,
-Size=UDim2.new(1,0,0,20),Font=Enum.Font.GothamBold,TextSize=14,TextColor3=ab.
-TEXT,Text=t,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#s:
-GetChildren()})return w end local function makeButton(t,w,x)local y=h(
-'TextButton',{Parent=s,Name=t,BackgroundColor3=x or ab.ACCENT,Size=UDim2.new(1,0
-,0,32),AutoButtonColor=false,Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=
-Color3.new(1,1,1),Text='  '..t,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12
-,LayoutOrder=#s:GetChildren()})h('UICorner',{Parent=y,CornerRadius=UDim.new(0,6)
-})y.MouseButton1Click:Connect(function()if w then w()end end)return y end local 
-function makeInput(t,w)local x=h('TextBox',{Parent=s,BackgroundColor3=ab.BG,Size
-=UDim2.new(1,0,0,32),Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=ab.TEXT,
-PlaceholderText=t,PlaceholderColor3=ab.SUB,Text='',ClearTextOnFocus=false,
-TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#s:GetChildren()})
-h('UICorner',{Parent=x,CornerRadius=UDim.new(0,6)})h('UIStroke',{Parent=x,Color=
-ab.STROKE,Transparency=0.75})h('UIPadding',{Parent=x,PaddingLeft=UDim.new(0,10)}
-)x.FocusLost:Connect(function(y)if y and w then w(x.Text)end end)return x end
-local function makeSlider(t,w,x,y,z)local A=h('Frame',{Parent=s,Name=t,
-BackgroundTransparency=1,Size=UDim2.new(1,0,0,50),ZIndex=12,LayoutOrder=#s:
-GetChildren()})local B=h('TextLabel',{Parent=A,BackgroundTransparency=1,Size=
-UDim2.new(1,0,0,20),Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=ab.TEXT,
-Text=t..': '..y,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12})local C=h(
-'TextButton',{Parent=A,BackgroundColor3=ab.BG,Position=UDim2.fromOffset(0,24),
-Size=UDim2.new(1,0,0,20),AutoButtonColor=false,Text='',ZIndex=12})h('UICorner',{
-Parent=C,CornerRadius=UDim.new(0,4)})h('UIStroke',{Parent=C,Color=ab.STROKE,
-Transparency=0.75})local D=h('Frame',{Parent=C,BackgroundColor3=ab.ACCENT,Size=
-UDim2.fromScale((y-w)/(x-w),1),ZIndex=12})h('UICorner',{Parent=D,CornerRadius=
-UDim.new(0,4)})local E=y local F=false local G=q:GetMouse()local function update
-()B.Text=t..': '..E D.Size=UDim2.fromScale((E-w)/(x-w),1)end C.MouseButton1Down:
-Connect(function()F=true end)game:GetService'UserInputService'.InputEnded:
-Connect(function(H)if H.UserInputType==Enum.UserInputType.MouseButton1 then F=
-false end end)o.RenderStepped:Connect(function()if F then local H=math.clamp((G.
-X-C.AbsolutePosition.X)/C.AbsoluteSize.X,0,1)E=math.floor(w+(x-w)*H+0.5)update()
-if z then z(E)end end end)return function()return E end end local function 
-makeDropdown(t,w,x,y)local z=h('TextButton',{Parent=s,Name=t,BackgroundColor3=ab
-.BG,Size=UDim2.new(1,0,0,36),AutoButtonColor=false,Font=Enum.Font.GothamMedium,
-TextSize=14,TextColor3=ab.TEXT,Text='  '..t..': '..x,TextXAlignment=Enum.
+Parent=s,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,8)})
+local function makeSection(t)local w=h('TextLabel',{Parent=s,
+BackgroundTransparency=1,Size=UDim2.new(1,0,0,20),Font=Enum.Font.GothamBold,
+TextSize=14,TextColor3=ab.TEXT,Text=t,TextXAlignment=Enum.TextXAlignment.Left,
+ZIndex=12,LayoutOrder=#s:GetChildren()})return w end local function makeButton(t
+,w,x)local y=h('TextButton',{Parent=s,Name=t,BackgroundColor3=x or ab.ACCENT,
+Size=UDim2.new(1,0,0,32),AutoButtonColor=false,Font=Enum.Font.GothamMedium,
+TextSize=13,TextColor3=Color3.new(1,1,1),Text='  '..t,TextXAlignment=Enum.
 TextXAlignment.Left,ZIndex=12,LayoutOrder=#s:GetChildren()})h('UICorner',{Parent
-=z,CornerRadius=UDim.new(0,6)})h('UIStroke',{Parent=z,Color=ab.STROKE,
-Transparency=0.75})local A=x local B=false local C=h('Frame',{Parent=z,Name=
-'Dropdown',BackgroundColor3=ab.BG,Position=UDim2.fromOffset(0,40),Size=UDim2.
-new(1,0,0,#w*30),Visible=false,ZIndex=20,ClipsDescendants=true})h('UICorner',{
-Parent=C,CornerRadius=UDim.new(0,6)})h('UIStroke',{Parent=C,Color=ab.STROKE,
-Transparency=0.5})h('UIListLayout',{Parent=C,SortOrder=Enum.SortOrder.
-LayoutOrder})for D,E in ipairs(w)do local F=h('TextButton',{Parent=C,
-BackgroundTransparency=1,Size=UDim2.new(1,0,0,30),Font=Enum.Font.GothamMedium,
-TextSize=13,TextColor3=ab.TEXT,Text=E,TextXAlignment=Enum.TextXAlignment.Left,
-ZIndex=21,LayoutOrder=D})F.MouseButton1Click:Connect(function()A=E z.Text='  '..
-t..': '..E C.Visible=false B=false if y then y(E)end end)end z.MouseButton1Click
-:Connect(function()B=not B C.Visible=B end)return function()return A end end
-local function getChar()return q.Character end local function getHum()local t=
-getChar()return t and t:FindFirstChild'Humanoid'end local function getAnimator()
-local t=getHum()return t and t:FindFirstChild'Animator'end local t={}local w={}
-local x=''local y=''local z=false local A=Enum.AnimationPriority.Action local B=
-1 local C=1 local D=0.1 local E=h('ScrollingFrame',{Parent=s,
-BackgroundTransparency=1,Size=UDim2.new(1,0,0,150),CanvasSize=UDim2.new(0,0,0,0)
-,ScrollBarThickness=4,ScrollBarImageColor3=ab.ACCENT,ZIndex=12,LayoutOrder=#s:
-GetChildren()})h('UIListLayout',{Parent=E,SortOrder=Enum.SortOrder.LayoutOrder,
-Padding=UDim.new(0,4)})local function refreshAnimList()for F,G in ipairs(E:
-GetChildren())do if G:IsA'Frame'then G:Destroy()end end for F,G in ipairs(t)do
-local H=h('Frame',{Parent=E,BackgroundColor3=ab.BG,Size=UDim2.new(1,0,0,40),
-ZIndex=12,LayoutOrder=F})h('UICorner',{Parent=H,CornerRadius=UDim.new(0,6)})h(
-'UIStroke',{Parent=H,Color=ab.STROKE,Transparency=0.75})h('TextLabel',{Parent=H,
-BackgroundTransparency=1,Position=UDim2.fromOffset(10,4),Size=UDim2.new(1,-90,0,
-18),Font=Enum.Font.GothamMedium,TextSize=12,TextColor3=ab.TEXT,Text=G.name..' ('
-..G.id..')',TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.
-TextTruncate.AtEnd,ZIndex=12})local I=h('TextButton',{Parent=H,BackgroundColor3=
-ab.ACCENT,Position=UDim2.new(1,-70,0,4),Size=UDim2.fromOffset(30,16),
-AutoButtonColor=false,Font=Enum.Font.GothamBold,TextSize=10,TextColor3=Color3.
-new(1,1,1),Text='PLAY',ZIndex=12})h('UICorner',{Parent=I,CornerRadius=UDim.new(0
-,4)})I.MouseButton1Click:Connect(function()playAnimation(G.id,G.name)end)local J
-=h('TextButton',{Parent=H,BackgroundColor3=Color3.fromRGB(200,50,50),Position=
-UDim2.new(1,-38,0,4),Size=UDim2.fromOffset(30,16),AutoButtonColor=false,Font=
-Enum.Font.GothamBold,TextSize=10,TextColor3=Color3.new(1,1,1),Text='STOP',ZIndex
-=12})h('UICorner',{Parent=J,CornerRadius=UDim.new(0,4)})J.MouseButton1Click:
-Connect(function()stopAnimation(G.name)end)local K=h('TextButton',{Parent=H,
-BackgroundColor3=ab.BG,Position=UDim2.new(1,-38,0,22),Size=UDim2.fromOffset(30,
-16),AutoButtonColor=false,Font=Enum.Font.GothamBold,TextSize=10,TextColor3=ab.
-TEXT,Text='DEL',ZIndex=12})h('UICorner',{Parent=K,CornerRadius=UDim.new(0,4)})h(
-'UIStroke',{Parent=K,Color=ab.STROKE,Transparency=0.75})K.MouseButton1Click:
-Connect(function()table.remove(t,F)refreshAnimList()end)end E.CanvasSize=UDim2.
-new(0,0,0,#t*44)end local function playAnimation(F,G)local H=getHum()local I=
-getAnimator()if not H or not I then b.notify('Animation Suite',
-'No humanoid/animator found')return end local J=Instance.new'Animation'J.
-AnimationId='rbxassetid://'..F local K=I:LoadAnimation(J)K.Priority=A K.Looped=z
-K:Play(D,C,B)w[G]=K b.notify('Animation Suite','Playing: '..G)end local function 
-stopAllAnimations()for F,G in pairs(w)do G:Stop(D)end w={}b.notify(
-'Animation Suite','Stopped all animations')end local function loadAnimationById(
-)if x==''then b.notify('Animation Suite','Enter an animation ID')return end
-table.insert(t,{id=x,name=y~=''and y or'Anim_'..x})refreshAnimList()b.notify(
-'Animation Suite','Loaded: '..x)end local F={Movement={{id='507771019',name=
-'Walk'},{id='507771955',name='Run'},{id='507776043',name='Jump'},{id='507768354'
-,name='Fall'},{id='507770453',name='Idle'},{id='507770818',name='Swim'},{id=
-'507770677',name='Swim Idle'},{id='656118852',name='Climb'}},Emotes={{id=
-'507770239',name='Wave'},{id='507770453',name='Point'},{id='507770677',name=
-'Cheer'},{id='507770818',name='Laugh'},{id='507771019',name='Dance1'},{id=
-'507771955',name='Dance2'},{id='507776043',name='Dance3'},{id='3333499508',name=
-'Floss'},{id='3565463743',name='Orange Justice'},{id='4212365865',name=
-'Renegade'}},Combat={{id='522635514',name='Punch'},{id='522635514',name=
-'Sword Slash'},{id='522635514',name='Block'},{id='522635514',name='Dodge'}},Fun=
-{{id='5918726674',name='Headless'},{id='5918726674',name='Levitate'},{id=
-'5918726674',name='Zombie Walk'},{id='5918726674',name='Moonwalk'},{id=
-'5918726674',name='Superhero Land'}}}makeSection'Load Animation'x=''y=''
-makeInput('Animation ID (numbers only)',function(G)x=G:gsub('%D','')end)
+=y,CornerRadius=UDim.new(0,6)})y.MouseButton1Click:Connect(function()if w then
+w()end end)return y end local function makeInput(t,w)local x=h('TextBox',{Parent
+=s,BackgroundColor3=ab.BG,Size=UDim2.new(1,0,0,32),Font=Enum.Font.GothamMedium,
+TextSize=13,TextColor3=ab.TEXT,PlaceholderText=t,PlaceholderColor3=ab.SUB,Text=
+'',ClearTextOnFocus=false,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,
+LayoutOrder=#s:GetChildren()})h('UICorner',{Parent=x,CornerRadius=UDim.new(0,6)}
+)h('UIStroke',{Parent=x,Color=ab.STROKE,Transparency=0.75})h('UIPadding',{Parent
+=x,PaddingLeft=UDim.new(0,10)})x.FocusLost:Connect(function(y)if y and w then w(
+x.Text)end end)return x end local function makeSlider(t,w,x,y,z)local A=h(
+'Frame',{Parent=s,Name=t,BackgroundTransparency=1,Size=UDim2.new(1,0,0,50),
+ZIndex=12,LayoutOrder=#s:GetChildren()})local B=h('TextLabel',{Parent=A,
+BackgroundTransparency=1,Size=UDim2.new(1,0,0,20),Font=Enum.Font.GothamMedium,
+TextSize=13,TextColor3=ab.TEXT,Text=t..': '..y,TextXAlignment=Enum.
+TextXAlignment.Left,ZIndex=12})local C=h('TextButton',{Parent=A,BackgroundColor3
+=ab.BG,Position=UDim2.fromOffset(0,24),Size=UDim2.new(1,0,0,20),AutoButtonColor=
+false,Text='',ZIndex=12})h('UICorner',{Parent=C,CornerRadius=UDim.new(0,4)})h(
+'UIStroke',{Parent=C,Color=ab.STROKE,Transparency=0.75})local D=h('Frame',{
+Parent=C,BackgroundColor3=ab.ACCENT,Size=UDim2.fromScale((y-w)/(x-w),1),ZIndex=
+12})h('UICorner',{Parent=D,CornerRadius=UDim.new(0,4)})local E=y local F=false
+local G=q:GetMouse()local function update()B.Text=t..': '..E D.Size=UDim2.
+fromScale((E-w)/(x-w),1)end C.MouseButton1Down:Connect(function()F=true end)game
+:GetService'UserInputService'.InputEnded:Connect(function(H)if H.UserInputType==
+Enum.UserInputType.MouseButton1 then F=false end end)o.RenderStepped:Connect(
+function()if F then local H=math.clamp((G.X-C.AbsolutePosition.X)/C.AbsoluteSize
+.X,0,1)E=math.floor(w+(x-w)*H+0.5)update()if z then z(E)end end end)return
+function()return E end end local function makeDropdown(t,w,x,y)local z=h(
+'TextButton',{Parent=s,Name=t,BackgroundColor3=ab.BG,Size=UDim2.new(1,0,0,36),
+AutoButtonColor=false,Font=Enum.Font.GothamMedium,TextSize=14,TextColor3=ab.TEXT
+,Text='  '..t..': '..x,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,
+LayoutOrder=#s:GetChildren()})h('UICorner',{Parent=z,CornerRadius=UDim.new(0,6)}
+)h('UIStroke',{Parent=z,Color=ab.STROKE,Transparency=0.75})local A=x local B=
+false local C=h('Frame',{Parent=z,Name='Dropdown',BackgroundColor3=ab.BG,
+Position=UDim2.fromOffset(0,40),Size=UDim2.new(1,0,0,#w*30),Visible=false,ZIndex
+=20,ClipsDescendants=true})h('UICorner',{Parent=C,CornerRadius=UDim.new(0,6)})h(
+'UIStroke',{Parent=C,Color=ab.STROKE,Transparency=0.5})h('UIListLayout',{Parent=
+C,SortOrder=Enum.SortOrder.LayoutOrder})for D,E in ipairs(w)do local F=h(
+'TextButton',{Parent=C,BackgroundTransparency=1,Size=UDim2.new(1,0,0,30),Font=
+Enum.Font.GothamMedium,TextSize=13,TextColor3=ab.TEXT,Text=E,TextXAlignment=Enum
+.TextXAlignment.Left,ZIndex=21,LayoutOrder=D})F.MouseButton1Click:Connect(
+function()A=E z.Text='  '..t..': '..E C.Visible=false B=false if y then y(E)end
+end)end z.MouseButton1Click:Connect(function()B=not B C.Visible=B end)return
+function()return A end end local function getChar()return q.Character end
+local function getHum()local t=getChar()return t and t:FindFirstChild'Humanoid'
+end local function getAnimator()local t=getHum()return t and t:FindFirstChild
+'Animator'end local t={}local w={}local x=''local y=''local z=false local A=Enum
+.AnimationPriority.Action local B=1 local C=1 local D=0.1 local E=h(
+'ScrollingFrame',{Parent=s,BackgroundTransparency=1,Size=UDim2.new(1,0,0,150),
+CanvasSize=UDim2.new(0,0,0,0),ScrollBarThickness=4,ScrollBarImageColor3=ab.
+ACCENT,ZIndex=12,LayoutOrder=#s:GetChildren()})h('UIListLayout',{Parent=E,
+SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,4)})local function
+refreshAnimList()for F,G in ipairs(E:GetChildren())do if G:IsA'Frame'then G:
+Destroy()end end for F,G in ipairs(t)do local H=h('Frame',{Parent=E,
+BackgroundColor3=ab.BG,Size=UDim2.new(1,0,0,40),ZIndex=12,LayoutOrder=F})h(
+'UICorner',{Parent=H,CornerRadius=UDim.new(0,6)})h('UIStroke',{Parent=H,Color=ab
+.STROKE,Transparency=0.75})h('TextLabel',{Parent=H,BackgroundTransparency=1,
+Position=UDim2.fromOffset(10,4),Size=UDim2.new(1,-90,0,18),Font=Enum.Font.
+GothamMedium,TextSize=12,TextColor3=ab.TEXT,Text=G.name..' ('..G.id..')',
+TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,
+ZIndex=12})local I=h('TextButton',{Parent=H,BackgroundColor3=ab.ACCENT,Position=
+UDim2.new(1,-70,0,4),Size=UDim2.fromOffset(30,16),AutoButtonColor=false,Font=
+Enum.Font.GothamBold,TextSize=10,TextColor3=Color3.new(1,1,1),Text='PLAY',ZIndex
+=12})h('UICorner',{Parent=I,CornerRadius=UDim.new(0,4)})I.MouseButton1Click:
+Connect(function()playAnimation(G.id,G.name)end)local J=h('TextButton',{Parent=H
+,BackgroundColor3=Color3.fromRGB(200,50,50),Position=UDim2.new(1,-38,0,4),Size=
+UDim2.fromOffset(30,16),AutoButtonColor=false,Font=Enum.Font.GothamBold,TextSize
+=10,TextColor3=Color3.new(1,1,1),Text='STOP',ZIndex=12})h('UICorner',{Parent=J,
+CornerRadius=UDim.new(0,4)})J.MouseButton1Click:Connect(function()stopAnimation(
+G.name)end)local K=h('TextButton',{Parent=H,BackgroundColor3=ab.BG,Position=
+UDim2.new(1,-38,0,22),Size=UDim2.fromOffset(30,16),AutoButtonColor=false,Font=
+Enum.Font.GothamBold,TextSize=10,TextColor3=ab.TEXT,Text='DEL',ZIndex=12})h(
+'UICorner',{Parent=K,CornerRadius=UDim.new(0,4)})h('UIStroke',{Parent=K,Color=ab
+.STROKE,Transparency=0.75})K.MouseButton1Click:Connect(function()table.remove(t,
+F)refreshAnimList()end)end E.CanvasSize=UDim2.new(0,0,0,#t*44)end local function
+playAnimation(F,G)local H=getHum()local I=getAnimator()if not H or not I then b.
+notify('Animation Suite','No humanoid/animator found')return end local J=
+Instance.new'Animation'J.AnimationId='rbxassetid://'..F local K=I:LoadAnimation(
+J)K.Priority=A K.Looped=z K:Play(D,C,B)w[G]=K b.notify('Animation Suite',
+'Playing: '..G)end local function stopAllAnimations()for F,G in pairs(w)do G:
+Stop(D)end w={}b.notify('Animation Suite','Stopped all animations')end
+local function loadAnimationById()if x==''then b.notify('Animation Suite',
+'Enter an animation ID')return end table.insert(t,{id=x,name=y~=''and y or
+'Anim_'..x})refreshAnimList()b.notify('Animation Suite','Loaded: '..x)end local
+F={Movement={{id='507771019',name='Walk'},{id='507771955',name='Run'},{id=
+'507776043',name='Jump'},{id='507768354',name='Fall'},{id='507770453',name=
+'Idle'},{id='507770818',name='Swim'},{id='507770677',name='Swim Idle'},{id=
+'656118852',name='Climb'}},Emotes={{id='507770239',name='Wave'},{id='507770453',
+name='Point'},{id='507770677',name='Cheer'},{id='507770818',name='Laugh'},{id=
+'507771019',name='Dance1'},{id='507771955',name='Dance2'},{id='507776043',name=
+'Dance3'},{id='3333499508',name='Floss'},{id='3565463743',name='Orange Justice'}
+,{id='4212365865',name='Renegade'}},Combat={{id='522635514',name='Punch'},{id=
+'522635514',name='Sword Slash'},{id='522635514',name='Block'},{id='522635514',
+name='Dodge'}},Fun={{id='5918726674',name='Headless'},{id='5918726674',name=
+'Levitate'},{id='5918726674',name='Zombie Walk'},{id='5918726674',name=
+'Moonwalk'},{id='5918726674',name='Superhero Land'}}}makeSection'Load Animation'
+x=''y=''makeInput('Animation ID (numbers only)',function(G)x=G:gsub('%D','')end)
 makeInput('Animation Name (optional)',function(G)y=G end)makeButton(
 'Load Animation',loadAnimationById)makeSection'Loaded Animations'makeSection
 'Animation Packs'for G,H in pairs(F)do local I=h('Frame',{Parent=s,
@@ -6664,7 +6670,7 @@ aa)local ab=aa.C local h=aa._cs local n=aa._aeL local p=aa._aeN local q=aa.
 _aeMakeSliderSwitch local r=aa._orbs local s=aa.createInstance local t=aa.
 makeFloatingPanel local w=aa.makePanelTitleBar local x=aa.players local y=aa.
 runService game:GetService'HttpService'local z=aa.localPlayer local A=aa.
-workspace game:GetService'ReplicatedStorage'local B=aa.reg local function 
+workspace game:GetService'ReplicatedStorage'local B=aa.reg local function
 makeSection(C,D)local E=s('TextLabel',{Parent=C,BackgroundTransparency=1,Size=
 UDim2.new(1,0,0,20),Font=Enum.Font.GothamBold,TextSize=14,TextColor3=ab.TEXT,
 Text=D,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#C:
@@ -6673,8 +6679,8 @@ GetChildren()})return E end local function makeButton(C,D,E,F)local G=s(
 ,0,32),AutoButtonColor=false,Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=
 Color3.new(1,1,1),Text='  '..D,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12
 ,LayoutOrder=#C:GetChildren()})s('UICorner',{Parent=G,CornerRadius=UDim.new(0,6)
-})G.MouseButton1Click:Connect(function()if E then E()end end)return G end local 
-function makeDropdown(C,D,E,F,G)local H=s('TextButton',{Parent=C,Name=D,
+})G.MouseButton1Click:Connect(function()if E then E()end end)return G end
+local function makeDropdown(C,D,E,F,G)local H=s('TextButton',{Parent=C,Name=D,
 BackgroundColor3=ab.BG,Size=UDim2.new(1,0,0,36),AutoButtonColor=false,Font=Enum.
 Font.GothamMedium,TextSize=14,TextColor3=ab.TEXT,Text='  '..D..': '..F,
 TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#C:GetChildren()})
@@ -6803,9 +6809,9 @@ code=
 E.Universal end local function executeScript(H)task.spawn(function()local I,J=
 loadstring(H)if I then local K,L=pcall(I)if K then n.notify('Game Scripts',
 'Executed successfully')else n.notify('Game Scripts','Error: '..tostring(L))end
-else n.notify('Game Scripts','Syntax error: '..tostring(J))end end)end local 
-function refreshScriptList()if G then for H,I in ipairs(G:GetChildren())do if I:
-IsA'TextButton'or I:IsA'Frame'then I:Destroy()end end end local H=
+else n.notify('Game Scripts','Syntax error: '..tostring(J))end end)end
+local function refreshScriptList()if G then for H,I in ipairs(G:GetChildren())do
+if I:IsA'TextButton'or I:IsA'Frame'then I:Destroy()end end end local H=
 getScriptsForGame(F)for I,J in ipairs(H)do local K=s('Frame',{Parent=G,
 BackgroundColor3=ab.BG,Size=UDim2.new(1,0,0,44),ZIndex=12,LayoutOrder=I})s(
 'UICorner',{Parent=K,CornerRadius=UDim.new(0,6)})s('UIStroke',{Parent=K,Color=ab
@@ -6823,7 +6829,7 @@ false,Font=Enum.Font.GothamBold,TextSize=10,TextColor3=ab.TEXT,Text='CPY',ZIndex
 =12})s('UICorner',{Parent=M,CornerRadius=UDim.new(0,4)})s('UIStroke',{Parent=M,
 Color=ab.STROKE,Transparency=0.75})M.MouseButton1Click:Connect(function()if
 setclipboard then setclipboard(J.code)end n.notify('Game Scripts','Copied: '..J.
-name)end)end G.CanvasSize=UDim2.new(0,0,0,#H*48)end local function 
+name)end)end G.CanvasSize=UDim2.new(0,0,0,#H*48)end local function
 _initGameScriptsPanel()if _G._gameScriptsPanel then return end local H=t(
 'Game Scripts',420,560)H.Name='GameScriptsPanel'H.BackgroundTransparency=0 _G.
 _gameScriptsPanel=H local I=w(H,'GAME SCRIPTS',function()H.Visible=false end)if
@@ -6876,13 +6882,13 @@ runService local E=game:GetService'HttpService'local F=aa.tween local G=aa.
 localPlayer local H=aa.reg local function makeSection(I,J)local K=y('TextLabel',
 {Parent=I,BackgroundTransparency=1,Size=UDim2.new(1,0,0,20),Font=Enum.Font.
 GothamBold,TextSize=14,TextColor3=ab.TEXT,Text=J,TextXAlignment=Enum.
-TextXAlignment.Left,ZIndex=12,LayoutOrder=#I:GetChildren()})return K end local 
-function makeButton(I,J,K,L)local M=y('TextButton',{Parent=I,Name=J,
+TextXAlignment.Left,ZIndex=12,LayoutOrder=#I:GetChildren()})return K end
+local function makeButton(I,J,K,L)local M=y('TextButton',{Parent=I,Name=J,
 BackgroundColor3=L or ab.ACCENT,Size=UDim2.new(1,0,0,32),AutoButtonColor=false,
 Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=Color3.new(1,1,1),Text='  '..
 J,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#I:GetChildren()
 })y('UICorner',{Parent=M,CornerRadius=UDim.new(0,6)})M.MouseButton1Click:
-Connect(function()if K then K()end end)return M end local function 
+Connect(function()if K then K()end end)return M end local function
 makeColorPicker(I,J,K,L)local M=y('TextButton',{Parent=I,Name=J,BackgroundColor3
 =K,Size=UDim2.new(1,0,0,36),AutoButtonColor=false,Font=Enum.Font.GothamMedium,
 TextSize=13,TextColor3=ab.TEXT,Text='  '..J,TextXAlignment=Enum.TextXAlignment.
@@ -6960,7 +6966,7 @@ fromRGB(100,255,140),WARNING=Color3.fromRGB(255,200,100),ERROR=Color3.fromRGB(
 255,80,120)}}local aE='Dark'local aF={}local function applyTheme(aG)local I=aD[
 aG]if not I then return end aE=aG for J,K in pairs(I)do ab[J]=K if aF[J]then aF[
 J]()end end n.notify('Theme Editor','Applied '..aG..' theme')if _G.
-_aeRefreshAllPanels then _G._aeRefreshAllPanels()end end local function 
+_aeRefreshAllPanels then _G._aeRefreshAllPanels()end end local function
 _initThemeEditorPanel()if _G._themeEditorPanel then return end local aG=A(
 'Theme Editor',420,560)aG.Name='ThemeEditorPanel'aG.BackgroundTransparency=0 _G.
 _themeEditorPanel=aG local I=B(aG,'THEME EDITOR',function()aG.Visible=false end)
@@ -7024,8 +7030,8 @@ L=aa.reg local function makeButton(M,N,Q,R)local S=n('TextButton',{Parent=M,Name
 false,Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=Color3.new(1,1,1),Text=
 '  '..N,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#M:
 GetChildren()})n('UICorner',{Parent=S,CornerRadius=UDim.new(0,6)})S.
-MouseButton1Click:Connect(function()if Q then Q()end end)return S end local 
-function makeToggle(M,N,Q,R)local S=n('TextButton',{Parent=M,Name=N,
+MouseButton1Click:Connect(function()if Q then Q()end end)return S end
+local function makeToggle(M,N,Q,R)local S=n('TextButton',{Parent=M,Name=N,
 BackgroundColor3=ab.BG,Size=UDim2.new(1,0,0,36),AutoButtonColor=false,Font=Enum.
 Font.GothamMedium,TextSize=14,TextColor3=ab.TEXT,Text='  '..N..': OFF',
 TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#M:GetChildren()})
@@ -7105,10 +7111,10 @@ aH.name)end,Color3.fromRGB(100,200,100))makeDetailBtn('Copy Path',function()if
 setclipboard then setclipboard(aH.fullName)end aE.notify('Remote Spy',
 'Copied path')end)makeDetailBtn('Copy Args',function()local X=''for Y,Z in
 ipairs(aH.args)do X=X..string.format('[%d] %s\n',Y,Z)end if setclipboard then
-setclipboard(X)end aE.notify('Remote Spy','Copied arguments')end)end local 
-function _initRemoteSpyPanel()if _G._remoteSpyPanel then return end local aH=y(
-'Remote Spy',600,560)aH.Name='RemoteSpyPanel'aH.BackgroundTransparency=0 _G.
-_remoteSpyPanel=aH local aI=A(aH,'REMOTE SPY',function()aH.Visible=false end)if
+setclipboard(X)end aE.notify('Remote Spy','Copied arguments')end)end
+local function _initRemoteSpyPanel()if _G._remoteSpyPanel then return end local
+aH=y('Remote Spy',600,560)aH.Name='RemoteSpyPanel'aH.BackgroundTransparency=0 _G
+._remoteSpyPanel=aH local aI=A(aH,'REMOTE SPY',function()aH.Visible=false end)if
 aD and aD.makePanelDraggable then aD.makePanelDraggable(aH,aI)end local aJ=n(
 'Frame',{Parent=aH,Name='Content',BackgroundTransparency=1,Position=UDim2.
 fromOffset(10,40),Size=UDim2.new(1,-20,1,-50),ZIndex=12})n('UIListLayout',{
@@ -7201,8 +7207,8 @@ runService local aP=game:GetService'HttpService'local aQ=aa.tween local aR=aa.
 localPlayer local n=aa.reg local function makeSection(y,A)local G=aK('TextLabel'
 ,{Parent=y,BackgroundTransparency=1,Size=UDim2.new(1,0,0,20),Font=Enum.Font.
 GothamBold,TextSize=14,TextColor3=ab.TEXT,Text=A,TextXAlignment=Enum.
-TextXAlignment.Left,ZIndex=12,LayoutOrder=#y:GetChildren()})return G end local 
-function makeButton(y,A,G,I)local J=aK('TextButton',{Parent=y,Name=A,
+TextXAlignment.Left,ZIndex=12,LayoutOrder=#y:GetChildren()})return G end
+local function makeButton(y,A,G,I)local J=aK('TextButton',{Parent=y,Name=A,
 BackgroundColor3=I or ab.ACCENT,Size=UDim2.new(1,0,0,32),AutoButtonColor=false,
 Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=Color3.new(1,1,1),Text='  '..
 A,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#y:GetChildren()
@@ -7224,10 +7230,10 @@ TextXAlignment.Left,ZIndex=12,LayoutOrder=#y:GetChildren()})aK('UICorner',{
 Parent=I,CornerRadius=UDim.new(0,6)})aK('UIStroke',{Parent=I,Color=ab.STROKE,
 Transparency=0.75})aK('UIPadding',{Parent=I,PaddingLeft=UDim.new(0,10)})I.
 FocusLost:Connect(function(J)if J and G then G(I.Text)end end)return I end local
-y=false local A={}local G=tostring(game.PlaceId)local I local function 
+y=false local A={}local G=tostring(game.PlaceId)local I local function
 loadAutoExec()if not(readfile and isfile)then return end local J=
 'Aetheris/AutoExec.json'if isfile(J)then local K,L=pcall(function()return aP:
-JSONDecode(readfile(J))end)if K and L then A=L end end end local function 
+JSONDecode(readfile(J))end)if K and L then A=L end end end local function
 saveAutoExec()if not writefile then return end if not isfolder'Aetheris'then if
 makefolder then pcall(makefolder,'Aetheris')end end local J=aP:JSONEncode(A)
 writefile('Aetheris/AutoExec.json',J)end local function getGameScripts()return A
@@ -7266,7 +7272,7 @@ Font.GothamBold,TextSize=11,TextColor3=Color3.new(1,1,1),Text='EXECUTE',ZIndex=
 Connect(function()local S,T=loadstring(L.code)if S then local U,V=pcall(S)if U
 then aE.notify('AutoExec','Executed: '..L.name)else aE.notify('AutoExec',
 'Error: '..tostring(V))end else aE.notify('AutoExec','Syntax error: '..tostring(
-T))end end)end I.CanvasSize=UDim2.new(0,0,0,#J.scripts*60)end local function 
+T))end end)end I.CanvasSize=UDim2.new(0,0,0,#J.scripts*60)end local function
 executeGameScripts()if not y then return end local J=getGameScripts()for K,L in
 ipairs(J.scripts)do if L.enabled then task.spawn(function()task.wait(math.
 random(100,500)/1000)local M=loadstring(L.code)if M then pcall(M)end end)end end
@@ -7333,8 +7339,8 @@ return M end local function makeButton(K,L,M,N)local Q=aO('TextButton',{Parent=K
 =false,Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=Color3.new(1,1,1),Text
 ='  '..L,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#K:
 GetChildren()})aO('UICorner',{Parent=Q,CornerRadius=UDim.new(0,6)})Q.
-MouseButton1Click:Connect(function()if M then M()end end)return Q end local 
-function makeToggle(K,L,M,N)local Q=aO('TextButton',{Parent=K,Name=L,
+MouseButton1Click:Connect(function()if M then M()end end)return Q end
+local function makeToggle(K,L,M,N)local Q=aO('TextButton',{Parent=K,Name=L,
 BackgroundColor3=ab.BG,Size=UDim2.new(1,0,0,36),AutoButtonColor=false,Font=Enum.
 Font.GothamMedium,TextSize=14,TextColor3=ab.TEXT,Text='  '..L..': OFF',
 TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#K:GetChildren()})
@@ -7370,7 +7376,7 @@ not L.joins then return end local Q=makeEmbed('\u{1f44b} Player Joined','**'..N.
 Name..'** ('..N.DisplayName..') joined the game',0xffff,{{name='User ID',value=
 tostring(N.UserId),inline=true},{name='Account Age',value=tostring(N.AccountAge)
 ..' days',inline=true},{name='Current Players',value=tostring(#n:GetPlayers())..
-'/'..tostring(n.MaxPlayers),inline=true}})sendWebhook(Q)end local function 
+'/'..tostring(n.MaxPlayers),inline=true}})sendWebhook(Q)end local function
 onPlayerLeave(N)if not L.leaves then return end local Q=makeEmbed(
 '\u{1f44b} Player Left','**'..N.Name..'** ('..N.DisplayName..') left the game',
 0xff0000,{{name='User ID',value=tostring(N.UserId),inline=true},{name=
@@ -7379,7 +7385,7 @@ inline=true}})sendWebhook(Q)end local function onError(N,Q)if not L.errors then
 return end local R=makeEmbed('\u{274c} Error Logged','```\n'..tostring(N)..
 '\n```',0xff0000,{{name='Trace',value='```\n'..tostring(Q):sub(1,1000)..'\n```',
 inline=false},{name='Game',value=game:GetService'MarketplaceService':
-GetProductInfo(game.PlaceId).Name,inline=true}})sendWebhook(R)end local function 
+GetProductInfo(game.PlaceId).Name,inline=true}})sendWebhook(R)end local function
 onGameInfo()if not L.gameInfo then return end local N=game:GetService
 'MarketplaceService':GetProductInfo(game.PlaceId)local Q=makeEmbed(
 '\u{1f3ae} Game Info','Joined **'..N.Name..'**',0xffff,{{name='Place ID',value=
@@ -7428,27 +7434,28 @@ N)local Q=N[2]if Q then K=Q aE.notify('Webhook Logger','Webhook URL set')else aE
 'No webhook URL set')return end local N=makeEmbed('\u{2705} Test',
 'Webhook is working!',0xff00)sendWebhook(N)aE.notify('Webhook Logger',
 'Test sent!')end)end end function a.Z():typeof(__modImpl())local aa=a.cache.Z if
-not aa then aa={c=__modImpl()}a.cache.Z=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local ab=aa.C local aD=aa._cs local aE=aa
-._aeL local aO=aa._aeN local aP=aa._aeMakeSliderSwitch local aR=aa._orbs local n
-=aa.createInstance local A=aa.makeFloatingPanel local I=aa.makePanelTitleBar
-local J=aa.players local K=aa.runService game:GetService'HttpService'local L=aa.
-tween local M=aa.localPlayer local N=aa.reg local function makeSection(Q,R)local
-S=n('TextLabel',{Parent=Q,BackgroundTransparency=1,Size=UDim2.new(1,0,0,20),Font
-=Enum.Font.GothamBold,TextSize=14,TextColor3=ab.TEXT,Text=R,TextXAlignment=Enum.
-TextXAlignment.Left,ZIndex=12,LayoutOrder=#Q:GetChildren()})return S end local 
-function makeButton(Q,R,S,T)local U=n('TextButton',{Parent=Q,Name=R,
-BackgroundColor3=T or ab.ACCENT,Size=UDim2.new(1,0,0,32),AutoButtonColor=false,
-Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=Color3.new(1,1,1),Text='  '..
-R,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,LayoutOrder=#Q:GetChildren()
-})n('UICorner',{Parent=U,CornerRadius=UDim.new(0,6)})U.MouseButton1Click:
-Connect(function()if S then S()end end)return U end local function makeToggle(Q,
-R,S,T)local U=n('TextButton',{Parent=Q,Name=R,BackgroundColor3=ab.BG,Size=UDim2.
-new(1,0,0,36),AutoButtonColor=false,Font=Enum.Font.GothamMedium,TextSize=14,
-TextColor3=ab.TEXT,Text='  '..R..': OFF',TextXAlignment=Enum.TextXAlignment.Left
-,ZIndex=12,LayoutOrder=#Q:GetChildren()})n('UICorner',{Parent=U,CornerRadius=
-UDim.new(0,6)})n('UIStroke',{Parent=U,Color=ab.STROKE,Transparency=0.75})local V
-=S local function update()U.Text='  '..R..': '..(V and'ON'or'OFF')U.
+not aa then aa={c=__modImpl()}a.cache.Z=aa end return aa.c end end do
+local function __modImpl()return function(aa)local ab=aa.C local aD=aa._cs local
+aE=aa._aeL local aO=aa._aeN local aP=aa._aeMakeSliderSwitch local aR=aa._orbs
+local n=aa.createInstance local A=aa.makeFloatingPanel local I=aa.
+makePanelTitleBar local J=aa.players local K=aa.runService game:GetService
+'HttpService'local L=aa.tween local M=aa.localPlayer local N=aa.reg
+local function makeSection(Q,R)local S=n('TextLabel',{Parent=Q,
+BackgroundTransparency=1,Size=UDim2.new(1,0,0,20),Font=Enum.Font.GothamBold,
+TextSize=14,TextColor3=ab.TEXT,Text=R,TextXAlignment=Enum.TextXAlignment.Left,
+ZIndex=12,LayoutOrder=#Q:GetChildren()})return S end local function makeButton(Q
+,R,S,T)local U=n('TextButton',{Parent=Q,Name=R,BackgroundColor3=T or ab.ACCENT,
+Size=UDim2.new(1,0,0,32),AutoButtonColor=false,Font=Enum.Font.GothamMedium,
+TextSize=13,TextColor3=Color3.new(1,1,1),Text='  '..R,TextXAlignment=Enum.
+TextXAlignment.Left,ZIndex=12,LayoutOrder=#Q:GetChildren()})n('UICorner',{Parent
+=U,CornerRadius=UDim.new(0,6)})U.MouseButton1Click:Connect(function()if S then
+S()end end)return U end local function makeToggle(Q,R,S,T)local U=n('TextButton'
+,{Parent=Q,Name=R,BackgroundColor3=ab.BG,Size=UDim2.new(1,0,0,36),
+AutoButtonColor=false,Font=Enum.Font.GothamMedium,TextSize=14,TextColor3=ab.TEXT
+,Text='  '..R..': OFF',TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12,
+LayoutOrder=#Q:GetChildren()})n('UICorner',{Parent=U,CornerRadius=UDim.new(0,6)}
+)n('UIStroke',{Parent=U,Color=ab.STROKE,Transparency=0.75})local V=S
+local function update()U.Text='  '..R..': '..(V and'ON'or'OFF')U.
 BackgroundColor3=V and ab.ACCENT or ab.BG U.TextColor3=V and Color3.new(1,1,1)or
 ab.TEXT end update()U.MouseButton1Click:Connect(function()V=not V update()if T
 then T(V)end end)return function()return V end end local Q={}local R=100 local S
@@ -7526,7 +7533,7 @@ fromRGB(100,255,100)or Color3.fromRGB(255,200,50),Position=UDim2.new(1,-12,0,12)
 'UICorner',{Parent=aX,CornerRadius=UDim.new(1,0)})aW.MouseButton1Click:Connect(
 function()aT.read=true refreshPanelList()end)end T.CanvasSize=UDim2.new(0,0,0,#Q
 *60)end local aS=aE.notify _G._aeL.notify=function(aT,aU,aV)aS(aT,aU,aV)
-addNotification(aT,aU,'Info','Aetheris')end local function 
+addNotification(aT,aU,'Info','Aetheris')end local function
 _initNotificationPanel()if _G._notificationPanel then return end local aT=A(
 'Notification Center',420,560)aT.Name='NotificationPanel'aT.
 BackgroundTransparency=0 _G._notificationPanel=aT local aU=I(aT,
@@ -7693,10 +7700,10 @@ pcall(ab.notify,'Configs','Loaded '..M.name,3)end return true end,reset=function
 'Back to defaults',3)end end,remove=function(K)local L=find(K)if not L then
 return end local M=table.remove(aW.list,L)if aW.last==M.name then aW.last=nil
 end save()end}end end function a.ab():typeof(__modImpl())local aa=a.cache.ab if
-not aa then aa={c=__modImpl()}a.cache.ab=aa end return aa.c end end do local 
-function __modImpl()return function(aa,ab,aD,aE,aV,aW,aX)local aY=aa.C local aZ=
-aa.createInstance local I=aa.tween aD.Parent=ab aD.Name='MusicLibrary'aD.
-AnchorPoint=Vector2.zero aD.Position=UDim2.fromScale(0,0)aD.Size=UDim2.
+not aa then aa={c=__modImpl()}a.cache.ab=aa end return aa.c end end do
+local function __modImpl()return function(aa,ab,aD,aE,aV,aW,aX)local aY=aa.C
+local aZ=aa.createInstance local I=aa.tween aD.Parent=ab aD.Name='MusicLibrary'
+aD.AnchorPoint=Vector2.zero aD.Position=UDim2.fromScale(0,0)aD.Size=UDim2.
 fromScale(1,1)aD.BackgroundTransparency=1 aD.BorderSizePixel=0 aD.ZIndex=18 aD.
 Visible=false for K,L in{'TitleBar','UtilitySurface','Wallpaper','WpOverlay',
 'ResizeHandle','ResizeGrip'}do local M=aD:FindFirstChild(L)if M then M:Destroy()
@@ -7754,10 +7761,10 @@ Color3.fromRGB(44,44,48)W.BackgroundTransparency=0 W.BorderSizePixel=0 W.
 AnchorPoint=Vector2.new(0,0.5)W.Position=UDim2.new(0,8,0.5,0)W.Size=UDim2.
 fromOffset(40,40)W.ScaleType=Enum.ScaleType.Crop W.ZIndex=T.ZIndex+1 local X=W:
 FindFirstChildOfClass'UICorner'or aZ('UICorner',{Parent=W})X.CornerRadius=UDim.
-new(0,9)local Y=aE:FindFirstChild('AlbumArt',true)if Y then local function 
+new(0,9)local Y=aE:FindFirstChild('AlbumArt',true)if Y then local function
 mirror()W.Image=Y.Image W.ImageColor3=Y.ImageColor3 W.ImageTransparency=Y.
 ImageTransparency end Y:GetPropertyChangedSignal'Image':Connect(mirror)Y:
-GetPropertyChangedSignal'ImageColor3':Connect(mirror)mirror()end local function 
+GetPropertyChangedSignal'ImageColor3':Connect(mirror)mirror()end local function
 keepIcon(Z,_)if M(_)==''then return end _G._ae_setIcon(Z,_)local a_=Z.Image Z:
 GetPropertyChangedSignal'Image':Connect(function()if Z.Image==a_ and Z:
 GetAttribute'NvIcon'==_ then return end _G._ae_setIcon(Z,_)if Z.Image~=''then a_
@@ -7898,33 +7905,33 @@ floor and math.abs(N.floor-K)if Q and Q<L then I,L=N.floor,Q end end end local K
 do local R,S=Q.torso.X-K,Q.torso.Z-L if R*R+S*S>aa.STILL*aa.STILL then M=false
 break end end local N=M and not aY for Q,R in N and aV or{}do if not R.yaw then
 N=false break end end local Q=CFrame.new(K,I+aX,L)local R=M and not N and Q*
-CFrame.Angles(0,math.atan2(-a2,-a3),0)local S,T,U={},aV[1].t,aV[aZ].t local 
-function follow(V,W)local X=math.min(aa.WINDOW/2,W.t-T,U-W.t)local Y,Z=V,V while
-Y>1 and W.t-aV[Y-1].t<=X do Y-=1 end while Z<aZ and aV[Z+1].t-W.t<=X do Z+=1 end
-local _,a5,a6,a7,a8,a9,ba,bb=0,0,0,0,0,0,0,0 for bc=Y,Z do local bd,be=aV[bc].
-torso.Position,aV[bc].t-W.t _+=be a5+=be*be a6+=bd.X a7+=bd.Z a8+=be*bd.X a9+=be
-*bd.Z ba+=a0[bc]bb+=a1[bc]end if ba*ba+bb*bb<1e-6 then ba,bb=a2,a3 end local bc=
-Z-Y+1 local bd,be,bf=_/bc,a6/bc,a7/bc local bg=a5/bc-bd*bd if bg>1e-9 then be-=
-bd*(a8/bc-bd*be)/bg bf-=bd*(a9/bc-bd*bf)/bg end return CFrame.new(be,I+aX,bf)*
-CFrame.Angles(0,math.atan2(-ba,-bb),0)end for a5,a6 in aV do local a7=(N and Q*
-CFrame.Angles(0,a6.yaw,0))or R or follow(a5,a6)local a8=table.clone(a6.poses)a8[
-aW.name]=(a7*aW.c0):Inverse()*(a6.torso*aW.c1)S[a5]={Time=a6.t-T,Data=a8}end for
-a5=aZ-1,1,-1 do for a6,a7 in S[a5+1].Data do if S[a5].Data[a6]==nil then S[a5].
-Data[a6]=a7 end end end return S end local function num(aV)if aV~=aV or aV==math
-.huge or aV==-math.huge then return'0'end local aW=string.format('%.4f',aV):
-gsub('%.?0+$','')return(aW==''or aW=='-0')and'0'or aW end local function 
-cfSource(aV)local aW=aV.Position local aX,aY=aV:ToAxisAngle()local aZ,a_=math.
-sin(aY/2),math.cos(aY/2)if aY~=aY or aX.X~=aX.X then aX,aZ,a_=Vector3.zero,0,1
-end return'C('..table.concat({num(aW.X),num(aW.Y),num(aW.Z),num(aX.X*aZ),num(aX.
-Y*aZ),num(aX.Z*aZ),num(a_)},',')..')'end function aa.encode(aV,aW)local aX={
-'local C=CFrame.new return{['..string.format('%q',aV)..']={\n'}for aY,aZ in aW
-do local a_={}for a0,a1 in aZ.Data do a_[#a_+1]='['..string.format('%q',a0)..
-']='..cfSource(a1)end table.sort(a_)aX[#aX+1]='{Time='..num(aZ.Time)..',Data={'
-..table.concat(a_,',')..'}},\n'end aX[#aX+1]='}}'return table.concat(aX)end
-function aa.start(aV)local aW=aV and aV.Character if not aW then return nil,
-'No character to record'end local aX=aa.rig(aW)if not aX or#aX.joints==0 then
-return nil,'No joints to record'end local aY=game:GetService'Players'local aZ=
-RaycastParams.new()aZ.FilterType=Enum.RaycastFilterType.Exclude aZ.
+CFrame.Angles(0,math.atan2(-a2,-a3),0)local S,T,U={},aV[1].t,aV[aZ].t
+local function follow(V,W)local X=math.min(aa.WINDOW/2,W.t-T,U-W.t)local Y,Z=V,V
+while Y>1 and W.t-aV[Y-1].t<=X do Y-=1 end while Z<aZ and aV[Z+1].t-W.t<=X do Z
++=1 end local _,a5,a6,a7,a8,a9,ba,bb=0,0,0,0,0,0,0,0 for bc=Y,Z do local bd,be=
+aV[bc].torso.Position,aV[bc].t-W.t _+=be a5+=be*be a6+=bd.X a7+=bd.Z a8+=be*bd.X
+a9+=be*bd.Z ba+=a0[bc]bb+=a1[bc]end if ba*ba+bb*bb<1e-6 then ba,bb=a2,a3 end
+local bc=Z-Y+1 local bd,be,bf=_/bc,a6/bc,a7/bc local bg=a5/bc-bd*bd if bg>1e-9
+then be-=bd*(a8/bc-bd*be)/bg bf-=bd*(a9/bc-bd*bf)/bg end return CFrame.new(be,I+
+aX,bf)*CFrame.Angles(0,math.atan2(-ba,-bb),0)end for a5,a6 in aV do local a7=(N
+and Q*CFrame.Angles(0,a6.yaw,0))or R or follow(a5,a6)local a8=table.clone(a6.
+poses)a8[aW.name]=(a7*aW.c0):Inverse()*(a6.torso*aW.c1)S[a5]={Time=a6.t-T,Data=
+a8}end for a5=aZ-1,1,-1 do for a6,a7 in S[a5+1].Data do if S[a5].Data[a6]==nil
+then S[a5].Data[a6]=a7 end end end return S end local function num(aV)if aV~=aV
+or aV==math.huge or aV==-math.huge then return'0'end local aW=string.format(
+'%.4f',aV):gsub('%.?0+$','')return(aW==''or aW=='-0')and'0'or aW end
+local function cfSource(aV)local aW=aV.Position local aX,aY=aV:ToAxisAngle()
+local aZ,a_=math.sin(aY/2),math.cos(aY/2)if aY~=aY or aX.X~=aX.X then aX,aZ,a_=
+Vector3.zero,0,1 end return'C('..table.concat({num(aW.X),num(aW.Y),num(aW.Z),
+num(aX.X*aZ),num(aX.Y*aZ),num(aX.Z*aZ),num(a_)},',')..')'end function aa.encode(
+aV,aW)local aX={'local C=CFrame.new return{['..string.format('%q',aV)..']={\n'}
+for aY,aZ in aW do local a_={}for a0,a1 in aZ.Data do a_[#a_+1]='['..string.
+format('%q',a0)..']='..cfSource(a1)end table.sort(a_)aX[#aX+1]='{Time='..num(aZ.
+Time)..',Data={'..table.concat(a_,',')..'}},\n'end aX[#aX+1]='}}'return table.
+concat(aX)end function aa.start(aV)local aW=aV and aV.Character if not aW then
+return nil,'No character to record'end local aX=aa.rig(aW)if not aX or#aX.joints
+==0 then return nil,'No joints to record'end local aY=game:GetService'Players'
+local aZ=RaycastParams.new()aZ.FilterType=Enum.RaycastFilterType.Exclude aZ.
 RespectCanCollide=true local function ignoreBodies()local a_={}for a0,a1 in aY:
 GetPlayers()do if a1.Character then a_[#a_+1]=a1.Character end end local a0=_G.
 _reanimAPI local a1=a0 and a0.get_real_character and a0.get_real_character()if
@@ -7983,20 +7990,20 @@ list()table.insert(a3,1,a2)writeIndex(a3)return a2 end function aa.remove(aV)if
 type(delfile)=='function'then pcall(delfile,aV.path)end local aW={}for aX,aY in
 aa.list()do if aY.path~=aV.path then aW[#aW+1]=aY end end writeIndex(aW)end
 return aa end end function a.ad():typeof(__modImpl())local aa=a.cache.ad if not
-aa then aa={c=__modImpl()}a.cache.ad=aa end return aa.c end end do local 
-function __modImpl()return function(aa,ab,aD)local aE=aa.C local aV=aa._aeL
-local aW=aa.createInstance local aX=aa.tween local aY=aa.userInputService local
-aZ={S=ab,P=aD,onShow={},eqs=setmetatable({},{__mode='k'})}aZ.W,aZ.H=412,460 aD.
-Size=UDim2.fromOffset(aZ.W,aZ.H)aD:SetAttribute('ContentRevision','Reanimate 7')
-aD:SetAttribute('_aeDesignW',aZ.W)aD:SetAttribute('_aeDesignH',aZ.H)aZ.WHITE,aZ.
-PAPER,aZ.INK=Color3.new(1,1,1),Color3.fromRGB(242,242,244),Color3.fromRGB(18,18,
-20)aZ.SUBTLE,aZ.HINT,aZ.OFF=Color3.fromRGB(150,150,156),Color3.fromRGB(118,118,
-124),Color3.fromRGB(58,58,62)aZ.TILE=Color3.fromRGB(44,44,47)aZ.TINT={blue={
-Color3.fromRGB(13,40,51),Color3.fromRGB(64,186,255)},purple={Color3.fromRGB(38,
-28,62),Color3.fromRGB(168,120,255)},teal={Color3.fromRGB(14,46,40),Color3.
-fromRGB(56,224,186)},orange={Color3.fromRGB(62,36,16),Color3.fromRGB(255,150,50)
-},red={Color3.fromRGB(62,20,24),Color3.fromRGB(255,96,96)},yellow={Color3.
-fromRGB(56,46,12),Color3.fromRGB(245,197,66)}}aZ.QUICK=TweenInfo.new(0.22,Enum.
+aa then aa={c=__modImpl()}a.cache.ad=aa end return aa.c end end do
+local function __modImpl()return function(aa,ab,aD)local aE=aa.C local aV=aa.
+_aeL local aW=aa.createInstance local aX=aa.tween local aY=aa.userInputService
+local aZ={S=ab,P=aD,onShow={},eqs=setmetatable({},{__mode='k'})}aZ.W,aZ.H=412,
+460 aD.Size=UDim2.fromOffset(aZ.W,aZ.H)aD:SetAttribute('ContentRevision',
+'Reanimate 7')aD:SetAttribute('_aeDesignW',aZ.W)aD:SetAttribute('_aeDesignH',aZ.
+H)aZ.WHITE,aZ.PAPER,aZ.INK=Color3.new(1,1,1),Color3.fromRGB(242,242,244),Color3.
+fromRGB(18,18,20)aZ.SUBTLE,aZ.HINT,aZ.OFF=Color3.fromRGB(150,150,156),Color3.
+fromRGB(118,118,124),Color3.fromRGB(58,58,62)aZ.TILE=Color3.fromRGB(44,44,47)aZ.
+TINT={blue={Color3.fromRGB(13,40,51),Color3.fromRGB(64,186,255)},purple={Color3.
+fromRGB(38,28,62),Color3.fromRGB(168,120,255)},teal={Color3.fromRGB(14,46,40),
+Color3.fromRGB(56,224,186)},orange={Color3.fromRGB(62,36,16),Color3.fromRGB(255,
+150,50)},red={Color3.fromRGB(62,20,24),Color3.fromRGB(255,96,96)},yellow={Color3
+.fromRGB(56,46,12),Color3.fromRGB(245,197,66)}}aZ.QUICK=TweenInfo.new(0.22,Enum.
 EasingStyle.Quint,Enum.EasingDirection.Out)aZ.SETTLE=TweenInfo.new(0.34,Enum.
 EasingStyle.Quint,Enum.EasingDirection.Out)aZ.FAST=TweenInfo.new(0.14,Enum.
 EasingStyle.Quad,Enum.EasingDirection.Out)aZ.Z=152 aZ.EDGE=12 aZ.RAIL_X,aZ.
@@ -8353,7 +8360,7 @@ center(aZ.icon(ba,a8,17,aZ.SUBTLE,aZ.Z+6))return ba,bb end local a7,a8=item(
 =a7,Name='ButtonGlow',Color=aZ.WHITE,BlurRadius=UDim.new(0,4),Offset=UDim2.
 fromOffset(0,1),Transparency=1,ZIndex=-1})end)local bb=aZ.frame(a_,'Rule',aZ.Z+4
 )bb.BackgroundTransparency=0.92 bb.BackgroundColor3=aZ.WHITE bb.Position=UDim2.
-fromOffset(12,a3-4)bb.Size=UDim2.new(1,-24,0,1)local bc={}local function 
+fromOffset(12,a3-4)bb.Size=UDim2.new(1,-24,0,1)local bc={}local function
 paintPower(bd)local be=bc.on==true local bf=aZ.accent()local bg=be and aZ.WHITE
 or(bc.over and aE.TEXT or aZ.SUBTLE)local function go(I,K)if not I then return
 end if bd then aX(I,aZ.QUICK,K)else for L,M in K do I[L]=M end end end go(a9,{
@@ -8827,8 +8834,8 @@ I=aZ.soft(bf,15,nil,aZ.Z+4)I.AnchorPoint=Vector2.new(1,0.5)I.Position=UDim2.new(
 +4)K.AnchorPoint=Vector2.new(1,0.5)K.Position=UDim2.new(1,-16,0.5,0)K.Size=UDim2
 .fromOffset(30,30)local L=aZ.center(aZ.icon(K,'clear',12,aE.TEXT,aZ.Z+6))K.
 MouseEnter:Connect(function()aX(L,aZ.FAST,{ImageColor3=aZ.TINT.red[2]})end)K.
-MouseLeave:Connect(function()aX(L,aZ.FAST,{ImageColor3=aE.TEXT})end)local 
-function playIt()if aZ.TR and aZ.TR.mimicOn and aZ.TR.mimicOn()then _G.
+MouseLeave:Connect(function()aX(L,aZ.FAST,{ImageColor3=aE.TEXT})end)
+local function playIt()if aZ.TR and aZ.TR.mimicOn and aZ.TR.mimicOn()then _G.
 _reanimAPI.mimic_stop'Mimic off'end pcall(function()if ab.playAnim then ab.
 playAnim(be.name,be.path)elseif ab.reanimPlayLocal then ab.reanimPlayLocal(be.
 path)end end)end bf.Activated:Connect(playIt)bg.Activated:Connect(playIt)I.
@@ -9087,7 +9094,7 @@ setKeep(ab.liveKeepAnim==true)a_.sens.Text=string.format('%.1fx',ab.liveSens or
 .paintLive()end end)()end do(function()local a_=aZ.newPage'tricks'local a0=aZ.
 scrollPage(a_)local a1={pick={}}aZ.PL=a1 local a2={limb={}}aZ.TR=a2 local a3=0
 local function card(a4)local a5=aZ.group(a0,aZ.Z+2)a5.Position=UDim2.fromOffset(
-0,a3)a5.Size=UDim2.new(1,0,0,60+a4*48)a3+=60+a4*48 return a5 end local function 
+0,a3)a5.Size=UDim2.new(1,0,0,60+a4*48)a3+=60+a4*48 return a5 end local function
 header(a4,a5,a6,a7,a8,a9,ba)local bb=aW('TextButton',{Parent=a4,Name='Hit',Text=
 '',AutoButtonColor=false,BackgroundColor3=aZ.WHITE,BackgroundTransparency=1,
 BorderSizePixel=0,Size=UDim2.new(1,0,0,60),ZIndex=aZ.Z+3})aZ.round(bb,20)bb.
@@ -9110,7 +9117,7 @@ a4,a5,a6,a7)local a8={}local a9,ba=UDim2.fromOffset(a6,28),UDim2.fromOffset(a6-4
 Vector2.new(0.5,0.5)bd.Size=a9 bd.Position=UDim2.new(1,-16-(#a5-bb)*(a6+4)-a6/2,
 0.5,0)aZ.tap(bd,a9,ba)local be=aZ.bold(bd,bc[2],11,aZ.Z+7,Enum.TextXAlignment.
 Center)be.Size=UDim2.fromScale(1,1)bd.Activated:Connect(function()pcall(a7,bc[1]
-)aZ.repaint()end)a8[bc[1] ]={button=bd,label=be}end return a8 end local function 
+)aZ.repaint()end)a8[bc[1] ]={button=bd,label=be}end return a8 end local function
 stepper(a4,a5)local a6={}local a7,a8=UDim2.fromOffset(28,28),UDim2.fromOffset(25
 ,25)for a9,ba in{{-108,'subtract',-1},{-30,'add',1}}do local bb=aZ.soft(a4,14,
 nil,aZ.Z+5,true)bb.AnchorPoint=Vector2.new(0.5,0.5)bb.Position=UDim2.new(1,ba[1]
@@ -9562,8 +9569,8 @@ local a_=aZ.bar local a0={}local function disc(a1,a2,a3,a4)local a5=aW(
 'TextButton',{Parent=a_,Name=a1,Text='',AutoButtonColor=false,BackgroundColor3=
 aZ.WHITE,BackgroundTransparency=1,BorderSizePixel=0,AnchorPoint=Vector2.new(1,
 0.5),Position=UDim2.new(1,a4,0,28),Size=UDim2.fromOffset(32,32),ZIndex=aZ.Z+2})
-aZ.round(a5,16)local a6=aZ.center(aZ.icon(a5,a2,a3,aE.TEXT,aZ.Z+4))local 
-function rest()return(a5.Name=='Reverse'and a0.rev)and 0.86 or 1 end a5.
+aZ.round(a5,16)local a6=aZ.center(aZ.icon(a5,a2,a3,aE.TEXT,aZ.Z+4))
+local function rest()return(a5.Name=='Reverse'and a0.rev)and 0.86 or 1 end a5.
 MouseEnter:Connect(function()aX(a5,aZ.FAST,{BackgroundTransparency=math.min(
 rest(),0.92)})end)a5.MouseLeave:Connect(function()aX(a5,aZ.FAST,{
 BackgroundTransparency=rest()})end)if _G._ae_pressable then pcall(_G.
@@ -9650,179 +9657,179 @@ BorderSizePixel=0,Visible=false,Active=false,ZIndex=502,corner=20,children={{
 Rotation=90,Color=ColorSequence.new(Color3.fromRGB(46,46,49),Color3.fromRGB(32,
 32,35))}}}}}}},aW,{refs=a2})local a4,a5,a6=a2.prompt,a2.box,a2.stroke a3:
 SetAttribute('NvFade',true)pcall(function()a6.LineJoinMode=Enum.LineJoinMode.
-Round end)if _G._ae_tone then pcall(_G._ae_tone,a2.strokeGrad,a6)end local 
-function paint(a7,a8,a9,ba)a5.Position=UDim2.fromOffset(a7,a8)a5.Size=UDim2.
-fromOffset(math.max(a9,1),math.max(ba,1))a5.Visible=true end local a7=true local
-a8={}local a9,ba,bb local function drop()for bc=1,#a8 do pcall(function()a8[bc]:
-Disconnect()end)end end local function pointer(bc)if bc and bc.UserInputType==
-Enum.UserInputType.Touch then local bd=game:GetService'GuiService':GetGuiInset()
-return Vector2.new(bc.Position.X+bd.X,bc.Position.Y+bd.Y)end return aZ:
-GetMouseLocation()end local function metrics()local bc=tonumber(a0.pnl:
-GetAttribute'_aeDesignW')or a0.pnl.Size.X.Offset local bd=tonumber(a0.pnl:
-GetAttribute'_aeDesignH')or a0.pnl.Size.Y.Offset bc,bd=math.max(1,bc),math.max(1
-,bd)local be=workspace.CurrentCamera local bf=be and be.ViewportSize or Vector2.
-new(1280,720)local bg,bh,bi=bf.X,bf.Y,8 local bj=tonumber(_G._getScale and _G.
-_getScale())or 1 if bj<=0 then bj=1 end local bk=math.min((bg-24)/bc,(bh-24)/bd)
-bk=math.max(tonumber(bk)or 0.35,0.35)local bl=math.min(bj,bk)if bl<=0 then bl=1
-end local bm=tonumber(a0.pnl:GetAttribute'_aeDragPadBottom')or 0 local bn=bm*bl
-local bo,bp=bc*bl,bd*bl local bq=math.max(bo,bg-bi*2)local br=math.max(bp,bh-bi*
-2-bn)local bs=math.max(bl,math.min(bl*1.8,(bg-bi*2)/bc,(bh-bi*2)/(bd+bm)))local
-bt=a1 and bc*bs or math.min(bq,bo*1.5)local bu=a1 and bd*bs or math.min(br,bp*
-1.5)if bt<bo then bt=bo end if bu<bp then bu=bp end return{sc=bl,minW=bo,minH=bp
-,maxW=bt,maxH=bu,vpX=bg,vpY=bh,margin=bi,pad=bn,dw=bc,dh=bd,padRaw=bm,maxZ=bs}
-end local function clampEnd(bc,bd)local be=metrics()local bf=math.max(be.margin,
-be.vpX-be.margin)local bg=math.max(be.margin,be.vpY-be.margin)local bh=math.
-clamp(bd.X,be.margin,bf)local bi=math.clamp(bd.Y,be.margin,bg)local bj,bk=bh-bc.
-X,bi-bc.Y if math.abs(bj)>be.maxW then bh=bc.X+(bj<0 and-be.maxW or be.maxW)end
-if math.abs(bk)>be.maxH then bi=bc.Y+(bk<0 and-be.maxH or be.maxH)end return
-Vector2.new(math.clamp(bh,be.margin,bf),math.clamp(bi,be.margin,bg))end local 
-function fitRect(bc)local bd=metrics()local be,bf=bd.dw*bd.sc,bd.dh*bd.sc local
-bg=math.max(bd.margin,bd.vpX-bd.margin-be)local bh=math.max(bd.margin,bd.vpY-bd.
-margin-bf-bd.pad)local bi=math.clamp(bc.x+(bc.w-be)*0.5,bd.margin,bg)local bj=
-math.clamp(bc.y+(bc.h-bf)*0.5,bd.margin,bh)return{x=bi,y=bj,w=be,h=bf,scale=bd.
-sc,offsetW=bd.dw,offsetH=bd.dh}end local bc,bd local be=false local bf local bg
-local bh,bi,bj local function drawSpan(bk,bl)local bm=math.min(bk.X,bl.X)local
-bn=math.min(bk.Y,bl.Y)paint(bm,bn,math.abs(bl.X-bk.X),math.abs(bl.Y-bk.Y))end
-local function ensureGlide()if bf then return end bf=aV.RenderStepped:Connect(
-function(bk)if not a7 or not a9 or not bd then return end if bh then local bl=
-math.clamp((os.clock()-bj)/0.4,0,1)local bm=aY:GetValue(bl,Enum.EasingStyle.
-Quint,Enum.EasingDirection.Out)local bn=bi paint(bh.x+(bn.x-bh.x)*bm,bh.y+(bn.y-
-bh.y)*bm,bh.w+(bn.w-bh.w)*bm,bh.h+(bn.h-bh.h)*bm)if bl>=1 then bg(bn)end return
-end if not bc then bc=a9 end local bl=1-math.exp(-math.max(bk,0)*22)bc=bc:Lerp(
-bd,bl)drawSpan(a9,bc)if be and(bc-bd).Magnitude<0.5 then be=false if(bd-a9).
-Magnitude<12 then bg(nil)return end local bm={x=math.min(a9.X,bc.X),y=math.min(
-a9.Y,bc.Y),w=math.abs(bc.X-a9.X),h=math.abs(bc.Y-a9.Y)}local bn=fitRect(bm)local
-bo=math.abs(bn.x-bm.x)>0.5 or math.abs(bn.y-bm.y)>0.5 or math.abs(bn.w-bm.w)>0.5
-or math.abs(bn.h-bm.h)>0.5 if not bo then bg(bn)return end bh,bi,bj=bm,bn,os.
-clock()end end)a8[#a8+1]=bf end bg=function(bk)if not a7 then return end a7=
-false drop()if bk then paint(bk.x,bk.y,bk.w,bk.h)end local bl=TweenInfo.new(0.34
-,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)aX(a3,bl,{GroupTransparency=1})
-task.delay(0.36,function()aE.discard(a3)if bk and a0.pnl.Parent and a0.showAt
-then a0.showAt(bk)end a_.busy=false kick()end)end a8[#a8+1]=aZ.InputBegan:
-Connect(function(bk)if not a7 then return end if bk.UserInputType==Enum.
-UserInputType.Keyboard and bk.KeyCode==Enum.KeyCode.Escape then bg(nil)return
-end if a9 or be then return end if bk.UserInputType~=Enum.UserInputType.
-MouseButton1 and bk.UserInputType~=Enum.UserInputType.Touch then return end
-local bl=metrics()local bm=pointer(bk)a9=Vector2.new(math.clamp(bm.X,bl.margin,
-math.max(bl.margin,bl.vpX-bl.margin)),math.clamp(bm.Y,bl.margin,math.max(bl.
-margin,bl.vpY-bl.margin)))bc,bd,ba=a9,a9,a9 bb=bk ensureGlide()end)a8[#a8+1]=aZ.
-InputChanged:Connect(function(bk)if not a7 or not a9 or be then return end if bk
-.UserInputType~=Enum.UserInputType.MouseMovement and bk~=bb then return end ba=
-pointer(bk)bd=clampEnd(a9,ba)end)a8[#a8+1]=aZ.InputEnded:Connect(function(bk)if
-not a7 or not a9 or be then return end local bl=bk.UserInputType==Enum.
-UserInputType.MouseButton1 or bk==bb if not bl then return end ba=pointer(bk)bd=
-clampEnd(a9,ba)if(bd-a9).Magnitude<12 then bg(nil)else be=true end end)a8[#a8+1]
-=aZ.WindowFocusReleased:Connect(function()if not a7 or not a9 or be then return
-end if not bd or(bd-a9).Magnitude<12 then bg(nil)else be=true end end)a8[#a8+1]=
-a0.pnl.AncestryChanged:Connect(function(bk,bl)if bl then return end bg(nil)end)
-end kick()end end function a.af():typeof(__modImpl())local aa=a.cache.af if not
-aa then aa={c=__modImpl()}a.cache.af=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local ab=aa.tween local aD={file=
-'Aetheris/windows.json',panels=setmetatable({},{__mode='k'}),pending={}}_G.
-_ae_windows=aD local aE=game:GetService'HttpService'local function viewport()
-local aV=workspace.CurrentCamera local aW=aV and aV.ViewportSize if not aW or aW
-.X<1 or aW.Y<1 then return 1280,720 end return aW.X,aW.Y end local function 
-safeTop(aV)local aW=aV.Parent if not(aW and aW:IsA'ScreenGui'and aW.
-IgnoreGuiInset)then return 8 end local aX,aY=pcall(function()return game:
-GetService'GuiService':GetGuiInset()end)if aX and typeof(aY)=='Vector2'then
-return math.max(8,aY.Y)end return 8 end function aD.titleOf(aV)local aW=aV:
-FindFirstChild'TitleBar'local aX=aW and aW:FindFirstChild'Title'return aX and aX
-:IsA'TextLabel'and aX.Text~=''and aX.Text or nil end function aD.spotOf(aV)local
-aW,aX=viewport()local aY,aZ=aV.Position,aV.AnchorPoint return(aY.X.Scale*aW+aY.X
-.Offset)/aW,(aY.Y.Scale*aX+aY.Y.Offset)/aX,aZ.X,aZ.Y end function aD.place(aV,aW
-,aX)if not(aV and aV.Parent and tonumber(aW.x)and tonumber(aW.y))then return end
-local aY,aZ=viewport()local a_,a0=tonumber(aW.ax)or aV.AnchorPoint.X,tonumber(aW
-.ay)or aV.AnchorPoint.Y local a1,a2=aV.AbsoluteSize.X,aV.AbsoluteSize.Y if
-tonumber(aW.w)and tonumber(aW.h)and not _G._ae_panelZooms(aV)then local a3=
-tonumber(aV:GetAttribute'_aeDesignW')or aV.Size.X.Offset local a4=tonumber(aV:
-GetAttribute'_aeDesignH')or aV.Size.Y.Offset local a5=a1/math.max(1,aV.Size.X.
-Offset)local a6,a7,a8,a9=_G._ae_panelLimits(aV,true)aV.Size=UDim2.fromOffset(
-math.clamp(aW.w,a3,a8),math.clamp(aW.h,a4,a9))a1,a2=aV.Size.X.Offset*a5,aV.Size.
-Y.Offset*a5 end local a3=aV:FindFirstChildOfClass'UIScale'local a4=(tonumber(aV:
-GetAttribute'_aeDragPadBottom')or 0)*((a3 and a3.Scale)or 1)local a5,a7=8+a_*a1,
-aY-8-(1-a_)*a1 local a8,a9=safeTop(aV)+a0*a2,aZ-8-a4-(1-a0)*a2 local ba=a5>a7
-and a5 or math.clamp(aW.x*aY,a5,a7)local bb=a8>a9 and a8 or math.clamp(aW.y*aZ,
-a8,a9)local bc=UDim2.fromOffset(ba,bb)aV.AnchorPoint=Vector2.new(a_,a0)if aX
-then ab(aV,TweenInfo.new(0.3,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{
-Position=bc})else aV.Position=bc end end function aD.load()if aD.loaded then
-return end aD.loaded=true pcall(function()if type(isfile)~='function'or not
-isfile(aD.file)then return end local aV=aE:JSONDecode(readfile(aD.file))for aW,
-aX in type(aV)=='table'and type(aV.windows)=='table'and aV.windows or{}do if
-type(aX)=='table'and type(aX.cmd)=='string'and aX.cmd~=''then aD.pending[#aD.
-pending+1]={cmd=aX.cmd,title=tostring(aX.title or aX.cmd),x=tonumber(aX.x),y=
-tonumber(aX.y),ax=tonumber(aX.ax),ay=tonumber(aX.ay),w=tonumber(aX.w),h=
-tonumber(aX.h)}end end end)end function aD.panelFor(aV)for aW in aD.panels do if
-aW.Parent and aW:GetAttribute'NvOpenCmd'==aV then return aW end end return nil
-end function aD.isOpen(aV)local aW=aD.panelFor(aV)return aW~=nil and aW.Visible
-end function aD.save()aD.dirty=false if type(writefile)~='function'then return
-end aD.load()local aV,aW={},{}if _G._ae_saveWindows then for aX in aD.panels do
-local aY=aX.Parent and aX.Visible and aX:GetAttribute'NvOpenCmd'if aY and not aW
-[aY]then aW[aY]=true local aZ,a_,a0,a1=aD.spotOf(aX)aV[#aV+1]={cmd=aY,title=aD.
-titleOf(aX)or aY,x=aZ,y=a_,ax=a0,ay=a1,w=aX.Size.X.Offset,h=aX.Size.Y.Offset}end
-end end for aX,aY in aD.pending do if not aW[aY.cmd]then aW[aY.cmd]=true aV[#aV+
-1]=aY end end pcall(function()local aX=aE:JSONEncode{windows=aV}if aX==aD.
-written then return end if isfolder and not isfolder'Aetheris'and makefolder
-then makefolder'Aetheris'end writefile(aD.file,aX)aD.written=aX end)end function
-aD.changed()if aD.dirty or not _G._ae_saveWindows then return end aD.dirty=true
-task.delay(1,aD.save)end function aD.track(aV)aD.panels[aV]=true aV:
-GetPropertyChangedSignal'Visible':Connect(function()if aV.Visible and _G.
-_aeRunningCmd and not aV:GetAttribute'NvOpenCmd'then aV:SetAttribute('NvOpenCmd'
-,_G._aeRunningCmd)end if aV.Visible and(aD.quiet or 0)>0 and not aD.placing then
-aD.tuck(aV)end if aV:GetAttribute'NvOpenCmd'then aD.changed()end end)end
-function aD.tuck(aV)local aW=_G._ae_tabDock if not(aW and aW.parkQuiet and aW.
-parkQuiet(aV))then aV.Visible=false end end function aD.runQuiet(aV)aD.quiet=(aD
-.quiet or 0)+1 local aW=aD.visibleSet()local aX,aY=pcall(aV)for aZ in aD.panels
-do if aZ.Parent then if aW[aZ]then if not aZ.Visible then aZ.Visible=true end
-elseif aZ.Visible and not aD.placing then aD.tuck(aZ)end end end task.delay(0.6,
-function()aD.quiet-=1 end)if not aX then error(aY,0)end return aY end function
-aD.visibleSet()local aV={}for aW in aD.panels do if aW.Visible then aV[aW]=true
-end end return aV end function aD.mark(aV,aW)for aX in aD.panels do if aX.Parent
-and aX.Visible and not aV[aX]and not aX:GetAttribute'NvOpenCmd'then aX:
-SetAttribute('NvOpenCmd',aW)aD.changed()end end end function aD.forget(aV)for aW
-=#aD.pending,1,-1 do if aD.pending[aW].cmd==aV then table.remove(aD.pending,aW)
-end end aD.save()end function aD.open(aV)local aW for aX,aY in aD.pending do if
-aY.cmd==aV then aW=aY break end end aD.forget(aV)if aD.isOpen(aV)or not _G.
-_ae_execCmd then return end local aX={}_G._aeQuietNotify=aX aD.placing=true
-pcall(_G._ae_execCmd,aV,false)task.delay(0.1,function()aD.placing=false end)task
-.delay(0.5,function()if _G._aeQuietNotify==aX then _G._aeQuietNotify=nil end end
-)if not(aW and aW.x)then return end aD.place(aD.panelFor(aV),aW,false)task.
-delay(0.3,function()local aY=aD.panelFor(aV)if aY and aY.Visible then aD.place(
-aY,aW,true)end end)end task.spawn(function()while true do task.wait(45)if _G.
-_ae_saveWindows and not aD.dirty then aD.save()end end end)function aD.
-restoreAll(aV)if aD.restoring then return end aD.restoring=true local aW=table.
-clone(aD.pending)task.spawn(function()for aX,aY in aW do if aX>1 then task.wait(
-0.35)end aD.open(aY.cmd)end aD.restoring=false if aV then aV()end end)end end
-end function a.ag():typeof(__modImpl())local aa=a.cache.ag if not aa then aa={c=
-__modImpl()}a.cache.ag=aa end return aa.c end end do local function __modImpl()
-return function(aa)local ab=aa._aeL local aD=aa.createInstance local aE=aa.tween
-local aV=aa.userInputService local aW={list={},by=setmetatable({},{__mode='k'}),
-back=setmetatable({},{__mode='k'})}_G._ae_tabDock=aW local aX=game:GetService
-'TextService'local aY,aZ,a_,a0=40,8,24,30 local a1={br={x=1,y=1},bl={x=0,y=1},tr
-={x=1,y=0},tl={x=0,y=0}}local a2,a3,a4,a5=7,28,0.8,170 local a7,a8=50,70 local
-a9=game:GetService'GuiService'local ba=game:GetService'RunService'local bb={
-superfly='speed',esp='esp',gamepass='verified',spotify='note',raknet='server',
-invisible='eyeoff',['ass-eat']='personheart',['ass-eat 2']='personheart',zip=
-'flash',fakelag='clock',timestop='snowflake',player='person',serverhop='hop',
-rewind='rewind',['ugc emotes']='laugh',friends='people',aimbot='target',radar=
-'compass',reanimation='walk',reanimate='walk',['animation bundles']='library',[
-'vc bypasser']='mic',['touch fling']='move',automate='rotate',infjump='arrowup',
-stationarywalk='walk',chatedit='edit',infbaseplate='leaf',shaders='brush',[
-'friend groups']='people',vcbooster='speaker',plugins='puzzle'}local bc=Color3.
-fromRGB(7,7,9)local bd=ColorSequence.new(Color3.fromRGB(46,46,49),Color3.
-fromRGB(32,32,35))local be=NumberSequence.new{NumberSequenceKeypoint.new(0,0.86)
-,NumberSequenceKeypoint.new(0.4,0.96),NumberSequenceKeypoint.new(1,0.97)}local
-bf=NumberSequence.new{NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.
-new(0.5,1),NumberSequenceKeypoint.new(0.62,0.95),NumberSequenceKeypoint.new(0.74
-,0.88),NumberSequenceKeypoint.new(0.86,0.85),NumberSequenceKeypoint.new(1,0.84)}
-local bg=NumberSequence.new{NumberSequenceKeypoint.new(0,1),
-NumberSequenceKeypoint.new(0.14,1),NumberSequenceKeypoint.new(0.3,0.72),
-NumberSequenceKeypoint.new(0.42,0.6),NumberSequenceKeypoint.new(0.54,0.66),
-NumberSequenceKeypoint.new(0.68,0.86),NumberSequenceKeypoint.new(0.8,1),
-NumberSequenceKeypoint.new(1,1)}local bh=NumberSequence.new{
-NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.48,0),
-NumberSequenceKeypoint.new(0.56,0.08),NumberSequenceKeypoint.new(0.64,0.22),
-NumberSequenceKeypoint.new(0.72,0.36),NumberSequenceKeypoint.new(0.8,0.42),
-NumberSequenceKeypoint.new(1,0.42)}local bi=NumberSequence.new{
+Round end)if _G._ae_tone then pcall(_G._ae_tone,a2.strokeGrad,a6)end
+local function paint(a7,a8,a9,ba)a5.Position=UDim2.fromOffset(a7,a8)a5.Size=
+UDim2.fromOffset(math.max(a9,1),math.max(ba,1))a5.Visible=true end local a7=true
+local a8={}local a9,ba,bb local function drop()for bc=1,#a8 do pcall(function()
+a8[bc]:Disconnect()end)end end local function pointer(bc)if bc and bc.
+UserInputType==Enum.UserInputType.Touch then local bd=game:GetService
+'GuiService':GetGuiInset()return Vector2.new(bc.Position.X+bd.X,bc.Position.Y+bd
+.Y)end return aZ:GetMouseLocation()end local function metrics()local bc=
+tonumber(a0.pnl:GetAttribute'_aeDesignW')or a0.pnl.Size.X.Offset local bd=
+tonumber(a0.pnl:GetAttribute'_aeDesignH')or a0.pnl.Size.Y.Offset bc,bd=math.max(
+1,bc),math.max(1,bd)local be=workspace.CurrentCamera local bf=be and be.
+ViewportSize or Vector2.new(1280,720)local bg,bh,bi=bf.X,bf.Y,8 local bj=
+tonumber(_G._getScale and _G._getScale())or 1 if bj<=0 then bj=1 end local bk=
+math.min((bg-24)/bc,(bh-24)/bd)bk=math.max(tonumber(bk)or 0.35,0.35)local bl=
+math.min(bj,bk)if bl<=0 then bl=1 end local bm=tonumber(a0.pnl:GetAttribute
+'_aeDragPadBottom')or 0 local bn=bm*bl local bo,bp=bc*bl,bd*bl local bq=math.
+max(bo,bg-bi*2)local br=math.max(bp,bh-bi*2-bn)local bs=math.max(bl,math.min(bl*
+1.8,(bg-bi*2)/bc,(bh-bi*2)/(bd+bm)))local bt=a1 and bc*bs or math.min(bq,bo*1.5)
+local bu=a1 and bd*bs or math.min(br,bp*1.5)if bt<bo then bt=bo end if bu<bp
+then bu=bp end return{sc=bl,minW=bo,minH=bp,maxW=bt,maxH=bu,vpX=bg,vpY=bh,margin
+=bi,pad=bn,dw=bc,dh=bd,padRaw=bm,maxZ=bs}end local function clampEnd(bc,bd)local
+be=metrics()local bf=math.max(be.margin,be.vpX-be.margin)local bg=math.max(be.
+margin,be.vpY-be.margin)local bh=math.clamp(bd.X,be.margin,bf)local bi=math.
+clamp(bd.Y,be.margin,bg)local bj,bk=bh-bc.X,bi-bc.Y if math.abs(bj)>be.maxW then
+bh=bc.X+(bj<0 and-be.maxW or be.maxW)end if math.abs(bk)>be.maxH then bi=bc.Y+(
+bk<0 and-be.maxH or be.maxH)end return Vector2.new(math.clamp(bh,be.margin,bf),
+math.clamp(bi,be.margin,bg))end local function fitRect(bc)local bd=metrics()
+local be,bf=bd.dw*bd.sc,bd.dh*bd.sc local bg=math.max(bd.margin,bd.vpX-bd.margin
+-be)local bh=math.max(bd.margin,bd.vpY-bd.margin-bf-bd.pad)local bi=math.clamp(
+bc.x+(bc.w-be)*0.5,bd.margin,bg)local bj=math.clamp(bc.y+(bc.h-bf)*0.5,bd.margin
+,bh)return{x=bi,y=bj,w=be,h=bf,scale=bd.sc,offsetW=bd.dw,offsetH=bd.dh}end local
+bc,bd local be=false local bf local bg local bh,bi,bj local function drawSpan(bk
+,bl)local bm=math.min(bk.X,bl.X)local bn=math.min(bk.Y,bl.Y)paint(bm,bn,math.
+abs(bl.X-bk.X),math.abs(bl.Y-bk.Y))end local function ensureGlide()if bf then
+return end bf=aV.RenderStepped:Connect(function(bk)if not a7 or not a9 or not bd
+then return end if bh then local bl=math.clamp((os.clock()-bj)/0.4,0,1)local bm=
+aY:GetValue(bl,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local bn=bi
+paint(bh.x+(bn.x-bh.x)*bm,bh.y+(bn.y-bh.y)*bm,bh.w+(bn.w-bh.w)*bm,bh.h+(bn.h-bh.
+h)*bm)if bl>=1 then bg(bn)end return end if not bc then bc=a9 end local bl=1-
+math.exp(-math.max(bk,0)*22)bc=bc:Lerp(bd,bl)drawSpan(a9,bc)if be and(bc-bd).
+Magnitude<0.5 then be=false if(bd-a9).Magnitude<12 then bg(nil)return end local
+bm={x=math.min(a9.X,bc.X),y=math.min(a9.Y,bc.Y),w=math.abs(bc.X-a9.X),h=math.
+abs(bc.Y-a9.Y)}local bn=fitRect(bm)local bo=math.abs(bn.x-bm.x)>0.5 or math.abs(
+bn.y-bm.y)>0.5 or math.abs(bn.w-bm.w)>0.5 or math.abs(bn.h-bm.h)>0.5 if not bo
+then bg(bn)return end bh,bi,bj=bm,bn,os.clock()end end)a8[#a8+1]=bf end bg=
+function(bk)if not a7 then return end a7=false drop()if bk then paint(bk.x,bk.y,
+bk.w,bk.h)end local bl=TweenInfo.new(0.34,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out)aX(a3,bl,{GroupTransparency=1})task.delay(0.36,function()aE.
+discard(a3)if bk and a0.pnl.Parent and a0.showAt then a0.showAt(bk)end a_.busy=
+false kick()end)end a8[#a8+1]=aZ.InputBegan:Connect(function(bk)if not a7 then
+return end if bk.UserInputType==Enum.UserInputType.Keyboard and bk.KeyCode==Enum
+.KeyCode.Escape then bg(nil)return end if a9 or be then return end if bk.
+UserInputType~=Enum.UserInputType.MouseButton1 and bk.UserInputType~=Enum.
+UserInputType.Touch then return end local bl=metrics()local bm=pointer(bk)a9=
+Vector2.new(math.clamp(bm.X,bl.margin,math.max(bl.margin,bl.vpX-bl.margin)),math
+.clamp(bm.Y,bl.margin,math.max(bl.margin,bl.vpY-bl.margin)))bc,bd,ba=a9,a9,a9 bb
+=bk ensureGlide()end)a8[#a8+1]=aZ.InputChanged:Connect(function(bk)if not a7 or
+not a9 or be then return end if bk.UserInputType~=Enum.UserInputType.
+MouseMovement and bk~=bb then return end ba=pointer(bk)bd=clampEnd(a9,ba)end)a8[
+#a8+1]=aZ.InputEnded:Connect(function(bk)if not a7 or not a9 or be then return
+end local bl=bk.UserInputType==Enum.UserInputType.MouseButton1 or bk==bb if not
+bl then return end ba=pointer(bk)bd=clampEnd(a9,ba)if(bd-a9).Magnitude<12 then
+bg(nil)else be=true end end)a8[#a8+1]=aZ.WindowFocusReleased:Connect(function()
+if not a7 or not a9 or be then return end if not bd or(bd-a9).Magnitude<12 then
+bg(nil)else be=true end end)a8[#a8+1]=a0.pnl.AncestryChanged:Connect(function(bk
+,bl)if bl then return end bg(nil)end)end kick()end end function a.af():typeof(
+__modImpl())local aa=a.cache.af if not aa then aa={c=__modImpl()}a.cache.af=aa
+end return aa.c end end do local function __modImpl()return function(aa)local ab
+=aa.tween local aD={file='Aetheris/windows.json',panels=setmetatable({},{__mode=
+'k'}),pending={}}_G._ae_windows=aD local aE=game:GetService'HttpService'
+local function viewport()local aV=workspace.CurrentCamera local aW=aV and aV.
+ViewportSize if not aW or aW.X<1 or aW.Y<1 then return 1280,720 end return aW.X,
+aW.Y end local function safeTop(aV)local aW=aV.Parent if not(aW and aW:IsA
+'ScreenGui'and aW.IgnoreGuiInset)then return 8 end local aX,aY=pcall(function()
+return game:GetService'GuiService':GetGuiInset()end)if aX and typeof(aY)==
+'Vector2'then return math.max(8,aY.Y)end return 8 end function aD.titleOf(aV)
+local aW=aV:FindFirstChild'TitleBar'local aX=aW and aW:FindFirstChild'Title'
+return aX and aX:IsA'TextLabel'and aX.Text~=''and aX.Text or nil end function aD
+.spotOf(aV)local aW,aX=viewport()local aY,aZ=aV.Position,aV.AnchorPoint return(
+aY.X.Scale*aW+aY.X.Offset)/aW,(aY.Y.Scale*aX+aY.Y.Offset)/aX,aZ.X,aZ.Y end
+function aD.place(aV,aW,aX)if not(aV and aV.Parent and tonumber(aW.x)and
+tonumber(aW.y))then return end local aY,aZ=viewport()local a_,a0=tonumber(aW.ax)
+or aV.AnchorPoint.X,tonumber(aW.ay)or aV.AnchorPoint.Y local a1,a2=aV.
+AbsoluteSize.X,aV.AbsoluteSize.Y if tonumber(aW.w)and tonumber(aW.h)and not _G.
+_ae_panelZooms(aV)then local a3=tonumber(aV:GetAttribute'_aeDesignW')or aV.Size.
+X.Offset local a4=tonumber(aV:GetAttribute'_aeDesignH')or aV.Size.Y.Offset local
+a5=a1/math.max(1,aV.Size.X.Offset)local a6,a7,a8,a9=_G._ae_panelLimits(aV,true)
+aV.Size=UDim2.fromOffset(math.clamp(aW.w,a3,a8),math.clamp(aW.h,a4,a9))a1,a2=aV.
+Size.X.Offset*a5,aV.Size.Y.Offset*a5 end local a3=aV:FindFirstChildOfClass
+'UIScale'local a4=(tonumber(aV:GetAttribute'_aeDragPadBottom')or 0)*((a3 and a3.
+Scale)or 1)local a5,a7=8+a_*a1,aY-8-(1-a_)*a1 local a8,a9=safeTop(aV)+a0*a2,aZ-8
+-a4-(1-a0)*a2 local ba=a5>a7 and a5 or math.clamp(aW.x*aY,a5,a7)local bb=a8>a9
+and a8 or math.clamp(aW.y*aZ,a8,a9)local bc=UDim2.fromOffset(ba,bb)aV.
+AnchorPoint=Vector2.new(a_,a0)if aX then ab(aV,TweenInfo.new(0.3,Enum.
+EasingStyle.Quint,Enum.EasingDirection.Out),{Position=bc})else aV.Position=bc
+end end function aD.load()if aD.loaded then return end aD.loaded=true pcall(
+function()if type(isfile)~='function'or not isfile(aD.file)then return end local
+aV=aE:JSONDecode(readfile(aD.file))for aW,aX in type(aV)=='table'and type(aV.
+windows)=='table'and aV.windows or{}do if type(aX)=='table'and type(aX.cmd)==
+'string'and aX.cmd~=''then aD.pending[#aD.pending+1]={cmd=aX.cmd,title=tostring(
+aX.title or aX.cmd),x=tonumber(aX.x),y=tonumber(aX.y),ax=tonumber(aX.ax),ay=
+tonumber(aX.ay),w=tonumber(aX.w),h=tonumber(aX.h)}end end end)end function aD.
+panelFor(aV)for aW in aD.panels do if aW.Parent and aW:GetAttribute'NvOpenCmd'==
+aV then return aW end end return nil end function aD.isOpen(aV)local aW=aD.
+panelFor(aV)return aW~=nil and aW.Visible end function aD.save()aD.dirty=false
+if type(writefile)~='function'then return end aD.load()local aV,aW={},{}if _G.
+_ae_saveWindows then for aX in aD.panels do local aY=aX.Parent and aX.Visible
+and aX:GetAttribute'NvOpenCmd'if aY and not aW[aY]then aW[aY]=true local aZ,a_,
+a0,a1=aD.spotOf(aX)aV[#aV+1]={cmd=aY,title=aD.titleOf(aX)or aY,x=aZ,y=a_,ax=a0,
+ay=a1,w=aX.Size.X.Offset,h=aX.Size.Y.Offset}end end end for aX,aY in aD.pending
+do if not aW[aY.cmd]then aW[aY.cmd]=true aV[#aV+1]=aY end end pcall(function()
+local aX=aE:JSONEncode{windows=aV}if aX==aD.written then return end if isfolder
+and not isfolder'Aetheris'and makefolder then makefolder'Aetheris'end writefile(
+aD.file,aX)aD.written=aX end)end function aD.changed()if aD.dirty or not _G.
+_ae_saveWindows then return end aD.dirty=true task.delay(1,aD.save)end function
+aD.track(aV)aD.panels[aV]=true aV:GetPropertyChangedSignal'Visible':Connect(
+function()if aV.Visible and _G._aeRunningCmd and not aV:GetAttribute'NvOpenCmd'
+then aV:SetAttribute('NvOpenCmd',_G._aeRunningCmd)end if aV.Visible and(aD.quiet
+or 0)>0 and not aD.placing then aD.tuck(aV)end if aV:GetAttribute'NvOpenCmd'then
+aD.changed()end end)end function aD.tuck(aV)local aW=_G._ae_tabDock if not(aW
+and aW.parkQuiet and aW.parkQuiet(aV))then aV.Visible=false end end function aD.
+runQuiet(aV)aD.quiet=(aD.quiet or 0)+1 local aW=aD.visibleSet()local aX,aY=
+pcall(aV)for aZ in aD.panels do if aZ.Parent then if aW[aZ]then if not aZ.
+Visible then aZ.Visible=true end elseif aZ.Visible and not aD.placing then aD.
+tuck(aZ)end end end task.delay(0.6,function()aD.quiet-=1 end)if not aX then
+error(aY,0)end return aY end function aD.visibleSet()local aV={}for aW in aD.
+panels do if aW.Visible then aV[aW]=true end end return aV end function aD.mark(
+aV,aW)for aX in aD.panels do if aX.Parent and aX.Visible and not aV[aX]and not
+aX:GetAttribute'NvOpenCmd'then aX:SetAttribute('NvOpenCmd',aW)aD.changed()end
+end end function aD.forget(aV)for aW=#aD.pending,1,-1 do if aD.pending[aW].cmd==
+aV then table.remove(aD.pending,aW)end end aD.save()end function aD.open(aV)
+local aW for aX,aY in aD.pending do if aY.cmd==aV then aW=aY break end end aD.
+forget(aV)if aD.isOpen(aV)or not _G._ae_execCmd then return end local aX={}_G.
+_aeQuietNotify=aX aD.placing=true pcall(_G._ae_execCmd,aV,false)task.delay(0.1,
+function()aD.placing=false end)task.delay(0.5,function()if _G._aeQuietNotify==aX
+then _G._aeQuietNotify=nil end end)if not(aW and aW.x)then return end aD.place(
+aD.panelFor(aV),aW,false)task.delay(0.3,function()local aY=aD.panelFor(aV)if aY
+and aY.Visible then aD.place(aY,aW,true)end end)end task.spawn(function()while
+true do task.wait(45)if _G._ae_saveWindows and not aD.dirty then aD.save()end
+end end)function aD.restoreAll(aV)if aD.restoring then return end aD.restoring=
+true local aW=table.clone(aD.pending)task.spawn(function()for aX,aY in aW do if
+aX>1 then task.wait(0.35)end aD.open(aY.cmd)end aD.restoring=false if aV then
+aV()end end)end end end function a.ag():typeof(__modImpl())local aa=a.cache.ag
+if not aa then aa={c=__modImpl()}a.cache.ag=aa end return aa.c end end do
+local function __modImpl()return function(aa)local ab=aa._aeL local aD=aa.
+createInstance local aE=aa.tween local aV=aa.userInputService local aW={list={},
+by=setmetatable({},{__mode='k'}),back=setmetatable({},{__mode='k'})}_G.
+_ae_tabDock=aW local aX=game:GetService'TextService'local aY,aZ,a_,a0=40,8,24,30
+local a1={br={x=1,y=1},bl={x=0,y=1},tr={x=1,y=0},tl={x=0,y=0}}local a2,a3,a4,a5=
+7,28,0.8,170 local a7,a8=50,70 local a9=game:GetService'GuiService'local ba=game
+:GetService'RunService'local bb={superfly='speed',esp='esp',gamepass='verified',
+spotify='note',raknet='server',invisible='eyeoff',['ass-eat']='personheart',[
+'ass-eat 2']='personheart',zip='flash',fakelag='clock',timestop='snowflake',
+player='person',serverhop='hop',rewind='rewind',['ugc emotes']='laugh',friends=
+'people',aimbot='target',radar='compass',reanimation='walk',reanimate='walk',[
+'animation bundles']='library',['vc bypasser']='mic',['touch fling']='move',
+automate='rotate',infjump='arrowup',stationarywalk='walk',chatedit='edit',
+infbaseplate='leaf',shaders='brush',['friend groups']='people',vcbooster=
+'speaker',plugins='puzzle'}local bc=Color3.fromRGB(7,7,9)local bd=ColorSequence.
+new(Color3.fromRGB(46,46,49),Color3.fromRGB(32,32,35))local be=NumberSequence.
+new{NumberSequenceKeypoint.new(0,0.86),NumberSequenceKeypoint.new(0.4,0.96),
+NumberSequenceKeypoint.new(1,0.97)}local bf=NumberSequence.new{
+NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,1),
+NumberSequenceKeypoint.new(0.62,0.95),NumberSequenceKeypoint.new(0.74,0.88),
+NumberSequenceKeypoint.new(0.86,0.85),NumberSequenceKeypoint.new(1,0.84)}local
+bg=NumberSequence.new{NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.
+new(0.14,1),NumberSequenceKeypoint.new(0.3,0.72),NumberSequenceKeypoint.new(0.42
+,0.6),NumberSequenceKeypoint.new(0.54,0.66),NumberSequenceKeypoint.new(0.68,0.86
+),NumberSequenceKeypoint.new(0.8,1),NumberSequenceKeypoint.new(1,1)}local bh=
+NumberSequence.new{NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(
+0.48,0),NumberSequenceKeypoint.new(0.56,0.08),NumberSequenceKeypoint.new(0.64,
+0.22),NumberSequenceKeypoint.new(0.72,0.36),NumberSequenceKeypoint.new(0.8,0.42)
+,NumberSequenceKeypoint.new(1,0.42)}local bi=NumberSequence.new{
 NumberSequenceKeypoint.new(0,0.9),NumberSequenceKeypoint.new(0.55,0.86),
 NumberSequenceKeypoint.new(0.82,0.66),NumberSequenceKeypoint.new(1,0.6)}local bj
 =TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local bk=
@@ -9860,7 +9867,7 @@ return nil end local function slotY(I,K)local L=(K-1)*(aY+aZ)return a1[I.corner]
 return K end end return nil end local function tabRect(I,K)local L,M,N=viewport(
 ),bt and bt.Scale or 1,a1[I.corner]local Q,R=(I.width+a_)*M,aY*M local S=((K or
 slotOf(I)or 1)-1)*(aY+aZ)*M local T=N.x==1 and L.X+a_*M-Q/2 or Q/2-a_*M local U=
-N.y==1 and L.Y-bottom()-S-R/2 or top()+S+R/2 return T,U,Q,R end local function 
+N.y==1 and L.Y-bottom()-S-R/2 or top()+S+R/2 return T,U,Q,R end local function
 dress(I,K,L,M,N)I.left=K local Q=I.width+L+(N and 18 or 0)local R=K and Q-5-a0
 or 5 local S=K and Q-5-a0-11-I.textW-4 or 5+a0+11 for T,U in I.grads do U.
 Rotation=K and 180-I.slant or I.slant end local T,U,V=UDim2.fromOffset(Q,aY+(N
@@ -9870,7 +9877,7 @@ chip.Position,I.label.Position=T,U,V end end local function goalOf(I,K)local L=
 slotOf(I)if not L then return nil end return UDim2.fromOffset((a1[I.corner].x==1
 and 1 or-1)*(a_-(K or 0)),slotY(I,L))end local function place(I,K,L)if I.
 dragging or I.swipe then return end local M=goalOf(I,K)if not M then return end
-if L then aE(I.btn,L,{Position=M})else I.btn.Position=M end end local function 
+if L then aE(I.btn,L,{Position=M})else I.btn.Position=M end end local function
 restack(I)for K,L in aW.list do if L~=I and not L.leaving and not L.dragging
 then place(L,L.hover and 6 or 0,bk)end end end local function panelRect(I)local
 K=I:FindFirstChildOfClass'UIScale'local L=K and K.Scale or 1 if L<=0 then L=1
@@ -9910,7 +9917,7 @@ then _G._ae_frameFade(I,0)end end local function cornerFor(I)local K=type(ab.
 tabDockCorners)=='table'and ab.tabDockCorners[string.lower(I)]return a1[K]and K
 or'br'end local function rememberCorner(I)if type(ab.tabDockCorners)~='table'
 then ab.tabDockCorners={}end ab.tabDockCorners[string.lower(I.name)]=I.corner if
-_G._ae_saveSettings then pcall(_G._ae_saveSettings)end end local function 
+_G._ae_saveSettings then pcall(_G._ae_saveSettings)end end local function
 makeTab(I,K)local L=tostring(K or I.Name)local M=aX:GetTextSize(L,14,Enum.Font.
 GothamBold,Vector2.new(400,aY)).X local N=5+a0+11+M+20 local Q=cornerFor(L)local
 R=a1[Q]local S=aD('TextButton',{Parent=bu[Q],Name=L,Text='',AutoButtonColor=
@@ -9955,43 +9962,43 @@ M/2-8 local T,U=math.max(8,inset().Y)+N/2,L.Y-8-Q-N/2 local V=R>S and L.X/2 or
 math.clamp(by.X,R,S)local W=T>U and T or math.clamp(by.Y,T,U)return V,W,M,N end
 function aW.applySpot(bx,by)local bz=aW.spots[bx]if not bz then return end local
 I,K,L,M=aW.spotRect(bx,bz,by)local N=bx.AnchorPoint bx.Position=UDim2.
-fromOffset(math.floor(I+(N.X-0.5)*L+0.5),math.floor(K+(N.Y-0.5)*M+0.5))end local 
-function pointerOf(bx)local by=br and br.AbsolutePosition.X or 0 if bx.touch
-then local bz=inset()return Vector2.new(bx.touch.Position.X+bz.X-by,bx.touch.
-Position.Y+bz.Y)end local bz=aV:GetMouseLocation()return Vector2.new(bz.X-by,bz.
-Y)end local function nearestCorner(bx)local by=viewport()return(bx.Y<by.Y/2 and
-'t'or'b')..(bx.X<by.X/2 and'l'or'r')end local function hint(bx)local by=aD(
+fromOffset(math.floor(I+(N.X-0.5)*L+0.5),math.floor(K+(N.Y-0.5)*M+0.5))end
+local function pointerOf(bx)local by=br and br.AbsolutePosition.X or 0 if bx.
+touch then local bz=inset()return Vector2.new(bx.touch.Position.X+bz.X-by,bx.
+touch.Position.Y+bz.Y)end local bz=aV:GetMouseLocation()return Vector2.new(bz.X-
+by,bz.Y)end local function nearestCorner(bx)local by=viewport()return(bx.Y<by.Y/
+2 and't'or'b')..(bx.X<by.X/2 and'l'or'r')end local function hint(bx)local by=aD(
 'Frame',{Parent=br,Name='DropHint',BackgroundColor3=Color3.new(1,1,1),
 BackgroundTransparency=1,BorderSizePixel=0,AnchorPoint=Vector2.new(0.5,0.5),
 Visible=false,ZIndex=bx})by:SetAttribute('NvNoTone',true)local bz=aD('UICorner',
 {Parent=by,CornerRadius=UDim.new(0,aY/2)})local I=aD('UIStroke',{Parent=by,Color
 =Color3.new(1,1,1),Transparency=1,Thickness=1,ApplyStrokeMode=Enum.
-ApplyStrokeMode.Border})return{f=by,corner=bz,rim=I,a=0}end local function 
+ApplyStrokeMode.Border})return{f=by,corner=bz,rim=I,a=0}end local function
 hintStep(bx,by,bz)bx.a+=((by and 1 or 0)-bx.a)*(1-math.exp(-bz*16))local I=bx.a>
 0.01 if bx.f.Visible~=I then bx.f.Visible=I end if I then bx.f.
-BackgroundTransparency=1-0.07*bx.a bx.rim.Transparency=1-0.34*bx.a end end local 
-function lift(bx)local by=bx.t local bz,I,K,L=tabRect(by)local M=bt.Scale local
-N=a1[by.corner].x==1 and 1 or-1 bx.live,by.dragging,by.hover=true,true,false bx.
-x,bx.y,bx.vx,bx.vy=bz-N*a_*M/2,I,0,0 bx.off=Vector2.new(bx.x,bx.y)-bx.start bx.w
-,bx.h=(K-a_*M),L by.btn.Parent=bs by.btn.AnchorPoint=Vector2.new(0.5,0.5)by.btn.
-Position=UDim2.fromOffset(bx.x/M,bx.y/M)dress(by,by.left,0,bj)paint(by,true)br.
-DisplayOrder=a8 bx.slot,bx.frame=hint(1),hint(1)if by.shade then pcall(function(
-)by.shade.Transparency=0.32 by.shade.Offset=UDim2.fromOffset(0,a2)end)end if _G.
-_ae_haptic then _G._ae_haptic'tick'end restack(by)end local function tear(bx,by)
-if bx.torn==by then return end bx.torn=by local bz=bx.t dress(bz,bz.left,0,bj,by
-)if _G._ae_haptic then _G._ae_haptic(by and'success'or'tap')end end local 
-function closeGrab(bx)if bx.stepConn then bx.stepConn:Disconnect()end if bx.
-endConn then bx.endConn:Disconnect()end if bx.focusConn then bx.focusConn:
-Disconnect()end for by,bz in{bx.slot,bx.frame}do if bz and bz.f.Parent then bz.f
-:Destroy()end end bw=nil end local function settleCorner(bx,by)local bz=bx.t
-local I=a1[by]local K=bv[by].Scale local L=viewport()local M=bx.x+(I.x-0.5)*bx.w
-local N=bx.y+(I.y-0.5)*bx.h local Q,R=I.x==1 and L.X or 0,I.y==1 and L.Y-bottom(
-)or top()bz.corner=by bz.dragging=false bz.btn.Parent=bu[by]bz.btn.AnchorPoint=
-Vector2.new(I.x,I.y)bz.btn.Position=UDim2.fromOffset((M-Q)/K,(N-R)/K)aE(bz.btn,
-bq,{Rotation=0})local S=indexOf(bz)if S then table.remove(aW.list,S)table.
-insert(aW.list,1,bz)end dress(bz,I.x==0,a_,bq)place(bz,0,bq)restack(bz)paint(bz,
-false)if bz.shade then pcall(function()bz.shade.Transparency=0.55 bz.shade.
-Offset=UDim2.fromOffset(0,3)end)end rememberCorner(bz)end local function 
+BackgroundTransparency=1-0.07*bx.a bx.rim.Transparency=1-0.34*bx.a end end
+local function lift(bx)local by=bx.t local bz,I,K,L=tabRect(by)local M=bt.Scale
+local N=a1[by.corner].x==1 and 1 or-1 bx.live,by.dragging,by.hover=true,true,
+false bx.x,bx.y,bx.vx,bx.vy=bz-N*a_*M/2,I,0,0 bx.off=Vector2.new(bx.x,bx.y)-bx.
+start bx.w,bx.h=(K-a_*M),L by.btn.Parent=bs by.btn.AnchorPoint=Vector2.new(0.5,
+0.5)by.btn.Position=UDim2.fromOffset(bx.x/M,bx.y/M)dress(by,by.left,0,bj)paint(
+by,true)br.DisplayOrder=a8 bx.slot,bx.frame=hint(1),hint(1)if by.shade then
+pcall(function()by.shade.Transparency=0.32 by.shade.Offset=UDim2.fromOffset(0,a2
+)end)end if _G._ae_haptic then _G._ae_haptic'tick'end restack(by)end
+local function tear(bx,by)if bx.torn==by then return end bx.torn=by local bz=bx.
+t dress(bz,bz.left,0,bj,by)if _G._ae_haptic then _G._ae_haptic(by and'success'or
+'tap')end end local function closeGrab(bx)if bx.stepConn then bx.stepConn:
+Disconnect()end if bx.endConn then bx.endConn:Disconnect()end if bx.focusConn
+then bx.focusConn:Disconnect()end for by,bz in{bx.slot,bx.frame}do if bz and bz.
+f.Parent then bz.f:Destroy()end end bw=nil end local function settleCorner(bx,by
+)local bz=bx.t local I=a1[by]local K=bv[by].Scale local L=viewport()local M=bx.x
++(I.x-0.5)*bx.w local N=bx.y+(I.y-0.5)*bx.h local Q,R=I.x==1 and L.X or 0,I.y==1
+and L.Y-bottom()or top()bz.corner=by bz.dragging=false bz.btn.Parent=bu[by]bz.
+btn.AnchorPoint=Vector2.new(I.x,I.y)bz.btn.Position=UDim2.fromOffset((M-Q)/K,(N-
+R)/K)aE(bz.btn,bq,{Rotation=0})local S=indexOf(bz)if S then table.remove(aW.list
+,S)table.insert(aW.list,1,bz)end dress(bz,I.x==0,a_,bq)place(bz,0,bq)restack(bz)
+paint(bz,false)if bz.shade then pcall(function()bz.shade.Transparency=0.55 bz.
+shade.Offset=UDim2.fromOffset(0,3)end)end rememberCorner(bz)end local function
 swipeStart(bx,by)local bz=bx.t local I,K=viewport(),a1[bz.corner]local L,M=by.X-
 bx.start.X,by.Y-bx.start.Y local N=K.x==1 and I.X-bx.start.X or bx.start.X local
 Q=K.y==1 and I.Y-bx.start.Y or bx.start.Y local R=K.x==1 and L or-L local S=K.y
@@ -10020,92 +10027,92 @@ not bz.leaving then place(bz,0,bq)paint(bz,false)end return end if not by.live
 then return end bz.skipClick=true task.delay(0.1,function()bz.skipClick=false
 end)if br then br.DisplayOrder=a7 end if bz.leaving then bz.dragging=false
 return end if by.torn and not bx then bz.dragging=false aW.release(bz.pnl,I,by)
-return end settleCorner(by,bx and bz.corner or nearestCorner(I))end local 
-function grabStep(bx)local by=bw if not by then return end local bz=by.t local I
-=pointerOf(by)if by.axis then if swipeStep(by,I,bx)then return end elseif not by
-.live then if swipeStart(by,I)then swipeStep(by,I,bx)return end if(I-by.start).
-Magnitude>=8 then lift(by)else return end end local K=os.clock()local L=by.
-samples L[#L+1]={at=K,p=I}while#L>2 and K-L[1].at>0.09 do table.remove(L,1)end
-local M=K-L[1].at local N=M>0 and(I-L[1].p).Magnitude/M or 0 local Q=viewport()
-local R=bt.Scale if not by.torn and N>=math.max(1300,Q.X*0.8)and(I-by.start).
-Magnitude>=36 then tear(by,true)end local S=nearestCorner(I)local T=a1[S]if by.
-torn then local U,V=tabRect({corner=S,width=bz.width},1)local W=math.min((I-
-Vector2.new(T.x*Q.X,T.y*Q.Y)).Magnitude,(I-Vector2.new(U,V)).Magnitude)if N<280
-and W<a5*R then by.calm=(by.calm or 0)+bx if by.calm>0.22 then tear(by,false)end
-else by.calm=0 end end by.off*=math.exp(-bx*10)local U=math.clamp(I.X+by.off.X,
-by.w/2,math.max(by.w/2,Q.X-by.w/2))local V=math.clamp(I.Y+by.off.Y,by.h/2,math.
-max(by.h/2,Q.Y-by.h/2))local W=math.clamp(math.ceil(bx*240),1,16)local X=math.
-min(bx,0.1)/W for Y=1,W do by.vx+=(-a3*a3*(by.x-U)-2*a4*a3*by.vx)*X by.vy+=(-a3*
-a3*(by.y-V)-2*a4*a3*by.vy)*X by.x+=by.vx*X by.y+=by.vy*X end bz.btn.Position=
-UDim2.fromOffset(by.x/R,by.y/R)bz.btn.Rotation=math.clamp(by.vx*0.0035,-6,6)
-local Y=I.X<Q.X/2 if Y~=bz.left then dress(bz,Y,0,bj,by.torn)end local Z=not by.
-torn if Z then local _={corner=S,width=bz.width}local bA,bB,bC,bD=tabRect(_,1)by
-.slot.f.Size=UDim2.fromOffset(bC-a_*R,bD)by.slot.f.Position=UDim2.fromOffset(bA-
-(T.x==1 and 1 or-1)*a_*R/2+(T.x==1 and-1 or 1)*10*R,bB)end hintStep(by.slot,Z,bx
-)if by.torn then local bA,bB,bC,bD=aW.spotRect(bz.pnl,I)by.frame.f.Size=UDim2.
-fromOffset(bC,bD)by.frame.f.Position=UDim2.fromOffset(bA,bB)local _=bz.pnl:
-FindFirstChildOfClass'UICorner'by.frame.corner.CornerRadius=UDim.new(0,_ and _.
-CornerRadius.Offset or 20)end hintStep(by.frame,by.torn==true,bx)end local 
-function press(bx,by)if bw or not bx.ready or bx.leaving then return end local
-bz=by.UserInputType if bz~=Enum.UserInputType.MouseButton1 and bz~=Enum.
-UserInputType.Touch then return end local bA={t=bx,touch=bz==Enum.UserInputType.
-Touch and by or nil,samples={}}bA.start=pointerOf(bA)bw=bA bx.skipClick=false bA
-.stepConn=ba.RenderStepped:Connect(function(bB)local bC,bD=pcall(grabStep,bB)if
-not bC then warn('Aetheris dock: '..tostring(bD))aW.dropGrab(true)end end)bA.
-endConn=aV.InputEnded:Connect(function(bB)if bB==bA.touch or(not bA.touch and bB
-.UserInputType==Enum.UserInputType.MouseButton1)then aW.dropGrab()end end)bA.
-focusConn=aV.WindowFocusReleased:Connect(function()aW.dropGrab(true)end)end
-local function wire(bx)local by=bx.btn bx.conns[#bx.conns+1]=by.MouseEnter:
-Connect(function()if bx.leaving or bx.dragging or bx.swipe then return end bx.
-hover=true place(bx,6,bj)paint(bx,true)end)bx.conns[#bx.conns+1]=by.MouseLeave:
-Connect(function()if bx.leaving or bx.dragging or bx.swipe then return end bx.
-hover=false place(bx,0,bj)paint(bx,false)end)bx.conns[#bx.conns+1]=by.InputBegan
-:Connect(function(bz)press(bx,bz)end)bx.conns[#bx.conns+1]=by.Activated:Connect(
-function()if bx.skipClick or bx.dragging or bx.swipe then return end aW.release(
-bx.pnl)end)bx.conns[#bx.conns+1]=by.MouseButton2Click:Connect(function()aW.
-dismiss(bx.pnl)end)end local function watch(bx)local by=bx.pnl bx.conns[#bx.
-conns+1]=by:GetPropertyChangedSignal'Visible':Connect(function()if by.Visible
-and aW.by[by]==bx and not bx.returning then aW.back[by]=nil leave(bx)end end)bx.
-conns[#bx.conns+1]=by.AncestryChanged:Connect(function(bz,bA)if not bA and aW.by
-[by]==bx then leave(bx)end end)end function aW.enabled()return ab.tabDocking~=
-false end function aW.park(bx,by)if not aW.enabled()or not(bx and bx.Parent and
-bx.Visible)then return false end if bx:GetAttribute'_aeNoDock'then return false
-end if aW.by[bx]then return true end settle(bx)build()local bz=(_G._ae_windows
-and _G._ae_windows.titleOf(bx))or bx.Name local bA=makeTab(bx,bz)bA.onClose=by
-table.insert(aW.list,1,bA)aW.by[bx]=bA for bB,bC in aW.list do tint(bC)end bA.
-btn.Visible=false place(bA,0)restack(bA)local bB,bC,bD,I,K=panelRect(bx)local L=
-slab(bB,bC,bD,I,K)bp[bx]=L local M,N,Q,R=tabRect(bA,1)aE(L.f,bl,{Position=UDim2.
-fromOffset(M,N),Size=UDim2.fromOffset(Q,R)})aE(L.corner,bl,{CornerRadius=UDim.
-new(0,R/2)})local S=(tonumber(bx:GetAttribute'_aeCloseTok')or 0)+1 bx:
-SetAttribute('_aeCloseTok',S)bx:SetAttribute('_aeClosing',true)bx:SetAttribute(
-'NvFade',true)aE(bx,TweenInfo.new(0.12,Enum.EasingStyle.Quad,Enum.
-EasingDirection.Out),{GroupTransparency=1})watch(bA)task.delay(0.14,function()bx
-:SetAttribute('_aeClosing',nil)if aW.by[bx]==bA and bx:GetAttribute'_aeCloseTok'
-==S then bx.Visible=false end end)task.delay(0.5,function()if bp[bx]~=L then
-return end if aW.by[bx]~=bA or bA.leaving then vanish(L,bx)return end bA.btn.
-Visible=true vanish(L,bx)bA.ready=true wire(bA)end)return true end function aW.
-parkQuiet(bx)if not aW.enabled()or not(bx and bx.Parent)or bx:GetAttribute
-'_aeNoDock'then return false end if aW.by[bx]then bx.Visible=false return true
-end settle(bx)build()local by=(_G._ae_windows and _G._ae_windows.titleOf(bx))or
-bx.Name local bz=makeTab(bx,by)bz.onClose=_G._ae_panelOnClose and _G.
-_ae_panelOnClose[bx]table.insert(aW.list,1,bz)aW.by[bx]=bz for bA,bB in aW.list
-do tint(bB)end bx.Visible=false place(bz,0)restack(bz)bz.ready=true wire(bz)
-watch(bz)return true end function aW.release(bx,by,bz)local bA=aW.by[bx]if not(
-bA and bA.ready)or bA.leaving then return end local bB,bC,bD,I=tabRect(bA)if bz
-then bB,bC,bD,I=bz.x,bz.y,bz.w,bz.h end bA.returning,bA.leaving=true,true
-unhook(bA)local K=indexOf(bA)if K then table.remove(aW.list,K)end aW.by[bx]=nil
-local L=slab(bB,bC,bD,I,I/2)bp[bx]=L bA.btn:Destroy()restack()aW.back[bx]=L aW.
-spots[bx]=by if by then aW.applySpot(bx)end bx:SetAttribute('_aeDockBack',true)
-bx.Visible=true task.delay(0,function()aW.spots[bx]=nil end)task.delay(1.2,
-function()if bp[bx]==L then aW.back[bx]=nil vanish(L,bx)end end)end function aW.
-arrive(bx)local by=aW.back[bx]aW.back[bx]=nil if type(by)~='table'or not by.f.
-Parent then return false end bx:SetAttribute('NvFade',true)if _G._ae_frameFade
-then _G._ae_frameFade(bx,1)end local bz,bA,bB,bC,bD=panelRect(bx)aE(by.f,bm,{
-Position=UDim2.fromOffset(bz,bA),Size=UDim2.fromOffset(bB,bC)})aE(by.corner,bm,{
-CornerRadius=UDim.new(0,bD)})local I=bx:GetAttribute'_aeCloseTok'task.delay(0.26
-,function()if bx:GetAttribute'_aeCloseTok'==I and bx.Visible then aE(bx,
-TweenInfo.new(0.2,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
-GroupTransparency=0})end end)task.delay(0.46,function()if bp[bx]==by then
+return end settleCorner(by,bx and bz.corner or nearestCorner(I))end
+local function grabStep(bx)local by=bw if not by then return end local bz=by.t
+local I=pointerOf(by)if by.axis then if swipeStep(by,I,bx)then return end elseif
+not by.live then if swipeStart(by,I)then swipeStep(by,I,bx)return end if(I-by.
+start).Magnitude>=8 then lift(by)else return end end local K=os.clock()local L=
+by.samples L[#L+1]={at=K,p=I}while#L>2 and K-L[1].at>0.09 do table.remove(L,1)
+end local M=K-L[1].at local N=M>0 and(I-L[1].p).Magnitude/M or 0 local Q=
+viewport()local R=bt.Scale if not by.torn and N>=math.max(1300,Q.X*0.8)and(I-by.
+start).Magnitude>=36 then tear(by,true)end local S=nearestCorner(I)local T=a1[S]
+if by.torn then local U,V=tabRect({corner=S,width=bz.width},1)local W=math.min((
+I-Vector2.new(T.x*Q.X,T.y*Q.Y)).Magnitude,(I-Vector2.new(U,V)).Magnitude)if N<
+280 and W<a5*R then by.calm=(by.calm or 0)+bx if by.calm>0.22 then tear(by,false
+)end else by.calm=0 end end by.off*=math.exp(-bx*10)local U=math.clamp(I.X+by.
+off.X,by.w/2,math.max(by.w/2,Q.X-by.w/2))local V=math.clamp(I.Y+by.off.Y,by.h/2,
+math.max(by.h/2,Q.Y-by.h/2))local W=math.clamp(math.ceil(bx*240),1,16)local X=
+math.min(bx,0.1)/W for Y=1,W do by.vx+=(-a3*a3*(by.x-U)-2*a4*a3*by.vx)*X by.vy+=
+(-a3*a3*(by.y-V)-2*a4*a3*by.vy)*X by.x+=by.vx*X by.y+=by.vy*X end bz.btn.
+Position=UDim2.fromOffset(by.x/R,by.y/R)bz.btn.Rotation=math.clamp(by.vx*0.0035,
+-6,6)local Y=I.X<Q.X/2 if Y~=bz.left then dress(bz,Y,0,bj,by.torn)end local Z=
+not by.torn if Z then local _={corner=S,width=bz.width}local bA,bB,bC,bD=
+tabRect(_,1)by.slot.f.Size=UDim2.fromOffset(bC-a_*R,bD)by.slot.f.Position=UDim2.
+fromOffset(bA-(T.x==1 and 1 or-1)*a_*R/2+(T.x==1 and-1 or 1)*10*R,bB)end
+hintStep(by.slot,Z,bx)if by.torn then local bA,bB,bC,bD=aW.spotRect(bz.pnl,I)by.
+frame.f.Size=UDim2.fromOffset(bC,bD)by.frame.f.Position=UDim2.fromOffset(bA,bB)
+local _=bz.pnl:FindFirstChildOfClass'UICorner'by.frame.corner.CornerRadius=UDim.
+new(0,_ and _.CornerRadius.Offset or 20)end hintStep(by.frame,by.torn==true,bx)
+end local function press(bx,by)if bw or not bx.ready or bx.leaving then return
+end local bz=by.UserInputType if bz~=Enum.UserInputType.MouseButton1 and bz~=
+Enum.UserInputType.Touch then return end local bA={t=bx,touch=bz==Enum.
+UserInputType.Touch and by or nil,samples={}}bA.start=pointerOf(bA)bw=bA bx.
+skipClick=false bA.stepConn=ba.RenderStepped:Connect(function(bB)local bC,bD=
+pcall(grabStep,bB)if not bC then warn('Aetheris dock: '..tostring(bD))aW.
+dropGrab(true)end end)bA.endConn=aV.InputEnded:Connect(function(bB)if bB==bA.
+touch or(not bA.touch and bB.UserInputType==Enum.UserInputType.MouseButton1)then
+aW.dropGrab()end end)bA.focusConn=aV.WindowFocusReleased:Connect(function()aW.
+dropGrab(true)end)end local function wire(bx)local by=bx.btn bx.conns[#bx.conns+
+1]=by.MouseEnter:Connect(function()if bx.leaving or bx.dragging or bx.swipe then
+return end bx.hover=true place(bx,6,bj)paint(bx,true)end)bx.conns[#bx.conns+1]=
+by.MouseLeave:Connect(function()if bx.leaving or bx.dragging or bx.swipe then
+return end bx.hover=false place(bx,0,bj)paint(bx,false)end)bx.conns[#bx.conns+1]
+=by.InputBegan:Connect(function(bz)press(bx,bz)end)bx.conns[#bx.conns+1]=by.
+Activated:Connect(function()if bx.skipClick or bx.dragging or bx.swipe then
+return end aW.release(bx.pnl)end)bx.conns[#bx.conns+1]=by.MouseButton2Click:
+Connect(function()aW.dismiss(bx.pnl)end)end local function watch(bx)local by=bx.
+pnl bx.conns[#bx.conns+1]=by:GetPropertyChangedSignal'Visible':Connect(function(
+)if by.Visible and aW.by[by]==bx and not bx.returning then aW.back[by]=nil
+leave(bx)end end)bx.conns[#bx.conns+1]=by.AncestryChanged:Connect(function(bz,bA
+)if not bA and aW.by[by]==bx then leave(bx)end end)end function aW.enabled()
+return ab.tabDocking~=false end function aW.park(bx,by)if not aW.enabled()or not
+(bx and bx.Parent and bx.Visible)then return false end if bx:GetAttribute
+'_aeNoDock'then return false end if aW.by[bx]then return true end settle(bx)
+build()local bz=(_G._ae_windows and _G._ae_windows.titleOf(bx))or bx.Name local
+bA=makeTab(bx,bz)bA.onClose=by table.insert(aW.list,1,bA)aW.by[bx]=bA for bB,bC
+in aW.list do tint(bC)end bA.btn.Visible=false place(bA,0)restack(bA)local bB,bC
+,bD,I,K=panelRect(bx)local L=slab(bB,bC,bD,I,K)bp[bx]=L local M,N,Q,R=tabRect(bA
+,1)aE(L.f,bl,{Position=UDim2.fromOffset(M,N),Size=UDim2.fromOffset(Q,R)})aE(L.
+corner,bl,{CornerRadius=UDim.new(0,R/2)})local S=(tonumber(bx:GetAttribute
+'_aeCloseTok')or 0)+1 bx:SetAttribute('_aeCloseTok',S)bx:SetAttribute(
+'_aeClosing',true)bx:SetAttribute('NvFade',true)aE(bx,TweenInfo.new(0.12,Enum.
+EasingStyle.Quad,Enum.EasingDirection.Out),{GroupTransparency=1})watch(bA)task.
+delay(0.14,function()bx:SetAttribute('_aeClosing',nil)if aW.by[bx]==bA and bx:
+GetAttribute'_aeCloseTok'==S then bx.Visible=false end end)task.delay(0.5,
+function()if bp[bx]~=L then return end if aW.by[bx]~=bA or bA.leaving then
+vanish(L,bx)return end bA.btn.Visible=true vanish(L,bx)bA.ready=true wire(bA)end
+)return true end function aW.parkQuiet(bx)if not aW.enabled()or not(bx and bx.
+Parent)or bx:GetAttribute'_aeNoDock'then return false end if aW.by[bx]then bx.
+Visible=false return true end settle(bx)build()local by=(_G._ae_windows and _G.
+_ae_windows.titleOf(bx))or bx.Name local bz=makeTab(bx,by)bz.onClose=_G.
+_ae_panelOnClose and _G._ae_panelOnClose[bx]table.insert(aW.list,1,bz)aW.by[bx]=
+bz for bA,bB in aW.list do tint(bB)end bx.Visible=false place(bz,0)restack(bz)bz
+.ready=true wire(bz)watch(bz)return true end function aW.release(bx,by,bz)local
+bA=aW.by[bx]if not(bA and bA.ready)or bA.leaving then return end local bB,bC,bD,
+I=tabRect(bA)if bz then bB,bC,bD,I=bz.x,bz.y,bz.w,bz.h end bA.returning,bA.
+leaving=true,true unhook(bA)local K=indexOf(bA)if K then table.remove(aW.list,K)
+end aW.by[bx]=nil local L=slab(bB,bC,bD,I,I/2)bp[bx]=L bA.btn:Destroy()restack()
+aW.back[bx]=L aW.spots[bx]=by if by then aW.applySpot(bx)end bx:SetAttribute(
+'_aeDockBack',true)bx.Visible=true task.delay(0,function()aW.spots[bx]=nil end)
+task.delay(1.2,function()if bp[bx]==L then aW.back[bx]=nil vanish(L,bx)end end)
+end function aW.arrive(bx)local by=aW.back[bx]aW.back[bx]=nil if type(by)~=
+'table'or not by.f.Parent then return false end bx:SetAttribute('NvFade',true)if
+_G._ae_frameFade then _G._ae_frameFade(bx,1)end local bz,bA,bB,bC,bD=panelRect(
+bx)aE(by.f,bm,{Position=UDim2.fromOffset(bz,bA),Size=UDim2.fromOffset(bB,bC)})
+aE(by.corner,bm,{CornerRadius=UDim.new(0,bD)})local I=bx:GetAttribute
+'_aeCloseTok'task.delay(0.26,function()if bx:GetAttribute'_aeCloseTok'==I and bx
+.Visible then aE(bx,TweenInfo.new(0.2,Enum.EasingStyle.Quad,Enum.EasingDirection
+.Out),{GroupTransparency=0})end end)task.delay(0.46,function()if bp[bx]==by then
 vanish(by,bx)end end)return true end function aW.dismiss(bx)local by=aW.by[bx]if
 not by or by.leaving then return end leave(by)if by.onClose then pcall(by.
 onClose)end if bx.Parent and not bx.Visible and _G._ae_frameFade then _G.
@@ -10140,44 +10147,45 @@ SetAttribute('_aeDesignW',ab)a4:SetAttribute('_aeDesignH',aD)a_('UICorner',{
 Parent=a4,CornerRadius=UDim.new(0,14)})local a5=a_('UIStroke',{Parent=a4,Color=
 aW.STROKE,Thickness=1,Transparency=0.45,ApplyStrokeMode=Enum.ApplyStrokeMode.
 Border})pcall(function()a5.LineJoinMode=Enum.LineJoinMode.Round end)_G.
-_ae_utilitySurface(a4)aX[#aX+1]=a4 local a7=a_('UIScale',{Parent=a4})local 
-function _computePanelScale()if a4:GetAttribute'_aePlaceHold'then return a7.
-Scale end local a8=a4:GetAttribute'_aePlaceScale'if type(a8)=='number'and a8>0
-then return a8 end local a9=workspace.CurrentCamera and workspace.CurrentCamera.
-ViewportSize local ba=tonumber(a9 and a9.X)or 1280 local bb=tonumber(a9 and a9.Y
-)or 720 local bc=tonumber(_G._getScale and _G._getScale())or 1 if bc<=0 then bc=
-1 end local bd=24 local be=math.min((ba-bd)/math.max(ab,a4.Size.X.Offset),(bb-bd
-)/(math.max(aD,a4.Size.Y.Offset)+(tonumber(a4:GetAttribute'_aeDragPadBottom')or
-0)))be=math.max(tonumber(be)or 0.35,0.35)local bf=tonumber(a4:GetAttribute
-'_aeUserZoom')if bf and bf>0 then return math.min(bf,be)end return math.min(bc,
-be)end a7.Scale=_computePanelScale()_G._floatingPanelScales=_G.
-_floatingPanelScales or{}_G._floatingPanelScales[#_G._floatingPanelScales+1]={
-instance=a7,recompute=_computePanelScale}a4:GetPropertyChangedSignal'Visible':
-Connect(function()if not a4.Visible then return end if a4:GetAttribute
-'_aePlaceGo'then a4:SetAttribute('_aePlaceGo',nil)elseif aZ.placeWindows and not
-a4:GetAttribute'_aeDockBack'and not(_G._ae_windows and(_G._ae_windows.placing or
-_G._ae_windows.restoring or(_G._ae_windows.quiet or 0)>0))and type(_G.
-_ae_askPlaceWindow)=='function'then a4.Visible=false _G._ae_askPlaceWindow(a4,
-function(a8)if not a4.Parent or a4.Visible then return end if not _G.
-_aePlaceRects then _G._aePlaceRects=setmetatable({},{__mode='k'})end _G.
-_aePlaceRects[a4]=a8 a4:SetAttribute('_aePlaceGo',true)a4.Visible=true end)
-return end local a8=_G._aePlaceRects and _G._aePlaceRects[a4]if a8 then _G.
-_aePlaceRects[a4]=nil end a4:SetAttribute('_aeClosing',nil)if _G._ae_toneNow
-then pcall(_G._ae_toneNow,a4)end a4:SetAttribute('_aeCloseTok',(tonumber(a4:
-GetAttribute'_aeCloseTok')or 0)+1)if _G._ae_frameFadeOf and _G._ae_frameFadeOf(
-a4)>0.001 and _G._ae_frameFade then _G._ae_frameFade(a4,0)end local a9=a4:
-GetAttribute'_aeCloseAx'if typeof(a9)=='number'then a4.AnchorPoint=Vector2.new(
-a9,tonumber(a4:GetAttribute'_aeCloseAy')or 0.5)a4:SetAttribute('_aeCloseAx',nil)
-a4:SetAttribute('_aeCloseAy',nil)end local ba=aY[a4]if ba then a4.Position=ba
-a2(a4,TweenInfo.new(0),{Position=ba})aY[a4]=nil end a4.BackgroundTransparency=1
-if a8 then a4:SetAttribute('_aePlaceScale',a8.scale)else a4:SetAttribute(
-'_aePlaceScale',nil)if a4:GetAttribute'_aeStretched'then local bb=tonumber(a4:
-GetAttribute'_aeDesignW')local bc=tonumber(a4:GetAttribute'_aeDesignH')if bb and
-bc then a4.Size=UDim2.fromOffset(bb,bc)end a4:SetAttribute('_aeStretched',nil)
-end end local bb=tonumber(_computePanelScale())or 1 if bb<=0 then bb=1 end local
-bc=a4:GetAttribute'_aeDockBack'a4:SetAttribute('_aeDockBack',nil)if not a8 then
-a2(a7,TweenInfo.new(0),{Scale=bb})if not bc and type(_G._ae_placeFloatingPanel)
-=='function'then pcall(_G._ae_placeFloatingPanel,a4)end end if bc and _G.
+_ae_utilitySurface(a4)aX[#aX+1]=a4 local a7=a_('UIScale',{Parent=a4})
+local function _computePanelScale()if a4:GetAttribute'_aePlaceHold'then return
+a7.Scale end local a8=a4:GetAttribute'_aePlaceScale'if type(a8)=='number'and a8>
+0 then return a8 end local a9=workspace.CurrentCamera and workspace.
+CurrentCamera.ViewportSize local ba=tonumber(a9 and a9.X)or 1280 local bb=
+tonumber(a9 and a9.Y)or 720 local bc=tonumber(_G._getScale and _G._getScale())or
+1 if bc<=0 then bc=1 end local bd=24 local be=math.min((ba-bd)/math.max(ab,a4.
+Size.X.Offset),(bb-bd)/(math.max(aD,a4.Size.Y.Offset)+(tonumber(a4:GetAttribute
+'_aeDragPadBottom')or 0)))be=math.max(tonumber(be)or 0.35,0.35)local bf=
+tonumber(a4:GetAttribute'_aeUserZoom')if bf and bf>0 then return math.min(bf,be)
+end return math.min(bc,be)end a7.Scale=_computePanelScale()_G.
+_floatingPanelScales=_G._floatingPanelScales or{}_G._floatingPanelScales[#_G.
+_floatingPanelScales+1]={instance=a7,recompute=_computePanelScale}a4:
+GetPropertyChangedSignal'Visible':Connect(function()if not a4.Visible then
+return end if a4:GetAttribute'_aePlaceGo'then a4:SetAttribute('_aePlaceGo',nil)
+elseif aZ.placeWindows and not a4:GetAttribute'_aeDockBack'and not(_G.
+_ae_windows and(_G._ae_windows.placing or _G._ae_windows.restoring or(_G.
+_ae_windows.quiet or 0)>0))and type(_G._ae_askPlaceWindow)=='function'then a4.
+Visible=false _G._ae_askPlaceWindow(a4,function(a8)if not a4.Parent or a4.
+Visible then return end if not _G._aePlaceRects then _G._aePlaceRects=
+setmetatable({},{__mode='k'})end _G._aePlaceRects[a4]=a8 a4:SetAttribute(
+'_aePlaceGo',true)a4.Visible=true end)return end local a8=_G._aePlaceRects and
+_G._aePlaceRects[a4]if a8 then _G._aePlaceRects[a4]=nil end a4:SetAttribute(
+'_aeClosing',nil)if _G._ae_toneNow then pcall(_G._ae_toneNow,a4)end a4:
+SetAttribute('_aeCloseTok',(tonumber(a4:GetAttribute'_aeCloseTok')or 0)+1)if _G.
+_ae_frameFadeOf and _G._ae_frameFadeOf(a4)>0.001 and _G._ae_frameFade then _G.
+_ae_frameFade(a4,0)end local a9=a4:GetAttribute'_aeCloseAx'if typeof(a9)==
+'number'then a4.AnchorPoint=Vector2.new(a9,tonumber(a4:GetAttribute'_aeCloseAy')
+or 0.5)a4:SetAttribute('_aeCloseAx',nil)a4:SetAttribute('_aeCloseAy',nil)end
+local ba=aY[a4]if ba then a4.Position=ba a2(a4,TweenInfo.new(0),{Position=ba})aY
+[a4]=nil end a4.BackgroundTransparency=1 if a8 then a4:SetAttribute(
+'_aePlaceScale',a8.scale)else a4:SetAttribute('_aePlaceScale',nil)if a4:
+GetAttribute'_aeStretched'then local bb=tonumber(a4:GetAttribute'_aeDesignW')
+local bc=tonumber(a4:GetAttribute'_aeDesignH')if bb and bc then a4.Size=UDim2.
+fromOffset(bb,bc)end a4:SetAttribute('_aeStretched',nil)end end local bb=
+tonumber(_computePanelScale())or 1 if bb<=0 then bb=1 end local bc=a4:
+GetAttribute'_aeDockBack'a4:SetAttribute('_aeDockBack',nil)if not a8 then a2(a7,
+TweenInfo.new(0),{Scale=bb})if not bc and type(_G._ae_placeFloatingPanel)==
+'function'then pcall(_G._ae_placeFloatingPanel,a4)end end if bc and _G.
 _ae_tabDock then _G._ae_tabDock.applySpot(a4,bb)end local bd=a4:FindFirstChild
 'DarkGlow'if bd then pcall(function()bd.Transparency=_G._ae_glowT(bd,0.45)end)
 end local be=a4:FindFirstChild'UtilitySurface'if be then be.Visible=true end
@@ -10187,7 +10195,7 @@ local bf=a4:FindFirstChildOfClass'UIStroke'or(be and be:FindFirstChildOfClass
 _G._ae_tabDock and _G._ae_tabDock.arrive(a4))then local bg=a4.Position a4.
 Position=bg+UDim2.fromOffset(0,10)a2(a4,TweenInfo.new(0.26,Enum.EasingStyle.
 Quint,Enum.EasingDirection.Out),{Position=bg})end end if _G._ae_scrollFadeAll
-then task.defer(pcall,_G._ae_scrollFadeAll,a4)end end)do local function 
+then task.defer(pcall,_G._ae_scrollFadeAll,a4)end end)do local function
 stretchable()return not _G._ae_panelZooms(a4)end local a8=a_('TextButton',{
 Parent=a4,Name='ResizeHandle',AnchorPoint=Vector2.new(1,1),Position=UDim2.new(1,
 16,1,16),Size=UDim2.new(0,44,0,44),BackgroundTransparency=1,Text='',
@@ -10276,11 +10284,11 @@ Visible=bb end end local function isTitleChrome(bb)if not bb then return true
 end local bc=bb.Name if bc=='UtilitySurface'or bc=='TitleBar'or bc==
 'PanelOverlay'or bc=='WpOverlay'or bc=='Wallpaper'or bc=='BlueCornerGlow'or bc==
 'ResizeHandle'or bc=='ResizeGrip'then return true end return bb:IsA'UIScale'or
-bb:IsA'UICorner'or bb:IsA'UIStroke'or bb:IsA'UIGradient'end local bb local 
-function hideBodyForMin(bc)bb={}for bd,be in ab:GetChildren()do if be:IsA
+bb:IsA'UICorner'or bb:IsA'UIStroke'or bb:IsA'UIGradient'end local bb
+local function hideBodyForMin(bc)bb={}for bd,be in ab:GetChildren()do if be:IsA
 'GuiObject'and not isTitleChrome(be)and be~=bc then bb[be]=be.Visible be.Visible
 =false end end local bd=ab:FindFirstChild'BlueCornerGlow'if bd and bd:IsA
-'GuiObject'then bb[bd]=bd.Visible bd.Visible=false end end local function 
+'GuiObject'then bb[bd]=bd.Visible bd.Visible=false end end local function
 restoreBodyAfterMin()if not bb then return end for bc,bd in bb do if bc and bc.
 Parent then bc.Visible=bd end end bb=nil end local bc local function pinBody(bd,
 be)if bc then return end bc={}for bf,bg in ab:GetChildren()do if bg:IsA
@@ -10297,7 +10305,7 @@ GetChildren()do if bi:IsA'GuiObject'and bi.Visible and not isTitleChrome(bi)then
 bd[#bd+1]=bi end end end local bh if bf>0 then bh=TweenInfo.new(bf,be and Enum.
 EasingStyle.Quad or Enum.EasingStyle.Quint,Enum.EasingDirection.Out,0,false,bg
 or 0)end for bi,bj in bd do if bj.Parent then pcall(_G._ae_frameFade,bj,be and 1
-or 0,bh)end end if not be and not bh then table.clear(bd)end end local function 
+or 0,bh)end end if not be and not bh then table.clear(bd)end end local function
 settleBody()fadeBody(false,0)unpinBody()end local be=setmetatable({},{__mode='k'
 })local function findMinFade()for bf,bg in ab:GetChildren()do if bg:IsA
 'GuiObject'and bg:GetAttribute'_aeMinFade'then return bg end end return nil end
@@ -10311,8 +10319,8 @@ add(bi,'ImageTransparency')if bi.BackgroundTransparency<0.99 then add(bi,
 'BackgroundTransparency')end elseif bi:IsA'Frame'or bi:IsA'ScrollingFrame'then
 if bi.BackgroundTransparency<0.99 then add(bi,'BackgroundTransparency')end
 elseif bi:IsA'UIStroke'then add(bi,'Transparency')end end be[bf]=bg return bg
-end local function setMinFadeChrome(bf,bg)if not bf then return end local 
-function visit(bh)if bh:IsA'UIStroke'then if bg then if bh:GetAttribute
+end local function setMinFadeChrome(bf,bg)if not bf then return end
+local function visit(bh)if bh:IsA'UIStroke'then if bg then if bh:GetAttribute
 '_aeMinStrokeRest'==nil then bh:SetAttribute('_aeMinStrokeRest',bh.Transparency)
 bh:SetAttribute('_aeMinStrokeEn',bh.Enabled and 1 or 0)end bh.Transparency=1 bh.
 Enabled=false else local bi=bh:GetAttribute'_aeMinStrokeEn'local bj=bh:
@@ -10428,94 +10436,94 @@ function()if bf then return end aZ(a8,TweenInfo.new(0.15,Enum.EasingStyle.Quint)
 ,{ImageTransparency=0})end)a7.MouseLeave:Connect(function()if bf then return end
 aZ(a8,TweenInfo.new(0.2,Enum.EasingStyle.Quint),{ImageTransparency=0.45})end)
 return a4 end end function a.aj():typeof(__modImpl())local aa=a.cache.aj if not
-aa then aa={c=__modImpl()}a.cache.aj=aa end return aa.c end end do local 
-function __modImpl()return function(aa,ab)local aD=aa.C local aE=aa._genv local
-aV=aa._aeL local aW=aa.createInstance local aX=aa.players local aY=aa.sg local
-aZ=aa.tween local a_=aW('Frame',{Parent=ab,Name='HomeLanding'})a_:SetAttribute(
-'ContentRevision','Panoramic Home 4')a_.BackgroundTransparency=1 a_.
-BorderSizePixel=0 a_.Size=UDim2.fromScale(1,1)a_.ClipsDescendants=true a_.ZIndex
-=30 local function text(a0,a1,a2,a3,a4,a5,a7)local a8=aW('TextLabel',{Parent=a0,
-Name=a1,BackgroundTransparency=1,BorderSizePixel=0,TextStrokeTransparency=1,
-Position=a5,Size=a7,Font=Enum.Font.GothamMedium,TextSize=a3,TextColor3=a4,
-TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,
-Text=a2,ZIndex=a0.ZIndex+4})return a8 end local a0=_G._ae_mountArtwork(a_,'Home'
-,UDim2.fromOffset(0,0),UDim2.new(1,0,0,210),31)local a1=aW('ImageLabel',{Parent=
-a0,Name='ProfileAvatar',BorderSizePixel=0,BackgroundTransparency=0.4,
-BackgroundColor3=aD.CARD,Position=UDim2.fromOffset(12,150),Size=UDim2.
-fromOffset(44,44),ZIndex=35,Image='rbxthumb://type=AvatarHeadShot&id='..aV.lp.
-UserId..'&w=150&h=150'})aW('UICorner',{Parent=a1,CornerRadius=UDim.new(1,0)})
-local a2=text(a0,'Greeting','Welcome, '..aV.lp.DisplayName,22,Color3.new(1,1,1),
-UDim2.fromOffset(70,149),UDim2.new(1,-132,0,24))a2.Font=Enum.Font.GothamBold a2.
-TextYAlignment=Enum.TextYAlignment.Top _G._ae_micro.gradientText(a2)local a3=
-text(a0,'Identity','@'..aV.lp.Name,13,Color3.fromRGB(211,211,211),UDim2.
-fromOffset(70,175),UDim2.new(1,-132,0,16))a3.TextYAlignment=Enum.TextYAlignment.
-Top local a4=aW('Frame',{Parent=a_,Name='HomeTiles',BackgroundTransparency=1,
-BorderSizePixel=0,Position=UDim2.fromOffset(1,222),Size=UDim2.new(1,-2,0,80),
-ZIndex=32})local function action(a5,a7,a8,a9,ba,bb)local bc=aW('TextButton',{
-Parent=a4,Name='Tile_'..a5,Text='',AutoButtonColor=false,Position=UDim2.new(a9,
-a9>0 and 5 or 0,0,0),Size=UDim2.new(ba,-5,1,0),BorderSizePixel=0,
-ClipsDescendants=true,ZIndex=33})_G._ae_pageSurface(bc,false)bc:
-FindFirstChildOfClass'UICorner'.CornerRadius=UDim.new(0,16)aW('ImageLabel',{
-Parent=bc,Name='Icon',BackgroundTransparency=1,Icon=a8,ImageColor3=Color3.new(1,
-1,1),Position=UDim2.fromOffset(16,28),Size=UDim2.fromOffset(24,24),ZIndex=35})
-local bd=text(bc,'Title',a5,17,aD.TEXT,UDim2.fromOffset(52,16),UDim2.new(1,-64,0
-,24))bd.Font=Enum.Font.GothamBold local be=text(bc,'Subtitle',a7,12,Color3.
-fromRGB(205,205,205),UDim2.fromOffset(52,45),UDim2.new(1,-64,0,18))local bf
-local function hover(bg)if bf then bf:Cancel()end bf=aZ(bc,TweenInfo.new(0.16,
-Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{BackgroundTransparency=bg and
-0.92 or 0.965})end bc.MouseEnter:Connect(function()hover(true)end)bc.MouseLeave:
-Connect(function()hover(false)end)bc.SelectionGained:Connect(function()hover(
-true)end)bc.SelectionLost:Connect(function()hover(false)end)bc.Activated:
-Connect(bb)return bc,bd,be end local a5,a7=action('Commands',
-'Browse all commands','code',0,0.6,function()aV.setActiveTab(2,false)end)a7.Size
-=UDim2.new(1,-146,0,24)local a8=text(a5,'CommandCount','',22,aD.TEXT,UDim2.new(1
-,-82,0,16),UDim2.fromOffset(68,26))a8.Font=Enum.Font.GothamBold a8.
-TextXAlignment=Enum.TextXAlignment.Right action('Discord','Prism Softworks',
-'discord',0.6,0.4,function()local a9=type(setclipboard)=='function'and
-setclipboard or(type(toclipboard)=='function'and toclipboard)local ba=a9 and
-pcall(a9,'https://discord.gg/projectreal')aV.notify('Discord',ba and
-'Invite copied to clipboard.'or'Join at discord.gg/projectreal',5)end)local 
-function info(a9,ba,bb,bc)local bd=aW(bc and'TextButton'or'Frame',{Parent=a_,
-Name='Info_'..a9,BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.new(
-bb,bb>0 and 5 or 1,0,314),Size=UDim2.new(0.5,-6,0,30),ZIndex=33})if bc then bd.
-Text=''bd.AutoButtonColor=false bd.Activated:Connect(function()aV.setActiveTab(3
-,false)end)end aW('ImageLabel',{Parent=bd,Name='Icon',BackgroundTransparency=1,
-Icon=ba,ImageColor3=aD.SUB,Position=UDim2.fromOffset(10,7),Size=UDim2.
-fromOffset(16,16),ZIndex=35})return text(bd,'Value','',12,aD.SUB,UDim2.
-fromOffset(34,0),UDim2.new(1,-44,1,0))end local a9=info('Server','people',0,true
-)local ba=info('Executor','docsearch',0.5,false)local bb='Unknown executor'do
-local bc=type(identifyexecutor)=='function'and identifyexecutor or(type(
-getexecutorname)=='function'and getexecutorname)if not bc and type(aE)=='table'
-then bc=type(aE.identifyexecutor)=='function'and aE.identifyexecutor or(type(aE.
-getexecutorname)=='function'and aE.getexecutorname)end if bc then local bd,be=
-pcall(bc)if bd and type(be)=='string'and be:match'%S'then bb=be:match
-'^%s*(.-)%s*$'end end end ba.Text=bb local function refresh()if not a_.Parent
-then return end local bc=aY:GetAttribute'CommandCount'a8.Text=type(bc)=='number'
-and tostring(bc)or''a9.Text=tostring(#aX:GetPlayers())..' / '..tostring(aX.
-MaxPlayers)..' players'end local bc=aY:GetAttributeChangedSignal'CommandCount':
-Connect(refresh)local bd=aX.PlayerAdded:Connect(refresh)local be=aX.
-PlayerRemoving:Connect(function()task.defer(refresh)end)local bf a_.Destroying:
-Connect(function()bd:Disconnect()be:Disconnect()bc:Disconnect()if bf then bf:
-Disconnect()end end)bf=ab:GetPropertyChangedSignal'Visible':Connect(function()if
-ab.Visible then refresh()end end)_G._ae_resetHomeLanding=function()a_.Visible=
-true refresh()end refresh()end end function a.ak():typeof(__modImpl())local aa=a
-.cache.ak if not aa then aa={c=__modImpl()}a.cache.ak=aa end return aa.c end end
-do local function __modImpl()return function(aa)end end function a.al():typeof(
-__modImpl())local aa=a.cache.al if not aa then aa={c=__modImpl()}a.cache.al=aa
-end return aa.c end end do local function __modImpl()return function(aa)end end
-function a.am():typeof(__modImpl())local aa=a.cache.am if not aa then aa={c=
-__modImpl()}a.cache.am=aa end return aa.c end end do local function __modImpl()
-return function(aa)end end function a.an():typeof(__modImpl())local aa=a.cache.
-an if not aa then aa={c=__modImpl()}a.cache.an=aa end return aa.c end end do
-local function __modImpl()return function(aa)end end function a.ao():typeof(
-__modImpl())local aa=a.cache.ao if not aa then aa={c=__modImpl()}a.cache.ao=aa
-end return aa.c end end do local function __modImpl()return function(aa)local ab
-=aa.C local aD=aa._isMobile local aE=aa._aeL local aV=aa._aeN local aW=aa.
-createInstance local aX=aa.players local aY=aa.screen local aZ=aa.sfx local a_=
-aa.tween local a0=aW('Frame',{Parent=aY})a0.Name='NotifyContainer'a0.Size=UDim2.
-new(0,300,1,-16)a0.Position=UDim2.new(1,-16,0,16)a0.AnchorPoint=Vector2.new(1,0)
-a0.BackgroundTransparency=1 a0.ZIndex=200 if aD then aW('UIScale',{Parent=a0,
-Scale=0.78})end aW('UIListLayout',{Parent=a0,SortOrder=Enum.SortOrder.
+aa then aa={c=__modImpl()}a.cache.aj=aa end return aa.c end end do
+local function __modImpl()return function(aa,ab)local aD=aa.C local aE=aa._genv
+local aV=aa._aeL local aW=aa.createInstance local aX=aa.players local aY=aa.sg
+local aZ=aa.tween local a_=aW('Frame',{Parent=ab,Name='HomeLanding'})a_:
+SetAttribute('ContentRevision','Panoramic Home 4')a_.BackgroundTransparency=1 a_
+.BorderSizePixel=0 a_.Size=UDim2.fromScale(1,1)a_.ClipsDescendants=true a_.
+ZIndex=30 local function text(a0,a1,a2,a3,a4,a5,a7)local a8=aW('TextLabel',{
+Parent=a0,Name=a1,BackgroundTransparency=1,BorderSizePixel=0,
+TextStrokeTransparency=1,Position=a5,Size=a7,Font=Enum.Font.GothamMedium,
+TextSize=a3,TextColor3=a4,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=
+Enum.TextTruncate.AtEnd,Text=a2,ZIndex=a0.ZIndex+4})return a8 end local a0=_G.
+_ae_mountArtwork(a_,'Home',UDim2.fromOffset(0,0),UDim2.new(1,0,0,210),31)local
+a1=aW('ImageLabel',{Parent=a0,Name='ProfileAvatar',BorderSizePixel=0,
+BackgroundTransparency=0.4,BackgroundColor3=aD.CARD,Position=UDim2.fromOffset(12
+,150),Size=UDim2.fromOffset(44,44),ZIndex=35,Image=
+'rbxthumb://type=AvatarHeadShot&id='..aV.lp.UserId..'&w=150&h=150'})aW(
+'UICorner',{Parent=a1,CornerRadius=UDim.new(1,0)})local a2=text(a0,'Greeting',
+'Welcome, '..aV.lp.DisplayName,22,Color3.new(1,1,1),UDim2.fromOffset(70,149),
+UDim2.new(1,-132,0,24))a2.Font=Enum.Font.GothamBold a2.TextYAlignment=Enum.
+TextYAlignment.Top _G._ae_micro.gradientText(a2)local a3=text(a0,'Identity','@'
+..aV.lp.Name,13,Color3.fromRGB(211,211,211),UDim2.fromOffset(70,175),UDim2.new(1
+,-132,0,16))a3.TextYAlignment=Enum.TextYAlignment.Top local a4=aW('Frame',{
+Parent=a_,Name='HomeTiles',BackgroundTransparency=1,BorderSizePixel=0,Position=
+UDim2.fromOffset(1,222),Size=UDim2.new(1,-2,0,80),ZIndex=32})local function
+action(a5,a7,a8,a9,ba,bb)local bc=aW('TextButton',{Parent=a4,Name='Tile_'..a5,
+Text='',AutoButtonColor=false,Position=UDim2.new(a9,a9>0 and 5 or 0,0,0),Size=
+UDim2.new(ba,-5,1,0),BorderSizePixel=0,ClipsDescendants=true,ZIndex=33})_G.
+_ae_pageSurface(bc,false)bc:FindFirstChildOfClass'UICorner'.CornerRadius=UDim.
+new(0,16)aW('ImageLabel',{Parent=bc,Name='Icon',BackgroundTransparency=1,Icon=a8
+,ImageColor3=Color3.new(1,1,1),Position=UDim2.fromOffset(16,28),Size=UDim2.
+fromOffset(24,24),ZIndex=35})local bd=text(bc,'Title',a5,17,aD.TEXT,UDim2.
+fromOffset(52,16),UDim2.new(1,-64,0,24))bd.Font=Enum.Font.GothamBold local be=
+text(bc,'Subtitle',a7,12,Color3.fromRGB(205,205,205),UDim2.fromOffset(52,45),
+UDim2.new(1,-64,0,18))local bf local function hover(bg)if bf then bf:Cancel()end
+bf=aZ(bc,TweenInfo.new(0.16,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
+BackgroundTransparency=bg and 0.92 or 0.965})end bc.MouseEnter:Connect(function(
+)hover(true)end)bc.MouseLeave:Connect(function()hover(false)end)bc.
+SelectionGained:Connect(function()hover(true)end)bc.SelectionLost:Connect(
+function()hover(false)end)bc.Activated:Connect(bb)return bc,bd,be end local a5,
+a7=action('Commands','Browse all commands','code',0,0.6,function()aV.
+setActiveTab(2,false)end)a7.Size=UDim2.new(1,-146,0,24)local a8=text(a5,
+'CommandCount','',22,aD.TEXT,UDim2.new(1,-82,0,16),UDim2.fromOffset(68,26))a8.
+Font=Enum.Font.GothamBold a8.TextXAlignment=Enum.TextXAlignment.Right action(
+'Discord','Prism Softworks','discord',0.6,0.4,function()local a9=type(
+setclipboard)=='function'and setclipboard or(type(toclipboard)=='function'and
+toclipboard)local ba=a9 and pcall(a9,'https://discord.gg/projectreal')aV.notify(
+'Discord',ba and'Invite copied to clipboard.'or'Join at discord.gg/projectreal',
+5)end)local function info(a9,ba,bb,bc)local bd=aW(bc and'TextButton'or'Frame',{
+Parent=a_,Name='Info_'..a9,BackgroundTransparency=1,BorderSizePixel=0,Position=
+UDim2.new(bb,bb>0 and 5 or 1,0,314),Size=UDim2.new(0.5,-6,0,30),ZIndex=33})if bc
+then bd.Text=''bd.AutoButtonColor=false bd.Activated:Connect(function()aV.
+setActiveTab(3,false)end)end aW('ImageLabel',{Parent=bd,Name='Icon',
+BackgroundTransparency=1,Icon=ba,ImageColor3=aD.SUB,Position=UDim2.fromOffset(10
+,7),Size=UDim2.fromOffset(16,16),ZIndex=35})return text(bd,'Value','',12,aD.SUB,
+UDim2.fromOffset(34,0),UDim2.new(1,-44,1,0))end local a9=info('Server','people',
+0,true)local ba=info('Executor','docsearch',0.5,false)local bb=
+'Unknown executor'do local bc=type(identifyexecutor)=='function'and
+identifyexecutor or(type(getexecutorname)=='function'and getexecutorname)if not
+bc and type(aE)=='table'then bc=type(aE.identifyexecutor)=='function'and aE.
+identifyexecutor or(type(aE.getexecutorname)=='function'and aE.getexecutorname)
+end if bc then local bd,be=pcall(bc)if bd and type(be)=='string'and be:match'%S'
+then bb=be:match'^%s*(.-)%s*$'end end end ba.Text=bb local function refresh()if
+not a_.Parent then return end local bc=aY:GetAttribute'CommandCount'a8.Text=
+type(bc)=='number'and tostring(bc)or''a9.Text=tostring(#aX:GetPlayers())..' / '
+..tostring(aX.MaxPlayers)..' players'end local bc=aY:GetAttributeChangedSignal
+'CommandCount':Connect(refresh)local bd=aX.PlayerAdded:Connect(refresh)local be=
+aX.PlayerRemoving:Connect(function()task.defer(refresh)end)local bf a_.
+Destroying:Connect(function()bd:Disconnect()be:Disconnect()bc:Disconnect()if bf
+then bf:Disconnect()end end)bf=ab:GetPropertyChangedSignal'Visible':Connect(
+function()if ab.Visible then refresh()end end)_G._ae_resetHomeLanding=function()
+a_.Visible=true refresh()end refresh()end end function a.ak():typeof(__modImpl()
+)local aa=a.cache.ak if not aa then aa={c=__modImpl()}a.cache.ak=aa end return
+aa.c end end do local function __modImpl()return function(aa)end end function a.
+al():typeof(__modImpl())local aa=a.cache.al if not aa then aa={c=__modImpl()}a.
+cache.al=aa end return aa.c end end do local function __modImpl()return function
+(aa)end end function a.am():typeof(__modImpl())local aa=a.cache.am if not aa
+then aa={c=__modImpl()}a.cache.am=aa end return aa.c end end do local function
+__modImpl()return function(aa)end end function a.an():typeof(__modImpl())local
+aa=a.cache.an if not aa then aa={c=__modImpl()}a.cache.an=aa end return aa.c end
+end do local function __modImpl()return function(aa)end end function a.ao():
+typeof(__modImpl())local aa=a.cache.ao if not aa then aa={c=__modImpl()}a.cache.
+ao=aa end return aa.c end end do local function __modImpl()return function(aa)
+local ab=aa.C local aD=aa._isMobile local aE=aa._aeL local aV=aa._aeN local aW=
+aa.createInstance local aX=aa.players local aY=aa.screen local aZ=aa.sfx local
+a_=aa.tween local a0=aW('Frame',{Parent=aY})a0.Name='NotifyContainer'a0.Size=
+UDim2.new(0,300,1,-16)a0.Position=UDim2.new(1,-16,0,16)a0.AnchorPoint=Vector2.
+new(1,0)a0.BackgroundTransparency=1 a0.ZIndex=200 if aD then aW('UIScale',{
+Parent=a0,Scale=0.78})end aW('UIListLayout',{Parent=a0,SortOrder=Enum.SortOrder.
 LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Top,Padding=UDim.new(0,8)})
 local a1=0 a0.ChildAdded:Connect(function(a2)if not a2:IsA'GuiObject'then return
 end local a3=false pcall(function()if a2:GetAttribute'_aeXNotify'==true then a3=
@@ -10838,7 +10846,7 @@ lp:IsFriendsWith(a4.UserId)end)if a5 and a7 then if _G._ae_islandFriend and _G.
 _ae_islandFriend(a4)then return end aE.notify('Friend Joined','Your friend '..a4
 .DisplayName..' has joined your server.',{duration=5,icon='personheart'})end end
 )end)end end function a.ap():typeof(__modImpl())local aa=a.cache.ap if not aa
-then aa={c=__modImpl()}a.cache.ap=aa end return aa.c end end do local function 
+then aa={c=__modImpl()}a.cache.ap=aa end return aa.c end end do local function
 __modImpl()return function(aa)local ab=aa.C local aD=aa._aeL local aE=aa.
 createInstance local aV=aa.screen local aW=aa.sfx local aX=aa.tween _G.
 _aeGameScriptPromptTable=_G._aeGameScriptPromptTable or{}_G.
@@ -10846,9 +10854,9 @@ _aeGameScriptPromptTable[2809202155]={title='Aetheris',text=
 'Game-specific script found, execute?',yes='Yes',url='https://vanta.my/premium'}
 _G._aeGameScriptPromptTable[891852901]={title='Aetheris',text=
 'Game-specific script found, no externals allowed. Execute?',yes='Yes',url=
-[[https://api.xnexus.cc/request/12d2fd60e7a67b48ece6f8fce7167a1d]]}local 
-function _ae_showGameDetection(aY,aZ)if _G._ae_gameDetectShown then return end
-_G._ae_gameDetectShown=true local a_=aY.name if not a_ or a_==''or a_==
+[[https://api.xnexus.cc/request/12d2fd60e7a67b48ece6f8fce7167a1d]]}
+local function _ae_showGameDetection(aY,aZ)if _G._ae_gameDetectShown then return
+end _G._ae_gameDetectShown=true local a_=aY.name if not a_ or a_==''or a_==
 'Aetheris'then pcall(function()local a0=aD.marketplaceService:GetProductInfo(
 game.PlaceId)if a0 and a0.Name and a0.Name~=''then a_=a0.Name end end)end a_=a_
 or'Unknown Experience'local a0=aY.description or
@@ -10889,15 +10897,15 @@ Position=UDim2.new(1,-14,0,12),Size=UDim2.new(0,22,0,22),BackgroundTransparency=
 1,AutoButtonColor=false,BorderSizePixel=0,ZIndex=253})local bj=aE('ImageLabel',{
 Parent=bi,BackgroundTransparency=1,Size=UDim2.new(0,13,0,13),Position=UDim2.new(
 0.5,0,0.5,0),AnchorPoint=Vector2.new(0.5,0.5),Icon='dismiss',ImageColor3=Color3.
-new(1,1,1),ImageTransparency=1,ZIndex=254})local bk=false local bl=false local 
-function closeDetection()if bk then return end bk=true aX(bg,TweenInfo.new(0.3,
-Enum.EasingStyle.Quint),{TextTransparency=1})aX(bh,TweenInfo.new(0.3,Enum.
-EasingStyle.Quint),{TextTransparency=1,BackgroundTransparency=1})aX(bj,TweenInfo
-.new(0.3,Enum.EasingStyle.Quint),{ImageTransparency=1})aX(bb,TweenInfo.new(0.3,
-Enum.EasingStyle.Quint),{ImageTransparency=1})aX(bd,TweenInfo.new(0.3,Enum.
-EasingStyle.Quint),{Transparency=1})aX(bf,TweenInfo.new(0.3,Enum.EasingStyle.
-Quint),{TextTransparency=1})aX(a9,TweenInfo.new(0.3,Enum.EasingStyle.Quint),{
-Transparency=1})aX(ba,TweenInfo.new(0.3,Enum.EasingStyle.Quint),{
+new(1,1,1),ImageTransparency=1,ZIndex=254})local bk=false local bl=false
+local function closeDetection()if bk then return end bk=true aX(bg,TweenInfo.
+new(0.3,Enum.EasingStyle.Quint),{TextTransparency=1})aX(bh,TweenInfo.new(0.3,
+Enum.EasingStyle.Quint),{TextTransparency=1,BackgroundTransparency=1})aX(bj,
+TweenInfo.new(0.3,Enum.EasingStyle.Quint),{ImageTransparency=1})aX(bb,TweenInfo.
+new(0.3,Enum.EasingStyle.Quint),{ImageTransparency=1})aX(bd,TweenInfo.new(0.3,
+Enum.EasingStyle.Quint),{Transparency=1})aX(bf,TweenInfo.new(0.3,Enum.
+EasingStyle.Quint),{TextTransparency=1})aX(a9,TweenInfo.new(0.3,Enum.EasingStyle
+.Quint),{Transparency=1})aX(ba,TweenInfo.new(0.3,Enum.EasingStyle.Quint),{
 ImageTransparency=1})task.wait(0.05)aX(a7,TweenInfo.new(0.4,Enum.EasingStyle.
 Quint),{Size=UDim2.new(0,a2-90,0,0),BackgroundTransparency=1})aX(a8,TweenInfo.
 new(0.2,Enum.EasingStyle.Exponential),{CornerRadius=UDim.new(0,5)})task.wait(
@@ -10942,43 +10950,43 @@ local aY=_G._aeGameScriptPromptTable[game.PlaceId]if not aY then return end
 _ae_showGameDetection(aY,function()local aZ=game:HttpGet(aY.url)local a_=
 loadstring(aZ)if type(a_)~='function'then error'Invalid script'end task.defer(a_
 )end)end)end end function a.aq():typeof(__modImpl())local aa=a.cache.aq if not
-aa then aa={c=__modImpl()}a.cache.aq=aa end return aa.c end end do local 
-function __modImpl()return function(aa,ab,aD,aE,aV,aW)local aX=aa._cs local aY=
-aa.runService local aZ=aa.userInputService if not ab or not aD then return end
-local a_=false local a0 local a1=Vector2.zero local a2=UDim2.new()local a3=
-Vector2.zero local a4=0 local a5=Vector2.new(1280,720)local a7=Vector2.zero
-local a8,a9,ba,bb local bc local bd=8 local function pointerPos()if a0 then
+aa then aa={c=__modImpl()}a.cache.aq=aa end return aa.c end end do
+local function __modImpl()return function(aa,ab,aD,aE,aV,aW)local aX=aa._cs
+local aY=aa.runService local aZ=aa.userInputService if not ab or not aD then
+return end local a_=false local a0 local a1=Vector2.zero local a2=UDim2.new()
+local a3=Vector2.zero local a4=0 local a5=Vector2.new(1280,720)local a7=Vector2.
+zero local a8,a9,ba,bb local bc local bd=8 local function pointerPos()if a0 then
 return Vector2.new(a0.Position.X,a0.Position.Y)end return aZ:GetMouseLocation()
 end local function stopDrag()if not a_ then return end a_=false a0=nil if a8
 then a8:Disconnect()a8=nil end if a9 then a9:Disconnect()a9=nil end if ba then
 ba:Disconnect()ba=nil end if aX._aeDragOwner==ab then aX._aeDragOwner=nil end if
 aW then pcall(aW)end end local function onChrome(be)local bf=be or aZ:
-GetMouseLocation()local bg=game:GetService'GuiService':GetGuiInset()local 
-function covers(bh,bi,bj)if not(bh and bh.Visible)then return false end local bk
-,bl=bh.AbsolutePosition,bh.AbsoluteSize return bi>=bk.X and bj>=bk.Y and bi<=bk.
-X+bl.X and bj<=bk.Y+bl.Y end local bh=aD:FindFirstChild'CloseBtn'local bi=aD:
-FindFirstChild'MinimizeBtn'return covers(bh,bf.X,bf.Y)or covers(bh,bf.X-bg.X,bf.
-Y-bg.Y)or covers(bh,bf.X+bg.X,bf.Y+bg.Y)or covers(bi,bf.X,bf.Y)or covers(bi,bf.X
--bg.X,bf.Y-bg.Y)or covers(bi,bf.X+bg.X,bf.Y+bg.Y)end local function updateDrag()
-if ab:GetAttribute'_aeClosing'or ab:GetAttribute'_aeMinAnim'then stopDrag()
-return end if not a_ or not ab.Parent then return end local be=pointerPos()-a1
-local bf,bg=a5,a3 local bh=a2.X.Offset+a2.X.Scale*bf.X local bi=a2.Y.Offset+a2.Y
-.Scale*bf.Y local bj=a7.X*bg.X local bk=a7.Y*bg.Y local bl,bm=8+bj,bf.X-8-bg.X+
-bj local bn,bo=bd+bk,bf.Y-8-bg.Y-a4+bk local bp=bl>bm and bl or math.clamp(bh+be
-.X,bl,bm)local bq=bn>bo and bn or math.clamp(bi+be.Y,bn,bo)bc=Vector2.new(bp,bq)
-if bb then return end bb=aY.RenderStepped:Connect(function(br)if ab:GetAttribute
-'_aeClosing'or ab:GetAttribute'_aeMinAnim'then bb:Disconnect()bb=nil stopDrag()
-return end if not ab.Parent or not bc then bb:Disconnect()bb=nil return end
-local bs,bt=ab.Position,a5 local bu=bs.X.Offset+bs.X.Scale*bt.X local bv=bs.Y.
-Offset+bs.Y.Scale*bt.Y local bw=1-math.exp(-br*22)bu,bv=bu+(bc.X-bu)*bw,bv+(bc.Y
--bv)*bw if not a_ and math.abs(bc.X-bu)<0.5 and math.abs(bc.Y-bv)<0.5 then bu,bv
-=bc.X,bc.Y bb:Disconnect()bb=nil end local bx=UDim2.new(0,bu,0,bv)ab.Position=bx
-if aE then aE(bx)end end)end local function beginDrag(be,bf)local bg=workspace.
-CurrentCamera a5=bg and bg.ViewportSize or Vector2.new(1280,720)a1=be a2=bf a3=
-ab.AbsoluteSize a7=ab.AnchorPoint local bh=tonumber(ab:GetAttribute
-'_aeDragPadBottom')or 0 local bi=ab:FindFirstChildOfClass'UIScale'a4=bh*((bi and
-bi.Scale)or 1)bd=8 local bj=ab.Parent if bj and bj:IsA'ScreenGui'and bj.
-IgnoreGuiInset then local bk,bl=pcall(function()return game:GetService
+GetMouseLocation()local bg=game:GetService'GuiService':GetGuiInset()
+local function covers(bh,bi,bj)if not(bh and bh.Visible)then return false end
+local bk,bl=bh.AbsolutePosition,bh.AbsoluteSize return bi>=bk.X and bj>=bk.Y and
+bi<=bk.X+bl.X and bj<=bk.Y+bl.Y end local bh=aD:FindFirstChild'CloseBtn'local bi
+=aD:FindFirstChild'MinimizeBtn'return covers(bh,bf.X,bf.Y)or covers(bh,bf.X-bg.X
+,bf.Y-bg.Y)or covers(bh,bf.X+bg.X,bf.Y+bg.Y)or covers(bi,bf.X,bf.Y)or covers(bi,
+bf.X-bg.X,bf.Y-bg.Y)or covers(bi,bf.X+bg.X,bf.Y+bg.Y)end local function
+updateDrag()if ab:GetAttribute'_aeClosing'or ab:GetAttribute'_aeMinAnim'then
+stopDrag()return end if not a_ or not ab.Parent then return end local be=
+pointerPos()-a1 local bf,bg=a5,a3 local bh=a2.X.Offset+a2.X.Scale*bf.X local bi=
+a2.Y.Offset+a2.Y.Scale*bf.Y local bj=a7.X*bg.X local bk=a7.Y*bg.Y local bl,bm=8+
+bj,bf.X-8-bg.X+bj local bn,bo=bd+bk,bf.Y-8-bg.Y-a4+bk local bp=bl>bm and bl or
+math.clamp(bh+be.X,bl,bm)local bq=bn>bo and bn or math.clamp(bi+be.Y,bn,bo)bc=
+Vector2.new(bp,bq)if bb then return end bb=aY.RenderStepped:Connect(function(br)
+if ab:GetAttribute'_aeClosing'or ab:GetAttribute'_aeMinAnim'then bb:Disconnect()
+bb=nil stopDrag()return end if not ab.Parent or not bc then bb:Disconnect()bb=
+nil return end local bs,bt=ab.Position,a5 local bu=bs.X.Offset+bs.X.Scale*bt.X
+local bv=bs.Y.Offset+bs.Y.Scale*bt.Y local bw=1-math.exp(-br*22)bu,bv=bu+(bc.X-
+bu)*bw,bv+(bc.Y-bv)*bw if not a_ and math.abs(bc.X-bu)<0.5 and math.abs(bc.Y-bv)
+<0.5 then bu,bv=bc.X,bc.Y bb:Disconnect()bb=nil end local bx=UDim2.new(0,bu,0,bv
+)ab.Position=bx if aE then aE(bx)end end)end local function beginDrag(be,bf)
+local bg=workspace.CurrentCamera a5=bg and bg.ViewportSize or Vector2.new(1280,
+720)a1=be a2=bf a3=ab.AbsoluteSize a7=ab.AnchorPoint local bh=tonumber(ab:
+GetAttribute'_aeDragPadBottom')or 0 local bi=ab:FindFirstChildOfClass'UIScale'a4
+=bh*((bi and bi.Scale)or 1)bd=8 local bj=ab.Parent if bj and bj:IsA'ScreenGui'
+and bj.IgnoreGuiInset then local bk,bl=pcall(function()return game:GetService
 'GuiService':GetGuiInset()end)if bk and typeof(bl)=='Vector2'then bd=math.max(8,
 bl.Y)end end a_=true aX._aeDragOwner=ab if aV then pcall(aV)end a8=aZ.
 InputChanged:Connect(function(bk)if not a_ then return end if bk.UserInputType==
@@ -11004,15 +11012,15 @@ fromRGB(13,40,51),Color3.fromRGB(64,186,255)},purple={Color3.fromRGB(38,28,62),
 Color3.fromRGB(168,120,255)},teal={Color3.fromRGB(14,46,40),Color3.fromRGB(56,
 224,186)},orange={Color3.fromRGB(62,36,16),Color3.fromRGB(255,150,50)},red={
 Color3.fromRGB(62,20,24),Color3.fromRGB(255,96,96)},yellow={Color3.fromRGB(56,46
-,12),Color3.fromRGB(245,197,66)},gray={Color3.fromRGB(46,46,49),ab.TEXT}}local 
-function round(a_,a0)local a1=a_:FindFirstChildOfClass'UICorner'or aD('UICorner'
-,{Parent=a_})a1.CornerRadius=a0 and UDim.new(0,a0)or UDim.new(1,0)return a1 end
-aV.round=round function aV.text(a_,a0,a1,a2,a3,a4,a5,a7,a8,a9)local ba=aD(
-'TextLabel',{Parent=a_,BackgroundTransparency=1,BorderSizePixel=0,Font=a1,
-TextSize=a2,TextColor3=a3,Text=a0,Position=UDim2.fromOffset(a4,a5),Size=UDim2.
-fromOffset(a7,a8),ZIndex=156,TextXAlignment=a9 or Enum.TextXAlignment.Left,
-TextTruncate=Enum.TextTruncate.AtEnd})return ba end function aV.icon(a_,a0,a1,a2
-,a3,a4)local a5=aD('ImageLabel',{Parent=a_,BackgroundTransparency=1,
+,12),Color3.fromRGB(245,197,66)},gray={Color3.fromRGB(46,46,49),ab.TEXT}}
+local function round(a_,a0)local a1=a_:FindFirstChildOfClass'UICorner'or aD(
+'UICorner',{Parent=a_})a1.CornerRadius=a0 and UDim.new(0,a0)or UDim.new(1,0)
+return a1 end aV.round=round function aV.text(a_,a0,a1,a2,a3,a4,a5,a7,a8,a9)
+local ba=aD('TextLabel',{Parent=a_,BackgroundTransparency=1,BorderSizePixel=0,
+Font=a1,TextSize=a2,TextColor3=a3,Text=a0,Position=UDim2.fromOffset(a4,a5),Size=
+UDim2.fromOffset(a7,a8),ZIndex=156,TextXAlignment=a9 or Enum.TextXAlignment.Left
+,TextTruncate=Enum.TextTruncate.AtEnd})return ba end function aV.icon(a_,a0,a1,
+a2,a3,a4)local a5=aD('ImageLabel',{Parent=a_,BackgroundTransparency=1,
 BorderSizePixel=0,Size=UDim2.fromOffset(a1,a1),Position=UDim2.fromOffset(a2,a3),
 ImageColor3=a4 or aY,ScaleType=Enum.ScaleType.Fit,ZIndex=157})if _G.
 _ae_lazyFluent then pcall(_G._ae_lazyFluent,a5,a0)end return a5 end function aV.
@@ -11040,7 +11048,7 @@ local a4=aD('Frame',{Parent=a_,Name='Lift',Size=UDim2.fromScale(1,1),
 BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,BorderSizePixel=0,
 ZIndex=154})round(a4,14)a_.MouseEnter:Connect(function()aE(a4,TweenInfo.new(0.15
 ),{BackgroundTransparency=0.97})end)a_.MouseLeave:Connect(function()aE(a4,
-TweenInfo.new(0.15),{BackgroundTransparency=1})end)return a_ end local function 
+TweenInfo.new(0.15),{BackgroundTransparency=1})end)return a_ end local function
 sentence(a_)a_=tostring(a_ or'')if a_:match'%a'and a_==a_:upper()then a_=a_:sub(
 1,1)..a_:sub(2):lower()end return a_ end aV.sentence=sentence function aV.cta(a_
 ,a0,a1,a2,a3,a4)a3=a3 or 36 a_.Position=UDim2.fromOffset(a0,a1)a_.Size=UDim2.
@@ -11098,14 +11106,14 @@ be[5],be[6])end local bd=a3.button(a4,0,254,a5,40,'Start')local be=a3.button(a4,
 bf>0 and bf*42+6 or 0 bb.Size=UDim2.new(1,0,0,bg)local bh=80+bg a8.Size=UDim2.
 new(1,0,0,bh)bc.Position=UDim2.fromOffset(0,bh+10)local bi=bh+10+154+12 bd.
 Position=UDim2.fromOffset(0,bi)be.Position=UDim2.fromOffset(0,bi)a0.Size=UDim2.
-fromOffset(280,a7+bi+40+18)a0:SetAttribute('_aeDesignH',a7+bi+40+18)end local 
-function matches(bf)bf=tostring(bf or''):lower():gsub('^%s*@?',''):gsub('%s+$',
-'')local bg={}if bf==''then return bg end for bh,bi in aY:GetPlayers()do if bi~=
-aE.lp then local bj,bk=bi.Name:lower(),bi.DisplayName:lower()local bl if bj==bf
-or bk==bf then bl=0 elseif bj:sub(1,#bf)==bf or bk:sub(1,#bf)==bf then bl=1
-elseif bj:find(bf,1,true)or bk:find(bf,1,true)then bl=2 end if bl then bg[#bg+1]
-={p=bi,s=bl}end end end table.sort(bg,function(bh,bi)if bh.s~=bi.s then return
-bh.s<bi.s end return bh.p.Name<bi.p.Name end)return bg end local function 
+fromOffset(280,a7+bi+40+18)a0:SetAttribute('_aeDesignH',a7+bi+40+18)end
+local function matches(bf)bf=tostring(bf or''):lower():gsub('^%s*@?',''):gsub(
+'%s+$','')local bg={}if bf==''then return bg end for bh,bi in aY:GetPlayers()do
+if bi~=aE.lp then local bj,bk=bi.Name:lower(),bi.DisplayName:lower()local bl if
+bj==bf or bk==bf then bl=0 elseif bj:sub(1,#bf)==bf or bk:sub(1,#bf)==bf then bl
+=1 elseif bj:find(bf,1,true)or bk:find(bf,1,true)then bl=2 end if bl then bg[#bg
++1]={p=bi,s=bl}end end end table.sort(bg,function(bh,bi)if bh.s~=bi.s then
+return bh.s<bi.s end return bh.p.Name<bi.p.Name end)return bg end local function
 paintWho()a9.Text=a2.pick and a2.pick.DisplayName or'Nearest player'end local bf
 ={panel=a0}function bf.paint(bg)bd.Visible=not bg be.Visible=bg end function bf.
 stop(bg)a_.halt()bf.paint(false)if not bg then aE.notify(a_.label,'Stopped')end
@@ -11152,7 +11160,7 @@ Heartbeat:Connect(function()a_+=1 if a_%6~=0 then return end pcall(aD.
 fbStopAnims)end)task.spawn(function()aD.fbLoop(a0)end)end,halt=function()aD.
 fbActive=false aD.fbTarget=nil if aD.fbHeartConn then aD.fbHeartConn:Disconnect(
 )aD.fbHeartConn=nil end aD.fbEnableAnims(aE.lp.Character)end}aD.fbPanel=a0.panel
-aD.fbPaint=a0.paint aD.fbStopNow=a0.stop return aD.fbPanel end local function 
+aD.fbPaint=a0.paint aD.fbStopNow=a0.stop return aD.fbPanel end local function
 styleSliderLikeReanim(a_)if not a_ or not a_.card then return end local a0=a_.
 card local function apply()a0.BackgroundColor3=ab.PANEL a0.
 BackgroundTransparency=0 local a1=a0:FindFirstChildOfClass'UICorner'if a1 then
@@ -11303,7 +11311,7 @@ cloneref(game:GetService'VoiceChatService')local bp=cloneref(game:GetService
 'Unmute your mic to continue bypass...')pcall(vcbWaitMicUnmuted)bo:leaveVoice()
 task.wait(3)local br=bq(bp.StateChanged)for bs=7,#br do br[bs]:Disable()end task
 .wait(3)bo:joinVoice()bp:PublishPause(bn)end local function vcbPublishMute()
-cloneref(game:GetService'VoiceChatInternal'):PublishPause(bn)end local function 
+cloneref(game:GetService'VoiceChatInternal'):PublishPause(bn)end local function
 vcbEnsureMicHud()local bo=cloneref(game:GetService'CoreGui')if bo:FindFirstChild
 'AE_MicToggleGUI'then return end local bp=49 pcall(function()local bq=bo:
 FindFirstChild'TopBarApp'if bq and bq:IsA'ScreenGui'then bp=bq.DisplayOrder end
@@ -11395,7 +11403,7 @@ if not bm then aW.notify('VCBypasser','Execute bypass first')return end bn=not
 bn vcbSetMicIcon(bn)if _G._aeVcbMode=='v2'then if _G._aeVcb2SetMuted then pcall(
 _G._aeVcb2SetMuted,bn)end return end pcall(vcbSyncHud)pcall(vcbPublishMute)end)
 end end function a.av():typeof(__modImpl())local aa=a.cache.av if not aa then aa
-={c=__modImpl()}a.cache.av=aa end return aa.c end end do local function 
+={c=__modImpl()}a.cache.av=aa end return aa.c end end do local function
 __modImpl()return function(aa)local ab=aa.C local aD=aa._cs local aE=aa.
 createInstance local aV=aa.makeFloatingPanel local aW=aa.makePanelTitleBar local
 aX=aa.userInputService aD.invisPanel=aV(260,158,0.5,0.75)aD.invisPanel.Name=
@@ -11495,34 +11503,34 @@ events will appear here.]]
 TextSize=12,TextWrapped=true,TextYAlignment=Enum.TextYAlignment.Center,
 LayoutOrder=99999,ZIndex=153})elseif not bk and bl then bl:Destroy()end end
 local bk={Product=Color3.fromRGB(200,40,40),Gamepass=Color3.fromRGB(80,120,220),
-Bulk=Color3.fromRGB(180,140,10),Purchase=Color3.fromRGB(200,90,20)}local 
-function fireFakeSignal(bl,bm)a0=a0+1 pcall(function()if bl=='Product'then aZ:
-SignalPromptProductPurchaseFinished(aE.lp.UserId,bm,true)elseif bl=='Gamepass'
-then aZ:SignalPromptGamePassPurchaseFinished(aE.lp,bm,true)elseif bl=='Bulk'then
-aZ:SignalPromptBulkPurchaseFinished(aE.lp.UserId,bm,true)elseif bl=='Purchase'
-then aZ:SignalPromptPurchaseFinished(aE.lp.UserId,bm,true)end end)a0=a0-1 end
-local function stopAll()for bl,bm in a3 do bm.active=false if bm.loop then task.
-cancel(bm.loop)end if bl and bl.Parent then bl.Text='Auto'bl.TextColor3=ab.SUB
-bl.BackgroundColor3=ab.BG end end table.clear(a3)for bl,bm in a4 do bm.active=
-false if bm.loop then task.cancel(bm.loop)end if bl and bl.Parent then bl.Text=
-'Run'bl.TextColor3=ab.SUB bl.BackgroundColor3=ab.BG end end table.clear(a4)end
-local function addLog(bl,bm,bn)if a0>0 then return end setEmpty(false)local bo=
-44 local bp=bk[bn]or ab.ACCENT local bq=aV('Frame',{Parent=bj,Size=UDim2.new(1,-
-8,0,bo),BackgroundColor3=ab.CARD,BackgroundTransparency=1,BorderSizePixel=0,
-LayoutOrder=-a1,ZIndex=153})aV('UICorner',{Parent=bq,CornerRadius=UDim.new(0,10)
-})aY(bq,TweenInfo.new(0.18),{BackgroundTransparency=0.6})local br=aV('Frame',{
-Parent=bq,Size=UDim2.new(0,70,0,22),AnchorPoint=Vector2.new(0,0.5),Position=
-UDim2.new(0,10,0.5,0),BackgroundColor3=bp,BackgroundTransparency=0,
-BorderSizePixel=0,ZIndex=154})aV('UICorner',{Parent=br,CornerRadius=UDim.new(0,4
-)})aV('TextLabel',{Parent=br,Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,
-Font=Enum.Font.GothamBold,TextSize=9,TextColor3=Color3.new(1,1,1),
-TextStrokeTransparency=1,Text=string.upper(bl),ZIndex=155})aV('TextLabel',{
-Parent=bq,Size=UDim2.new(1,-340,1,0),Position=UDim2.new(0,88,0,0),
-BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=13,TextColor3=ab.
-TEXT,TextStrokeTransparency=1,TextXAlignment=Enum.TextXAlignment.Left,
-TextYAlignment=Enum.TextYAlignment.Center,Text=tostring(bm),TextTruncate=Enum.
-TextTruncate.AtEnd,ZIndex=154})aV('TextLabel',{Parent=bq,Size=UDim2.new(0,56,1,0
-),AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-174,0,0),
+Bulk=Color3.fromRGB(180,140,10),Purchase=Color3.fromRGB(200,90,20)}
+local function fireFakeSignal(bl,bm)a0=a0+1 pcall(function()if bl=='Product'then
+aZ:SignalPromptProductPurchaseFinished(aE.lp.UserId,bm,true)elseif bl==
+'Gamepass'then aZ:SignalPromptGamePassPurchaseFinished(aE.lp,bm,true)elseif bl==
+'Bulk'then aZ:SignalPromptBulkPurchaseFinished(aE.lp.UserId,bm,true)elseif bl==
+'Purchase'then aZ:SignalPromptPurchaseFinished(aE.lp.UserId,bm,true)end end)a0=
+a0-1 end local function stopAll()for bl,bm in a3 do bm.active=false if bm.loop
+then task.cancel(bm.loop)end if bl and bl.Parent then bl.Text='Auto'bl.
+TextColor3=ab.SUB bl.BackgroundColor3=ab.BG end end table.clear(a3)for bl,bm in
+a4 do bm.active=false if bm.loop then task.cancel(bm.loop)end if bl and bl.
+Parent then bl.Text='Run'bl.TextColor3=ab.SUB bl.BackgroundColor3=ab.BG end end
+table.clear(a4)end local function addLog(bl,bm,bn)if a0>0 then return end
+setEmpty(false)local bo=44 local bp=bk[bn]or ab.ACCENT local bq=aV('Frame',{
+Parent=bj,Size=UDim2.new(1,-8,0,bo),BackgroundColor3=ab.CARD,
+BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=-a1,ZIndex=153})aV(
+'UICorner',{Parent=bq,CornerRadius=UDim.new(0,10)})aY(bq,TweenInfo.new(0.18),{
+BackgroundTransparency=0.6})local br=aV('Frame',{Parent=bq,Size=UDim2.new(0,70,0
+,22),AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,10,0.5,0),
+BackgroundColor3=bp,BackgroundTransparency=0,BorderSizePixel=0,ZIndex=154})aV(
+'UICorner',{Parent=br,CornerRadius=UDim.new(0,4)})aV('TextLabel',{Parent=br,Size
+=UDim2.new(1,0,1,0),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=
+9,TextColor3=Color3.new(1,1,1),TextStrokeTransparency=1,Text=string.upper(bl),
+ZIndex=155})aV('TextLabel',{Parent=bq,Size=UDim2.new(1,-340,1,0),Position=UDim2.
+new(0,88,0,0),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=13,
+TextColor3=ab.TEXT,TextStrokeTransparency=1,TextXAlignment=Enum.TextXAlignment.
+Left,TextYAlignment=Enum.TextYAlignment.Center,Text=tostring(bm),TextTruncate=
+Enum.TextTruncate.AtEnd,ZIndex=154})aV('TextLabel',{Parent=bq,Size=UDim2.new(0,
+56,1,0),AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-174,0,0),
 BackgroundTransparency=1,Font=Enum.Font.GothamSemibold,TextSize=10,TextColor3=ab
 .DIM,TextStrokeTransparency=1,TextXAlignment=Enum.TextXAlignment.Right,
 TextYAlignment=Enum.TextYAlignment.Center,Text=os.date'%H:%M:%S',ZIndex=154})
@@ -11538,19 +11546,19 @@ ACTION task.wait(1.5)if bu.Parent then bu.Text='Copy'bu.TextColor3=ab.SUB end
 end)local bx=false local by local function startAuto()if bx then return end bx=
 true bv.Text='Auto ON'bv.TextColor3=ab.ACCENT bv.BackgroundColor3=ab.CARD by=
 task.spawn(function()local bz=a_>0 and(1/a_)or 0.01 while bx and bv.Parent do
-fireFakeSignal(bn,bm)task.wait(bz)end end)a3[bv]={active=true,loop=by}end local 
-function stopAuto()bx=false if by then task.cancel(by)end a3[bv]=nil if bv.
-Parent then bv.Text='Auto'bv.TextColor3=ab.SUB bv.BackgroundColor3=ab.BG end end
-bv.MouseButton1Click:Connect(function()if bx then stopAuto()else startAuto()end
-end)bv.MouseEnter:Connect(function()if not bx then aY(bv,TweenInfo.new(0.12),{
-TextColor3=ab.TEXT})end end)bv.MouseLeave:Connect(function()if not bx then aY(bv
-,TweenInfo.new(0.15),{TextColor3=ab.SUB})end end)local bz=false local bA local
+fireFakeSignal(bn,bm)task.wait(bz)end end)a3[bv]={active=true,loop=by}end
+local function stopAuto()bx=false if by then task.cancel(by)end a3[bv]=nil if bv
+.Parent then bv.Text='Auto'bv.TextColor3=ab.SUB bv.BackgroundColor3=ab.BG end
+end bv.MouseButton1Click:Connect(function()if bx then stopAuto()else startAuto()
+end end)bv.MouseEnter:Connect(function()if not bx then aY(bv,TweenInfo.new(0.12)
+,{TextColor3=ab.TEXT})end end)bv.MouseLeave:Connect(function()if not bx then aY(
+bv,TweenInfo.new(0.15),{TextColor3=ab.SUB})end end)local bz=false local bA local
 bB local bC local function startSpam()if bz then return end bz=true bw.Text=
 'Spam...'bw.TextColor3=Color3.fromRGB(255,200,0)bw.BackgroundColor3=Color3.
 fromRGB(40,30,8)bA=task.spawn(function()while bz and bw.Parent do
-fireFakeSignal(bn,bm)task.wait(0.1)end end)a4[bw]={active=true,loop=bA}end local 
-function stopSpam()bz=false if bA then task.cancel(bA)end a4[bw]=nil if bw.
-Parent then bw.Text='Run'bw.TextColor3=ab.SUB bw.BackgroundColor3=ab.BG end end
+fireFakeSignal(bn,bm)task.wait(0.1)end end)a4[bw]={active=true,loop=bA}end
+local function stopSpam()bz=false if bA then task.cancel(bA)end a4[bw]=nil if bw
+.Parent then bw.Text='Run'bw.TextColor3=ab.SUB bw.BackgroundColor3=ab.BG end end
 bw.InputBegan:Connect(function(bD)if bD.UserInputType==Enum.UserInputType.
 MouseButton1 or bD.UserInputType==Enum.UserInputType.Touch then if bz then
 return end bB=tick()bC=task.spawn(function()while bB and(tick()-bB)<1 do task.
@@ -11597,61 +11605,61 @@ bh,284,56)bi.Name='Status'local bj=aW('Frame',{Parent=bi,Size=UDim2.new(0,8,0,8)
 ,Position=UDim2.new(0,16,0.5,0),AnchorPoint=Vector2.new(0,0.5),BackgroundColor3=
 ab.DIM,BorderSizePixel=0,ZIndex=155})aW('UICorner',{Parent=bj,CornerRadius=UDim.
 new(1,0)})local bk=bg.text(bi,'Idle',Enum.Font.GothamBold,13,ab.TEXT,34,10,150,
-18)local bl=bg.text(bi,'',Enum.Font.GothamMedium,11,bg.SUBTLE,34,29,150,14)local 
-function shPlaceStatus()bk.Position=UDim2.fromOffset(34,bl.Text==''and 19 or 10)
-end bl:GetPropertyChangedSignal'Text':Connect(shPlaceStatus)shPlaceStatus()local
-bm=aW('Frame',{Parent=bi,Name='ModeChip',AnchorPoint=Vector2.new(1,0.5),Position
-=UDim2.new(1,-12,0.5,0),Size=UDim2.new(0,76,0,28),BackgroundColor3=bg.TINT.gray[
-1],BorderSizePixel=0,ZIndex=155})bg.round(bm,14)do aW('UIStroke',{Parent=bm,
-ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.new(1,1,1),Transparency
-=0.9,Thickness=1})end local bn=aW('TextLabel',{Parent=bm,Size=UDim2.new(1,0,1,0)
-,BackgroundColor3=ab.ACCENT,BackgroundTransparency=1,BorderSizePixel=0,Font=Enum
-.Font.GothamBold,TextSize=12,TextColor3=ab.TEXT,Text='Most',TextXAlignment=Enum.
-TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.Center,ZIndex=156})
-local bo={Color=ab.ACCENT}local bp=bh+56+12 local bq=aW('Frame',{Parent=be,Size=
-UDim2.new(1,-36,0,4),Position=UDim2.new(0,18,0,bp),BackgroundColor3=Color3.new(1
-,1,1),BackgroundTransparency=0.85,BorderSizePixel=0,ZIndex=152})aW('UICorner',{
-Parent=bq,CornerRadius=UDim.new(1,0)})local br=aW('Frame',{Parent=bq,Size=UDim2.
-new(0,0,1,0),BackgroundColor3=ab.ACCENT,BackgroundTransparency=1,BorderSizePixel
-=0,ZIndex=153})do local bs=aW('Frame',{Parent=br,Name='Bar',Size=UDim2.
-fromScale(1,1),BorderSizePixel=0,BackgroundColor3=Color3.new(1,1,1),ZIndex=154})
-aW('UICorner',{Parent=bs,CornerRadius=UDim.new(1,0)})end local bs=bp+4+12 local
-bt=44 local bu={label='Slide to hop',doneLabel='Teleporting',errorLabel=
-'No server found',z=152}local bv=_G._ae_micro.slide(be,18,bs,284,bt,bu)local 
-function shCleanStatus(bw)bw=tostring(bw or'')bw=bw:gsub('\u{2026}','...'):gsub(
-'%s+,%s+',': ')return bw end local function shSetStatus(bw,bx,by)a_(bk,TweenInfo
-.new(0.12,Enum.EasingStyle.Quint),{TextTransparency=0.8})task.delay(0.1,function
-()if not bk.Parent then return end bk.Text=shCleanStatus(bw)a_(bk,TweenInfo.new(
-0.18,Enum.EasingStyle.Quint),{TextTransparency=0})end)if by then a_(bj,TweenInfo
-.new(0.2,Enum.EasingStyle.Quint),{BackgroundColor3=by})end if bx then a_(br,
-TweenInfo.new(0.55,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),{Size=UDim2.
-new(math.clamp(bx,0.02,1),0,1,0)})end end local function shApplyMode(bw)a7=bw
-local bx=bw=='most'and ab.ACCENT or ab.ACTION bn.Text=bw=='most'and'Most'or(bw==
-'random'and'Random'or'Fewest')a_(bn,TweenInfo.new(0.22,Enum.EasingStyle.Quint),{
-BackgroundColor3=bx})a_(br,TweenInfo.new(0.22,Enum.EasingStyle.Quint),{
-BackgroundColor3=bx})bo.Color=bx end local function shFetchServers()local bw={}
-local bx=''local by=0 repeat if a9 then break end local bz,bA=false local bB=0
-repeat bB=aV(bB)+1 bz,bA=pcall(function()local bC=
-'https://games.roblox.com/v1/games/'..tostring(_G._ae_serverCtx.pid)..
-'/servers/Public?sortOrder=Desc&limit=100'if bx~=''then bC=bC..'&cursor='..bx
-end return a0:JSONDecode(game:HttpGet(bC))end)if not bz then task.wait(bB*0.4)
-end until bz or bB>=3 if bz and bA and bA.data then for bC,bD in bA.data do if
-bD.id and bD.playing and bD.maxPlayers then table.insert(bw,bD)end end bx=bA.
-nextPageCursor or''by=aV(by)+1 local bC=a7=='most'and ab.ACCENT or ab.ACTION
-shSetStatus('Scanning... page '..by..'/'..a2,0.1+(by/a2)*0.38,bC)bl.Text=#bw..
-' servers found'task.wait(0.1)else bx=''end until bx==''or by>=a2 return bw end
-local function shFindBest(bw,bx,by,bz)local bA=bz=='most'and a4 or a5 local bB=
-math.floor(aZ.MaxPlayers*0.95)local bC={}for bD,I in bw do if by[I.id]or I.id==
-_G._ae_serverCtx.jid then continue end local K=I.playing or 0 local L=I.
-maxPlayers or aZ.MaxPlayers if K<bA or(L-K)<1 or K>bB then continue end local M=
-bz=='most'and K or(bz=='random'and math.random(0,60)or-K)if bx[I.id]then local N
-=os.time()-bx[I.id].timestamp if N<1800 then M-=500 elseif N<3600 then M-=200
-end else M=aV(M)+100 end table.insert(bC,{server=I,score=M,pc=K})end table.sort(
-bC,function(bD,I)return bD.score>I.score end)return bC[1]and bC[1].server or nil
-,bC[1]and bC[1].pc or 0 end local function shHop()if a8 then return end a8=true
-a9=false bv.busy()local bw=a7=='most'and ab.ACCENT or ab.ACTION local bx=shLoad(
-)shMarkCurrent(bx)shSetStatus('Loading server list...',0.04,ab.DIM)bl.Text=''
-local by=shFetchServers()if a9 then a8=false return end if#by==0 then
+18)local bl=bg.text(bi,'',Enum.Font.GothamMedium,11,bg.SUBTLE,34,29,150,14)
+local function shPlaceStatus()bk.Position=UDim2.fromOffset(34,bl.Text==''and 19
+or 10)end bl:GetPropertyChangedSignal'Text':Connect(shPlaceStatus)shPlaceStatus(
+)local bm=aW('Frame',{Parent=bi,Name='ModeChip',AnchorPoint=Vector2.new(1,0.5),
+Position=UDim2.new(1,-12,0.5,0),Size=UDim2.new(0,76,0,28),BackgroundColor3=bg.
+TINT.gray[1],BorderSizePixel=0,ZIndex=155})bg.round(bm,14)do aW('UIStroke',{
+Parent=bm,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.new(1,1,1),
+Transparency=0.9,Thickness=1})end local bn=aW('TextLabel',{Parent=bm,Size=UDim2.
+new(1,0,1,0),BackgroundColor3=ab.ACCENT,BackgroundTransparency=1,BorderSizePixel
+=0,Font=Enum.Font.GothamBold,TextSize=12,TextColor3=ab.TEXT,Text='Most',
+TextXAlignment=Enum.TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.
+Center,ZIndex=156})local bo={Color=ab.ACCENT}local bp=bh+56+12 local bq=aW(
+'Frame',{Parent=be,Size=UDim2.new(1,-36,0,4),Position=UDim2.new(0,18,0,bp),
+BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0.85,BorderSizePixel=0
+,ZIndex=152})aW('UICorner',{Parent=bq,CornerRadius=UDim.new(1,0)})local br=aW(
+'Frame',{Parent=bq,Size=UDim2.new(0,0,1,0),BackgroundColor3=ab.ACCENT,
+BackgroundTransparency=1,BorderSizePixel=0,ZIndex=153})do local bs=aW('Frame',{
+Parent=br,Name='Bar',Size=UDim2.fromScale(1,1),BorderSizePixel=0,
+BackgroundColor3=Color3.new(1,1,1),ZIndex=154})aW('UICorner',{Parent=bs,
+CornerRadius=UDim.new(1,0)})end local bs=bp+4+12 local bt=44 local bu={label=
+'Slide to hop',doneLabel='Teleporting',errorLabel='No server found',z=152}local
+bv=_G._ae_micro.slide(be,18,bs,284,bt,bu)local function shCleanStatus(bw)bw=
+tostring(bw or'')bw=bw:gsub('\u{2026}','...'):gsub('%s+,%s+',': ')return bw end
+local function shSetStatus(bw,bx,by)a_(bk,TweenInfo.new(0.12,Enum.EasingStyle.
+Quint),{TextTransparency=0.8})task.delay(0.1,function()if not bk.Parent then
+return end bk.Text=shCleanStatus(bw)a_(bk,TweenInfo.new(0.18,Enum.EasingStyle.
+Quint),{TextTransparency=0})end)if by then a_(bj,TweenInfo.new(0.2,Enum.
+EasingStyle.Quint),{BackgroundColor3=by})end if bx then a_(br,TweenInfo.new(0.55
+,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),{Size=UDim2.new(math.clamp(bx,
+0.02,1),0,1,0)})end end local function shApplyMode(bw)a7=bw local bx=bw=='most'
+and ab.ACCENT or ab.ACTION bn.Text=bw=='most'and'Most'or(bw=='random'and'Random'
+or'Fewest')a_(bn,TweenInfo.new(0.22,Enum.EasingStyle.Quint),{BackgroundColor3=bx
+})a_(br,TweenInfo.new(0.22,Enum.EasingStyle.Quint),{BackgroundColor3=bx})bo.
+Color=bx end local function shFetchServers()local bw={}local bx=''local by=0
+repeat if a9 then break end local bz,bA=false local bB=0 repeat bB=aV(bB)+1 bz,
+bA=pcall(function()local bC='https://games.roblox.com/v1/games/'..tostring(_G.
+_ae_serverCtx.pid)..'/servers/Public?sortOrder=Desc&limit=100'if bx~=''then bC=
+bC..'&cursor='..bx end return a0:JSONDecode(game:HttpGet(bC))end)if not bz then
+task.wait(bB*0.4)end until bz or bB>=3 if bz and bA and bA.data then for bC,bD
+in bA.data do if bD.id and bD.playing and bD.maxPlayers then table.insert(bw,bD)
+end end bx=bA.nextPageCursor or''by=aV(by)+1 local bC=a7=='most'and ab.ACCENT or
+ab.ACTION shSetStatus('Scanning... page '..by..'/'..a2,0.1+(by/a2)*0.38,bC)bl.
+Text=#bw..' servers found'task.wait(0.1)else bx=''end until bx==''or by>=a2
+return bw end local function shFindBest(bw,bx,by,bz)local bA=bz=='most'and a4 or
+a5 local bB=math.floor(aZ.MaxPlayers*0.95)local bC={}for bD,I in bw do if by[I.
+id]or I.id==_G._ae_serverCtx.jid then continue end local K=I.playing or 0 local
+L=I.maxPlayers or aZ.MaxPlayers if K<bA or(L-K)<1 or K>bB then continue end
+local M=bz=='most'and K or(bz=='random'and math.random(0,60)or-K)if bx[I.id]then
+local N=os.time()-bx[I.id].timestamp if N<1800 then M-=500 elseif N<3600 then M
+-=200 end else M=aV(M)+100 end table.insert(bC,{server=I,score=M,pc=K})end table
+.sort(bC,function(bD,I)return bD.score>I.score end)return bC[1]and bC[1].server
+or nil,bC[1]and bC[1].pc or 0 end local function shHop()if a8 then return end a8
+=true a9=false bv.busy()local bw=a7=='most'and ab.ACCENT or ab.ACTION local bx=
+shLoad()shMarkCurrent(bx)shSetStatus('Loading server list...',0.04,ab.DIM)bl.
+Text=''local by=shFetchServers()if a9 then a8=false return end if#by==0 then
 shSetStatus('No servers found.',1,ab.DANGER)bv.fail'No servers found'a8=false
 return end shSetStatus('Analyzing '..#by..' servers...',0.5,bw)task.wait(0.08)
 local bz,bA=shFindBest(by,bx,bb,a7)local bB=0 while not bz and bB<3 do bB=aV(bB)
@@ -11683,7 +11691,7 @@ shApplyMode(bw or'most')ba=0 bb={}bc=nil a9=false bv.reset()shSetStatus('Ready',
 __modImpl())local aa=a.cache.ay if not aa then aa={c=__modImpl()}a.cache.ay=aa
 end return aa.c end end do local function __modImpl()return function(aa)local ab
 =aa.C local aD=aa._cs local aE=aa._aeL local aV=aa.createInstance local aW=aa.
-makeFloatingPanel local aX=aa.makePanelTitleBar local aY=aa.tween local function 
+makeFloatingPanel local aX=aa.makePanelTitleBar local aY=aa.tween local function
 ensureEffectPanel(aZ,a_)a_=a_ or{}_G._aeEffectPanels=_G._aeEffectPanels or{}
 local a0=a_.hasArgs==true or(type(a_.args)=='string'and a_.args~='')local a1=a0
 and 156 or 110 local a2=48 local a3=44 local a4=_G._aeEffectPanels[aZ]if a4 and
@@ -11917,9 +11925,9 @@ local bu=aZ('TextButton',{Parent=bq,BackgroundTransparency=1,BorderSizePixel=0,
 Position=UDim2.new(bt,0,0,0),Size=UDim2.new(0.5,0,1,0),Font=Enum.Font.
 GothamSemibold,TextSize=11,TextColor3=ab.SUB,Text=bs,AutoButtonColor=false,
 ZIndex=154})return bu end a8.subStateGlobalBtn=makeSubStateBtn('Global',0)a8.
-subStateCustomBtn=makeSubStateBtn('Custom',0.5)a8.activeSubState=nil local 
-function repositionContent()local bs=a8.activeTab=='states'local bt=a8.activeTab
-=='play'local bu=a8.activeTab=='record'local bv=a8.activeTab=='live'a8.
+subStateCustomBtn=makeSubStateBtn('Custom',0.5)a8.activeSubState=nil
+local function repositionContent()local bs=a8.activeTab=='states'local bt=a8.
+activeTab=='play'local bu=a8.activeTab=='record'local bv=a8.activeTab=='live'a8.
 reanimSearchCard.Visible=not bs and not bt and not bu and not bv if a8.playPane
 then a8.playPane.Visible=bt end if a8.recordPane then a8.recordPane.Visible=bu
 end if a8.livePane then a8.livePane.Visible=bv end if bt or bu or bv then a8.
@@ -12267,14 +12275,14 @@ bD or type(I)~='table'then return end for K,L in I do if type(L)=='table'and
 type(L.name)=='string'and type(L.path)=='string'then if type(isfile)~='function'
 or isfile(L.path)then a8.recentRecordings[#a8.recentRecordings+1]=L if#a8.
 recentRecordings>=3 then break end end end end end)end local function round4(bD)
-return math.floor((tonumber(bD)or 0)*10000+0.5)/10000 end local function 
+return math.floor((tonumber(bD)or 0)*10000+0.5)/10000 end local function
 cfToPose(bD)local I=bD.Position local K,L,M=bD:ToOrientation()return{CFrame={
 Position={round4(I.X),round4(I.Y),round4(I.Z)},Orientation={round4(K),round4(L),
 round4(M)}}}end local function getRecordTarget()local bD=game:GetService
 'Players'.LocalPlayer if a8.reanimActive and _G._reanimAPI then local I pcall(
 function()I=(_G._reanimAPI.get_anim_body and _G._reanimAPI.get_anim_body(bD))or(
 _G._reanimAPI.get_clone and _G._reanimAPI.get_clone(bD))end)if I and I.Parent
-then return I end end return bD and bD.Character end local function 
+then return I end end return bD and bD.Character end local function
 snapshotOrigC0s(bD)if a8.reanimLocalOrigC0s and aE(a8.reanimLocalOrigC0s)then
 return a8.reanimLocalOrigC0s end if _G._reanimAPI and _G._reanimAPI.
 get_original_c0s then local I,K=pcall(_G._reanimAPI.get_original_c0s)if I and
@@ -12296,7 +12304,7 @@ then pcall(function()if N.Parent then K[M.n]=cfToPose(N.Transform)end end)end
 end for L=1,#I do local M=I[L]if M and M.n and not K[M.n]then local N=M.j if N
 then pcall(function()if N.Parent then local Q=N.Transform local R=M.o local S=R
 and(R:Inverse()*N.C0)or nil if cfNearIdent(Q)and S and not cfNearIdent(S)then Q=
-S end K[M.n]=cfToPose(Q)end end)end end end return K end local function 
+S end K[M.n]=cfToPose(Q)end end)end end end return K end local function
 setRecVisual(bD)bv.Text=bD and'Stop'or'Start'bv.TextColor3=bD and ab.DANGER or
 ab.TEXT end a8.refreshRecordedList=function()for bD,I in bB:GetChildren()do if I
 :IsA'GuiObject'and I~=bC then pcall(function()I:Destroy()end)end end local bD=a8
@@ -12311,7 +12319,7 @@ TEXT,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.
 AtEnd,Text=K.name or'Recording',ZIndex=156})aZ('TextLabel',{Parent=L,
 BackgroundTransparency=1,Position=UDim2.new(0,10,0,18),Size=UDim2.new(1,-72,0,14
 ),Font=Enum.Font.Gotham,TextSize=10,TextColor3=ab.DIM,TextXAlignment=Enum.
-TextXAlignment.Left,Text=fmtDur(K.duration),ZIndex=156})local function 
+TextXAlignment.Left,Text=fmtDur(K.duration),ZIndex=156})local function
 makeIconBtn(M,N,Q)local R=aZ('ImageButton',{Parent=L,AnchorPoint=Vector2.new(1,
 0.5),Position=UDim2.new(1,Q,0.5,0),Size=UDim2.new(0,18,0,18),
 BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,ImageColor3=ab.
@@ -12350,7 +12358,7 @@ if not I or type(K)~='string'or K==''then aV.notify('Reanim',
 '.json')local N=pcall(writefile,M,K)if not N then aV.notify('Reanim',
 'Failed to add to Custom')return end if a8.localAnimCache then a8.localAnimCache
 [M]=nil end if aV.reloadCustom then pcall(aV.reloadCustom)end a8.
-refreshRecordedList()aV.notify('Reanim','Added to Custom')end local function 
+refreshRecordedList()aV.notify('Reanim','Added to Custom')end local function
 finishRecording()if a8.recordConn then pcall(function()a8.recordConn:Disconnect(
 )end)a8.recordConn=nil end a8.recordActive=false a8.recordLastStop=tick()
 setRecVisual(false)local bD=a8.recordFrames a8.recordFrames=nil a8.recordOrigC0s
@@ -12403,14 +12411,14 @@ aZ('UICorner',{Parent=bt,CornerRadius=UDim.new(0,10)})aZ('UIStroke',{Parent=bt,
 Color=ab.DIV,Thickness=1,Transparency=0.55})if _G._ae_addBlueCornerGlow then _G.
 _ae_addBlueCornerGlow(bt,10,153,215)end local bu=NumberSequence.new{
 NumberSequenceKeypoint.new(0,0.5),NumberSequenceKeypoint.new(0.34,0.82),
-NumberSequenceKeypoint.new(0.7,0.96),NumberSequenceKeypoint.new(1,1)}local 
-function lvQuiet(bv)if not bv then return end pcall(function()local bw=bv:
+NumberSequenceKeypoint.new(0.7,0.96),NumberSequenceKeypoint.new(1,1)}
+local function lvQuiet(bv)if not bv then return end pcall(function()local bw=bv:
 FindFirstChild'SurfaceShine'if not bw then return end bw.BackgroundColor3=Color3
 .fromRGB(152,152,160)bw.BackgroundTransparency=0.91 local bx=bw:
 FindFirstChildOfClass'UIGradient'if bx then bx.Transparency=bu end end)end if _G
 ._ae_addBlendedShine then pcall(_G._ae_addBlendedShine,bt,10,154)lvQuiet(bt)end
 local bv={RightAlt='RAlt',LeftAlt='LAlt',RightControl='RCtrl',LeftControl=
-'LCtrl',RightShift='RShift',LeftShift='LShift',Return='Enter'}local function 
+'LCtrl',RightShift='RShift',LeftShift='LShift',Return='Enter'}local function
 lvKey(bw)if not bw or bw=='None'then return'None'end return bv[bw]or(bw:len()<=5
 and bw or bw:sub(1,4)..'.')end local bw=TweenInfo.new(0.22,Enum.EasingStyle.
 Quint,Enum.EasingDirection.Out)local bx=TweenInfo.new(0.16,Enum.EasingStyle.Quad
@@ -12537,11 +12545,11 @@ bI.Size=UDim2.new(1,-128,1,0)bI.TextYAlignment=Enum.TextYAlignment.Center local
 bJ=aZ('Frame',{Parent=bH,AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-8,0,
 0),Size=UDim2.new(0,108,1,0),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=
 154})local bK=makeText(bJ,'1.0x',12,ab.TEXT,Enum.TextXAlignment.Center,156,Enum.
-Font.GothamBold)bK.Position=UDim2.new(0,24,0,0)bK.Size=UDim2.new(1,-48,1,0)local 
-function lvSens(bL,bM,bN)local bO=makeHit(bJ,bL,16,157,Enum.Font.GothamBold)bO.
-AnchorPoint=Vector2.new(bM,0)bO.Position=UDim2.new(bM,0,0,0)bO.Size=UDim2.new(0,
-24,1,0)bO.MouseEnter:Connect(function()a4(bO,bw,{TextColor3=ab.TEXT})end)bO.
-MouseLeave:Connect(function()a4(bO,bw,{TextColor3=ab.SUB})end)bO.
+Font.GothamBold)bK.Position=UDim2.new(0,24,0,0)bK.Size=UDim2.new(1,-48,1,0)
+local function lvSens(bL,bM,bN)local bO=makeHit(bJ,bL,16,157,Enum.Font.
+GothamBold)bO.AnchorPoint=Vector2.new(bM,0)bO.Position=UDim2.new(bM,0,0,0)bO.
+Size=UDim2.new(0,24,1,0)bO.MouseEnter:Connect(function()a4(bO,bw,{TextColor3=ab.
+TEXT})end)bO.MouseLeave:Connect(function()a4(bO,bw,{TextColor3=ab.SUB})end)bO.
 MouseButton1Click:Connect(function()local bP=math.clamp(math.round(((a8.liveSens
 or 1)+bN)*10)/10,0.2,3)a8.liveSens=bP bK.Text=string.format('%.1fx',bP)end)
 return bO end lvSens('<',0,-0.2)lvSens('>',1,0.2)local bL=bF+bG+4 local bM=
@@ -12629,7 +12637,7 @@ refreshModeUI()end a8.setLiveKeepAnim=function(b9)a8.liveKeepAnim=b9 and true or
 false if a8.liveActive then aV.notify('Reanim',
 'Turn live mode off and on to apply')end refreshModeUI()end _G.
 _ae_reanimLiveBusy=function(b9)return a8.liveActive==true and a8.liveKeepAnim==
-true and type(a8.livePose)=='table'and a8.livePose[b9]~=nil end local function 
+true and type(a8.livePose)=='table'and a8.livePose[b9]~=nil end local function
 lvWrap(b9)return((b9+180)%360)-180 end local function toCF(b9)if typeof(b9)==
 'CFrame'then return b9 end return CFrame.fromOrientation(math.rad(b9.X),math.
 rad(b9.Y),math.rad(b9.Z))end local function toDeg(b9)if typeof(b9)=='Vector3'
@@ -12639,12 +12647,12 @@ return Vector3.new(ca.X,-ca.Y,-ca.Z)end local function lvSet(b9,ca)a8.livePose[
 b9]=ca if a8.liveMirror then local cb=lvOpp(b9)if cb then a8.livePose[cb]=
 lvFlip(ca)end end end a8.setLiveMirror=function(b9)a8.liveMirror=b9 and true or
 false if a8.liveMirror and a8.liveActive then local ca=lvPart()local cb=ca and
-a8.livePose[ca]if cb then lvSet(ca,cb)end end refreshModeUI()end local function 
+a8.livePose[ca]if cb then lvSet(ca,cb)end end refreshModeUI()end local function
 lvNud(b9,ca,cb)if not a8.liveActive then return end local cc=lvPart()if not cc
 then return end local cd=toDeg(a8.livePose[cc]or Vector3.zero)lvSet(cc,Vector3.
 new(lvWrap(cd.X+b9),lvWrap(cd.Y+ca),lvWrap(cd.Z+cb)))end local function lvZero(
 b9)if not b9 then return end lvSet(b9,Vector3.zero)end local function lvZeroAll(
-)for b9 in a8.livePose do a8.livePose[b9]=Vector3.zero end end local function 
+)for b9 in a8.livePose do a8.livePose[b9]=Vector3.zero end end local function
 lvJnt(b9)local ca=a8.liveRig if not ca then return nil end if ca.acMap then
 local cb=ca.acMap[b9]if cb and cb.part0 and cb.part0.Parent and cb.constraint
 and cb.constraint.Parent then return cb.part0.CFrame*cb.att0CF,ca.lvRest[b9]or
@@ -12656,9 +12664,9 @@ end local cb=a7:GetMouseLocation()local cc=ca:ViewportPointToRay(cb.X,cb.Y)local
 cd=b9 and b9.rayParams if cd then local ce=aV.lp and aV.lp.Character if ce~=b9.
 realChar then b9.realChar=ce cd.FilterDescendantsInstances=ce and{b9.clone,ce}or
 {b9.clone}end local cf=workspace:Raycast(cc.Origin,cc.Direction*400,cd)if cf
-then return cf.Position end end return cc.Origin+cc.Direction*60 end local 
-function lvAim(b9,ca)local cb,cc=lvJnt(b9)if not cb then return nil end local cd
-=ca-cb.Position if cd.Magnitude<0.1 then return nil end local ce=cb:
+then return cf.Position end end return cc.Origin+cc.Direction*60 end
+local function lvAim(b9,ca)local cb,cc=lvJnt(b9)if not cb then return nil end
+local cd=ca-cb.Position if cd.Magnitude<0.1 then return nil end local ce=cb:
 VectorToObjectSpace(cd.Unit)local cf=bE[b9]if cf and a8.liveFull then local cg=
 cc:VectorToObjectSpace(ce)local ch=math.asin(math.clamp(cg.Y,-1,1))local ci=math
 .atan2(-cg.X,-cg.Z)return cc*CFrame.fromOrientation(ch,ci,0)*cc:Inverse()end if
@@ -12822,7 +12830,7 @@ then pcall(function()bx.TextTransparency:Cancel()end)bx.TextTransparency=nil end
 if bw.TextTransparency~=0 then bw.TextTransparency=0 end end end end end a8.
 updateReanimVirtualList=function()if a8._reanimDragging then return end local bs
 =a8.currentFilteredReanim or{}local bt=a8.reanimScroll.CanvasPosition.Y local bu
-=a8.reanimScroll.AbsoluteWindowSize.Y if bu<=0 then bu=350 end local function 
+=a8.reanimScroll.AbsoluteWindowSize.Y if bu<=0 then bu=350 end local function
 rowH(bv)if bv and bv.isDivider then return 10 end if bv and bv.isHeader then
 return 18 end return a8.REANIM_ROW_H end local bv=4 local bw={}for bx,by in bs
 do bw[bx]=bv bv+=rowH(by)end local bx=bv+((a8.activeTab=='custom')and 44 or 4)
@@ -12887,9 +12895,9 @@ BorderSizePixel=0,ZIndex=160})a8.speedSlider=_G._ae_utilitySlider(bt,'Speed',10,
 _reanimAPI.set_animation_speed(a8.reanimSpeed)end)end end,function(bu)return
 string.format('%.1fx',bu*0.1)end)_G._reanimSpeedPanel=bt end local bt=a8.
 reanimBar if bt and aD and aD.makePanelDraggable then aD.makePanelDraggable(_G.
-_reanimPanel,bt)end _G._ae_reanimationLayout(a8,_G._reanimPanel)end local 
-function _logic()a8.reanimSpeed=a8.reanimSpeed or 1 a8.BLEND_STYLES={{'smooth',
-'Smooth','Both moves crossfade','transition'},{'snappy','Snappy',
+_reanimPanel,bt)end _G._ae_reanimationLayout(a8,_G._reanimPanel)end
+local function _logic()a8.reanimSpeed=a8.reanimSpeed or 1 a8.BLEND_STYLES={{
+'smooth','Smooth','Both moves crossfade','transition'},{'snappy','Snappy',
 'Quick catch into the next','flash'},{'floaty','Floaty','Limbs drift into place'
 ,'leaf'}}local function blendStyleOk(a9)for ba,bb in a8.BLEND_STYLES do if bb[1]
 ==a9 then return true end end return false end do local a9=_G._ae_cfg local ba=
@@ -13018,7 +13026,7 @@ refreshColors(a8.favsItems)a8.reanimStatusLbl.Text='Playing: '..a9:sub(1,22)end
 end local function reanimPlayByName(a9,ba)if not _G._reanimAPI then aV.notify(
 'Reanim','API not loaded yet')return false end if not _G._reanimAPI.
 is_reanimated()then noticeOnce'Reanimate first'return false end a8.
-manualOverride=true _rawPlay(a9,ba)return true end local function 
+manualOverride=true _rawPlay(a9,ba)return true end local function
 reanimStopCurrent()if a8.liveActive and a8.stopLive then pcall(a8.stopLive,true)
 end a8.reanimGeneration=a8.reanimGeneration+1 if _G._reanimAPI and _G._reanimAPI
 .cancel_pending then _G._reanimAPI.cancel_pending()end if a8.reanimLocalConn
@@ -13045,7 +13053,7 @@ then return'idle'end local bb=ba:FindFirstChildOfClass'Humanoid'if not bb then
 return'idle'end local bc=bb:GetState()if bc==a9.Jumping or bc==a9.Freefall then
 return'jump'end if bb.MoveDirection.Magnitude>0.05 then return'walk'end return
 'idle'end local function stopStateLoop()if a8.stateConn then a8.stateConn:
-Disconnect()a8.stateConn=nil end a8.stateLastState=nil end local function 
+Disconnect()a8.stateConn=nil end a8.stateLastState=nil end local function
 startStateLoop()stopStateLoop()if not(a8.stateAnims.idle or a8.stateAnims.walk
 or a8.stateAnims.jump)then return end a8.stateConn=a2.Heartbeat:Connect(function
 ()if a8.manualOverride then return end if not _G._reanimAPI or not _G._reanimAPI
@@ -13065,83 +13073,83 @@ reanimCurrentName=nil a8.reanimStatusLbl.Text='Idle'else _rawPlay(bb.name,bb.url
 ,true)a8.reanimStatusLbl.Text=ba:sub(1,1):upper()..ba:sub(2)..': '..bb.name:sub(
 1,16)end end)end a8.startStateLoop=startStateLoop a8.stopStateLoop=stopStateLoop
 local ba='Aetheris/Songs'local bb={}local bc=aZ('Sound',{Volume=0.8,Looped=true}
-)pcall(function()bc.Parent=game:GetService'SoundService'end)local function 
+)pcall(function()bc.Parent=game:GetService'SoundService'end)local function
 ensureSongsFolder()pcall(function()if not isfolder'Aetheris'then makefolder
-'Aetheris'end if not isfolder(ba)then makefolder(ba)end end)end local function 
+'Aetheris'end if not isfolder(ba)then makefolder(ba)end end)end local function
 scanSongsFolder()ensureSongsFolder()if not listfiles then return end local bd,be
 =pcall(listfiles,ba)if not bd or not be then return end for bf,bg in be do local
 bh=bg:match'%.([^%.]+)$'if bh and(bh:lower()=='mp3'or bh:lower()=='ogg'or bh:
 lower()=='wav')then local bi=bg:match'[/\\]([^/\\]+)$'or bg local bj=bi:gsub(
 '%.([^%.]+)$',''):lower()if not bb[bj]then pcall(function()bb[bj]=
-getcustomasset(bg)end)end end end end task.spawn(scanSongsFolder)local function 
+getcustomasset(bg)end)end end end end task.spawn(scanSongsFolder)local function
 playEmoteSound(bd)local be=bd:lower()local bf=bb[be]if bf and bf~=''then bc.
 SoundId=bf bc:Stop()bc:Play()else bc:Stop()end end local function stopEmoteSound
 ()bc:Stop()end local bd=reanimPlayByName reanimPlayByName=function(be,bf)if bd(
 be,bf)then playEmoteSound(be)end end a8.playAnim=reanimPlayByName local be=
-reanimStopCurrent reanimStopCurrent=function()be()stopEmoteSound()end local 
-function favSlotOf(bf)for bg,bh in a8.favKeybinds do if bh.name==bf then return
-bg end end return nil end local function applySavedReanimKeybind(bf,bg)local bh=
-a8.savedReanimKeybinds[bf]if type(bh)~='string'or bh==''or bh=='Unknown'then
-return end local bi=favSlotOf(bf)if bi and bi~=bh then a8.favKeybinds[bi]=nil
-end a8.favKeybinds[bh]={name=bf,url=bg}end a8.loadReanimKeybinds()local function 
-reanimAddItem(bf,bg,bh,bi)local bj=(bh==a8.favsItems)applySavedReanimKeybind(bf,
-bg)local bk=aZ('Frame',{BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.
-new(1,-16,0,a8.REANIM_ROW_H-4),Visible=false,ZIndex=153})aZ('UICorner',{Parent=
-bk,CornerRadius=UDim.new(0,6)})local bl=aZ('TextLabel',{Parent=bk,
-BackgroundTransparency=1,Position=UDim2.new(0,10,0,0),Size=UDim2.new(1,-68,1,0),
-Font=a_,TextSize=12,TextColor3=ab.TEXT,TextTransparency=0,TextXAlignment=Enum.
-TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,Text=bf,ZIndex=154})
-local bm=aZ('TextButton',{Parent=bk,BackgroundTransparency=1,AnchorPoint=Vector2
-.new(1,0.5),Position=UDim2.new(1,-27,0.5,0),Size=UDim2.new(0,28,0,16),Font=Enum.
-Font.GothamBold,TextSize=10,TextXAlignment=Enum.TextXAlignment.Right,
-AutoButtonColor=false,BorderSizePixel=0,ZIndex=162})local bn=false local bo
-local function refreshKbLbl()if bn then return end local bp=favSlotOf(bf)if bp
-then bm.Text=bp bm.TextColor3=ab.ACCENT else bm.Text='bind'bm.TextColor3=ab.DIM
-end end refreshKbLbl()if not a8.kbRefreshers[bf]then a8.kbRefreshers[bf]={}end
-local bp=#a8.kbRefreshers[bf]+1 a8.kbRefreshers[bf][bp]=refreshKbLbl local 
-function refreshAllKb(bq)if a8.kbRefreshers[bq]then for br,bs in a8.kbRefreshers
-[bq]do bs()end end end bm.MouseButton1Click:Connect(function()if bn then return
-end bn=true bm.Text='...'bm.TextColor3=ab.TEXT bo=a7.InputBegan:Connect(function
-(bq,br)if br then return end local bs=bq.KeyCode if bs==Enum.KeyCode.Backspace
-or bs==Enum.KeyCode.Delete then local bt=favSlotOf(bf)if bt then a8.favKeybinds[
-bt]=nil aV.notify('Favs',bf:sub(1,18)..' unbound')end a8.saveReanimKeybinds()bn=
-false bo:Disconnect()bo=nil refreshKbLbl()return end if bs==Enum.KeyCode.Escape
-then bn=false bo:Disconnect()bo=nil refreshKbLbl()return end if bs==Enum.KeyCode
-.Unknown then return end local bt=bs.Name if a8.favKeybinds[bt]then
-refreshAllKb(a8.favKeybinds[bt].name)end local bu=favSlotOf(bf)if bu then a8.
-favKeybinds[bu]=nil end a8.favKeybinds[bt]={name=bf,url=bg}a8.
-saveReanimKeybinds()bn=false bo:Disconnect()bo=nil refreshAllKb(bf)aV.notify(
-'Favs',bf:sub(1,18)..' - '..bt)end)end)bk.Destroying:Connect(function()if a8.
-kbRefreshers[bf]then a8.kbRefreshers[bf][bp]=nil end if bo then bo:Disconnect()
-bo=nil end end)local bq=aZ('ImageButton',{Parent=bk,Size=UDim2.new(0,18,0,18),
-AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-5,0.5,0),
-BackgroundTransparency=1,BorderSizePixel=0,Icon='star',AutoButtonColor=false,
-ZIndex=162})if bj then bq.ImageColor3=Color3.fromRGB(255,200,40)bq.
-MouseButton1Click:Connect(function()for br,bs in a8.favsItems do if bs.name==bf
-then local bt=favSlotOf(bf)if bt then a8.favKeybinds[bt]=nil end a8.
-saveReanimKeybinds()if bo then bo:Disconnect()bo=nil end bs.row:Destroy()table.
-remove(a8.favsItems,br)a8.saveFavsItems()refreshAllKb(bf)aV.notify('Favs',
-'Removed: '..bf:sub(1,24))if a8.activeTab=='favs'then a8.reanimRefreshSearch()
-end return end end end)else local function refreshStar()local br=false for bs,bt
-in a8.favsItems do if bt.name==bf then br=true break end end bq.ImageColor3=br
-and Color3.fromRGB(255,200,40)or ab.DIM bq.ImageTransparency=br and 0 or 0.3 end
-refreshStar()bq.MouseButton1Click:Connect(function()for br,bs in a8.favsItems do
-if bs.name==bf then local bt=favSlotOf(bf)if bt then a8.favKeybinds[bt]=nil end
-a8.saveReanimKeybinds()bs.row:Destroy()table.remove(a8.favsItems,br)a8.
-saveFavsItems()refreshStar()refreshAllKb(bf)aV.notify('Favs','Removed: '..bf:
-sub(1,24))return end end reanimAddItem(bf,bg,a8.favsItems)a8.saveFavsItems()
-refreshStar()if a8.activeTab=='favs'then a8.reanimRefreshSearch()end aV.notify(
-'Favs','Added: '..bf:sub(1,24))end)end aZ('Frame',{Parent=bk,BackgroundColor3=ab
-.DIV,BorderSizePixel=0,AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,0,1,2),
-Size=UDim2.new(1,0,0,1),Visible=false,BackgroundTransparency=0,ZIndex=154})local
-br=aZ('TextButton',{Parent=bk,Text='',AutoButtonColor=false,
-BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),ZIndex=157})br.MouseEnter:
-Connect(function()a3.hover()bk.BackgroundColor3=ab.ACCENT a4(bk,TweenInfo.new(
-0.15),{BackgroundTransparency=0.7})end)br.MouseLeave:Connect(function()a4(bk,
-TweenInfo.new(0.2),{BackgroundTransparency=1})end)local bs=(bh==a8.customItems)
-local bt=false br.MouseButton1Click:Connect(function()if bt then return end if
-a8.activeTab=='states'then local bu=a8.activeState or'idle'local bv=a8.
-stateAnims[bu]if bv and bv.name==bf then a8.stateAnims[bu]=nil aV.notify(
+reanimStopCurrent reanimStopCurrent=function()be()stopEmoteSound()end
+local function favSlotOf(bf)for bg,bh in a8.favKeybinds do if bh.name==bf then
+return bg end end return nil end local function applySavedReanimKeybind(bf,bg)
+local bh=a8.savedReanimKeybinds[bf]if type(bh)~='string'or bh==''or bh==
+'Unknown'then return end local bi=favSlotOf(bf)if bi and bi~=bh then a8.
+favKeybinds[bi]=nil end a8.favKeybinds[bh]={name=bf,url=bg}end a8.
+loadReanimKeybinds()local function reanimAddItem(bf,bg,bh,bi)local bj=(bh==a8.
+favsItems)applySavedReanimKeybind(bf,bg)local bk=aZ('Frame',{
+BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,-16,0,a8.
+REANIM_ROW_H-4),Visible=false,ZIndex=153})aZ('UICorner',{Parent=bk,CornerRadius=
+UDim.new(0,6)})local bl=aZ('TextLabel',{Parent=bk,BackgroundTransparency=1,
+Position=UDim2.new(0,10,0,0),Size=UDim2.new(1,-68,1,0),Font=a_,TextSize=12,
+TextColor3=ab.TEXT,TextTransparency=0,TextXAlignment=Enum.TextXAlignment.Left,
+TextTruncate=Enum.TextTruncate.AtEnd,Text=bf,ZIndex=154})local bm=aZ(
+'TextButton',{Parent=bk,BackgroundTransparency=1,AnchorPoint=Vector2.new(1,0.5),
+Position=UDim2.new(1,-27,0.5,0),Size=UDim2.new(0,28,0,16),Font=Enum.Font.
+GothamBold,TextSize=10,TextXAlignment=Enum.TextXAlignment.Right,AutoButtonColor=
+false,BorderSizePixel=0,ZIndex=162})local bn=false local bo local function
+refreshKbLbl()if bn then return end local bp=favSlotOf(bf)if bp then bm.Text=bp
+bm.TextColor3=ab.ACCENT else bm.Text='bind'bm.TextColor3=ab.DIM end end
+refreshKbLbl()if not a8.kbRefreshers[bf]then a8.kbRefreshers[bf]={}end local bp=
+#a8.kbRefreshers[bf]+1 a8.kbRefreshers[bf][bp]=refreshKbLbl local function
+refreshAllKb(bq)if a8.kbRefreshers[bq]then for br,bs in a8.kbRefreshers[bq]do
+bs()end end end bm.MouseButton1Click:Connect(function()if bn then return end bn=
+true bm.Text='...'bm.TextColor3=ab.TEXT bo=a7.InputBegan:Connect(function(bq,br)
+if br then return end local bs=bq.KeyCode if bs==Enum.KeyCode.Backspace or bs==
+Enum.KeyCode.Delete then local bt=favSlotOf(bf)if bt then a8.favKeybinds[bt]=nil
+aV.notify('Favs',bf:sub(1,18)..' unbound')end a8.saveReanimKeybinds()bn=false bo
+:Disconnect()bo=nil refreshKbLbl()return end if bs==Enum.KeyCode.Escape then bn=
+false bo:Disconnect()bo=nil refreshKbLbl()return end if bs==Enum.KeyCode.Unknown
+then return end local bt=bs.Name if a8.favKeybinds[bt]then refreshAllKb(a8.
+favKeybinds[bt].name)end local bu=favSlotOf(bf)if bu then a8.favKeybinds[bu]=nil
+end a8.favKeybinds[bt]={name=bf,url=bg}a8.saveReanimKeybinds()bn=false bo:
+Disconnect()bo=nil refreshAllKb(bf)aV.notify('Favs',bf:sub(1,18)..' - '..bt)end)
+end)bk.Destroying:Connect(function()if a8.kbRefreshers[bf]then a8.kbRefreshers[
+bf][bp]=nil end if bo then bo:Disconnect()bo=nil end end)local bq=aZ(
+'ImageButton',{Parent=bk,Size=UDim2.new(0,18,0,18),AnchorPoint=Vector2.new(1,0.5
+),Position=UDim2.new(1,-5,0.5,0),BackgroundTransparency=1,BorderSizePixel=0,Icon
+='star',AutoButtonColor=false,ZIndex=162})if bj then bq.ImageColor3=Color3.
+fromRGB(255,200,40)bq.MouseButton1Click:Connect(function()for br,bs in a8.
+favsItems do if bs.name==bf then local bt=favSlotOf(bf)if bt then a8.favKeybinds
+[bt]=nil end a8.saveReanimKeybinds()if bo then bo:Disconnect()bo=nil end bs.row:
+Destroy()table.remove(a8.favsItems,br)a8.saveFavsItems()refreshAllKb(bf)aV.
+notify('Favs','Removed: '..bf:sub(1,24))if a8.activeTab=='favs'then a8.
+reanimRefreshSearch()end return end end end)else local function refreshStar()
+local br=false for bs,bt in a8.favsItems do if bt.name==bf then br=true break
+end end bq.ImageColor3=br and Color3.fromRGB(255,200,40)or ab.DIM bq.
+ImageTransparency=br and 0 or 0.3 end refreshStar()bq.MouseButton1Click:Connect(
+function()for br,bs in a8.favsItems do if bs.name==bf then local bt=favSlotOf(bf
+)if bt then a8.favKeybinds[bt]=nil end a8.saveReanimKeybinds()bs.row:Destroy()
+table.remove(a8.favsItems,br)a8.saveFavsItems()refreshStar()refreshAllKb(bf)aV.
+notify('Favs','Removed: '..bf:sub(1,24))return end end reanimAddItem(bf,bg,a8.
+favsItems)a8.saveFavsItems()refreshStar()if a8.activeTab=='favs'then a8.
+reanimRefreshSearch()end aV.notify('Favs','Added: '..bf:sub(1,24))end)end aZ(
+'Frame',{Parent=bk,BackgroundColor3=ab.DIV,BorderSizePixel=0,AnchorPoint=Vector2
+.new(0,1),Position=UDim2.new(0,0,1,2),Size=UDim2.new(1,0,0,1),Visible=false,
+BackgroundTransparency=0,ZIndex=154})local br=aZ('TextButton',{Parent=bk,Text=''
+,AutoButtonColor=false,BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),ZIndex=
+157})br.MouseEnter:Connect(function()a3.hover()bk.BackgroundColor3=ab.ACCENT a4(
+bk,TweenInfo.new(0.15),{BackgroundTransparency=0.7})end)br.MouseLeave:Connect(
+function()a4(bk,TweenInfo.new(0.2),{BackgroundTransparency=1})end)local bs=(bh==
+a8.customItems)local bt=false br.MouseButton1Click:Connect(function()if bt then
+return end if a8.activeTab=='states'then local bu=a8.activeState or'idle'local
+bv=a8.stateAnims[bu]if bv and bv.name==bf then a8.stateAnims[bu]=nil aV.notify(
 'States',bu:sub(1,1):upper()..bu:sub(2)..' cleared')else a8.stateAnims[bu]={name
 =bf,url=bg}aV.notify('States',bu:sub(1,1):upper()..bu:sub(2)..': '..bf:sub(1,22)
 )end if a8.saveStateAnims then a8.saveStateAnims()end if a8.
@@ -13209,7 +13217,7 @@ Add .lua, .txt, or .json animation files to:
 workspace/Aetheris/custom/]]
 a8.customLoadLbl.TextWrapped=true a8.customLoadLbl.TextXAlignment=Enum.
 TextXAlignment.Center a8.customLoadLbl.TextYAlignment=Enum.TextYAlignment.Top a8
-.customLoadLbl.Visible=false a8.customLoadLbl.ZIndex=153 local function 
+.customLoadLbl.Visible=false a8.customLoadLbl.ZIndex=153 local function
 makeCategoryHeader(bg)local bh=aZ('Frame',{BackgroundTransparency=1,
 BorderSizePixel=0,Size=UDim2.new(1,-16,0,18),Visible=false,Active=false,ZIndex=
 153})local bi=aZ('TextLabel',{Parent=bh,BackgroundTransparency=1,Position=UDim2.
@@ -13224,11 +13232,11 @@ BackgroundColor3=ab.DIV,BackgroundTransparency=0,BorderSizePixel=0,ZIndex=154})
 aZ('UIGradient',{Parent=bh,Transparency=NumberSequence.new{
 NumberSequenceKeypoint.new(0,0.92),NumberSequenceKeypoint.new(0.18,0.55),
 NumberSequenceKeypoint.new(0.82,0.55),NumberSequenceKeypoint.new(1,0.92)}})
-return{name='',row=bg,isHeader=true,isDivider=true}end local function 
+return{name='',row=bg,isHeader=true,isDivider=true}end local function
 _listAnimFiles(bg)local bh={}if type(listfiles)~='function'then return bh end
 local bi,bj=pcall(listfiles,bg)if not bi or type(bj)~='table'then return bh end
 for bk,bl in bj do if type(bl)=='string'and(bl:match'%.lua$'or bl:match'%.txt$'
-or bl:match'%.json$')then bh[#bh+1]=bl end end return bh end local function 
+or bl:match'%.json$')then bh[#bh+1]=bl end end return bh end local function
 _reloadCustom()a8.customLoadGen=(a8.customLoadGen or 0)+1 local bg=a8.
 customLoadGen for bh,bi in a8.customItems do bi.row:Destroy()end table.clear(a8.
 customItems)if a8.customCatHeaders then for bh,bi in a8.customCatHeaders do if
@@ -13303,7 +13311,7 @@ BorderSizePixel=0,Font=Enum.Font.GothamBold,TextSize=11,TextColor3=ab.SUB,Text=
 Vector2.new(1,1),Position=UDim2.new(1,-16,1,-8),Size=UDim2.new(0,96,0,26),
 BackgroundColor3=ab.CARD,BackgroundTransparency=0,BorderSizePixel=0,Font=Enum.
 Font.GothamBold,TextSize=11,TextColor3=ab.TEXT,Text='Save',AutoButtonColor=false
-,ZIndex=241})aZ('UICorner',{Parent=bn,CornerRadius=UDim.new(0,8)})local function 
+,ZIndex=241})aZ('UICorner',{Parent=bn,CornerRadius=UDim.new(0,8)})local function
 showPasteDock(bo)if a8.pasteDock then a8.pasteDock.Visible=bo and true or false
 end end local function closePaste()a8.pasteOverlay.Visible=false a8.pasteOverlay
 .GroupTransparency=0 a8.pasteOverlay.Size=UDim2.new(1,0,1,0)if a8.reanimScroll
@@ -13338,14 +13346,14 @@ end end)a8.reanimSearchBox:GetPropertyChangedSignal'Text':Connect(a8.
 reanimRefreshSearch)a7.InputBegan:Connect(function(bg,bh)if bh then return end
 if bg.UserInputType~=Enum.UserInputType.Keyboard then return end local bi=bg.
 KeyCode.Name if bi=='Unknown'or bi=='None'or bi:sub(1,5)=='Mouse'then return end
-if aV.keybindListening then return end local bj=a8.playBinds local bk local 
-function scan(bl)if not bk and type(bl)=='string'and bl:find('+',1,true)and aV.
-chordMatches(bl,bi)then bk=bl end end for bl,bm in bj do scan(bm)end for bl,bm
-in a8.speedBinds do scan(bm.key)end for bl in a8.favKeybinds do scan(bl)end
-local function hit(bl)local bm=bj[bl]if bk then return bm==bk end return type(bm
-)=='string'and bm~=''and bm~='None'and bm~='Unknown'and bi==bm end if hit'pause'
-then a8._pauseHoldAt=tick()a8._pauseWasOn=a8.reanimPaused==true if not a8.
-_pauseWasOn then a8.setPause(true)end return end if hit'rewind'then a8.
+if aV.keybindListening then return end local bj=a8.playBinds local bk
+local function scan(bl)if not bk and type(bl)=='string'and bl:find('+',1,true)
+and aV.chordMatches(bl,bi)then bk=bl end end for bl,bm in bj do scan(bm)end for
+bl,bm in a8.speedBinds do scan(bm.key)end for bl in a8.favKeybinds do scan(bl)
+end local function hit(bl)local bm=bj[bl]if bk then return bm==bk end return
+type(bm)=='string'and bm~=''and bm~='None'and bm~='Unknown'and bi==bm end if hit
+'pause'then a8._pauseHoldAt=tick()a8._pauseWasOn=a8.reanimPaused==true if not a8
+._pauseWasOn then a8.setPause(true)end return end if hit'rewind'then a8.
 _rewindHoldAt=tick()a8._rewindWasOn=a8.reanimDir==-1 if not a8._rewindWasOn then
 a8.setRewind(true)end return end if hit'speedUp'then a8.startSpeedHold(1)return
 end if hit'speedDown'then a8.startSpeedHold(-1)return end if hit'record'then if
@@ -13439,29 +13447,29 @@ bx=bm.root,bm.joints,bm.stand local by=(bv.c1*bv.c0:Inverse()).Rotation local bz
 FindFirstChildOfClass'Humanoid'local bL=false a8.syncPaired,a8.syncPairLate=
 false,false local bM={}for bN,bO in game:GetService'Players':GetPlayers()do if
 bO.Character then bM[#bM+1]=bO.Character end end local bN=bi.get_real_character
-and bi.get_real_character()if typeof(bN)=='Instance'then bM[#bM+1]=bN end local 
-function intact()if bv.p1.Parent~=bk then return false end for bO,bP in bw do if
-bP.p0.Parent~=bk or bP.p1.Parent~=bk then return false end end return true end
-local function apply(bO)if bt then for bP,bQ in bi._AC_HIERARCHY or{}do local bR
-=bt[bQ.part]if bR and bR.constraint and bR.constraint.Parent then bR.constraint.
-Transform=bO[bQ.part]or CFrame.identity end end else for bP,bQ in bO do local bR
-=bq[bP]if bR and br[bR]then bR.C0=br[bR]*bQ end end end end local function step(
-bO)if not bj.Parent then return bj.DisplayName..' left'end if bj.Character~=bk
-then return bj.DisplayName..' respawned'end if bK and bK.Parent==bk then if bK.
-Health>0 then bL=true elseif bL then return bj.DisplayName..' died'end end if
-not intact()then local bP,bQ=pcall(bh.rig,bk)if not(bP and bQ and#bQ.joints>0)
-then return'Lost '..bj.DisplayName.."'s body"end bv,bw,bx=bQ.root,bQ.joints,bQ.
-stand by=(bv.c1*bv.c0:Inverse()).Rotation end if not bv.p1:IsDescendantOf(
-workspace)then return'Lost '..bj.DisplayName.."'s body"end if a8.reanimPaused
-then return nil end local bP=bi.pair_clock()local bQ,bR,bS=bi.pair_read(bk,bw,bv
-)local bT=bF[#bF]if bQ and bT and bQ-bT.t>0.5 and bP-bH>0.25 then bI,bJ=bT.t,bQ
-bT=nil end local bU=bQ and bT and(bQ-bT.t)-(bP-bH)if bQ and(not bT or bQ>bT.t+
-1e-3)then bG=bT and(bG>=3 or math.abs(bU)<=0.25)and bG+1 or 1 bF[#bF+1]={t=bQ,
-pose=bS,lead=bR}while#bF>2 and bF[2].t<bP-a8.SYNC_DELAY_MAX-3 do table.remove(bF
-,1)end bH=bP end for bV,bW in bw do local bX,bY=pcall(bh.pose,bW)if bX and bY
-then bz[bW.name]=bY end end local bV=bv.p1.CFrame bA-=bO if bA<=0 then bA=0.25
-bC=syncFloor(bV.Position,bM)end local bW=bh.upright(bk,{root=bv,stand=bx},bC)
-local bX=bW and bW.CFrame local bY if bX then bY=bX local bZ,b_=bY:
+and bi.get_real_character()if typeof(bN)=='Instance'then bM[#bM+1]=bN end
+local function intact()if bv.p1.Parent~=bk then return false end for bO,bP in bw
+do if bP.p0.Parent~=bk or bP.p1.Parent~=bk then return false end end return true
+end local function apply(bO)if bt then for bP,bQ in bi._AC_HIERARCHY or{}do
+local bR=bt[bQ.part]if bR and bR.constraint and bR.constraint.Parent then bR.
+constraint.Transform=bO[bQ.part]or CFrame.identity end end else for bP,bQ in bO
+do local bR=bq[bP]if bR and br[bR]then bR.C0=br[bR]*bQ end end end end
+local function step(bO)if not bj.Parent then return bj.DisplayName..' left'end
+if bj.Character~=bk then return bj.DisplayName..' respawned'end if bK and bK.
+Parent==bk then if bK.Health>0 then bL=true elseif bL then return bj.DisplayName
+..' died'end end if not intact()then local bP,bQ=pcall(bh.rig,bk)if not(bP and
+bQ and#bQ.joints>0)then return'Lost '..bj.DisplayName.."'s body"end bv,bw,bx=bQ.
+root,bQ.joints,bQ.stand by=(bv.c1*bv.c0:Inverse()).Rotation end if not bv.p1:
+IsDescendantOf(workspace)then return'Lost '..bj.DisplayName.."'s body"end if a8.
+reanimPaused then return nil end local bP=bi.pair_clock()local bQ,bR,bS=bi.
+pair_read(bk,bw,bv)local bT=bF[#bF]if bQ and bT and bQ-bT.t>0.5 and bP-bH>0.25
+then bI,bJ=bT.t,bQ bT=nil end local bU=bQ and bT and(bQ-bT.t)-(bP-bH)if bQ and(
+not bT or bQ>bT.t+1e-3)then bG=bT and(bG>=3 or math.abs(bU)<=0.25)and bG+1 or 1
+bF[#bF+1]={t=bQ,pose=bS,lead=bR}while#bF>2 and bF[2].t<bP-a8.SYNC_DELAY_MAX-3 do
+table.remove(bF,1)end bH=bP end for bV,bW in bw do local bX,bY=pcall(bh.pose,bW)
+if bX and bY then bz[bW.name]=bY end end local bV=bv.p1.CFrame bA-=bO if bA<=0
+then bA=0.25 bC=syncFloor(bV.Position,bM)end local bW=bh.upright(bk,{root=bv,
+stand=bx},bC)local bX=bW and bW.CFrame local bY if bX then bY=bX local bZ,b_=bY:
 ToOrientation()bB=b_ else local bZ=bV.Rotation*by if bZ.UpVector.Y>0.5 then
 local b_=math.atan2(-bZ.LookVector.X,-bZ.LookVector.Z)bB=bB and(bB+((b_-bB+math.
 pi)%(2*math.pi)-math.pi)*math.min(1,bO*6))or b_ end local b_=bC and(bC+bx)or(bV*
@@ -13751,10 +13759,10 @@ SUBTLE,aV.INK=aX,aY aV.TINTS={blue={Color3.fromRGB(13,40,51),Color3.fromRGB(64,
 186,255)},purple={Color3.fromRGB(38,28,62),Color3.fromRGB(168,120,255)},teal={
 Color3.fromRGB(14,46,40),Color3.fromRGB(56,224,186)},orange={Color3.fromRGB(62,
 36,16),Color3.fromRGB(255,150,50)},red={Color3.fromRGB(62,20,24),Color3.fromRGB(
-255,96,96)},yellow={Color3.fromRGB(56,46,12),Color3.fromRGB(245,197,66)}}local 
-function press(a2)if _G._ae_pressable then pcall(_G._ae_pressable,a2)end end
-function aV.body(a2)local a3=tonumber(a2:GetAttribute'UtilityTitleHeight')or 34
-local a4=aD('Frame',{Parent=a2,Name='Body',BackgroundTransparency=1,
+255,96,96)},yellow={Color3.fromRGB(56,46,12),Color3.fromRGB(245,197,66)}}
+local function press(a2)if _G._ae_pressable then pcall(_G._ae_pressable,a2)end
+end function aV.body(a2)local a3=tonumber(a2:GetAttribute'UtilityTitleHeight')or
+34 local a4=aD('Frame',{Parent=a2,Name='Body',BackgroundTransparency=1,
 BorderSizePixel=0,Position=UDim2.fromOffset(0,a3),Size=UDim2.new(1,0,1,-a3),
 ZIndex=155})return a4,a3 end function aV.group(a2,a3,a4,a5,a7)local a8=aD(
 'Frame',{Parent=a2,Name='Group',BackgroundColor3=aW,BackgroundTransparency=0.955
@@ -13774,20 +13782,20 @@ bb and bb.key(a2,a5)local bd=a8 and true or false if bc then a8=bb.read(bc,bd)
 end local be=aD('TextButton',{Parent=a2,Name=a5,Text='',AutoButtonColor=false,
 BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(0,a3),Size=
 UDim2.fromOffset(a4,44),ZIndex=19})aV.rowText(be,a5,a7,a4-82)local bf=aV.switch(
-be,a8)if ba then aV.line(be,14,43,a4-14)end local bg=a8 and true or false local 
-function setActive(bh,bi)bg=bh and true or false bf(bg,true)if bi and a9 then
-a9(bg)end if bi and bc then bb.write(bc,bg)end end be.MouseButton1Click:Connect(
-function()setActive(not bg,true)end)be:SetAttribute('NoPress',true)if bc then bb
-.bind(bc,function(bh)setActive(bh,true)end)if bg~=bd and a9 then bb.quiet(a9,bg)
-end end return setActive,be end function aV.featureTile(a2,a3,a4,a5,a7,a8)local
-a9=_G._ae_kit local ba=aV.TINTS[a8.tint]or aV.TINTS.blue local bb=a9.softButton(
-a2,a3,a4,a5,a7,nil,ba[1],18,true)bb.Name=a8.label or'Tile'a9.icon(bb,a8.icon or
-'flash',20,14,14,ba[2]).ZIndex=22 a9.text(bb,a8.label or'',a_,13,ab.TEXT,14,a7-
-14-31,a5-28,16).ZIndex=22 local bc,bd=a8.onText or'On',a8.offText or'Off'local
-be=a8.default and true or false local bf=a9.text(bb,a8.note or(be and bc or bd),
-a0,11,aX,14,a7-14-13,a5-28,13)bf.ZIndex=22 local bg,bh=aV.switch(bb,be)bh.
-Position=UDim2.new(1,-14,0,24)bh.ZIndex=22 local function setActive(bi,bj)be=bi
-and true or false bg(be,true)if not a8.note then bf.Text=be and bc or bd bf.
+be,a8)if ba then aV.line(be,14,43,a4-14)end local bg=a8 and true or false
+local function setActive(bh,bi)bg=bh and true or false bf(bg,true)if bi and a9
+then a9(bg)end if bi and bc then bb.write(bc,bg)end end be.MouseButton1Click:
+Connect(function()setActive(not bg,true)end)be:SetAttribute('NoPress',true)if bc
+then bb.bind(bc,function(bh)setActive(bh,true)end)if bg~=bd and a9 then bb.
+quiet(a9,bg)end end return setActive,be end function aV.featureTile(a2,a3,a4,a5,
+a7,a8)local a9=_G._ae_kit local ba=aV.TINTS[a8.tint]or aV.TINTS.blue local bb=a9
+.softButton(a2,a3,a4,a5,a7,nil,ba[1],18,true)bb.Name=a8.label or'Tile'a9.icon(bb
+,a8.icon or'flash',20,14,14,ba[2]).ZIndex=22 a9.text(bb,a8.label or'',a_,13,ab.
+TEXT,14,a7-14-31,a5-28,16).ZIndex=22 local bc,bd=a8.onText or'On',a8.offText or
+'Off'local be=a8.default and true or false local bf=a9.text(bb,a8.note or(be and
+bc or bd),a0,11,aX,14,a7-14-13,a5-28,13)bf.ZIndex=22 local bg,bh=aV.switch(bb,be
+)bh.Position=UDim2.new(1,-14,0,24)bh.ZIndex=22 local function setActive(bi,bj)be
+=bi and true or false bg(be,true)if not a8.note then bf.Text=be and bc or bd bf.
 TextColor3=be and ab.TEXT or aX end if bj and a8.callback then a8.callback(be)
 end end bb.MouseButton1Click:Connect(function()setActive(not be,true)end)return
 setActive,bb,bf end function aV.chips(a2,a3,a4,a5,a7,a8,a9)local ba=_G._ae_kit
@@ -13843,7 +13851,7 @@ bf,function(bl)setValue(bl)if bb then bb(bh)end be.write(bf,bh)end)if bh~=bg and
 bb then be.quiet(bb,bh)end end return{card=bi,track=bk.track,progress=bk.fill,
 thumb=bk.thumb,info=bj,setValue=setValue,isDragging=bk.dragging}end return aV
 end end function a.aC():typeof(__modImpl())local aa=a.cache.aC if not aa then aa
-={c=__modImpl()}a.cache.aC=aa end return aa.c end end do local function 
+={c=__modImpl()}a.cache.aC=aa end return aa.c end end do local function
 __modImpl()local aa={}local function hash(ab)local aD=2166136261 for aE=1,#ab do
 aD=bit32.bxor(aD,string.byte(ab,aE))aD=(aD*16777619)%4294967296 end aD=bit32.
 bxor(aD,bit32.rshift(aD,15))aD=(aD*2246822507)%4294967296 return bit32.bxor(aD,
@@ -13891,7 +13899,7 @@ type(a8)=='string'and a8~=''and a8 or false return a0[a2]or nil end function aZ.
 list()local a1,a2=aV.match(aZ.load(),game.GameId,game.PlaceId)local a3=aV.rank(
 a2,os.date'!%Y%m%d')for a4,a5 in a3 do a5._art=aZ.art(a5)end return a1,a3 end
 local function onCard(a1)local a2={}for a3,a4 in a1 do if a4.tier=='featured'or
-a4.tier=='verified'then a2[#a2+1]=a4 end end return a2 end local function 
+a4.tier=='verified'then a2[#a2+1]=a4 end end return a2 end local function
 gameKey()return tostring(game.GameId)end local function codeOf(a1)return
 'loadstring(game:HttpGet("'..a1.url..'"))()'end function aZ.run(a1)ab.notify(a1.
 title or'Script',(type(a1.dev)=='string'and a1.dev~='')and('Running, made by '..
@@ -13957,23 +13965,23 @@ if type(bf)=='table'and type(bf.version)=='string'then bd[#bd+1]=bf end end
 return#bd>0 and bd or nil end function a9.load()if a9.list then return a9.list
 end if type(_G._ae_updatesFeed)=='string'then a9.list=decode(_G._ae_updatesFeed)
 end if not a9.list then local ba,bb=pcall(aV,game,a_..'?t='..os.time())if ba and
-type(bb)=='string'then a9.list=decode(bb)end end return a9.list end local 
-function seen()local ba,bb=pcall(function()return isfile(a0)and readfile(a0)or
-nil end)return ba and bb or nil end local function markSeen(ba)pcall(function()
-if not isfolder'Aetheris'then makefolder'Aetheris'end writefile(a0,ba)end)end
-function a9.latest()local ba=a9.load()return ba and ba[1]end function a9.unseen(
-)local ba=a9.latest()return ba~=nil and seen()~=ba.version end local function 
-accent()return typeof(_G._ae_themeColor)=='Color3'and _G._ae_themeColor or ab.
-ACCENT end local function when(ba)local bb,bc,bd=tostring(ba or''):match
-'^(%d+)-(%d+)-(%d+)'if not(bb and a7[tonumber(bc)])then return tostring(ba or'')
-end return a7[tonumber(bc)]..' '..tonumber(bd)..', '..bb end local function text
-(ba,bb,bc,bd,be,bf)local bg=aW('TextLabel',{Parent=ba,BackgroundTransparency=1,
-BorderSizePixel=0,Size=UDim2.new(1,0,0,bd+4),Font=bc,TextSize=bd,TextColor3=be,
-TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.
-Center,Text=bb,ZIndex=160})for bh,bi in bf or{}do bg[bh]=bi end return bg end
-local function wrapText(ba,bb,bc,bd,be,bf)return text(ba,bb,bc,bd,be,{
-LayoutOrder=bf,Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,
-TextWrapped=true,TextYAlignment=Enum.TextYAlignment.Top})end local function 
+type(bb)=='string'then a9.list=decode(bb)end end return a9.list end
+local function seen()local ba,bb=pcall(function()return isfile(a0)and readfile(
+a0)or nil end)return ba and bb or nil end local function markSeen(ba)pcall(
+function()if not isfolder'Aetheris'then makefolder'Aetheris'end writefile(a0,ba)
+end)end function a9.latest()local ba=a9.load()return ba and ba[1]end function a9
+.unseen()local ba=a9.latest()return ba~=nil and seen()~=ba.version end
+local function accent()return typeof(_G._ae_themeColor)=='Color3'and _G.
+_ae_themeColor or ab.ACCENT end local function when(ba)local bb,bc,bd=tostring(
+ba or''):match'^(%d+)-(%d+)-(%d+)'if not(bb and a7[tonumber(bc)])then return
+tostring(ba or'')end return a7[tonumber(bc)]..' '..tonumber(bd)..', '..bb end
+local function text(ba,bb,bc,bd,be,bf)local bg=aW('TextLabel',{Parent=ba,
+BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,0,0,bd+4),Font=bc,
+TextSize=bd,TextColor3=be,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment
+=Enum.TextYAlignment.Center,Text=bb,ZIndex=160})for bh,bi in bf or{}do bg[bh]=bi
+end return bg end local function wrapText(ba,bb,bc,bd,be,bf)return text(ba,bb,bc
+,bd,be,{LayoutOrder=bf,Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.
+Y,TextWrapped=true,TextYAlignment=Enum.TextYAlignment.Top})end local function
 column(ba,bb,bc,bd)local be=aW('Frame',{Parent=ba,LayoutOrder=bb or 0,
 BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,0,0,0),AutomaticSize
 =Enum.AutomaticSize.Y,ZIndex=158})aW('UIListLayout',{Parent=be,SortOrder=Enum.
@@ -13986,10 +13994,10 @@ BackgroundTransparency=0.955 bc.ZIndex=157 aW('UICorner',{Parent=bc,CornerRadius
 'ImageLabel',{Parent=ba,BackgroundTransparency=1,AnchorPoint=Vector2.new(0,0.5),
 Position=UDim2.new(0,14,0.5,0),Size=UDim2.fromOffset(bc,bc),ImageColor3=bd,Icon=
 bb,ZIndex=160})end local function split(ba)local bb,bc=tostring(ba):match
-'^([%w_]+):%s*(.+)$'if bb then return bb,bc end return nil,tostring(ba)end local 
-function section(ba,bb,bc,bd)local be=column(ba,bb,0,{0,0,4,12})local bf=aW(
-'Frame',{Parent=be,LayoutOrder=0,BackgroundTransparency=1,Size=UDim2.new(1,0,0,
-30),ZIndex=159})icon(bf,bc.icon,15,bc.color)text(bf,bc.label,a1,13,bc.color,{
+'^([%w_]+):%s*(.+)$'if bb then return bb,bc end return nil,tostring(ba)end
+local function section(ba,bb,bc,bd)local be=column(ba,bb,0,{0,0,4,12})local bf=
+aW('Frame',{Parent=be,LayoutOrder=0,BackgroundTransparency=1,Size=UDim2.new(1,0,
+0,30),ZIndex=159})icon(bf,bc.icon,15,bc.color)text(bf,bc.label,a1,13,bc.color,{
 Position=UDim2.fromOffset(38,0),Size=UDim2.new(1,-90,1,0)})text(bf,tostring(#bd)
 ,a2,12,a4,{AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-14,0,0),Size=UDim2
 .new(0,40,1,0),TextXAlignment=Enum.TextXAlignment.Right})local bg=column(be,1,9,
@@ -14089,7 +14097,7 @@ makePanelTitleBar local aY=aa.players local aZ=aa.runService local a_=aa.
 userInputService local a0='93126583360867'local a1 local a2={enabled=false,
 target=nil,pickConn=nil,followConn=nil,diedConn=nil,track=nil,parts={},statusLbl
 =nil,setToggle=nil}_G._aeAsseat=a2 local function clearParts()for a3,a4 in a2.
-parts do pcall(function()a4:Destroy()end)end a2.parts={}end local function 
+parts do pcall(function()a4:Destroy()end)end a2.parts={}end local function
 stopAnim()if a2.track then pcall(function()a2.track:Stop(0)end)a2.track=nil end
 end local function stopFollow()if a2.followConn then a2.followConn:Disconnect()
 a2.followConn=nil end if a2.renderConn then a2.renderConn:Disconnect()a2.
@@ -14132,9 +14140,9 @@ AssemblyAngularVelocity=Vector3.zero end)return true end a2.followConn=aZ.
 PreSimulation:Connect(function()if not applySeat()then stopFollow()stopAnim()if
 a2.statusLbl then a2.statusLbl.Text='Click a target'end end end)a2.renderConn=aZ
 .RenderStepped:Connect(function()applySeat()end)playAnim()if a2.statusLbl then
-a2.statusLbl.Text='Seated: '..tostring(a3.DisplayName or a3.Name)end end local 
-function resolvePlayerFromPart(a3)if not a3 then return nil end local a4=a3:
-FindFirstAncestorOfClass'Model'if not a4 then return nil end local a5=aY:
+a2.statusLbl.Text='Seated: '..tostring(a3.DisplayName or a3.Name)end end
+local function resolvePlayerFromPart(a3)if not a3 then return nil end local a4=
+a3:FindFirstAncestorOfClass'Model'if not a4 then return nil end local a5=aY:
 GetPlayerFromCharacter(a4)if a5 and a5~=aD.lp then return a5 end return nil end
 local function isOverAsseatPanel(a3)local a4=_G._asseatPanel if not a4 or not a4
 .Parent then return false end local a5=game:GetService'GuiService':GetGuiInset()
@@ -14191,7 +14199,7 @@ _G._aeEnsurePanel('_asseatPanel',_G._initAsseatPanel or _initAsseatPanel)if _G.
 _asseatPanel then _G._asseatPanel.Visible=true end end,setOn=function(a3,a4)
 local a5=_G._aeAsseat if a5 and a5.setToggle then a5.setToggle(a3,a4~=false)end
 end}end end function a.aH():typeof(__modImpl())local aa=a.cache.aH if not aa
-then aa={c=__modImpl()}a.cache.aH=aa end return aa.c end end do local function 
+then aa={c=__modImpl()}a.cache.aH=aa end return aa.c end end do local function
 __modImpl()return function(aa)local ab=aa._cs local aD=aa._aeL local aE=aa.
 createInstance local aV=aa.getRootPart local aW=aa.makeFloatingPanel local aX=aa
 .makePanelTitleBar local aY=aa.players local aZ=aa.runService local a_=aa.
@@ -14200,7 +14208,7 @@ CFrame.new(0,2.35,0.1)local a2 local a3={enabled=false,target=nil,pickConn=nil,
 followConn=nil,physConn=nil,diedConn=nil,track=nil,parts={},statusLbl=nil,
 setToggle=nil}_G._aeAsseat2=a3 local function clearPhysRoot()pcall(function()if
 typeof(sethiddenproperty)~='function'then return end local a4=aV(aD.lp.Character
-)if a4 and a4.Parent then _G._ae_setRepRoot(a4,nil)end end)end local function 
+)if a4 and a4.Parent then _G._ae_setRepRoot(a4,nil)end end)end local function
 clearParts()for a4,a5 in a3.parts do pcall(function()a5:Destroy()end)end a3.
 parts={}end local function stopAnim()if a3.track then pcall(function()a3.track:
 Stop(0)end)a3.track=nil end end local function stopFollow()if a3.followConn then
@@ -14309,7 +14317,7 @@ _aePanelEnable=_G._aePanelEnable or{}_G._aePanelEnable.asseat2={ensure=function(
 _G._asseat2Panel then _G._asseat2Panel.Visible=true end end,setOn=function(a4,a5
 )local a7=_G._aeAsseat2 if a7 and a7.setToggle then a7.setToggle(a4,a5~=false)
 end end}end end function a.aI():typeof(__modImpl())local aa=a.cache.aI if not aa
-then aa={c=__modImpl()}a.cache.aI=aa end return aa.c end end do local function 
+then aa={c=__modImpl()}a.cache.aI=aa end return aa.c end end do local function
 __modImpl()return function(aa)local ab=aa._cs local aD=aa._isMobile local aE=aa.
 _mv local aV=aa._aeL local aW=aa.makeFloatingPanel local aX=aa.makePanelTitleBar
 local function _setup()_G._flyPanel=aW(260,206,0.5,0.45)_G._flyPanel.Name=
@@ -14332,14 +14340,14 @@ _aePanelEnable.superfly={ensure=function()_G._aeEnsurePanel('_flyPanel',_G.
 _initFlyPanel or _initFlyPanel)if _G._flyPanel then _G._flyPanel.Visible=true
 end end,setOn=function(aY,aZ)if _G._flyToggleSet then _G._flyToggleSet(aY,aZ~=
 false)end end}end end function a.aJ():typeof(__modImpl())local aa=a.cache.aJ if
-not aa then aa={c=__modImpl()}a.cache.aJ=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local ab=aa._cs local aD=aa._aeL local aE
-=aa.makeFloatingPanel local aV=aa.makePanelTitleBar local function makeRkToggle(
-aW,aX,aY,aZ,a_)return(_G._ae_popKit.featureTile(aW,18,aX+8,224,84,{tint='orange'
-,icon='server',label=aY,default=aZ,callback=a_}))end local function _setup()_G.
-_raknetPanel=aE(260,144,0.5,0.45)_G._raknetPanel.Name='RaknetPanel'local aW=aV(
-_G._raknetPanel,'RakNet',function()_G._raknetPanel.Visible=false end)ab.
-makePanelDraggable(_G._raknetPanel,aW)local aX=_G._ae_popKit.body(_G.
+not aa then aa={c=__modImpl()}a.cache.aJ=aa end return aa.c end end do
+local function __modImpl()return function(aa)local ab=aa._cs local aD=aa._aeL
+local aE=aa.makeFloatingPanel local aV=aa.makePanelTitleBar local function
+makeRkToggle(aW,aX,aY,aZ,a_)return(_G._ae_popKit.featureTile(aW,18,aX+8,224,84,{
+tint='orange',icon='server',label=aY,default=aZ,callback=a_}))end local function
+_setup()_G._raknetPanel=aE(260,144,0.5,0.45)_G._raknetPanel.Name='RaknetPanel'
+local aW=aV(_G._raknetPanel,'RakNet',function()_G._raknetPanel.Visible=false end
+)ab.makePanelDraggable(_G._raknetPanel,aW)local aX=_G._ae_popKit.body(_G.
 _raknetPanel)local aY={on=false,mode=nil,hook=nil,ret=nil,target=0x1b,offset=1}
 local function getRk()local aZ pcall(function()aZ=raknet end)if not aZ and type(
 getgenv)=='function'then pcall(function()aZ=getgenv().raknet end)end return aZ
@@ -14374,7 +14382,7 @@ on or not a0 then return end pcall(function()if a0.PacketId~=aY.target then
 return end local a1=a0.AsBuffer local a2=writeDesync(a_,a1,aY.offset)if a2 and
 type(a0.SetData)=='function'then a0:SetData(a1)end end)end end aY.on=true local
 a0,a1=pcall(function()return aZ.add_send_hook(aY.hook)end)if not a0 then aY.on=
-false return false,a1 end aY.ret=a1 return true,'hook added'end local function 
+false return false,a1 end aY.ret=a1 return true,'hook added'end local function
 doRaknet(aZ,a_)local a0=getRk()if aZ then local a1,a2=callHelper(a0,true)if a1
 then disableHook(a0)aY.on=true aY.mode='helper'aD.notify('RakNet',
 'Desync enabled [raknet.desync]')return end local a3,a4=enableHook(a0)if a3 then
@@ -14417,47 +14425,48 @@ _setup()pcall(function()aD.applyThemeTo(_G._timestopPanel)end)end end function a
 cache.aL=aa end return aa.c end end do local function __modImpl()return function
 (aa)local ab=aa.C local aD=aa._cs local aE=aa._aeL local aV=aa.createInstance
 local aW=aa.makeFloatingPanel local aX=aa.makePanelTitleBar local aY=aa.
-userInputService local aZ='None'local a_=12 local a0=false local a1 local 
-function doZip()local a2=aE.lp.Character if not a2 then return end local a3=a2:
-FindFirstChild'HumanoidRootPart'if not a3 then return end local a4=a3.CFrame.
-LookVector local a5=Vector3.new(a4.X,0,a4.Z)if a5.Magnitude<0.05 then return end
-a5=a5.Unit a3.CFrame=a3.CFrame+a5*a_ end local function refreshKb()if not a1 or
-a0 then return end if aZ=='None'or aZ==''then a1.Text='Set key'a1.TextColor3=
-Color3.fromRGB(150,150,156)else a1.Text=aZ a1.TextColor3=ab.TEXT end end pcall(
-function()aY.InputBegan:Connect(function(a2,a3)if a3 or a0 then return end if aZ
-=='None'or aZ==''then return end if a2.UserInputType~=Enum.UserInputType.
-Keyboard then return end if a2.KeyCode.Name==aZ then doZip()end end)end)local 
-function _setup()_G._zipPanel=aW(260,156,0.5,0.45)_G._zipPanel.Name='ZipPanel'_G
-._zipPanel.BackgroundTransparency=0 local a2=aX(_G._zipPanel,'Zip',function()_G.
-_zipPanel.Visible=false end)aD.makePanelDraggable(_G._zipPanel,a2)local a3=_G.
-_ae_popKit local a4=a3.body(_G._zipPanel)local a5=a3.group(a4,18,8,224,96)local
-a7=aV('Frame',{Parent=a5,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.
-fromOffset(224,44),ZIndex=19})a3.rowText(a7,'Keybind','Zips you forward',120)a3.
-line(a5,14,44,210)a1=a3.keyChip(a7,76)refreshKb()a1.MouseButton1Click:Connect(
-function()if a0 then return end a0=true a1.Text='...'a1.TextColor3=ab.TEXT local
-a8 a8=aY.InputBegan:Connect(function(a9,ba)if ba then return end local bb=a9.
-KeyCode if bb==Enum.KeyCode.Backspace or bb==Enum.KeyCode.Delete then aZ='None'
-a0=false a8:Disconnect()refreshKb()aE.notify('Zip','Unbound')return end if bb==
-Enum.KeyCode.Escape then a0=false a8:Disconnect()refreshKb()return end if bb==
-Enum.KeyCode.Unknown then return end aZ=bb.Name a0=false a8:Disconnect()
-refreshKb()aE.notify('Zip','Bound to '..aZ)end)end)a3.slider(a5,0,44,224,
-'Distance',1,80,a_,function(a8)a_=a8 end,function(a8)return a8..' studs'end)end
-_setup()pcall(function()aE.applyThemeTo(_G._zipPanel)end)end end function a.aM()
-:typeof(__modImpl())local aa=a.cache.aM if not aa then aa={c=__modImpl()}a.cache
-.aM=aa end return aa.c end end do local function __modImpl()return function(aa,
-ab,aD,aE,aV)local aW=aa.C local aX=aa.createInstance local aY=aa.tween local aZ=
-_G._aeEspTeam local a_=game:GetService'Teams'local a0=_G._ae_popKit local a1=aE
-or 160 local a2=44 local a3=176 local a4=TweenInfo.new(0.24,Enum.EasingStyle.
-Quint,Enum.EasingDirection.Out)local a5=aX('Frame',{Parent=ab,Name='HideTeams',
-BackgroundTransparency=1,Position=UDim2.new(0,0,0,aD),Size=UDim2.new(1,0,0,a2),
-ZIndex=a1,ClipsDescendants=true})local a7=aX('TextButton',{Parent=a5,Name='Head'
-,Text='',AutoButtonColor=false,BackgroundTransparency=1,BorderSizePixel=0,Size=
-UDim2.new(1,0,0,a2),ZIndex=a1+1})if _G._ae_pressable then pcall(_G._ae_pressable
-,a7)end a0.rowText(a7,'Hide teams','Pick which teams ESP shows',180)local a8=_G.
-_ae_kit.icon(a7,'chevrondown',16,0,0,a0.SUBTLE)a8.AnchorPoint=Vector2.new(1,0.5)
-a8.Position=UDim2.new(1,-16,0.5,0)a8.ZIndex=a1+2 local a9=aX('ScrollingFrame',{
-Parent=a5,BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.new(0,0,0,a2
-),Size=UDim2.new(1,0,0,0),ScrollBarThickness=0,ScrollBarImageColor3=aW.ACCENT,
+userInputService local aZ='None'local a_=12 local a0=false local a1
+local function doZip()local a2=aE.lp.Character if not a2 then return end local
+a3=a2:FindFirstChild'HumanoidRootPart'if not a3 then return end local a4=a3.
+CFrame.LookVector local a5=Vector3.new(a4.X,0,a4.Z)if a5.Magnitude<0.05 then
+return end a5=a5.Unit a3.CFrame=a3.CFrame+a5*a_ end local function refreshKb()if
+not a1 or a0 then return end if aZ=='None'or aZ==''then a1.Text='Set key'a1.
+TextColor3=Color3.fromRGB(150,150,156)else a1.Text=aZ a1.TextColor3=ab.TEXT end
+end pcall(function()aY.InputBegan:Connect(function(a2,a3)if a3 or a0 then return
+end if aZ=='None'or aZ==''then return end if a2.UserInputType~=Enum.
+UserInputType.Keyboard then return end if a2.KeyCode.Name==aZ then doZip()end
+end)end)local function _setup()_G._zipPanel=aW(260,156,0.5,0.45)_G._zipPanel.
+Name='ZipPanel'_G._zipPanel.BackgroundTransparency=0 local a2=aX(_G._zipPanel,
+'Zip',function()_G._zipPanel.Visible=false end)aD.makePanelDraggable(_G.
+_zipPanel,a2)local a3=_G._ae_popKit local a4=a3.body(_G._zipPanel)local a5=a3.
+group(a4,18,8,224,96)local a7=aV('Frame',{Parent=a5,BackgroundTransparency=1,
+BorderSizePixel=0,Size=UDim2.fromOffset(224,44),ZIndex=19})a3.rowText(a7,
+'Keybind','Zips you forward',120)a3.line(a5,14,44,210)a1=a3.keyChip(a7,76)
+refreshKb()a1.MouseButton1Click:Connect(function()if a0 then return end a0=true
+a1.Text='...'a1.TextColor3=ab.TEXT local a8 a8=aY.InputBegan:Connect(function(a9
+,ba)if ba then return end local bb=a9.KeyCode if bb==Enum.KeyCode.Backspace or
+bb==Enum.KeyCode.Delete then aZ='None'a0=false a8:Disconnect()refreshKb()aE.
+notify('Zip','Unbound')return end if bb==Enum.KeyCode.Escape then a0=false a8:
+Disconnect()refreshKb()return end if bb==Enum.KeyCode.Unknown then return end aZ
+=bb.Name a0=false a8:Disconnect()refreshKb()aE.notify('Zip','Bound to '..aZ)end)
+end)a3.slider(a5,0,44,224,'Distance',1,80,a_,function(a8)a_=a8 end,function(a8)
+return a8..' studs'end)end _setup()pcall(function()aE.applyThemeTo(_G._zipPanel)
+end)end end function a.aM():typeof(__modImpl())local aa=a.cache.aM if not aa
+then aa={c=__modImpl()}a.cache.aM=aa end return aa.c end end do local function
+__modImpl()return function(aa,ab,aD,aE,aV)local aW=aa.C local aX=aa.
+createInstance local aY=aa.tween local aZ=_G._aeEspTeam local a_=game:GetService
+'Teams'local a0=_G._ae_popKit local a1=aE or 160 local a2=44 local a3=176 local
+a4=TweenInfo.new(0.24,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local a5=
+aX('Frame',{Parent=ab,Name='HideTeams',BackgroundTransparency=1,Position=UDim2.
+new(0,0,0,aD),Size=UDim2.new(1,0,0,a2),ZIndex=a1,ClipsDescendants=true})local a7
+=aX('TextButton',{Parent=a5,Name='Head',Text='',AutoButtonColor=false,
+BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,0,0,a2),ZIndex=a1+1}
+)if _G._ae_pressable then pcall(_G._ae_pressable,a7)end a0.rowText(a7,
+'Hide teams','Pick which teams ESP shows',180)local a8=_G._ae_kit.icon(a7,
+'chevrondown',16,0,0,a0.SUBTLE)a8.AnchorPoint=Vector2.new(1,0.5)a8.Position=
+UDim2.new(1,-16,0.5,0)a8.ZIndex=a1+2 local a9=aX('ScrollingFrame',{Parent=a5,
+BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.new(0,0,0,a2),Size=
+UDim2.new(1,0,0,0),ScrollBarThickness=0,ScrollBarImageColor3=aW.ACCENT,
 CanvasSize=UDim2.new(0,0,0,0)})pcall(function()a9.AutomaticCanvasSize=Enum.
 AutomaticSize.None end)a9.ScrollingDirection=Enum.ScrollingDirection.Y a9.ZIndex
 =a1+1 aX('UIListLayout',{Parent=a9,SortOrder=Enum.SortOrder.LayoutOrder,Padding=
@@ -14473,14 +14482,14 @@ be)})if aV then aV(be)end end local function addTeamRow(bd,be,bf)local bg=aX(
 a0.switch(bg,bj)local bl=aX('TextButton',{Parent=bg,Size=UDim2.new(1,0,1,0),
 BackgroundTransparency=1,Text='',ZIndex=a1+5})bl.MouseButton1Click:Connect(
 function()bj=not bj bk(bj,true)if bj then aZ.hidden[bd]=nil else aZ.hidden[bd]=
-true end if _G._aeEspTeamPing then _G._aeEspTeamPing()end end)end local function 
+true end if _G._aeEspTeamPing then _G._aeEspTeamPing()end end)end local function
 rebuild()for bd,be in a9:GetChildren()do if be:IsA'Frame'then be:Destroy()end
 end addTeamRow('__none','No team',1)local bd=2 local be,bf=pcall(function()
 return a_:GetTeams()end)if be and type(bf)=='table'then for bg,bh in bf do if
 typeof(bh)=='Instance'then addTeamRow(bh.Name,bh.Name,bd)bd=bd+1 end end end bc=
-math.max(0,bd-1)*a2 a9.CanvasSize=UDim2.new(0,0,0,bc)applyHeight()end local 
-function setOpen(bd)ba=bd and true or false paintIcon()applyHeight()end a7.
-MouseButton1Click:Connect(function()setOpen(not ba)end)a7.MouseEnter:Connect(
+math.max(0,bd-1)*a2 a9.CanvasSize=UDim2.new(0,0,0,bc)applyHeight()end
+local function setOpen(bd)ba=bd and true or false paintIcon()applyHeight()end a7
+.MouseButton1Click:Connect(function()setOpen(not ba)end)a7.MouseEnter:Connect(
 function()bb=true paintIcon()end)a7.MouseLeave:Connect(function()bb=false
 paintIcon()end)pcall(function()a_.ChildAdded:Connect(function()task.defer(
 rebuild)end)a_.ChildRemoved:Connect(function()task.defer(rebuild)end)end)
@@ -14514,43 +14523,43 @@ Parent=a7,BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.new(0,0,0,a3
 CanvasSize=UDim2.new(0,0,0,0)})pcall(function()bd.AutomaticCanvasSize=Enum.
 AutomaticSize.None end)bd.ScrollingDirection=Enum.ScrollingDirection.Y bd.ZIndex
 =a2+1 aX('UIListLayout',{Parent=bd,SortOrder=Enum.SortOrder.LayoutOrder,Padding=
-UDim.new(0,0)})local be=false local bf=false local bg=0 local bh={}local 
-function itemName(bi)for bj=1,#aZ do local bk=aZ[bj]if bk and bk.id==bi then
-return bk.name or tostring(bi)end end return aV.fallbackName or''end local 
-function paintIcon()local bi=be or bf aY(bb,TweenInfo.new(bi and 0.15 or 0.2,
-Enum.EasingStyle.Quint),{ImageTransparency=bi and 0 or 0.45})end local function 
-applyHeight()local bi=be and math.min(bg,a4)or 0 aY(bd,a5,{Size=UDim2.new(1,0,0,
-bi)})local bj=a3+bi aY(a7,a5,{Size=UDim2.new(1,0,0,bj)})if a1 then a1(bj)end end
-local function paintRows()a9.Text=itemName(a_)for bi,bj in bh do local bk=bj:
-FindFirstChild'NameLbl'if bk and bk:IsA'TextLabel'then bk.TextColor3=(bi==a_)and
-aW.ACCENT or aW.TEXT end end end local function setSelected(bi,bj)a_=bi
-paintRows()if bj and a0 then local bk for bl=1,#aZ do if aZ[bl]and aZ[bl].id==bi
-then bk=aZ[bl]break end end a0(bi,bk)end end local function addRow(bi,bj)if not
-bi or bi.id==nil then return end local bk=aX('Frame',{Parent=bd,
-BackgroundTransparency=1,Size=UDim2.new(1,0,0,a3),LayoutOrder=bj,ZIndex=a2+2})bh
-[bi.id]=bk aX('TextLabel',{Parent=bk,Name='NameLbl',BackgroundTransparency=1,
-AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,16,0.5,0),Size=UDim2.new(1,-
-28,1,0),Font=Enum.Font.GothamSemibold,TextSize=13,TextXAlignment=Enum.
-TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,TextColor3=aW.TEXT,Text
-=bi.name or tostring(bi.id),ZIndex=a2+3})local bl=aX('TextButton',{Parent=bk,
-Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text='',ZIndex=a2+5})bl.
-MouseButton1Click:Connect(function()setSelected(bi.id,true)be=false paintIcon()
-applyHeight()end)end for bi=1,#aZ do addRow(aZ[bi],bi)end bg=#aZ*a3 bd.
-CanvasSize=UDim2.new(0,0,0,bg)local function setOpen(bi)be=bi and true or false
-paintIcon()applyHeight()end bc.MouseButton1Click:Connect(function()setOpen(not
-be)end)bc.MouseEnter:Connect(function()bf=true paintIcon()end)bc.MouseLeave:
-Connect(function()bf=false paintIcon()end)paintRows()applyHeight()return a7,{
-setSelected=function(bi,bj)setSelected(bi,bj==true)end,getSelected=function()
-return a_ end,setOpen=setOpen,setFallbackName=function(bi)aV.fallbackName=bi
-paintRows()end}end end function a.aO():typeof(__modImpl())local aa=a.cache.aO if
-not aa then aa={c=__modImpl()}a.cache.aO=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local ab=aa._cs local aD=aa._aeL local aE
-=aa.makeFloatingPanel local aV=aa.makePanelTitleBar local aW=aa.tween local 
-function _setup()_G._espPanel=aE(280,340,0.18,0.42)_G._espPanel.Name='EspPanel'
-_G._espPanel.BackgroundTransparency=0 _G._espPanel.ClipsDescendants=false local
-aX=aV(_G._espPanel,'ESP',function()_G._espPanel.Visible=false end)ab.
-makePanelDraggable(_G._espPanel,aX)local aY=_G._ae_popKit local aZ,a_=aY.body(_G
-._espPanel)local a0=244 local a1,a2,a3 a1=aY.featureTile(aZ,18,8,117,84,{tint=
+UDim.new(0,0)})local be=false local bf=false local bg=0 local bh={}
+local function itemName(bi)for bj=1,#aZ do local bk=aZ[bj]if bk and bk.id==bi
+then return bk.name or tostring(bi)end end return aV.fallbackName or''end
+local function paintIcon()local bi=be or bf aY(bb,TweenInfo.new(bi and 0.15 or
+0.2,Enum.EasingStyle.Quint),{ImageTransparency=bi and 0 or 0.45})end
+local function applyHeight()local bi=be and math.min(bg,a4)or 0 aY(bd,a5,{Size=
+UDim2.new(1,0,0,bi)})local bj=a3+bi aY(a7,a5,{Size=UDim2.new(1,0,0,bj)})if a1
+then a1(bj)end end local function paintRows()a9.Text=itemName(a_)for bi,bj in bh
+do local bk=bj:FindFirstChild'NameLbl'if bk and bk:IsA'TextLabel'then bk.
+TextColor3=(bi==a_)and aW.ACCENT or aW.TEXT end end end local function
+setSelected(bi,bj)a_=bi paintRows()if bj and a0 then local bk for bl=1,#aZ do if
+aZ[bl]and aZ[bl].id==bi then bk=aZ[bl]break end end a0(bi,bk)end end
+local function addRow(bi,bj)if not bi or bi.id==nil then return end local bk=aX(
+'Frame',{Parent=bd,BackgroundTransparency=1,Size=UDim2.new(1,0,0,a3),LayoutOrder
+=bj,ZIndex=a2+2})bh[bi.id]=bk aX('TextLabel',{Parent=bk,Name='NameLbl',
+BackgroundTransparency=1,AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,16,
+0.5,0),Size=UDim2.new(1,-28,1,0),Font=Enum.Font.GothamSemibold,TextSize=13,
+TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,
+TextColor3=aW.TEXT,Text=bi.name or tostring(bi.id),ZIndex=a2+3})local bl=aX(
+'TextButton',{Parent=bk,Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=''
+,ZIndex=a2+5})bl.MouseButton1Click:Connect(function()setSelected(bi.id,true)be=
+false paintIcon()applyHeight()end)end for bi=1,#aZ do addRow(aZ[bi],bi)end bg=#
+aZ*a3 bd.CanvasSize=UDim2.new(0,0,0,bg)local function setOpen(bi)be=bi and true
+or false paintIcon()applyHeight()end bc.MouseButton1Click:Connect(function()
+setOpen(not be)end)bc.MouseEnter:Connect(function()bf=true paintIcon()end)bc.
+MouseLeave:Connect(function()bf=false paintIcon()end)paintRows()applyHeight()
+return a7,{setSelected=function(bi,bj)setSelected(bi,bj==true)end,getSelected=
+function()return a_ end,setOpen=setOpen,setFallbackName=function(bi)aV.
+fallbackName=bi paintRows()end}end end function a.aO():typeof(__modImpl())local
+aa=a.cache.aO if not aa then aa={c=__modImpl()}a.cache.aO=aa end return aa.c end
+end do local function __modImpl()return function(aa)local ab=aa._cs local aD=aa.
+_aeL local aE=aa.makeFloatingPanel local aV=aa.makePanelTitleBar local aW=aa.
+tween local function _setup()_G._espPanel=aE(280,340,0.18,0.42)_G._espPanel.Name
+='EspPanel'_G._espPanel.BackgroundTransparency=0 _G._espPanel.ClipsDescendants=
+false local aX=aV(_G._espPanel,'ESP',function()_G._espPanel.Visible=false end)ab
+.makePanelDraggable(_G._espPanel,aX)local aY=_G._ae_popKit local aZ,a_=aY.body(
+_G._espPanel)local a0=244 local a1,a2,a3 a1=aY.featureTile(aZ,18,8,117,84,{tint=
 'blue',icon='esp',label='ESP',callback=function(a4)if a4 then if a2 then a2(
 false,false)end if _G._visSetMode then _G._visSetMode'esp'end aD.notify('ESP',
 'Enabled')else if _G._visGetMode and _G._visGetMode()=='esp'then if _G.
@@ -14602,7 +14611,7 @@ local function abOwnHead()local a5=aE.lp.Character return a5 and a5:
 FindFirstChild'Head'end local function abAimPart(a5)if not a5 then return nil
 end if a3.aimHead then return a5:FindFirstChild'Head'or a5:FindFirstChild
 'HumanoidRootPart'else return a5:FindFirstChild'HumanoidRootPart'or a5:
-FindFirstChild'Torso'or a5:FindFirstChild'UpperTorso'end end local function 
+FindFirstChild'Torso'or a5:FindFirstChild'UpperTorso'end end local function
 abAlive(a5)local a7=a5.Character if not(a7 and a7.Parent)then return false end
 local a8=a7:FindFirstChildOfClass'Humanoid'if not a8 or a8.Health<=0 then return
 false end local a9,ba=pcall(function()return a8:GetState()end)if a9 and ba==Enum
@@ -14627,17 +14636,17 @@ nil end local a9=a4.ViewportSize local ba,bb=a7.X-a9.X/2,a7.Y-a9.Y/2 return math
 return false end local a7=aZ:GetPlayerFromCharacter(a5.Parent)if not(a7 and
 abEligAim(a7))then return false end local a8=abScreenDist(a5)if not a8 or a8>
 abFovRadius()then return false end return abLOS(a5)end local function abClosest(
-)local a5=abOwnHRP()if not a5 then return nil end local a7,a8=math.huge for a9,
+)local a5=abOwnHRP()if not a5 then return nil end local a7,a8=(math.huge)for a9,
 ba in aZ:GetPlayers()do if abEligAim(ba)then local bb=abAimPart(ba.Character)if
 bb and abValid(bb)then local bc=(bb.Position-a5.Position).Magnitude if bc<a7
 then a7=bc a8=bb end end end end return a8 end local function abCrosshairTarget(
-)local a5,a7=math.huge for a8,a9 in aZ:GetPlayers()do if abEligAim(a9)then local
-ba=abAimPart(a9.Character)if ba and abValid(ba)then local bb=abScreenDist(ba)if
-bb and bb<a5 then a5=bb a7=ba end end end end return a7 end local a5 local 
-function abSetTargets(a7)a3.aimTargets=a7 or''local a8,a9={},false for ba in
-tostring(a3.aimTargets):gmatch'[^,]+'do local bb=ba:match'^%s*(.-)%s*$':lower()
-if bb~=''then a8[bb]=true a9=true end end a3.aimTargetSet=a9 and a8 or nil a5=
-nil if a9 then local ba=0 for bb in a8 do ba+=1 end aE.notify('Aimbot',
+)local a5,a7=(math.huge)for a8,a9 in aZ:GetPlayers()do if abEligAim(a9)then
+local ba=abAimPart(a9.Character)if ba and abValid(ba)then local bb=abScreenDist(
+ba)if bb and bb<a5 then a5=bb a7=ba end end end end return a7 end local a5
+local function abSetTargets(a7)a3.aimTargets=a7 or''local a8,a9={},false for ba
+in tostring(a3.aimTargets):gmatch'[^,]+'do local bb=ba:match'^%s*(.-)%s*$':
+lower()if bb~=''then a8[bb]=true a9=true end end a3.aimTargetSet=a9 and a8 or
+nil a5=nil if a9 then local ba=0 for bb in a8 do ba+=1 end aE.notify('Aimbot',
 'Locking to '..ba..' target'..(ba==1 and''or's'))else aE.notify('Aimbot',
 'Targeting anyone')end end local function abGetTarget()if a3.aimMode=='nearest'
 then return abClosest()end if a5 and abValid(a5)then local a7=a5.Parent local a8
@@ -14652,9 +14661,9 @@ AssemblyLinearVelocity if bc.Magnitude>a8.Magnitude then a8=bc end end)end end
 if a8.Magnitude>80 then a8=a8.Unit*80 elseif a8.Magnitude<0.05 then return a7.
 Position end local a9=0 pcall(function()a9=aE.lp:GetNetworkPing()end)local ba=
 math.clamp(a9*1.5+(1.6666666666666665E-2),0,0.28)ba=ba*math.clamp(tonumber(a3.
-aimPredictMult)or 1,0,2)return a7.Position+a8*ba end local a7=false local 
-function abInputMatches(a8)local a9=a3.aimKey local ba=a8.UserInputType if a9==
-'None'or a9=='MouseButton2'then return ba==Enum.UserInputType.MouseButton2
+aimPredictMult)or 1,0,2)return a7.Position+a8*ba end local a7=false
+local function abInputMatches(a8)local a9=a3.aimKey local ba=a8.UserInputType if
+a9=='None'or a9=='MouseButton2'then return ba==Enum.UserInputType.MouseButton2
 elseif a9=='MouseButton1'then return ba==Enum.UserInputType.MouseButton1 elseif
 a9=='MouseButton3'then return ba==Enum.UserInputType.MouseButton3 else return ba
 ==Enum.UserInputType.Keyboard and a8.KeyCode.Name==a9 end end a2.InputBegan:
@@ -14857,7 +14866,7 @@ Size.Y.Offset)return ba end return aV end end function a.aS():typeof(__modImpl()
 )local aa=a.cache.aS if not aa then aa={c=__modImpl()}a.cache.aS=aa end return
 aa.c end end do local function __modImpl()return function(aa)local ab=aa.C local
 aD=aa._cs local aE=aa._aeL local aV=aa.createInstance local aW=aa.
-makeFloatingPanel local aX=aa.makePanelTitleBar _G._ugcPanel=nil local function 
+makeFloatingPanel local aX=aa.makePanelTitleBar _G._ugcPanel=nil local function
 _setup()local aY,aZ=280,520 _G._ugcPanel=aW(aY,aZ,0.5,0.45)_G._ugcPanel.Name=
 'UGCPanel'_G._ugcPanel.BackgroundTransparency=0 local a_=aX(_G._ugcPanel,
 'UGC Emotes',function()_G._ugcPanel.Visible=false end)aD.makePanelDraggable(_G.
@@ -15112,7 +15121,7 @@ name='Everybody Loves Me (Dougie)',id=114756515400742},{name='Penguin dance',id=
 84881027922455},{name='Dropper',id=130358790702800},{name='Folding',id=
 79314952379576},{name='Shadow DIO Jojo Pose',id=119673857864183},{name=
 '2013 Dance',id=110226648097430},{name='Golden Freddy Glitch Emote',id=
-122463450997235},{name='Play Dead',id=135564949884122}}local bi={}local function 
+122463450997235},{name='Play Dead',id=135564949884122}}local bi={}local function
 loadFavEmotes()pcall(function()if readfile and isfile and isfile
 'Aetheris/ugc_favs.json'then local bj=game:GetService'HttpService':JSONDecode(
 readfile'Aetheris/ugc_favs.json')for bk,bl in bj do bi[tostring(bl)]=true end
@@ -15266,7 +15275,7 @@ TeleportToPlaceInstance(bn,bo,aV.lp)end)if not bp and bm and bm.Parent then aV.
 notify('Friends','Join request failed.')bm:SetAttribute('Joining',false)end end)
 end)end if bi then task.delay(math.min((bh or 1)*0.04,0.75),function()if bj and
 bj.Parent then a_(bj,TweenInfo.new(0.45,Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out),{Size=UDim2.new(1,0,0,52)})end end)end end local function 
+EasingDirection.Out),{Size=UDim2.new(1,0,0,52)})end end)end end local function
 presenceLabel(bg,bh,bi)if bg==2 then if bh and tostring(bh)~=''then return
 'In game: '..tostring(bh)end bi=tonumber(bi)if bi then local bj='place:'..
 tostring(bi)if bf[bj]==nil then local bk,bl=pcall(function()return game:
@@ -15304,53 +15313,54 @@ data end end if type(bg)~='table'then bg={}end local bj=reqJson('GET',
 'number'then return bm end bm=tostring(bm or''):lower()if bm=='1'or bm=='online'
 then return 1 end if bm=='2'or bm=='ingame'or bm=='in-game'or bm=='in game'then
 return 2 end if bm=='3'or bm=='instudio'or bm=='in-studio'or bm=='in studio'then
-return 3 end if bm=='4'or bm=='invisible'then return 4 end return 0 end local 
-function mergePresence(bm,bn,bo)bm=tonumber(bm)if not bm or type(bn)~='table'
-then return end local bp=type(bn.userPresence)=='table'and bn.userPresence or bn
-local bq=bl[bm]or{}local br=presType(bp.userPresenceType or bp.UserPresenceType
-or bo)local bs=presType(bq.userPresenceType)if br==0 and bs>0 then br=bs end if
-br==1 and(bs==2 or bs==3)then br=bs end if br==0 and bk[bm]then br=1 end bl[bm]=
-{userId=bm,userPresenceType=br,lastLocation=bp.lastLocation or bp.LastLocation
-or bq.lastLocation,placeId=bp.placeId or bp.PlaceId or bq.placeId,rootPlaceId=bp
-.rootPlaceId or bp.RootPlaceId or bq.rootPlaceId,gameId=bp.gameId or bp.GameId
-or bp.gameInstanceId or bp.GameInstanceId or bq.gameId,universeId=bp.universeId
-or bp.UniverseId or bq.universeId,name=bp.name or bp.username or bp.userName or
-bp.UserName or bn.name or bn.username or bn.UserName or bq.name,displayName=bp.
-displayName or bp.DisplayName or bn.displayName or bn.DisplayName or bq.
-displayName}if br>0 and br<4 then bk[bm]=true end end local bm,bn=pcall(function
-()return aV.lp:GetFriendsOnline(200)end)if(not bm or type(bn)~='table')then bm,
-bn=pcall(function()return aV.lp:GetFriendsOnlineAsync(200)end)end if bm and
-type(bn)=='table'then for bo,bp in bn do mergePresence(bp.VisitorId or bp.UserId
-or bp.userId or bp.id,bp,(bp.PlaceId or bp.GameId or tonumber(bp.LocationType)==
-4)and 2 or(bp.IsOnline and 1 or 0))end end if bj and type(bj.data)=='table'then
-for bo,bp in bj.data do local bq=tonumber(bp.userId or bp.visitorId or bp.id)if
-bq then bk[bq]=true mergePresence(bq,bp,1)end end end for bo,bp in aZ:
-GetPlayers()do bk[bp.UserId]=true end local bo={}local bp={}for bq,br in bg do
-local bs=tonumber(br.id or br.userId or br.UserId or br.Id or br.visitorId)if bs
-then bo[#bo+1]=bs bp[bs]=br end end for bq,br in bl do if not bp[bq]then bo[#bo+
-1]=bq bp[bq]={id=bq,name=br.name,displayName=br.displayName}end end if#bo==0
-then ba:SetAttribute('Refreshing',false)be=false return end if#bo>0 then for bq=
-1,#bo,100 do local br={}for bs=bq,math.min(bq+99,#bo)do br[#br+1]=bo[bs]end
-local bs=reqJson('POST','https://presence.roblox.com/v1/presence/users',{userIds
-=br})if bs and type(bs.userPresences)=='table'then for bt,bu in bs.userPresences
-do mergePresence(bu and bu.userId,bu,0)end end end end local bq={}if#bo>0 then
-for br=1,#bo,100 do local bs={}for bt=br,math.min(br+99,#bo)do bs[#bs+1]=bo[bt]
-end local bt=reqJson('POST','https://users.roblox.com/v1/users',{userIds=bs})if
-bt and type(bt.data)=='table'then for bu,bv in bt.data do local bw=tonumber(bv.
-id)if bw then bq[bw]=bv end end end end end local br={}for bs,bt in bp do local
-bu=bl[bs]or{}local bv=bq[bs]or{}local bw=presType(bu.userPresenceType)if bw==0
-and bk[bs]then bw=1 end local bx=tonumber(bu.placeId)local by=bu.gameId and
-tostring(bu.gameId)or nil local bz=tostring(bv.name or bv.username or bv.
-userName or bt.name or bt.username or bt.userName or('User'..tostring(bs)))local
-bA=tostring(bv.displayName or bv.displayname or bv.DisplayName or bt.displayName
-or bt.displayname or bt.DisplayName or bz)if bz==''then bz='User'..tostring(bs)
-end if bz==('User'..tostring(bs))then if bf[bs]==nil then local bB,bC=pcall(
-function()return aZ:GetNameFromUserIdAsync(bs)end)bf[bs]=(bB and bC and bC~='')
-and tostring(bC)or false end if bf[bs]and bf[bs]~=false then bz=bf[bs]if bA==''
-or bA==('User'..tostring(bs))then bA=bz end end end if bA==''then bA=bz end br[#
-br+1]={id=bs,name=bz,displayName=bA,online=(bk[bs]==true)or(bw>0 and bw<4),
-statusType=bw,statusText=presenceLabel(bw,bu.lastLocation,bx),placeId=bx,gameId=
-by,joinable=bw==2 and bx}end table.sort(br,function(bs,bt)local bu=bs.online and
+return 3 end if bm=='4'or bm=='invisible'then return 4 end return 0 end
+local function mergePresence(bm,bn,bo)bm=tonumber(bm)if not bm or type(bn)~=
+'table'then return end local bp=type(bn.userPresence)=='table'and bn.
+userPresence or bn local bq=bl[bm]or{}local br=presType(bp.userPresenceType or
+bp.UserPresenceType or bo)local bs=presType(bq.userPresenceType)if br==0 and bs>
+0 then br=bs end if br==1 and(bs==2 or bs==3)then br=bs end if br==0 and bk[bm]
+then br=1 end bl[bm]={userId=bm,userPresenceType=br,lastLocation=bp.lastLocation
+or bp.LastLocation or bq.lastLocation,placeId=bp.placeId or bp.PlaceId or bq.
+placeId,rootPlaceId=bp.rootPlaceId or bp.RootPlaceId or bq.rootPlaceId,gameId=bp
+.gameId or bp.GameId or bp.gameInstanceId or bp.GameInstanceId or bq.gameId,
+universeId=bp.universeId or bp.UniverseId or bq.universeId,name=bp.name or bp.
+username or bp.userName or bp.UserName or bn.name or bn.username or bn.UserName
+or bq.name,displayName=bp.displayName or bp.DisplayName or bn.displayName or bn.
+DisplayName or bq.displayName}if br>0 and br<4 then bk[bm]=true end end local bm
+,bn=pcall(function()return aV.lp:GetFriendsOnline(200)end)if(not bm or type(bn)
+~='table')then bm,bn=pcall(function()return aV.lp:GetFriendsOnlineAsync(200)end)
+end if bm and type(bn)=='table'then for bo,bp in bn do mergePresence(bp.
+VisitorId or bp.UserId or bp.userId or bp.id,bp,(bp.PlaceId or bp.GameId or
+tonumber(bp.LocationType)==4)and 2 or(bp.IsOnline and 1 or 0))end end if bj and
+type(bj.data)=='table'then for bo,bp in bj.data do local bq=tonumber(bp.userId
+or bp.visitorId or bp.id)if bq then bk[bq]=true mergePresence(bq,bp,1)end end
+end for bo,bp in aZ:GetPlayers()do bk[bp.UserId]=true end local bo={}local bp={}
+for bq,br in bg do local bs=tonumber(br.id or br.userId or br.UserId or br.Id or
+br.visitorId)if bs then bo[#bo+1]=bs bp[bs]=br end end for bq,br in bl do if not
+bp[bq]then bo[#bo+1]=bq bp[bq]={id=bq,name=br.name,displayName=br.displayName}
+end end if#bo==0 then ba:SetAttribute('Refreshing',false)be=false return end if#
+bo>0 then for bq=1,#bo,100 do local br={}for bs=bq,math.min(bq+99,#bo)do br[#br+
+1]=bo[bs]end local bs=reqJson('POST',
+'https://presence.roblox.com/v1/presence/users',{userIds=br})if bs and type(bs.
+userPresences)=='table'then for bt,bu in bs.userPresences do mergePresence(bu
+and bu.userId,bu,0)end end end end local bq={}if#bo>0 then for br=1,#bo,100 do
+local bs={}for bt=br,math.min(br+99,#bo)do bs[#bs+1]=bo[bt]end local bt=reqJson(
+'POST','https://users.roblox.com/v1/users',{userIds=bs})if bt and type(bt.data)
+=='table'then for bu,bv in bt.data do local bw=tonumber(bv.id)if bw then bq[bw]=
+bv end end end end end local br={}for bs,bt in bp do local bu=bl[bs]or{}local bv
+=bq[bs]or{}local bw=presType(bu.userPresenceType)if bw==0 and bk[bs]then bw=1
+end local bx=tonumber(bu.placeId)local by=bu.gameId and tostring(bu.gameId)or
+nil local bz=tostring(bv.name or bv.username or bv.userName or bt.name or bt.
+username or bt.userName or('User'..tostring(bs)))local bA=tostring(bv.
+displayName or bv.displayname or bv.DisplayName or bt.displayName or bt.
+displayname or bt.DisplayName or bz)if bz==''then bz='User'..tostring(bs)end if
+bz==('User'..tostring(bs))then if bf[bs]==nil then local bB,bC=pcall(function()
+return aZ:GetNameFromUserIdAsync(bs)end)bf[bs]=(bB and bC and bC~='')and
+tostring(bC)or false end if bf[bs]and bf[bs]~=false then bz=bf[bs]if bA==''or bA
+==('User'..tostring(bs))then bA=bz end end end if bA==''then bA=bz end br[#br+1]
+={id=bs,name=bz,displayName=bA,online=(bk[bs]==true)or(bw>0 and bw<4),statusType
+=bw,statusText=presenceLabel(bw,bu.lastLocation,bx),placeId=bx,gameId=by,
+joinable=bw==2 and bx}end table.sort(br,function(bs,bt)local bu=bs.online and
 true or false local bv=bt.online and true or false if bu~=bv then return bu end
 local bw=bs.joinable and true or false local bx=bt.joinable and true or false if
 bw~=bx then return bw end return bs.displayName:lower()<bt.displayName:lower()
@@ -15370,7 +15380,7 @@ GetService'TeleportService'local a2='Aetheris/automate_rules.json'local a3={{id=
 'Teleport to PlaceId',placeholder='place id'},{id='tp_left',label=
 'Teleport left studs',placeholder='30'},{id='tp_right',label=
 'Teleport right studs',placeholder='30'}}local function findDef(a5,a7)for a8,a9
-in a5 do if a9.id==a7 then return a9 end end return a5[1]end local function 
+in a5 do if a9.id==a7 then return a9 end end return a5[1]end local function
 saveRules()pcall(function()if not isfolder'Aetheris'then makefolder'Aetheris'end
 writefile(a2,a0:JSONEncode(a_.rules))end)end local function loadRules()pcall(
 function()if not(isfile and isfile(a2))then return end local a5,a7=pcall(a0.
@@ -15431,7 +15441,7 @@ paintChip(bd,not bu)end be.MouseButton1Click:Connect(function()setTab(true)end)
 bf.MouseButton1Click:Connect(function()setTab(false)end)bl.MouseButton1Click:
 Connect(function()bj=bj+1 if bj>#a3 then bj=1 end refreshTypeLabels()end)bn.
 MouseButton1Click:Connect(function()bk=bk+1 if bk>#a4 then bk=1 end
-refreshTypeLabels()end)refreshTypeLabels()setTab(true)local function 
+refreshTypeLabels()end)refreshTypeLabels()setTab(true)local function
 refreshRules()for bu,bv in bt:GetChildren()do if bv:IsA'Frame'or bv:IsA
 'TextLabel'then bv:Destroy()end end for bu,bv in a_.rules do local bw=aV('Frame'
 ,{Parent=bt,Size=UDim2.new(1,0,0,60),BackgroundTransparency=1,BorderSizePixel=0,
@@ -15461,7 +15471,7 @@ thenType=bv.id,thenValue=bo.Text~=''and bo.Text or(bv.placeholder or''),cooldown
 =tonumber(bq.Text)or 1.5,enabled=true,lastAt=0}saveRules()refreshRules()end)
 refreshRules()end _setup()pcall(function()aE.applyThemeTo(_G._automatePanel)end)
 end end function a.aV():typeof(__modImpl())local aa=a.cache.aV if not aa then aa
-={c=__modImpl()}a.cache.aV=aa end return aa.c end end do local function 
+={c=__modImpl()}a.cache.aV=aa end return aa.c end end do local function
 __modImpl()return function(aa)local ab=aa.C local aD=aa._cs local aE=aa._aeL
 local aV=aa.createInstance local aW=aa.makeFloatingPanel local aX=aa.
 makePanelTitleBar local aY=aa.tween _G._animBundlePanel=nil local aZ={{name=
@@ -15596,9 +15606,9 @@ then return end aD.fakelagActive=true task.spawn(function()repeat task.wait()
 local aY=aD.lp.Character and aD.lp.Character:FindFirstChild'HumanoidRootPart'if
 aY then aY.Anchored=false task.wait(aX*0.001)aY.Anchored=true task.wait(aX*0.001
 )end until not aD.fakelagActive local aY=aD.lp.Character and aD.lp.Character:
-FindFirstChild'HumanoidRootPart'if aY then aY.Anchored=false end end)end local 
-function stopFakelag()aD.fakelagActive=false end local function _setup()_G.
-_fakelagPanel=aV(260,159,0.5,0.45)_G._fakelagPanel.Name='FakelagPanel'_G.
+FindFirstChild'HumanoidRootPart'if aY then aY.Anchored=false end end)end
+local function stopFakelag()aD.fakelagActive=false end local function _setup()_G
+._fakelagPanel=aV(260,159,0.5,0.45)_G._fakelagPanel.Name='FakelagPanel'_G.
 _fakelagPanel.BackgroundTransparency=0 aE:GetPropertyChangedSignal
 'ImageTransparency':Connect(function()end)local aY=aW(_G._fakelagPanel,'FAKELAG'
 ,function()_G._fakelagPanel.Visible=false end)ab.makePanelDraggable(_G.
@@ -15616,7 +15626,7 @@ cache.aX=aa end return aa.c end end do local function __modImpl()return function
 (aa)local ab=aa.C local aD=aa._cs local aE=aa._aeL local aV=aa.createInstance
 local aW=aa.makeFloatingPanel local aX=aa.makePanelTitleBar local aY=aa.players
 local aZ=aa.runService local a_=aa.screen local a0={range=100,team=true,rotate=
-true,size=170}local a1=(a0.size-20)/2-4 local a2,a3,a4 local a5={}local function 
+true,size=170}local a1=(a0.size-20)/2-4 local a2,a3,a4 local a5={}local function
 dotColor(a7)if a0.team and a7.Team then local a8,a9=pcall(function()return a7.
 TeamColor.Color end)if a8 and typeof(a9)=='Color3'then return a9 end end return
 ab.ACCENT end local function makeDot(a7,a8,a9)local ba=aV('Frame',{Parent=a3,
@@ -15633,17 +15643,17 @@ BorderSizePixel=0,ZIndex=41})end a3=aV('Frame',{Parent=a2,Name='Field',Position=
 UDim2.fromOffset(10,10),Size=UDim2.new(1,-20,1,-20),BackgroundTransparency=1,
 ClipsDescendants=true,ZIndex=42})makeDot(8,Color3.new(1,1,1),43)aD.
 makePanelDraggable(a2,a2)pcall(aE.applyThemeTo,a2)end local function clearDots()
-for a7,a8 in a5 do pcall(function()a8:Destroy()end)end table.clear(a5)end local 
-function step()local a7=workspace.CurrentCamera local a8=aE.lp.Character and aE.
-lp.Character:FindFirstChild'HumanoidRootPart'if not(a7 and a8)then return end
-local a9=a7.CFrame.LookVector local ba=Vector3.new(a9.X,0,a9.Z)ba=ba.Magnitude>
-0.01 and ba.Unit or Vector3.new(0,0,-1)local bb=Vector3.new(-ba.Z,0,ba.X)local
-bc={}for bd,be in aY:GetPlayers()do local bf=be~=aE.lp and be.Character and be.
-Character:FindFirstChild'HumanoidRootPart'if bf then bc[be]=true local bg=a5[be]
-or makeDot(8,ab.ACCENT,44)a5[be]=bg local bh=bf.Position-a8.Position local bi,bj
-if a0.rotate then bi,bj=bh:Dot(bb),-bh:Dot(ba)else bi,bj=bh.X,bh.Z end bi,bj=bi/
-a0.range,bj/a0.range local bk=math.max(math.abs(bi),math.abs(bj))if bk>1 then bi
-,bj=bi/bk,bj/bk end bg.Position=UDim2.new(0.5,bi*a1,0.5,bj*a1)bg.
+for a7,a8 in a5 do pcall(function()a8:Destroy()end)end table.clear(a5)end
+local function step()local a7=workspace.CurrentCamera local a8=aE.lp.Character
+and aE.lp.Character:FindFirstChild'HumanoidRootPart'if not(a7 and a8)then return
+end local a9=a7.CFrame.LookVector local ba=Vector3.new(a9.X,0,a9.Z)ba=ba.
+Magnitude>0.01 and ba.Unit or Vector3.new(0,0,-1)local bb=Vector3.new(-ba.Z,0,ba
+.X)local bc={}for bd,be in aY:GetPlayers()do local bf=be~=aE.lp and be.Character
+and be.Character:FindFirstChild'HumanoidRootPart'if bf then bc[be]=true local bg
+=a5[be]or makeDot(8,ab.ACCENT,44)a5[be]=bg local bh=bf.Position-a8.Position
+local bi,bj if a0.rotate then bi,bj=bh:Dot(bb),-bh:Dot(ba)else bi,bj=bh.X,bh.Z
+end bi,bj=bi/a0.range,bj/a0.range local bk=math.max(math.abs(bi),math.abs(bj))if
+bk>1 then bi,bj=bi/bk,bj/bk end bg.Position=UDim2.new(0.5,bi*a1,0.5,bj*a1)bg.
 BackgroundColor3=dotColor(be)bg.BackgroundTransparency=bk>1 and 0.6 or 0 end end
 for bd,be in a5 do if not bc[bd]then pcall(function()be:Destroy()end)a5[bd]=nil
 end end end local function setOn(a7)if a7 and not a2 then buildHud()end if a4
@@ -15664,23 +15674,24 @@ function(bb)a0.rotate=bb end)a8.line(a9,207)a8.slider(a9,212,'Size',a0.size,120,
 320,function(bb)a0.size=bb a1=(bb-20)/2-4 if a2 then a2.Size=UDim2.fromOffset(bb
 ,bb)end end,function(bb)return bb..' px'end)pcall(function()aE.applyThemeTo(_G.
 _radarPanel)end)end end function a.aY():typeof(__modImpl())local aa=a.cache.aY
-if not aa then aa={c=__modImpl()}a.cache.aY=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local ab=aa.C local aD=aa._cs local aE=aa
-._aeL local aV=aa.createInstance local aW=aa.makeFloatingPanel local aX=aa.
+if not aa then aa={c=__modImpl()}a.cache.aY=aa end return aa.c end end do
+local function __modImpl()return function(aa)local ab=aa.C local aD=aa._cs local
+aE=aa._aeL local aV=aa.createInstance local aW=aa.makeFloatingPanel local aX=aa.
 makePanelTitleBar if _G._spotifyPanel then return end local aY=_G._ae_spotify if
 not aY then return end local aZ=_G._ae_popC local a_,a0=300,264 local a1=aW(a_,
 470,0.5,0.45)_G._spotifyPanel=a1 a1.Name='SpotifyPanel'local a2=aX(a1,'SPOTIFY',
 function()a1.Visible=false end)aD.makePanelDraggable(a1,a2)local a3=aZ.body(a1)
-local a4=(tonumber(a1:GetAttribute'UtilityTitleHeight')or 34)+6 local function 
+local a4=(tonumber(a1:GetAttribute'UtilityTitleHeight')or 34)+6 local function
 words(a5,a7,a8,a9)local ba=aZ.label(a5,a7,Enum.Font.GothamMedium,11,aZ.SUBTLE,
 UDim2.fromOffset(14,a8),UDim2.new(1,-28,0,a9))ba.TextWrapped=true ba.
 TextTruncate=Enum.TextTruncate.None ba.TextYAlignment=Enum.TextYAlignment.Top
 return ba end local function heading(a5,a7,a8)return aZ.label(a5,a7,Enum.Font.
-GothamBold,13,ab.TEXT,UDim2.fromOffset(14,a8),UDim2.new(1,-28,0,16))end local 
-function copy(a5)local a7=setclipboard or toclipboard if type(a7)~='function'
-then return false end return(pcall(a7,a5))end local a5=aV('Frame',{Parent=a3,
-Name='Setup',BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ZIndex=20})local
-a7=aZ.group(a5,0,120)heading(a7,'1. Create your Spotify app',12)words(a7,
+GothamBold,13,ab.TEXT,UDim2.fromOffset(14,a8),UDim2.new(1,-28,0,16))end
+local function copy(a5)local a7=setclipboard or toclipboard if type(a7)~=
+'function'then return false end return(pcall(a7,a5))end local a5=aV('Frame',{
+Parent=a3,Name='Setup',BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ZIndex
+=20})local a7=aZ.group(a5,0,120)heading(a7,'1. Create your Spotify app',12)
+words(a7,
 [[On the Spotify dashboard, create an app, tick Web API and add the redirect URI below. The app owner needs Premium.]]
 ,32,44)local a8=math.floor((a0-28-8)/2)local a9=aZ.button(a7,14,80,a8,28,
 'Dashboard')local ba=aZ.button(a7,14+a8+8,80,a8,28,'Redirect URI')local bb=aZ.
@@ -15737,11 +15748,11 @@ TweenInfo.new(0.35,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local a3=aW(
 ,function()a3.Visible=false end)aD.makePanelDraggable(a3,a4)a4.ZIndex=155 for a5
 ,a7 in a4:GetDescendants()do if a7:IsA'GuiButton'or a7:IsA'TextLabel'then a7.
 Visible=false end end local a5,a7=a0.body(a3)a5.ZIndex=154 local function api()
-local a8=_G._ae_mp3Api return type(a8)=='table'and a8 or nil end local function 
+local a8=_G._ae_mp3Api return type(a8)=='table'and a8 or nil end local function
 spot()local a8=api()return a8~=nil and a8.spotify~=nil and a8.spotify()==true
 and _G._ae_spotify~=nil end local function apple()local a8=api()return a8~=nil
-and a8.apple~=nil and a8.apple()==true and _G._ae_appleMusic~=nil end local 
-function splitName(a8)a8=tostring(a8 or'')local a9,ba=a8:match
+and a8.apple~=nil and a8.apple()==true and _G._ae_appleMusic~=nil end
+local function splitName(a8)a8=tostring(a8 or'')local a9,ba=a8:match
 '^%s*(.-)%s+%-%s+(.+)%s*$'if a9 and a9~=''and ba~=''then return ba,a9 end return
 a8,''end local function fmt(a8)a8=math.max(0,math.floor(tonumber(a8)or 0))return
 string.format('%d:%02d',a8//60,a8%60)end local function iconButton(a8,a9,ba,bb,
@@ -15754,11 +15765,11 @@ fromScale(0.5,0.5),Size=UDim2.fromOffset(ba,ba),ScaleType=Enum.ScaleType.Fit,
 ImageColor3=a1,ZIndex=25})_G._ae_setIcon(bf,a9)be.MouseEnter:Connect(function()
 aZ(be,TweenInfo.new(0.15),{BackgroundTransparency=0.93})end)be.MouseLeave:
 Connect(function()aZ(be,TweenInfo.new(0.15),{BackgroundTransparency=1})end)a0.
-press(be,0.88)if bd then be.Activated:Connect(bd)end return be,bf end local 
-function openMusic()if _G._ae_setWrapVisible then pcall(_G._ae_setWrapVisible,
-true)end task.delay(0.08,function()if type(aE.setActiveTab)=='function'then
-pcall(aE.setActiveTab,4,true)end end)end local a8=236 local a9=(tonumber(a3:
-GetAttribute'UtilityTitleHeight')or 34)+6 local ba=a3:FindFirstChild
+press(be,0.88)if bd then be.Activated:Connect(bd)end return be,bf end
+local function openMusic()if _G._ae_setWrapVisible then pcall(_G.
+_ae_setWrapVisible,true)end task.delay(0.08,function()if type(aE.setActiveTab)==
+'function'then pcall(aE.setActiveTab,4,true)end end)end local a8=236 local a9=(
+tonumber(a3:GetAttribute'UtilityTitleHeight')or 34)+6 local ba=a3:FindFirstChild
 'UtilitySurface'local bb=ba and ba:FindFirstChildOfClass'UICorner'or a3:
 FindFirstChildOfClass'UICorner'local bc=bb and bb.CornerRadius or UDim.new(0,14)
 local bd=0.46 local be=a3:FindFirstChild'DarkGlow'if be and be:IsA'UIShadow'then
@@ -15869,16 +15880,16 @@ _ae_mp3Toggle)end end)local b2,b3=iconButton(a5,'fastforward',30,52,UDim2.new(
 0.5,78,0,bN),function()if _G._ae_mp3Next then task.spawn(_G._ae_mp3Next)end end)
 bN+=48 local b4=aV('Frame',{Parent=a5,Name='Volume',BackgroundTransparency=1,
 Position=UDim2.fromOffset(0,bN),Size=UDim2.new(1,0,0,24),ZIndex=22})a0.icon(b4,
-'speakerlow',16,2,4,a0.SUBTLE)a0.icon(b4,'speaker',18,a7-20,3,a0.SUBTLE)local 
-function volumeNow()local b5=api()if b5 and not spot()and not apple()and aD and
-type(aD._mp3Vol)=='number'then return aD._mp3Vol end local b6=b5 and b5.sound()
-return b6 and b6.Volume or 0.5 end local b5=_G._ae_appleSlider{parent=b4,min=0,
-max=100,value=math.floor(volumeNow()*100+0.5),width=UDim.new(1,-64),position=
-UDim2.new(0,32,0.5,0),z=23,onChange=function(b5)local b6=api()local b7=b5/100
-local b8=b6 and b6.sound()if b8 then b8.Volume=b7 end if b6 and not spot()and
-not apple()then if aD then aD._mp3Vol=b7 end if _G._ae_mp3VolSlider then pcall(
-_G._ae_mp3VolSlider.setValue,b5)end end end}bN+=40 local b6,b7=iconButton(a5,
-'lyrics',22,44,UDim2.fromOffset(22,bN+22))b6.Name='LyricsToggle'local b8,b9=
+'speakerlow',16,2,4,a0.SUBTLE)a0.icon(b4,'speaker',18,a7-20,3,a0.SUBTLE)
+local function volumeNow()local b5=api()if b5 and not spot()and not apple()and
+aD and type(aD._mp3Vol)=='number'then return aD._mp3Vol end local b6=b5 and b5.
+sound()return b6 and b6.Volume or 0.5 end local b5=_G._ae_appleSlider{parent=b4,
+min=0,max=100,value=math.floor(volumeNow()*100+0.5),width=UDim.new(1,-64),
+position=UDim2.new(0,32,0.5,0),z=23,onChange=function(b5)local b6=api()local b7=
+b5/100 local b8=b6 and b6.sound()if b8 then b8.Volume=b7 end if b6 and not spot(
+)and not apple()then if aD then aD._mp3Vol=b7 end if _G._ae_mp3VolSlider then
+pcall(_G._ae_mp3VolSlider.setValue,b5)end end end}bN+=40 local b6,b7=iconButton(
+a5,'lyrics',22,44,UDim2.fromOffset(22,bN+22))b6.Name='LyricsToggle'local b8,b9=
 iconButton(a5,'list',22,44,UDim2.new(1,-22,0,bN+22))b8.Name='QueueToggle'local
 ca=aV('Frame',{Parent=a5,Name='Device',BackgroundTransparency=1,Position=UDim2.
 fromOffset(54,bN),Size=UDim2.new(1,-104,0,44),ZIndex=23})local cb=a0.icon(ca,
@@ -15887,12 +15898,12 @@ fromOffset(54,bN),Size=UDim2.new(1,-104,0,44),ZIndex=23})local cb=a0.icon(ca,
 fromOffset(300,(tonumber(a3:GetAttribute'UtilityTitleHeight')or 34)+6+bN+44+18)
 a3:SetAttribute('_aeDesignH',a3.Size.Y.Offset)bl=a3.Size.Y.Offset local cd=aV(
 'CanvasGroup',{Parent=a5,Name='Full',BackgroundTransparency=1,BorderSizePixel=0,
-Size=UDim2.new(1,0,1,18),Visible=false,ZIndex=21})local ce={bI,b4,b6,b8,ca}local 
-function group(cf)if bn.grouped==cf then return end bn.grouped=cf for cg,ch in
-ce do ch.Parent=cf and cd or a5 end end local cf=aV('TextButton',{Parent=bI,Name
-='ArtHit',Text='',AutoButtonColor=false,BackgroundTransparency=1,Size=UDim2.
-fromScale(1,1),ZIndex=22})local function at(cg,ch)return UDim2.fromOffset(cg-18,
-ch-a9)end local cg=aV('TextButton',{Parent=a4,Name='ThumbHit',Text='',
+Size=UDim2.new(1,0,1,18),Visible=false,ZIndex=21})local ce={bI,b4,b6,b8,ca}
+local function group(cf)if bn.grouped==cf then return end bn.grouped=cf for cg,
+ch in ce do ch.Parent=cf and cd or a5 end end local cf=aV('TextButton',{Parent=
+bI,Name='ArtHit',Text='',AutoButtonColor=false,BackgroundTransparency=1,Size=
+UDim2.fromScale(1,1),ZIndex=22})local function at(cg,ch)return UDim2.fromOffset(
+cg-18,ch-a9)end local cg=aV('TextButton',{Parent=a4,Name='ThumbHit',Text='',
 AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.fromOffset(16,16),
 Size=UDim2.fromOffset(56,56),Visible=false,ZIndex=160})local ch=aV('Frame',{
 Parent=a5,Name='Wave',BackgroundTransparency=1,AnchorPoint=Vector2.new(1,0.5),
@@ -15920,33 +15931,33 @@ cn[4]=cn[1][cn[2] ]cn[5]=cn[4]end local cm={k=0}local cn,co=bS.Position,UDim2.
 new(1,-16,0,46-a9)local cp,cq=UDim2.fromOffset(0,84-a9),UDim2.new(1,0,0,a8-24+a9
 )local cr={[bx]={Position=UDim2.fromOffset(16,16),Size=UDim2.fromOffset(56,56)},
 [bO]={Position=at(84,24),Size=UDim2.new(1,-140,0,22)},[bP]={Position=at(84,48),
-Size=UDim2.new(1,-140,0,18)},[bQ]={Position=UDim2.new(1,-56,0,46-a9)}}local 
-function settleBase()local cs=cm.k for ct,cu in cl do local cv=cr[cu[1] ]and cr[
-cu[1] ][cu[2] ]cu[4]=(cv and cs>0)and cu[5]:Lerp(cv,cs)or cu[5]end local ct=bn.
-styleR or bc bn.artR=UDim.new(0,ct.Offset+(12-ct.Offset)*cs)bS.Position=cn:Lerp(
-co,cs)bI.Position=UDim2.new():Lerp(cp,cs)bI.Size=UDim2.new(1,0,0,a8):Lerp(cq,cs)
-bK.Position=UDim2.fromOffset(math.floor(16-14*cs+0.5),4)bK.Size=UDim2.new(1,math
-.floor(-32+28*cs+0.5),1,-8)end local cs=TweenInfo.new(0.5,Enum.EasingStyle.Quint
-,Enum.EasingDirection.Out)bn.value=aV('NumberValue',{Parent=a3,Name='MiniMorph',
-Value=0})local ct=a3:FindFirstChildOfClass'UIScale'local function fadeTo(cu,cv,
-cw)if _G._ae_frameFadeRest then pcall(_G._ae_frameFadeRest,a3,cu,cv,cw)else cu[
-cv]=cw end end local function paintThumb()local cu=bx.Image==''local cv=math.
-max(bn.k,cm.k)fadeTo(bA,'BackgroundTransparency',cu and 1-0.1*cv or 1)fadeTo(bC,
-'ImageTransparency',cu and 1-cv or 1)end local function accentNow()local cu=_G.
-_ae_accent and _G._ae_accent()if typeof(cu)~='Color3'then return a1 end local cv
-,cw=cu:ToHSV()if cw<0.18 then return a1 end return Color3.fromHSV(cv,math.min(cw
-,0.55),1)end local function paintSong(cu)local cv=accentNow()local cw=bn.col and
-bn.col:Lerp(cv,math.min(1,cu*5))or cv if math.abs(cw.R-cv.R)+math.abs(cw.G-cv.G)
-+math.abs(cw.B-cv.B)<0.003 then cw=cv end bn.col=cw if bV.BackgroundColor3~=cw
-then bV.BackgroundColor3=cw end if b5.fill and b5.fill.BackgroundColor3~=cw then
-b5.fill.BackgroundColor3=cw end if bU.BackgroundColor3~=a1 then bU.
-BackgroundColor3=a1 end if b5.track and b5.track.BackgroundColor3~=a1 then b5.
-track.BackgroundColor3=a1 end if b6.BackgroundColor3~=cw then b6.
+Size=UDim2.new(1,-140,0,18)},[bQ]={Position=UDim2.new(1,-56,0,46-a9)}}
+local function settleBase()local cs=cm.k for ct,cu in cl do local cv=cr[cu[1] ]
+and cr[cu[1] ][cu[2] ]cu[4]=(cv and cs>0)and cu[5]:Lerp(cv,cs)or cu[5]end local
+ct=bn.styleR or bc bn.artR=UDim.new(0,ct.Offset+(12-ct.Offset)*cs)bS.Position=cn
+:Lerp(co,cs)bI.Position=UDim2.new():Lerp(cp,cs)bI.Size=UDim2.new(1,0,0,a8):Lerp(
+cq,cs)bK.Position=UDim2.fromOffset(math.floor(16-14*cs+0.5),4)bK.Size=UDim2.new(
+1,math.floor(-32+28*cs+0.5),1,-8)end local cs=TweenInfo.new(0.5,Enum.EasingStyle
+.Quint,Enum.EasingDirection.Out)bn.value=aV('NumberValue',{Parent=a3,Name=
+'MiniMorph',Value=0})local ct=a3:FindFirstChildOfClass'UIScale'local function
+fadeTo(cu,cv,cw)if _G._ae_frameFadeRest then pcall(_G._ae_frameFadeRest,a3,cu,cv
+,cw)else cu[cv]=cw end end local function paintThumb()local cu=bx.Image==''local
+cv=math.max(bn.k,cm.k)fadeTo(bA,'BackgroundTransparency',cu and 1-0.1*cv or 1)
+fadeTo(bC,'ImageTransparency',cu and 1-cv or 1)end local function accentNow()
+local cu=_G._ae_accent and _G._ae_accent()if typeof(cu)~='Color3'then return a1
+end local cv,cw=cu:ToHSV()if cw<0.18 then return a1 end return Color3.fromHSV(cv
+,math.min(cw,0.55),1)end local function paintSong(cu)local cv=accentNow()local
+cw=bn.col and bn.col:Lerp(cv,math.min(1,cu*5))or cv if math.abs(cw.R-cv.R)+math.
+abs(cw.G-cv.G)+math.abs(cw.B-cv.B)<0.003 then cw=cv end bn.col=cw if bV.
+BackgroundColor3~=cw then bV.BackgroundColor3=cw end if b5.fill and b5.fill.
+BackgroundColor3~=cw then b5.fill.BackgroundColor3=cw end if bU.BackgroundColor3
+~=a1 then bU.BackgroundColor3=a1 end if b5.track and b5.track.BackgroundColor3~=
+a1 then b5.track.BackgroundColor3=a1 end if b6.BackgroundColor3~=cw then b6.
 BackgroundColor3=cw end if b8.BackgroundColor3~=cw then b8.BackgroundColor3=cw
 end if bn.cardCol~=cw then bn.cardCol=cw local cx,cy=cw:ToHSV()local cz=math.
 clamp(cy/0.55,0,1)bn.cardBg=Color3.fromRGB(15,15,17):Lerp(Color3.fromHSV(cx,0.4,
 0.1),cz)bv.Color=a1:Lerp(cw,0.5)end if bn.cardBg and bf.BackgroundColor3~=bn.
-cardBg then bf.BackgroundColor3=bn.cardBg end end local cu,cv local function 
+cardBg then bf.BackgroundColor3=bn.cardBg end end local cu,cv local function
 applyOpacity()local cw=_G._ae_getUiOpacity and _G._ae_getUiOpacity'pop'or 1
 local cx=cw*(1-bn.k)local cy=_G._ae_glassBlur~=false if cv==cx and bn.clear==cy
 then return end cv,bn.clear=cx,cy paintCard(cw,cy)for cz,cA in bq do cA.img.
@@ -15987,7 +15998,7 @@ Size=cx,cy bG.CornerRadius=bn.styleR bH.Transparency=cw and bk or bo settleBase(
 IsA'GuiObject'then cx:SetAttribute('NvNoTone',true)end end a3.DescendantAdded:
 Connect(function(cw)if cw:IsA'GuiObject'then cw:SetAttribute('NvNoTone',true)end
 end)if _G._ae_micro then _G._ae_micro.glass(a3,{from=bd,radius=bc.Offset,inset=3
-,enabled=function()return _G._ae_glassBlur~=false end})end local function 
+,enabled=function()return _G._ae_glassBlur~=false end})end local function
 setMini(cw)if bn.mini==cw then return end bn.mini=cw cg.Visible=cw local cx=
 workspace.CurrentCamera local cy=cx and cx.ViewportSize or Vector2.new(1280,720)
 local cz=ct and ct.Scale or 1 if cz<=0 then cz=1 end local cA,cB=a3.Position,cw
@@ -16016,18 +16027,18 @@ BorderSizePixel=0,Position=UDim2.fromOffset(0,6),Size=UDim2.new(1,0,1,-12),
 ScrollBarThickness=0,ScrollingDirection=Enum.ScrollingDirection.Y,CanvasSize=
 UDim2.new(),AutomaticCanvasSize=Enum.AutomaticSize.Y,Visible=false,ZIndex=24})
 aV('UIListLayout',{Parent=cx,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.
-new(0,2)})if _G._ae_scrollFade then pcall(_G._ae_scrollFade,cx)end local 
-function queueItems(cy,cz)local cA={}if cz then for cB,cC in _G._ae_spotify.
-queueList or{}do cA[#cA+1]={title=cC.title,artist=cC.artist}end return cA end
-local cB,cC,cD=cy.queue(),cy.index(),cy.library and cy.library()or cy.tracks()
-local cE for cF,I in cB do if I==cC then cE=cF break end end local cF=cE and#cB-
-1 or#cB for I=1,math.min(cF,30)do local K=cE and cB[((cE+I-1)%#cB)+1]or cB[I]
-local L=cD[K]if L then local M,N=splitName(L.name)cA[#cA+1]={title=M,artist=N~=
-''and N or'SoundCloud',index=K}end end return cA end local function fillQueue(cy
-,cz)local cA=queueItems(cy,cz)local cB={}for cC,cD in cA do cB[#cB+1]=cD.title
-end cB=table.concat(cB,'|')if cB==cw.qSig then return end cw.qSig=cB for cC,cD
-in cx:GetChildren()do if cD:IsA'GuiObject'then cD:Destroy()end end if#cA==0 then
-local cC=a0.label(cx,cz and'Spotify has nothing queued right now.'or
+new(0,2)})if _G._ae_scrollFade then pcall(_G._ae_scrollFade,cx)end
+local function queueItems(cy,cz)local cA={}if cz then for cB,cC in _G.
+_ae_spotify.queueList or{}do cA[#cA+1]={title=cC.title,artist=cC.artist}end
+return cA end local cB,cC,cD=cy.queue(),cy.index(),cy.library and cy.library()or
+cy.tracks()local cE for cF,I in cB do if I==cC then cE=cF break end end local cF
+=cE and#cB-1 or#cB for I=1,math.min(cF,30)do local K=cE and cB[((cE+I-1)%#cB)+1]
+or cB[I]local L=cD[K]if L then local M,N=splitName(L.name)cA[#cA+1]={title=M,
+artist=N~=''and N or'SoundCloud',index=K}end end return cA end local function
+fillQueue(cy,cz)local cA=queueItems(cy,cz)local cB={}for cC,cD in cA do cB[#cB+1
+]=cD.title end cB=table.concat(cB,'|')if cB==cw.qSig then return end cw.qSig=cB
+for cC,cD in cx:GetChildren()do if cD:IsA'GuiObject'then cD:Destroy()end end if#
+cA==0 then local cC=a0.label(cx,cz and'Spotify has nothing queued right now.'or
 'Nothing else is queued.',Enum.Font.GothamBold,14,a1,UDim2.new(),UDim2.new(1,0,0
 ,120),Enum.TextXAlignment.Center)cC.TextTransparency=0.25 cC.TextWrapped=true
 return end local cC=a0.label(cx,cz and'Up next on Spotify'or'Up next',Enum.Font.
@@ -16103,7 +16114,7 @@ then cJ=1 end cJ=1-(1-cJ)*(_G._ae_getUiOpacity and _G._ae_getUiOpacity'pop'or 1)
 if cw.dim~=cJ then cw.dim=cJ aZ(bF,a2,{BackgroundTransparency=cJ})end if not Z
 or bn.mini then return end bL.step(cF,U,V)end)pcall(function()aE.applyThemeTo(a3
 )end)end end function a.a_():typeof(__modImpl())local aa=a.cache.a_ if not aa
-then aa={c=__modImpl()}a.cache.a_=aa end return aa.c end end do local function 
+then aa={c=__modImpl()}a.cache.a_=aa end return aa.c end end do local function
 __modImpl()return function(aa)local ab=aa.C local aD=aa._cs local aE=aa._aeL
 local aV=aa.createInstance local aW=aa.makeFloatingPanel local aX=aa.
 makePanelTitleBar local aY=aa.runService local aZ=aa.tween local a_=aa.
@@ -16112,52 +16123,53 @@ a4={}local a5 local a7 local a8 local a9 local ba=false local bb={RightAlt=
 'RAlt',LeftAlt='LAlt',RightControl='RCtrl',LeftControl='LCtrl',RightShift=
 'RShift',LeftShift='LShift',Return='Enter',CapsLock='Caps',Space='Space',PageUp=
 'PgUp',PageDown='PgDn',Insert='Ins',Delete='Del'}local function shortName(bc)
-return bb[bc]or(bc:len()<=5 and bc or bc:sub(1,4)..'.')end local function 
+return bb[bc]or(bc:len()<=5 and bc or bc:sub(1,4)..'.')end local function
 setStatus(bc)if not a7 or not a8 then return end if bc then a7.Text='Recording'
 a7.TextColor3=ab.TEXT aZ(a8,TweenInfo.new(0.3),{BackgroundColor3=Color3.fromRGB(
 255,96,96)})else a7.Text='Stopped'a7.TextColor3=Color3.fromRGB(150,150,156)aZ(a8
-,TweenInfo.new(0.3),{BackgroundColor3=Color3.fromRGB(90,90,96)})end end local 
-function stopRewindSystem()a1=false a3=false a4={}if a5 then a5:Disconnect()a5=
-nil end setStatus(false)end local function startRewindSystem()if a1 then return
-end a1=true a4={}setStatus(true)a5=aY.Heartbeat:Connect(function()local bc=aE.lp
-.Character local bd=bc and bc:FindFirstChild'HumanoidRootPart'local be=bc and bc
-:FindFirstChildOfClass'Humanoid'local bf=bc and bc:FindFirstChild'Animate'if not
-bd or not be or be.Health<=0 then a4={}return end local bg,bh=pcall(function()
-return Enum.KeyCode[a0]end)local bi=(bg and bh and a_:IsKeyDown(bh))or ba if bi
-then a3=true if#a4>0 then if bf then bf.Disabled=true end local bj=table.remove(
-a4,#a4)bd.CFrame=bd.CFrame:Lerp(bj.cf,0.5)bd.AssemblyLinearVelocity=Vector3.zero
-for bk,bl in bj.anims do local bm=bl.track if bm then if not bm.IsPlaying then
-bm:Play(0)end bm.TimePosition=bl.pos bm:AdjustSpeed(0)bm:AdjustWeight(bl.weight)
-end end if#a4==0 then if bf then bf.Disabled=false end for bk,bl in be:
-GetPlayingAnimationTracks()do bl:AdjustSpeed(1)end a3=false end else if bf then
-bf.Disabled=false end a3=false end else if a3 then a3=false if bf then bf.
-Disabled=false end for bj,bk in be:GetPlayingAnimationTracks()do bk:Stop(0.1)bk:
-AdjustSpeed(1)end end local bj={}for bk,bl in be:GetPlayingAnimationTracks()do
-if bl.WeightCurrent>0 then bj[#bj+1]={track=bl,pos=bl.TimePosition,weight=bl.
-WeightCurrent}end end a4[#a4+1]={cf=bd.CFrame,anims=bj}if#a4>7200 then table.
-remove(a4,1)end end end)end local function makeRWKeybind(bc,bd)local be=_G.
-_ae_popC.row(bc,bd,48,'Hold key','Hold it to rewind','keyboard')local bf=aV(
-'Frame',{Parent=be,AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-14,0.5,0
-),Size=UDim2.new(0,56,0,28),BackgroundColor3=Color3.fromRGB(46,46,50),
-BorderSizePixel=0,ZIndex=22})aV('UICorner',{Parent=bf,CornerRadius=UDim.new(0,14
-)})local bg=aV('UIStroke',{Parent=bf,Color=ab.DIV,Thickness=1,Transparency=0.3})
-a9=aV('TextLabel',{Parent=bf,BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),
-Position=UDim2.new(0,0,0,0),Font=Enum.Font.GothamBold,TextSize=12,TextXAlignment
-=Enum.TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.Center,TextColor3
-=ab.TEXT,Text=shortName(a0),ZIndex=23})local bh=be bh.MouseButton1Click:Connect(
-function()if a2 then return end a2=true a9.Text='...'aZ(bg,TweenInfo.new(0.15),{
-Color=ab.ACCENT,Transparency=0})local bi bi=a_.InputBegan:Connect(function(bj,bk
-)if bk then return end if bj.UserInputType~=Enum.UserInputType.Keyboard then
-return end local bl=bj.KeyCode.Name if bl=='Escape'or bl=='Backspace'then a2=
-false a9.Text=shortName(a0)aZ(bg,TweenInfo.new(0.15),{Color=ab.DIV,Transparency=
-0.3})bi:Disconnect()return end a0=bl a2=false a9.Text=shortName(bl)aZ(bg,
-TweenInfo.new(0.15),{Color=ab.DIV,Transparency=0.3})bi:Disconnect()end)end)end
-local function makeRWToggle(bc,bd,be,bf,bg,bh,bi)return _G._ae_popC.toggleRow(bc
-,bd,be,bh,bi,bf,bg)end local function _setup()_G._rewindPanel=aW(260,255,0.5,
-0.45)_G._rewindPanel.Name='RewindPanel'_G._rewindPanel.BackgroundTransparency=0
-local bc=aX(_G._rewindPanel,'REWIND',function()_G._rewindPanel.Visible=false end
-)aD.makePanelDraggable(_G._rewindPanel,bc)local bd=_G._ae_popC local be=bd.body(
-_G._rewindPanel)local bf=aV('Frame',{Parent=be,Size=UDim2.new(1,0,0,32),
+,TweenInfo.new(0.3),{BackgroundColor3=Color3.fromRGB(90,90,96)})end end
+local function stopRewindSystem()a1=false a3=false a4={}if a5 then a5:
+Disconnect()a5=nil end setStatus(false)end local function startRewindSystem()if
+a1 then return end a1=true a4={}setStatus(true)a5=aY.Heartbeat:Connect(function(
+)local bc=aE.lp.Character local bd=bc and bc:FindFirstChild'HumanoidRootPart'
+local be=bc and bc:FindFirstChildOfClass'Humanoid'local bf=bc and bc:
+FindFirstChild'Animate'if not bd or not be or be.Health<=0 then a4={}return end
+local bg,bh=pcall(function()return Enum.KeyCode[a0]end)local bi=(bg and bh and
+a_:IsKeyDown(bh))or ba if bi then a3=true if#a4>0 then if bf then bf.Disabled=
+true end local bj=table.remove(a4,#a4)bd.CFrame=bd.CFrame:Lerp(bj.cf,0.5)bd.
+AssemblyLinearVelocity=Vector3.zero for bk,bl in bj.anims do local bm=bl.track
+if bm then if not bm.IsPlaying then bm:Play(0)end bm.TimePosition=bl.pos bm:
+AdjustSpeed(0)bm:AdjustWeight(bl.weight)end end if#a4==0 then if bf then bf.
+Disabled=false end for bk,bl in be:GetPlayingAnimationTracks()do bl:AdjustSpeed(
+1)end a3=false end else if bf then bf.Disabled=false end a3=false end else if a3
+then a3=false if bf then bf.Disabled=false end for bj,bk in be:
+GetPlayingAnimationTracks()do bk:Stop(0.1)bk:AdjustSpeed(1)end end local bj={}
+for bk,bl in be:GetPlayingAnimationTracks()do if bl.WeightCurrent>0 then bj[#bj+
+1]={track=bl,pos=bl.TimePosition,weight=bl.WeightCurrent}end end a4[#a4+1]={cf=
+bd.CFrame,anims=bj}if#a4>7200 then table.remove(a4,1)end end end)end
+local function makeRWKeybind(bc,bd)local be=_G._ae_popC.row(bc,bd,48,'Hold key',
+'Hold it to rewind','keyboard')local bf=aV('Frame',{Parent=be,AnchorPoint=
+Vector2.new(1,0.5),Position=UDim2.new(1,-14,0.5,0),Size=UDim2.new(0,56,0,28),
+BackgroundColor3=Color3.fromRGB(46,46,50),BorderSizePixel=0,ZIndex=22})aV(
+'UICorner',{Parent=bf,CornerRadius=UDim.new(0,14)})local bg=aV('UIStroke',{
+Parent=bf,Color=ab.DIV,Thickness=1,Transparency=0.3})a9=aV('TextLabel',{Parent=
+bf,BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),Position=UDim2.new(0,0,0,0),
+Font=Enum.Font.GothamBold,TextSize=12,TextXAlignment=Enum.TextXAlignment.Center,
+TextYAlignment=Enum.TextYAlignment.Center,TextColor3=ab.TEXT,Text=shortName(a0),
+ZIndex=23})local bh=be bh.MouseButton1Click:Connect(function()if a2 then return
+end a2=true a9.Text='...'aZ(bg,TweenInfo.new(0.15),{Color=ab.ACCENT,Transparency
+=0})local bi bi=a_.InputBegan:Connect(function(bj,bk)if bk then return end if bj
+.UserInputType~=Enum.UserInputType.Keyboard then return end local bl=bj.KeyCode.
+Name if bl=='Escape'or bl=='Backspace'then a2=false a9.Text=shortName(a0)aZ(bg,
+TweenInfo.new(0.15),{Color=ab.DIV,Transparency=0.3})bi:Disconnect()return end a0
+=bl a2=false a9.Text=shortName(bl)aZ(bg,TweenInfo.new(0.15),{Color=ab.DIV,
+Transparency=0.3})bi:Disconnect()end)end)end local function makeRWToggle(bc,bd,
+be,bf,bg,bh,bi)return _G._ae_popC.toggleRow(bc,bd,be,bh,bi,bf,bg)end
+local function _setup()_G._rewindPanel=aW(260,255,0.5,0.45)_G._rewindPanel.Name=
+'RewindPanel'_G._rewindPanel.BackgroundTransparency=0 local bc=aX(_G.
+_rewindPanel,'REWIND',function()_G._rewindPanel.Visible=false end)aD.
+makePanelDraggable(_G._rewindPanel,bc)local bd=_G._ae_popC local be=bd.body(_G.
+_rewindPanel)local bf=aV('Frame',{Parent=be,Size=UDim2.new(1,0,0,32),
 BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0.955,BorderSizePixel=
 0,ZIndex=20})aV('UICorner',{Parent=bf,CornerRadius=UDim.new(0,16)})a8=aV('Frame'
 ,{Parent=bf,Size=UDim2.new(0,8,0,8),AnchorPoint=Vector2.new(0,0.5),Position=
@@ -16256,7 +16268,7 @@ or ab.spoofVerified then pcall(_G._ae_enableSpoof)else pcall(_G._ae_disableSpoof
 'Profiles','Active settings, binds, and autoexecute cleared')end)aW('profile',
 'Save/load/list/delete profiles','<save|load|list|delete> <name>',{'profiles'},
 function(a2)local a3=tostring(a2[2]or'list'):lower()local function readName(a4)
-local a5=table.concat(a2,' ',a4):match'^%s*(.-)%s*$'return a5 end local function 
+local a5=table.concat(a2,' ',a4):match'^%s*(.-)%s*$'return a5 end local function
 listProfiles()local a4=0 for a5 in aD.data.profiles or{}do a4=a4+1 end if a4==0
 then ab.notify('Profiles','No saved profiles')return end local a5={}for a7,a8 in
 aD.data.order or{}do local a9=aD.data.profiles[a8]if type(a9)=='table'and type(
@@ -16345,7 +16357,7 @@ FindFirstChildOfClass'Humanoid'if bj then bj.DisplayDistanceType=Enum.
 HumanoidDisplayDistanceType.Subject bj.NameDisplayDistance=100 bj.
 HealthDisplayDistance=100 end end)end bf[#bf+1]=bh.Name end end if#bf==0 then aV
 .notify('Hide','Player not found')return end aV.notify('Hide',#bf==1 and(
-'Unhidden '..bf[1])or('Unhidden '..#bf..' players'))end)local function 
+'Unhidden '..bf[1])or('Unhidden '..#bf..' players'))end)local function
 mutePlayers(bd,be)local bf={}for bg,bh in bd do if bh~=aV.lp then local bi=
 pcall(function()game:GetService'VoiceChatInternal':SubscribePause(bh.UserId,be)
 end)if bi then bf[#bf+1]=bh.Name end end end return bf end a8('mute',
@@ -16393,7 +16405,7 @@ function()task.spawn(function()pcall(function()local bd=aV._aeHttpGet(
 'src/assets/scripts/SimpleSpy.lua',{localFile=true})if bd then a_(bd)()end end)
 end)end)a8('iy','Load Infinite Yield (local)','',function()task.spawn(function()
 pcall(function()local bd=aV._aeHttpGet('src/assets/scripts/InfiniteYield.lua',{
-localFile=true})if bd then a_(bd)()end end)end)end)do local function 
+localFile=true})if bd then a_(bd)()end end)end)end)do local function
 runAdonisBypass()task.spawn(function()local bd,be=pcall(function()local bd=getgc
 or(debug and debug.getgc)local be=hookfunction local bf=getrenv local bg pcall(
 function()bg=bf and bf().debug end)local bh=(bg and bg.info)or(debug and debug.
@@ -16432,7 +16444,7 @@ bf)end return bf end local function visDestroyGui(be,bf)if be[bf]then pcall(
 function()be[bf]:Destroy()end)be[bf]=nil end end local function visDestroyEntry(
 be)local bf=bd.entries[be]if not bf then return end visDestroyGui(bf,'hl')
 visDestroyGui(bf,'bb')visDestroyGui(bf,'box')visDestroyGui(bf,'line')bd.entries[
-be]=nil end local be='rbxasset://fonts/families/Montserrat.json'local function 
+be]=nil end local be='rbxasset://fonts/families/Montserrat.json'local function
 visMakeLabel(bf,bg,bh)if bf.bb then bf.bb.Adornee=bh return end local bi=a0(
 'BillboardGui',{Name='AE_ESP_Label_'..tostring(bg.UserId),AlwaysOnTop=true,
 LightInfluence=0,Size=UDim2.fromOffset(280,50),StudsOffsetWorldSpace=Vector3.
@@ -16479,10 +16491,10 @@ fromRGB(255,170,64)or Color3.fromRGB(255,92,92)bf.scale.Scale=math.clamp(1-(bi-
 BackgroundTransparency=0.12+bn bf.rim.Transparency=0.86+bn*0.3 bf.name.
 TextTransparency=bn bf.sub.TextTransparency=bn bf.avatar.ImageTransparency=bn bf
 .avatar.BackgroundTransparency=bn bf.ring.Transparency=bn bf.track.
-BackgroundTransparency=0.86+bn*0.2 bf.fill.BackgroundTransparency=bn end local 
-function visEnsure(bf)if bf==aV.lp then return end if _G._aeEspTeamHidden and _G
-._aeEspTeamHidden(bf)then visDestroyEntry(bf)return end local bg=bf.Character
-local bh=visRoot(bg)local bi=visHead(bg)if not(bg and bh and bi)then
+BackgroundTransparency=0.86+bn*0.2 bf.fill.BackgroundTransparency=bn end
+local function visEnsure(bf)if bf==aV.lp then return end if _G._aeEspTeamHidden
+and _G._aeEspTeamHidden(bf)then visDestroyEntry(bf)return end local bg=bf.
+Character local bh=visRoot(bg)local bi=visHead(bg)if not(bg and bh and bi)then
 visDestroyEntry(bf)return end local bj=bd.entries[bf]if not bj then bj={}bd.
 entries[bf]=bj end local bk=visColor(bf)if bd.mode~='off'then if not bj.hl then
 local bl=a0('Highlight',{Name='AE_ESP_Highlight_'..tostring(bf.UserId),DepthMode
@@ -16526,78 +16538,78 @@ visDrawTracers)end)end else if bd.conns.tracers then bd.conns.tracers:
 Disconnect()bd.conns.tracers=nil end for bi,bj in bd.entries do visDestroyGui(bj
 ,'line')end bg()end end function bg()if bd.mode~='off'or bd.hitboxes or bd.
 tracers then return end for bh,bi in bd.conns do pcall(function()bi:Disconnect()
-end)end bd.conns={}for bh in bd.entries do visDestroyEntry(bh)end end local 
-function visSetMode(bh)bd.mode=bh if bh~='off'then visStart()bf()else for bi,bj
-in bd.entries do visDestroyGui(bj,'hl')visDestroyGui(bj,'bb')end bg()end end
-local function visSetHitboxes(bh)bd.hitboxes=bh if bh then visStart()bf()else
-for bi,bj in bd.entries do visDestroyGui(bj,'box')end bg()end end _G._visSetMode
-=visSetMode _G._visSetHitboxes=visSetHitboxes _G._visSetTracers=visSetTracers _G
-._visGetTracers=function()return bd.tracers end _G._visGetMode=function()return
-bd.mode end _G._visRefresh=bf a8('esp','Open ESP panel','',{'wallhack','wh'},
-function()_G._aeEnsurePanel('_espPanel',_G._initEspPanel or _initEspPanel)if _G.
-_espPanel then _G._espPanel.Visible=not _G._espPanel.Visible end end)a8('unesp',
-'Disable ESP','',{'unwh','noesp'},function()if _G._aeEspSetEnable then pcall(_G.
-_aeEspSetEnable,false,true)end end)a8('aimbot','Open Aimbot panel','',{'aim'},
-function()_G._aeEnsurePanel('_aimbotPanel',_G._initAimbotPanel or
-_initAimbotPanel)if _G._aimbotPanel then _G._aimbotPanel.Visible=not _G.
-_aimbotPanel.Visible end end)a8('unaimbot','Disable aimbot','',{'unaim','noaim'}
-,function()if _G._aeAimbotSetEnable then pcall(_G._aeAimbotSetEnable,false,true)
-end end)end a8('jerk','Equip jerk tool','',function()local bd=aV.lp.Character
-local be=aV.lp:FindFirstChildWhichIsA'Backpack'local bf=bd and bd:
-FindFirstChildWhichIsA'Humanoid'if not bf or not be then return end local bg=a0(
-'Tool',{Name='Jerk Off',RequiresHandle=false,Parent=be})local bh=false local bi
-local function stopJ()bh=false if bi then bi:Stop()bi=nil end end bg.Equipped:
-Connect(function()bh=true end)bg.Unequipped:Connect(stopJ)bf.Died:Connect(stopJ)
-task.spawn(function()while task.wait(0.05)do if not bh then continue end local
-bj=bd:FindFirstChildOfClass'Humanoid'and bd:FindFirstChildOfClass'Humanoid'.
-RigType==Enum.HumanoidRigType.R15 if not bi then local bk=a0('Animation',{
-AnimationId=not bj and'rbxassetid://72042024'or'rbxassetid://698251653'})bi=bf:
-LoadAnimation(bk)end bi:Play()bi:AdjustSpeed(bj and 0.7 or 0.65)bi.TimePosition=
-0.6 task.wait(0.1)while bi and bi.TimePosition<(not bj and 0.65 or 0.7)do task.
-wait(0.1)end if bi then bi:Stop()bi=nil end end end)end)do local bd={}local 
-function disableCollision(be)pcall(function()be.CanCollide=false be.Massless=
-true end)end local function findAttachment(be,bf)for bg,bh in be:GetDescendants(
-)do if bh:IsA'Attachment'and bh.Name==bf then return bh end end return end local 
-function weldHandle(be,bf,bg,bh)for bi,bj in bf:GetChildren()do if bj:IsA'Weld'
-or bj:IsA'Motor6D'then bj:Destroy()end end local bi=a0('Weld',{Part0=be,Part1=bf
-,C0=bg or CFrame.new(),C1=bh or CFrame.new(),Parent=be})return bi end local 
-function attachAccessory(be)local bf=aV.lp.Character if not bf then return nil
-end local bg=bf:FindFirstChild'Head'if not bg then return nil end local bh,bi=
-pcall(function()return game:GetObjects('rbxassetid://'..tostring(be))end)if not
-bh or not bi or not bi[1]then return nil end local bj=bi[1]if not bj:IsA
-'Accessory'and not bj:IsA'Hat'then bj=bi[1]:FindFirstChildOfClass'Accessory'or
-bi[1]:FindFirstChildOfClass'Hat'if not bj then return nil end end local bk=bj:
-FindFirstChild'Handle'if not bk then return nil end disableCollision(bk)for bl,
-bm in bj:GetDescendants()do if bm:IsA'BasePart'then disableCollision(bm)end end
-local bl local bm=bk:FindFirstChildOfClass'Attachment'if bm then local bn=
-findAttachment(bg,bm.Name)if bn then bl=weldHandle(bg,bk,bn.CFrame,bm.CFrame)
-else bl=weldHandle(bg,bk,CFrame.new(),bm.CFrame)end else local bn=bj:
-FindFirstChild'AttachmentPoint'bl=weldHandle(bg,bk,CFrame.new(0,0.5,0),bn and bn
-.CFrame or CFrame.new())end bj.Parent=bf task.defer(function()if bk and bk.
-Parent then disableCollision(bk)end end)return bj,bl end a8('wear',
-'Wear a hat/accessory by asset ID','<s>',function(be)if not be[2]or not
-tonumber(be[2])then aV.notify('Wear','Usage: wear <asset id>')return end local
-bf=tonumber(be[2])aV.notify('Wear','Loading '..bf..'...')task.spawn(function()
-local bg,bh=attachAccessory(bf)if not bg then aV.notify('Wear',
-'Failed ,  check the asset ID')return end bd[#bd+1]={accessory=bg,weld=bh}aV.
-notify('Wear','Wearing '..bf)end)end)a8('unwear','Remove all worn accessories',
-'',function()if#bd==0 then aV.notify('Wear','Nothing to remove')return end local
-be=#bd for bf,bg in bd do pcall(function()if bg.weld then bg.weld:Destroy()end
-end)pcall(function()if bg.accessory then bg.accessory:Destroy()end end)end bd={}
-aV.notify('Wear','Removed '..be..' item'..(be~=1 and's'or''))end)a8(
-'clearwearing','Remove all worn accessories','',function()if#bd==0 then aV.
-notify('Wear','Nothing to remove')return end local be=#bd for bf,bg in bd do
-pcall(function()if bg.weld then bg.weld:Destroy()end end)pcall(function()if bg.
-accessory then bg.accessory:Destroy()end end)end bd={}aV.notify('Wear',
-'Removed '..be..' item'..(be~=1 and's'or''))end)end a8('clip','Disable noclip',
-'',function()_G._aeMove.setNoclip('user',false)local bd=_G._ae_profileRuntime if
-bd and bd.drop then bd:drop'noclip'end end)a8('unfollow','Stop following player'
-,'',function()aV.walktoActive=false end)a8('join','Join server by Job ID','<s>',
-function(bd)local be=bd[2]if not be or#be<8 then return end pcall(function()bb:
-TeleportToPlaceInstance(game.PlaceId,be,aV.lp)end)end)a8('discord',
-'Copy Discord invite','',function()pcall(function()local bd=setclipboard or
-toclipboard if bd then bd'discord.gg/projectreal'end end)aV.notify('Discord',
-'Copied discord.gg/projectreal')end)a8('xnotify',
+end)end bd.conns={}for bh in bd.entries do visDestroyEntry(bh)end end
+local function visSetMode(bh)bd.mode=bh if bh~='off'then visStart()bf()else for
+bi,bj in bd.entries do visDestroyGui(bj,'hl')visDestroyGui(bj,'bb')end bg()end
+end local function visSetHitboxes(bh)bd.hitboxes=bh if bh then visStart()bf()
+else for bi,bj in bd.entries do visDestroyGui(bj,'box')end bg()end end _G.
+_visSetMode=visSetMode _G._visSetHitboxes=visSetHitboxes _G._visSetTracers=
+visSetTracers _G._visGetTracers=function()return bd.tracers end _G._visGetMode=
+function()return bd.mode end _G._visRefresh=bf a8('esp','Open ESP panel','',{
+'wallhack','wh'},function()_G._aeEnsurePanel('_espPanel',_G._initEspPanel or
+_initEspPanel)if _G._espPanel then _G._espPanel.Visible=not _G._espPanel.Visible
+end end)a8('unesp','Disable ESP','',{'unwh','noesp'},function()if _G.
+_aeEspSetEnable then pcall(_G._aeEspSetEnable,false,true)end end)a8('aimbot',
+'Open Aimbot panel','',{'aim'},function()_G._aeEnsurePanel('_aimbotPanel',_G.
+_initAimbotPanel or _initAimbotPanel)if _G._aimbotPanel then _G._aimbotPanel.
+Visible=not _G._aimbotPanel.Visible end end)a8('unaimbot','Disable aimbot','',{
+'unaim','noaim'},function()if _G._aeAimbotSetEnable then pcall(_G.
+_aeAimbotSetEnable,false,true)end end)end a8('jerk','Equip jerk tool','',
+function()local bd=aV.lp.Character local be=aV.lp:FindFirstChildWhichIsA
+'Backpack'local bf=bd and bd:FindFirstChildWhichIsA'Humanoid'if not bf or not be
+then return end local bg=a0('Tool',{Name='Jerk Off',RequiresHandle=false,Parent=
+be})local bh=false local bi local function stopJ()bh=false if bi then bi:Stop()
+bi=nil end end bg.Equipped:Connect(function()bh=true end)bg.Unequipped:Connect(
+stopJ)bf.Died:Connect(stopJ)task.spawn(function()while task.wait(0.05)do if not
+bh then continue end local bj=bd:FindFirstChildOfClass'Humanoid'and bd:
+FindFirstChildOfClass'Humanoid'.RigType==Enum.HumanoidRigType.R15 if not bi then
+local bk=a0('Animation',{AnimationId=not bj and'rbxassetid://72042024'or
+'rbxassetid://698251653'})bi=bf:LoadAnimation(bk)end bi:Play()bi:AdjustSpeed(bj
+and 0.7 or 0.65)bi.TimePosition=0.6 task.wait(0.1)while bi and bi.TimePosition<(
+not bj and 0.65 or 0.7)do task.wait(0.1)end if bi then bi:Stop()bi=nil end end
+end)end)do local bd={}local function disableCollision(be)pcall(function()be.
+CanCollide=false be.Massless=true end)end local function findAttachment(be,bf)
+for bg,bh in be:GetDescendants()do if bh:IsA'Attachment'and bh.Name==bf then
+return bh end end return end local function weldHandle(be,bf,bg,bh)for bi,bj in
+bf:GetChildren()do if bj:IsA'Weld'or bj:IsA'Motor6D'then bj:Destroy()end end
+local bi=a0('Weld',{Part0=be,Part1=bf,C0=bg or CFrame.new(),C1=bh or CFrame.new(
+),Parent=be})return bi end local function attachAccessory(be)local bf=aV.lp.
+Character if not bf then return nil end local bg=bf:FindFirstChild'Head'if not
+bg then return nil end local bh,bi=pcall(function()return game:GetObjects(
+'rbxassetid://'..tostring(be))end)if not bh or not bi or not bi[1]then return
+nil end local bj=bi[1]if not bj:IsA'Accessory'and not bj:IsA'Hat'then bj=bi[1]:
+FindFirstChildOfClass'Accessory'or bi[1]:FindFirstChildOfClass'Hat'if not bj
+then return nil end end local bk=bj:FindFirstChild'Handle'if not bk then return
+nil end disableCollision(bk)for bl,bm in bj:GetDescendants()do if bm:IsA
+'BasePart'then disableCollision(bm)end end local bl local bm=bk:
+FindFirstChildOfClass'Attachment'if bm then local bn=findAttachment(bg,bm.Name)
+if bn then bl=weldHandle(bg,bk,bn.CFrame,bm.CFrame)else bl=weldHandle(bg,bk,
+CFrame.new(),bm.CFrame)end else local bn=bj:FindFirstChild'AttachmentPoint'bl=
+weldHandle(bg,bk,CFrame.new(0,0.5,0),bn and bn.CFrame or CFrame.new())end bj.
+Parent=bf task.defer(function()if bk and bk.Parent then disableCollision(bk)end
+end)return bj,bl end a8('wear','Wear a hat/accessory by asset ID','<s>',function
+(be)if not be[2]or not tonumber(be[2])then aV.notify('Wear',
+'Usage: wear <asset id>')return end local bf=tonumber(be[2])aV.notify('Wear',
+'Loading '..bf..'...')task.spawn(function()local bg,bh=attachAccessory(bf)if not
+bg then aV.notify('Wear','Failed ,  check the asset ID')return end bd[#bd+1]={
+accessory=bg,weld=bh}aV.notify('Wear','Wearing '..bf)end)end)a8('unwear',
+'Remove all worn accessories','',function()if#bd==0 then aV.notify('Wear',
+'Nothing to remove')return end local be=#bd for bf,bg in bd do pcall(function()
+if bg.weld then bg.weld:Destroy()end end)pcall(function()if bg.accessory then bg
+.accessory:Destroy()end end)end bd={}aV.notify('Wear','Removed '..be..' item'..(
+be~=1 and's'or''))end)a8('clearwearing','Remove all worn accessories','',
+function()if#bd==0 then aV.notify('Wear','Nothing to remove')return end local be
+=#bd for bf,bg in bd do pcall(function()if bg.weld then bg.weld:Destroy()end end
+)pcall(function()if bg.accessory then bg.accessory:Destroy()end end)end bd={}aV.
+notify('Wear','Removed '..be..' item'..(be~=1 and's'or''))end)end a8('clip',
+'Disable noclip','',function()_G._aeMove.setNoclip('user',false)local bd=_G.
+_ae_profileRuntime if bd and bd.drop then bd:drop'noclip'end end)a8('unfollow',
+'Stop following player','',function()aV.walktoActive=false end)a8('join',
+'Join server by Job ID','<s>',function(bd)local be=bd[2]if not be or#be<8 then
+return end pcall(function()bb:TeleportToPlaceInstance(game.PlaceId,be,aV.lp)end)
+end)a8('discord','Copy Discord invite','',function()pcall(function()local bd=
+setclipboard or toclipboard if bd then bd'discord.gg/projectreal'end end)aV.
+notify('Discord','Copied discord.gg/projectreal')end)a8('xnotify',
 'Persistent notification (click X to dismiss)','<t>',{'xn'},function(bd)local be
 =bd[2]local bf=table.concat(bd,' ',3)if not be or be==''then aV.xnotify('Notice'
 ,'No message given')return end if bf==''then aV.xnotify('Notice',be)else aV.
@@ -16613,8 +16625,8 @@ function()local bd='roblox://placeId='..tostring(game.PlaceId)..
 ~=aV.lp then pcall(function()game:GetService'VoiceChatInternal':SubscribePause(
 be.UserId,true)end)end end end)a8('unmuteallvc','Unmute all voice chat','',{
 'umavc'},function()for bd,be in a7:GetPlayers()do pcall(function()game:
-GetService'VoiceChatInternal':SubscribePause(be.UserId,false)end)end end)local 
-function getBestListenPart(bd)if not bd then return nil end local be=bd:
+GetService'VoiceChatInternal':SubscribePause(be.UserId,false)end)end end)
+local function getBestListenPart(bd)if not bd then return nil end local be=bd:
 FindFirstChildOfClass'Humanoid'if be and be.RootPart then return be.RootPart end
 if bd.PrimaryPart then return bd.PrimaryPart end for bf,bg in{'HumanoidRootPart'
 ,'UpperTorso','Torso','Head'}do local bh=bd:FindFirstChild(bg)if bh and bh:IsA
@@ -16634,19 +16646,19 @@ notify('Listen','Listening to '..bf.DisplayName)end)a8('unlisten',
 local be=_G._aeVcSel or{}_G._aeVcSel=be _G._aeVcGain=tonumber(_G._aeVcGain)or 3
 _G._aeVcEnabled=_G._aeVcEnabled==true local function nvVcRef(bf)if bf==nil then
 return nil end if typeof(cloneref)=='function'then local bg,bh=pcall(cloneref,bf
-)if bg and bh~=nil then return bh end end return bf end local function 
+)if bg and bh~=nil then return bh end end return bf end local function
 nvVcFindInput(bf)if not bf then return nil end local function scan(bg)if not bg
 then return nil end local bh pcall(function()bh=bg:FindFirstChildWhichIsA(
 'AudioDeviceInput',true)end)if bh then return nvVcRef(bh)end return nil end
 local bg=scan(bf)if bg then return bg end local bh pcall(function()bh=bf.
-Character end)bg=scan(bh)if bg then return bg end return nil end local function 
+Character end)bg=scan(bh)if bg then return bg end return nil end local function
 nvVcUseAudioApi()local bf pcall(function()local bg=nvVcRef(game:GetService
 'VoiceChatService')if not bg then return end local bh=bg.UseAudioApi local bi=
 Enum.AudioApiRollout if bh==bi.Disabled then bf=false elseif bh==bi.Enabled then
 bf=true end end)return bf end local function nvVcAnyInput()local bf=false pcall(
 function()for bg,bh in a7:GetPlayers()do if nvVcFindInput(bh)then bf=true return
 end end end)return bf end local function nvVcPlaybackValue()local bf=math.clamp(
-tonumber(_G._aeVcGain)or 3,0.1,3)return math.clamp(bf*10,1,30)end local function 
+tonumber(_G._aeVcGain)or 3,0.1,3)return math.clamp(bf*10,1,30)end local function
 nvVcWritePlayback(bf,bg)if not bf then return false end return pcall(function()
 bf.VoiceChatVolume=bg end)end local function nvVcPlaybackWorks()local bf=false
 pcall(function()local bg=aV.lp if not bg then local bh=a7:GetPlayers()bg=bh[1]
@@ -16672,7 +16684,7 @@ plr.VoiceChatVolume=bh end end)end end local bg local function nvVcSyncPlayLoop(
 =true return end end end)if bh then if not bg then bg=a9.Heartbeat:Connect(
 function()local bi=nvVcPlaybackValue()for bj,bk in bd do if bk.mode=='playback'
 and bk.plr then pcall(function()bk.plr.VoiceChatVolume=bi end)end end end)end
-elseif bg then pcall(function()bg:Disconnect()end)bg=nil end end local function 
+elseif bg then pcall(function()bg:Disconnect()end)bg=nil end end local function
 nvVcBoostPlayer(bh)if not bh or bh==aV.lp then return false,'self'end nvVcClear(
 bh.UserId)pcall(function()game:GetService'VoiceChatInternal':SubscribePause(bh.
 UserId,false)end)local bi=nvVcFindInput(bh)local bj pcall(function()bj=a7.
@@ -16778,11 +16790,11 @@ string.lower(by.user or'')local bB=(bv=='')or string.find(bz,bv,1,true)or string
 .find(bA,bv,1,true)if by.row then by.row.Visible=bB and true or false if bB then
 bw=bw+1 end end end if bu then if#bt==0 then bu.Text=
 'No other players in this server'bu.Visible=true elseif bw==0 then bu.Text=
-'No matching players'bu.Visible=true else bu.Visible=false end end end local 
-function collectServerPlayers()local bv pcall(function()bv=a7 end)if not bv then
-pcall(function()bv=game:GetService'Players'end)end if not bv then return{}end
-local bw pcall(function()bw=aV.lp end)if not bw then pcall(function()bw=bv.
-LocalPlayer end)end local bx=0 pcall(function()if bw then bx=bw.UserId or 0 end
+'No matching players'bu.Visible=true else bu.Visible=false end end end
+local function collectServerPlayers()local bv pcall(function()bv=a7 end)if not
+bv then pcall(function()bv=game:GetService'Players'end)end if not bv then return
+{}end local bw pcall(function()bw=aV.lp end)if not bw then pcall(function()bw=bv
+.LocalPlayer end)end local bx=0 pcall(function()if bw then bx=bw.UserId or 0 end
 end)local by,bz={},{}local function add(bA)if not bA then return end local bB
 pcall(function()bB=bA.UserId end)if not bB or bB==0 or by[bB]then return end if
 bx~=0 and bB==bx then return end local bC=false pcall(function()if bw and bA==bw
@@ -16858,7 +16870,7 @@ local a8 local a9 local ba=game:GetService'HttpService'local function wpSave()
 pcall(function()if not isfolder'Aetheris'then makefolder'Aetheris'end writefile(
 a4,ba:JSONEncode(a5))end)end local function wpLoad()pcall(function()if not(
 isfile and isfile(a4))then return end local bb,bc=pcall(ba.JSONDecode,ba,
-readfile(a4))if bb and type(bc)=='table'then a5=bc end end)end local function 
+readfile(a4))if bb and type(bc)=='table'then a5=bc end end)end local function
 wpDistStr(bb)local bc=aE.lp.Character and aY(aE.lp.Character)if not bc then
 return'?m'end return tostring(math.round((bc.Position-bb).Magnitude))..'m'end
 local function wpDestroyVis(bb)local bc=a7[bb]if not bc then return end if bc.
@@ -17032,13 +17044,13 @@ end)a9=nil end local bc=aE.lp.Character if not bc then return end local bd=bc:
 FindFirstChildOfClass'Humanoid'local be=bc:FindFirstChild'HumanoidRootPart'or bc
 :FindFirstChild'Torso'if bd then pcall(function()bd:SetStateEnabled(Enum.
 HumanoidStateType.Freefall,true)end)end if be then local bf=be:FindFirstChild
-'_airwalkBV'if bf then pcall(function()bf:Destroy()end)end end end local 
-function airwalkFootOffset(bc,bd,be)local bf=0 if bc then local bg,bh=pcall(
-function()return bc.HipHeight end)if bg and type(bh)=='number'then bf=bh end end
-local bg=2 pcall(function()bg=bd.Size.Y end)local bh=1 pcall(function()bh=be.
-Size.Y end)return bf+(bg*0.5)+(bh*0.5)end local function ensureAirwalkPart()if
-a9 and a9.Parent then return a9 end if a9 then pcall(function()a9:Destroy()end)
-a9=nil end local bc=aW('Part',{Name='_aeAirwalk',Size=Vector3.new(12,1,12),
+'_airwalkBV'if bf then pcall(function()bf:Destroy()end)end end end
+local function airwalkFootOffset(bc,bd,be)local bf=0 if bc then local bg,bh=
+pcall(function()return bc.HipHeight end)if bg and type(bh)=='number'then bf=bh
+end end local bg=2 pcall(function()bg=bd.Size.Y end)local bh=1 pcall(function()
+bh=be.Size.Y end)return bf+(bg*0.5)+(bh*0.5)end local function ensureAirwalkPart
+()if a9 and a9.Parent then return a9 end if a9 then pcall(function()a9:Destroy()
+end)a9=nil end local bc=aW('Part',{Name='_aeAirwalk',Size=Vector3.new(12,1,12),
 Transparency=1,Anchored=true,CanCollide=true,CanQuery=false,CanTouch=false,
 CastShadow=false,Massless=true,Parent=workspace})a9=bc return bc end a_(
 'airwalk','Walk on air (Space to go up)','',{'aw'},function()if a5 then aE.
@@ -17182,7 +17194,7 @@ wait()aV.sFLY()end watchFlyDeath()local a8=_G._ae_profileRuntime if a8 and a8.
 drop then if _G._aeMove.FLYING then a8:set('fly',a8.activeArgs.fly or'')else a8:
 drop'fly'end end end)a4('noclip','Walk through walls','',{'nc'},function()_G.
 _aeMove.setNoclip('user',true)end)a4('unnoclip','Restore collision','',{'unc',
-'clip'},function()_G._aeMove.setNoclip('user',false)end)do local function 
+'clip'},function()_G._aeMove.setNoclip('user',false)end)do local function
 infJumpStopState()pcall(function()if aE.infJumpStateConn then aE.
 infJumpStateConn:Disconnect()end end)aE.infJumpStateConn=nil pcall(function()if
 aE.infJumpCharConn then aE.infJumpCharConn:Disconnect()end end)aE.
@@ -17198,13 +17210,13 @@ HumanoidStateType.Jumping)end)return end local a9=false pcall(function()local ba
 HumanoidStateType.Landed or ba==Enum.HumanoidStateType.Running or ba==Enum.
 HumanoidStateType.RunningNoPhysics or ba==Enum.HumanoidStateType.Climbing or(
 tick()-(aE.infJumpLastLand or 0))<0.12 end)if a9 then pcall(function()a8:
-ChangeState(Enum.HumanoidStateType.Jumping)end)end end local function 
+ChangeState(Enum.HumanoidStateType.Jumping)end)end end local function
 startInfJump()pcall(function()if aE.infJumpConn then aE.infJumpConn:Disconnect()
 end end)infJumpStopState()infJumpBindState(aV.lp.Character and aV.lp.Character:
 FindFirstChildOfClass'Humanoid')aE.infJumpCharConn=aV.lp.CharacterAdded:Connect(
 function(a8)task.defer(function()if not aE.infJumpConn then return end
 infJumpBindState(a8 and a8:FindFirstChildOfClass'Humanoid')end)end)aE.
-infJumpConn=a7.JumpRequest:Connect(function()infJumpTry()end)end local function 
+infJumpConn=a7.JumpRequest:Connect(function()infJumpTry()end)end local function
 stopInfJump()pcall(function()if aE.infJumpConn then aE.infJumpConn:Disconnect()
 end end)aE.infJumpConn=nil infJumpStopState()if _G._aeInfJumpSetEnable then
 pcall(_G._aeInfJumpSetEnable,false,false)end end _initInfJumpPanel=function()if
@@ -17248,16 +17260,16 @@ function()local bi=bh and bh:FindFirstChild'Animate'if not bi then return end bi
 .Disabled=true task.defer(function()pcall(function()if bi and bi.Parent then bi.
 Disabled=false end end)end)end)end local function swRestoreAnims(bh)pcall(
 function()for bi,bj in be do if bj.anim and bj.anim.Parent then bj.anim.
-AnimationId=bj.id end end end)be={}if bh then swBounceAnimate(bh)end end local 
-function swStopLocomotion(bh)pcall(function()local bi=bh:FindFirstChildOfClass
-'Animator'or bh for bj,bk in bi:GetPlayingAnimationTracks()do if bk~=bd then
-local bl=string.lower(tostring(bk.Name))if bl:find('walk',1,true)or bl:find(
-'run',1,true)then pcall(function()bk:Stop(0)end)end end end end)end local 
-function swApplyRunAnims(bh,bi)swRestoreAnims(nil)local bj=swRunIdFor(bh,bi)
-pcall(function()local bk=bh and bh:FindFirstChild'Animate'if not bk then return
-end for bl,bm in{'walk','run'}do local bn=bk:FindFirstChild(bm)if bn then for bo
-,bp in bn:GetDescendants()do if bp:IsA'Animation'then be[#be+1]={anim=bp,id=bp.
-AnimationId}bp.AnimationId=bj end end end end end)swStopLocomotion(bi)
+AnimationId=bj.id end end end)be={}if bh then swBounceAnimate(bh)end end
+local function swStopLocomotion(bh)pcall(function()local bi=bh:
+FindFirstChildOfClass'Animator'or bh for bj,bk in bi:GetPlayingAnimationTracks()
+do if bk~=bd then local bl=string.lower(tostring(bk.Name))if bl:find('walk',1,
+true)or bl:find('run',1,true)then pcall(function()bk:Stop(0)end)end end end end)
+end local function swApplyRunAnims(bh,bi)swRestoreAnims(nil)local bj=swRunIdFor(
+bh,bi)pcall(function()local bk=bh and bh:FindFirstChild'Animate'if not bk then
+return end for bl,bm in{'walk','run'}do local bn=bk:FindFirstChild(bm)if bn then
+for bo,bp in bn:GetDescendants()do if bp:IsA'Animation'then be[#be+1]={anim=bp,
+id=bp.AnimationId}bp.AnimationId=bj end end end end end)swStopLocomotion(bi)
 swBounceAnimate(bh)end local function swPlayRun(bh,bi)if bd and bd.IsPlaying
 then pcall(function()bd:AdjustSpeed(1)end)return end local bj=swRunIdFor(bh,bi)
 pcall(function()local bk=bi:FindFirstChildOfClass'Animator'or bi local bl=aZ(
@@ -17510,7 +17522,7 @@ Character and aV.lp.Character:FindFirstChildOfClass'Humanoid'if bc then for bd,
 be in bc:GetPlayingAnimationTracks()do be:Stop()end end aV.notify('Anim',
 'Stopped')end)end a4('sit','Make your character sit','',function()local ba=aV.lp
 .Character and aV.lp.Character:FindFirstChildOfClass'Humanoid'if ba then ba.Sit=
-true end aV.notify('Sit','Sitting')end)do local ba={on=false}local function 
+true end aV.notify('Sit','Sitting')end)do local ba={on=false}local function
 stopDrift(bb)ba.on=false if ba.hb then pcall(function()ba.hb:Disconnect()end)ba.
 hb=nil end if ba.died then pcall(function()ba.died:Disconnect()end)ba.died=nil
 end if ba.charAdded then pcall(function()ba.charAdded:Disconnect()end)ba.
@@ -17572,8 +17584,8 @@ Parent=workspace bc=bc+1 end end end aV.notify('DropHats','Dropped '..bc)end)a4(
 GetChildren()do if bd:IsA'Shirt'or bd:IsA'Pants'or bd:IsA'ShirtGraphic'then bd:
 Destroy()end end aV.notify('Naked','Clothing removed')end)local function doNPC(
 bb)_G._npcControl.enabled=bb if not bb then if _G._npcControl.conn then _G.
-_npcControl.conn:Disconnect()_G._npcControl.conn=nil end return end local 
-function moveToRandom()local bc=aV.lp.Character local bd=bc and bc:
+_npcControl.conn:Disconnect()_G._npcControl.conn=nil end return end
+local function moveToRandom()local bc=aV.lp.Character local bd=bc and bc:
 FindFirstChildOfClass'Humanoid'local be=bc and bc:FindFirstChild
 'HumanoidRootPart'if not(bc and bd and be)then return end local bf=Vector3.new(
 math.random(-30,30),0,math.random(-30,30))local bg=be.Position+bf _G._npcControl
@@ -17599,14 +17611,14 @@ function()doNPC(false)aV.notify('NPC','Stopped acting like an NPC')end)a4(
 'stopnpc','Stop acting like an NPC','',function()doNPC(false)aV.notify('NPC',
 'Stopped acting like an NPC')end)do local bb local bc local function wallTpFlat(
 bd)if typeof(bd)~='Vector3'then return nil end bd=Vector3.new(bd.X,0,bd.Z)if bd.
-Magnitude<=0.05 then return nil end return bd.Unit end local function 
+Magnitude<=0.05 then return nil end return bd.Unit end local function
 wallTpHumModel(bd)if not(bd and typeof(bd)=='Instance')then return nil end local
 be=bd while be and be~=workspace do if be:IsA'Model'and be:FindFirstChildOfClass
-'Humanoid'then return be end be=be.Parent end return nil end local function 
+'Humanoid'then return be end be=be.Parent end return nil end local function
 wallTpValidPart(bd,be)if not(bd and bd:IsA'BasePart')then return false end if be
 and bd:IsDescendantOf(be)then return false end local bf,bg=pcall(function()
 return bd.CanCollide end)if not bf or bg~=true then return false end if
-wallTpHumModel(bd)then return false end return true end local function 
+wallTpHumModel(bd)then return false end return true end local function
 wallTpStop(bd)if bb then bb:Disconnect()bb=nil end bc=nil if not bd then aV.
 notify('WallTP','Disabled')end end a4('walltp','Toggle wall top teleport','',{
 'wtp'},function()if bb then wallTpStop()local bd=_G._ae_profileRuntime if bd and
@@ -17791,17 +17803,17 @@ if aE.hsConn2 then aE.hsConn2:Disconnect()aE.hsConn2=nil end aE.hsTarget=nil
 local a5=aE.lp.Character and aE.lp.Character:FindFirstChildOfClass'Humanoid'if
 a5 then a5.Sit=false end end local function stopBackpack()if aE.bpConn2 then aE.
 bpConn2:Disconnect()aE.bpConn2=nil end local a5=aE.lp.Character and aE.lp.
-Character:FindFirstChildOfClass'Humanoid'if a5 then a5.Sit=false end end local 
-function stopWeldRide(a5,a7,a8)_G[a5]=false pcall(function()if _G[a7]then _G[a7]
-:Disconnect()end end)pcall(function()if _G[a8]then _G[a8]:Disconnect()end end)_G
-[a7]=nil _G[a8]=nil pcall(function()local a9=aY(aE.lp.Character)if a9 and a9.
-Parent and typeof(sethiddenproperty)=='function'then _G._ae_setRepRoot(a9,nil)
-end end)local a9=aE.lp.Character and aE.lp.Character:FindFirstChildOfClass
+Character:FindFirstChildOfClass'Humanoid'if a5 then a5.Sit=false end end
+local function stopWeldRide(a5,a7,a8)_G[a5]=false pcall(function()if _G[a7]then
+_G[a7]:Disconnect()end end)pcall(function()if _G[a8]then _G[a8]:Disconnect()end
+end)_G[a7]=nil _G[a8]=nil pcall(function()local a9=aY(aE.lp.Character)if a9 and
+a9.Parent and typeof(sethiddenproperty)=='function'then _G._ae_setRepRoot(a9,nil
+)end end)local a9=aE.lp.Character and aE.lp.Character:FindFirstChildOfClass
 'Humanoid'if a9 then a9.Sit=false end end local function stopHeadsit2()_G.
-_aeHS2Target=nil stopWeldRide('_aeHS2','_aeHS2phys','_aeHS2follow')end local 
-function stopBackpack2()stopWeldRide('_aeBP2','_aeBP2phys','_aeBP2follow')end
-a_('headsit',"Sit on player's head",'<p>',{'hs'},function(a5)local a7=aX(a5[2])
-if#a7==0 then return end local a8=a7[1]if a8==aE.lp then aE.notify('Chat',
+_aeHS2Target=nil stopWeldRide('_aeHS2','_aeHS2phys','_aeHS2follow')end
+local function stopBackpack2()stopWeldRide('_aeBP2','_aeBP2phys','_aeBP2follow')
+end a_('headsit',"Sit on player's head",'<p>',{'hs'},function(a5)local a7=aX(a5[
+2])if#a7==0 then return end local a8=a7[1]if a8==aE.lp then aE.notify('Chat',
 'Cannot target yourself.')return end if aE.hsConn2 then aE.hsConn2:Disconnect()
 end local a9=aE.lp.Character and aE.lp.Character:FindFirstChildOfClass'Humanoid'
 if a9 then a9.Sit=true end aE.hsConn2=a0.Heartbeat:Connect(function()local ba=a9
@@ -17972,8 +17984,8 @@ FindFirstChildOfClass'Humanoid'if a4 then a4.AutoRotate=true end end)a_(
 aD.stareNearConn:Disconnect()aD.stareNearConn=nil end local a4=aE.lp.Character
 and aE.lp.Character:FindFirstChildOfClass'Humanoid'if a4 then a4.AutoRotate=
 false end local function getClosest()local a5=aE.lp.Character if not(a5 and aY(
-a5))then return nil end local a7,a8=math.huge local a9=aY(a5).Position for ba,bb
-in aZ:GetPlayers()do if bb~=aE.lp and bb.Character and aY(bb.Character)then
+a5))then return nil end local a7,a8=(math.huge)local a9=aY(a5).Position for ba,
+bb in aZ:GetPlayers()do if bb~=aE.lp and bb.Character and aY(bb.Character)then
 local bc=(aY(bb.Character).Position-a9).Magnitude if bc<a7 then a7=bc a8=bb end
 end end return a8 end aD.stareNearConn=a0.RenderStepped:Connect(function()local
 a5=aE.lp.Character if not(a5 and aY(a5))then return end local a7=getClosest()if
@@ -18008,7 +18020,7 @@ Anchored=true,CanCollide=true,Transparency=1,Parent=workspace})aD.headstandParts
 then local bg=aY(a8)bg.CFrame=aY(bf).CFrame*CFrame.new(0,4.6,0.4)for bh,bi in be
 do if aD.headstandParts[bh]then aD.headstandParts[bh].CFrame=bg.CFrame*bi.offset
 end end else stopHeadstand()end end)return end)a_('unheadstand','Stop headstand'
-,'',{'uhst'},function()stopHeadstand()end)end do local function 
+,'',{'uhst'},function()stopHeadstand()end)end do local function
 clearHeadstand2Parts()local a4=_G._aeHS2st pcall(function()if a4.conn then a4.
 conn:Disconnect()end end)pcall(function()if a4.diedConn then a4.diedConn:
 Disconnect()end end)pcall(function()if a4.jumpConn then a4.jumpConn:Disconnect()
@@ -18121,7 +18133,7 @@ and bb:FindFirstChild'Head'end a_('loopfling','Loop fling a player','<p>',{'lfl'
 not bg or not bg.Parent then return end local bh=getPlrHumLocal(bg)local bi=
 getRootLocal(bg)if not bh or not bi or bh.Health<=0 then return end return bg,bh
 ,bi end local function waitAlive()local bg,bh,bi=alive()while a9 and be==a8 and
-not bg do task.wait(0.1)bg,bh,bi=alive()end return bg,bh,bi end local function 
+not bg do task.wait(0.1)bg,bh,bi=alive()end return bg,bh,bi end local function
 startsWith(bg,bh)bg=tostring(bg or''):lower()bh=tostring(bh or''):lower()return
 bh~=''and bg:sub(1,#bh)==bh end local function GetPlayer(bg)bg=tostring(bg or'')
 :lower()if bg=='all'or bg=='others'then bf=true return end if bg=='random'then
@@ -18172,9 +18184,9 @@ for a8,a9 in _G._timestopConns do pcall(function()a9:Disconnect()end)end _G.
 _timestopConns={}for a8,a9 in aZ:GetPlayers()do if a9~=aE.lp and a9.Character
 then for ba,bb in a9.Character:GetDescendants()do pcall(function()if bb:IsA
 'BasePart'then bb.Anchored=false end end)end end end aE.notify('Timestop',
-'Time resumed')end)do local a8 local a9 local ba local bb local bc={}local 
-function cleanSuck()a8=nil if bb then pcall(function()bb:Stop()end)end if a9
-then pcall(function()a9:Destroy()end)end if ba then pcall(function()ba:
+'Time resumed')end)do local a8 local a9 local ba local bb local bc={}
+local function cleanSuck()a8=nil if bb then pcall(function()bb:Stop()end)end if
+a9 then pcall(function()a9:Destroy()end)end if ba then pcall(function()ba:
 Disconnect()end)end for bd,be in bc do pcall(function()be:Destroy()end)end bc={}
 end a_('suck','Suck a player','<p> <n>',{'sc'},function(bd)cleanSuck()local be=
 bd[2]local bf=tonumber(bd[3])if not be then aE.notify('Suck',
@@ -18519,77 +18531,78 @@ then _G._aeFreecamInput.SetSpeed(bb)end end)end)a3('fcspeed',
 'Set freecam nav speed','<n>',function(ba)local bb=tonumber(ba[2])if not bb then
 return end pcall(function()if _G._aeFreecamInput then _G._aeFreecamInput.
 SetSpeed(bb)end end)end)do local ba={enabled=false,folder=nil,grid={},loopGen=0,
-kind='default',material=Enum.Material.SmoothPlastic,textureId='',studs=8}local 
-function ibpClearFace(bb)if not bb then return end for bc,bd in bb:GetChildren()
-do if bd:IsA'Texture'or bd:IsA'Decal'then pcall(function()bd:Destroy()end)end
-end pcall(function()if bb.TextureID~=nil then bb.TextureID=''end end)end local 
-function ibpApplyToPart(bb)if not bb then return end ibpClearFace(bb)if ba.kind
-=='material'and ba.material then pcall(function()bb.Material=ba.material end)
-pcall(function()bb.Color=Color3.fromRGB(255,255,255)end)pcall(function()bb.
-Transparency=0 end)elseif ba.kind=='texture'and type(ba.textureId)=='string'and
-ba.textureId~=''then pcall(function()bb.Material=Enum.Material.SmoothPlastic end
-)pcall(function()bb.Color=Color3.fromRGB(255,255,255)end)pcall(function()bb.
-Transparency=0 end)local bc=tonumber(ba.studs)or 8 local function addTex(bd)
-pcall(function()aX('Texture',{Name='AEIbpTexture',Texture=ba.textureId,Face=bd,
-StudsPerTileU=bc,StudsPerTileV=bc,Parent=bb})end)end addTex(Enum.NormalId.Top)
-addTex(Enum.NormalId.Bottom)else pcall(function()bb.Material=Enum.Material.
-SmoothPlastic end)pcall(function()bb.Color=Color3.fromRGB(40,40,50)end)pcall(
-function()bb.Transparency=0.5 end)end end local function ibpApplyAll()for bb,bc
-in ba.grid do if bc and bc.Parent then ibpApplyToPart(bc)end end end local 
-function ibpFloorY(bb)local bc=RaycastParams.new()bc.FilterType=Enum.
-RaycastFilterType.Exclude bc.RespectCanCollide=true local bd={}if ba.folder then
-bd[#bd+1]=ba.folder end for be,bf in a2:GetPlayers()do if bf.Character then bd[#
-bd+1]=bf.Character end end local be=_G._reanimAPI local bf=be and be.
-get_real_character and be.get_real_character()if typeof(bf)=='Instance'then bd[#
-bd+1]=bf end local bg,bh=bb.Position for bi=1,6 do bc.FilterDescendantsInstances
-=bd local bj=workspace:Raycast(bg,Vector3.new(0,-2E3,0),bc)if not bj then break
-end bh=bh or bj.Position.Y local bk=bj.Instance if bk:IsA'Terrain'or(bk.Size.X>=
-40 and bk.Size.Z>=40)then return bj.Position.Y end bd[#bd+1]=bk bg=bj.Position
-end if bh then return bh end local bi=bb.Parent and bb.Parent:
-FindFirstChildOfClass'Humanoid'local bj=bi and bi.HipHeight>0 and bi.HipHeight
-or 2 return bb.Position.Y-bb.Size.Y/2-bj end local function ibpSpawnTiles()local
-bb=aV.lp.Character local bc=bb and(bb:FindFirstChild'HumanoidRootPart'or(a_ and
-a_(bb)))if not(ba.folder and ba.folder.Parent and bc)then return end if not ba.
-top then local bd,be=pcall(ibpFloorY,bc)ba.top=(bd and type(be)=='number')and be
--0.05 or-1 end local bd=bc.Position local be=2000 for bf=-1,1 do for bg=-1,1 do
-local bh=math.floor(bd.X/be)*be+bf*be local bi=math.floor(bd.Z/be)*be+bg*be
-local bj=bh..','..bi if not ba.grid[bj]then local bk=aX('Part',{Name=
-'AEBaseplate',Size=Vector3.new(be,4,be),Anchored=true,CanCollide=true,Position=
-Vector3.new(bh,ba.top-2,bi),Parent=ba.folder})ba.grid[bj]=bk ibpApplyToPart(bk)
-end end end end local function ibpStop()ba.loopGen=ba.loopGen+1 ba.enabled=false
-if ba.folder then pcall(function()ba.folder:Destroy()end)end ba.folder=nil ba.
-grid={}ba.top=nil end local function ibpStart()if not ba.folder or not ba.folder
-.Parent then local bb=aX('Folder',{Name='AEBaseplates',Parent=workspace})ba.
-folder=bb ba.grid={}end ba.enabled=true ibpSpawnTiles()ba.loopGen=ba.loopGen+1
-local bb=ba.loopGen task.spawn(function()while bb==ba.loopGen and ba.folder and
-ba.folder.Parent do ibpSpawnTiles()task.wait(2)end end)end local function 
-ibpLoadUrlAsset(bb)bb=tostring(bb or'')local bc='Aetheris/ibp'local bd=0 for be=
-1,#bb do bd=(bd*33+string.byte(bb,be))%2147483647 end local be=bb:gsub('%?.*$',
-''):gsub('#.*$','')local bf=string.lower(be:match'%.([%a%d]+)$'or'png')if not({
-png=true,jpg=true,jpeg=true,webp=true,gif=true,bmp=true})[bf]then bf='png'end
-local bg=bc..'/ibp_'..tostring(bd)..'.'..bf pcall(function()if type(isfolder)==
-'function'and type(makefolder)=='function'then if not isfolder'Aetheris'then
-makefolder'Aetheris'end if not isfolder(bc)then makefolder(bc)end end end)local
-bh=(type(getcustomasset)=='function'and getcustomasset)or(type(getsynasset)==
-'function'and getsynasset)if type(isfile)=='function'and type(bh)=='function'
-then local bi,bj=pcall(isfile,bg)if bi and bj then local bk,bl=pcall(bh,bg)if bk
-and type(bl)=='string'and bl~=''then return bl end end end if type(bh)==
-'function'then local bi,bj=pcall(bh,bb)if bi and type(bj)=='string'and bj~=''
-then return bj end end local bi if type(aV._aeHttpGet)=='function'then bi=aV.
-_aeHttpGet(bb,{minLen=64,retries=2,retryDelay=0.5})end if type(bi)~='string'or#
-bi<64 then local bj,bk=pcall(function()return game:HttpGet(bb,true)end)if not(bj
-and type(bk)=='string'and#bk>64)then bj,bk=pcall(function()return game:HttpGet(
-bb)end)end if bj then bi=bk end end if type(bi)=='string'and#bi>64 and type(
-writefile)=='function'then pcall(function()writefile(bg,bi)end)if type(bh)==
-'function'then local bj,bk=pcall(bh,bg)if bj and type(bk)=='string'and bk~=''
-then return bk end end end return nil end local function ibpGithubRaw(bb)local
-bc,bd,be=string.match(bb,'^https://github%.com/([^/]+)/([^/]+)/blob/(.+)$')if bc
-and bd and be then return'https://raw.githubusercontent.com/'..bc..'/'..bd..'/'
-..be end return bb end local function ibpLooksLikeImageUrl(bb)bb=string.lower(
-tostring(bb or''))if bb:find'^https?://'then if bb:find'%.png'or bb:find
-'%.jpe?g'or bb:find'%.webp'or bb:find'%.gif'or bb:find'%.bmp'then return true
-end if bb:find'raw.githubusercontent'or bb:find'jsdelivr'or bb:find'imgur'or bb:
-find'discordapp'or bb:find'discord.com'then return true end end return false end
+kind='default',material=Enum.Material.SmoothPlastic,textureId='',studs=8}
+local function ibpClearFace(bb)if not bb then return end for bc,bd in bb:
+GetChildren()do if bd:IsA'Texture'or bd:IsA'Decal'then pcall(function()bd:
+Destroy()end)end end pcall(function()if bb.TextureID~=nil then bb.TextureID=''
+end end)end local function ibpApplyToPart(bb)if not bb then return end
+ibpClearFace(bb)if ba.kind=='material'and ba.material then pcall(function()bb.
+Material=ba.material end)pcall(function()bb.Color=Color3.fromRGB(255,255,255)end
+)pcall(function()bb.Transparency=0 end)elseif ba.kind=='texture'and type(ba.
+textureId)=='string'and ba.textureId~=''then pcall(function()bb.Material=Enum.
+Material.SmoothPlastic end)pcall(function()bb.Color=Color3.fromRGB(255,255,255)
+end)pcall(function()bb.Transparency=0 end)local bc=tonumber(ba.studs)or 8
+local function addTex(bd)pcall(function()aX('Texture',{Name='AEIbpTexture',
+Texture=ba.textureId,Face=bd,StudsPerTileU=bc,StudsPerTileV=bc,Parent=bb})end)
+end addTex(Enum.NormalId.Top)addTex(Enum.NormalId.Bottom)else pcall(function()bb
+.Material=Enum.Material.SmoothPlastic end)pcall(function()bb.Color=Color3.
+fromRGB(40,40,50)end)pcall(function()bb.Transparency=0.5 end)end end
+local function ibpApplyAll()for bb,bc in ba.grid do if bc and bc.Parent then
+ibpApplyToPart(bc)end end end local function ibpFloorY(bb)local bc=RaycastParams
+.new()bc.FilterType=Enum.RaycastFilterType.Exclude bc.RespectCanCollide=true
+local bd={}if ba.folder then bd[#bd+1]=ba.folder end for be,bf in a2:GetPlayers(
+)do if bf.Character then bd[#bd+1]=bf.Character end end local be=_G._reanimAPI
+local bf=be and be.get_real_character and be.get_real_character()if typeof(bf)==
+'Instance'then bd[#bd+1]=bf end local bg,bh=(bb.Position)for bi=1,6 do bc.
+FilterDescendantsInstances=bd local bj=workspace:Raycast(bg,Vector3.new(0,-2E3,0
+),bc)if not bj then break end bh=bh or bj.Position.Y local bk=bj.Instance if bk:
+IsA'Terrain'or(bk.Size.X>=40 and bk.Size.Z>=40)then return bj.Position.Y end bd[
+#bd+1]=bk bg=bj.Position end if bh then return bh end local bi=bb.Parent and bb.
+Parent:FindFirstChildOfClass'Humanoid'local bj=bi and bi.HipHeight>0 and bi.
+HipHeight or 2 return bb.Position.Y-bb.Size.Y/2-bj end local function
+ibpSpawnTiles()local bb=aV.lp.Character local bc=bb and(bb:FindFirstChild
+'HumanoidRootPart'or(a_ and a_(bb)))if not(ba.folder and ba.folder.Parent and bc
+)then return end if not ba.top then local bd,be=pcall(ibpFloorY,bc)ba.top=(bd
+and type(be)=='number')and be-0.05 or-1 end local bd=bc.Position local be=2000
+for bf=-1,1 do for bg=-1,1 do local bh=math.floor(bd.X/be)*be+bf*be local bi=
+math.floor(bd.Z/be)*be+bg*be local bj=bh..','..bi if not ba.grid[bj]then local
+bk=aX('Part',{Name='AEBaseplate',Size=Vector3.new(be,4,be),Anchored=true,
+CanCollide=true,Position=Vector3.new(bh,ba.top-2,bi),Parent=ba.folder})ba.grid[
+bj]=bk ibpApplyToPart(bk)end end end end local function ibpStop()ba.loopGen=ba.
+loopGen+1 ba.enabled=false if ba.folder then pcall(function()ba.folder:Destroy()
+end)end ba.folder=nil ba.grid={}ba.top=nil end local function ibpStart()if not
+ba.folder or not ba.folder.Parent then local bb=aX('Folder',{Name='AEBaseplates'
+,Parent=workspace})ba.folder=bb ba.grid={}end ba.enabled=true ibpSpawnTiles()ba.
+loopGen=ba.loopGen+1 local bb=ba.loopGen task.spawn(function()while bb==ba.
+loopGen and ba.folder and ba.folder.Parent do ibpSpawnTiles()task.wait(2)end end
+)end local function ibpLoadUrlAsset(bb)bb=tostring(bb or'')local bc=
+'Aetheris/ibp'local bd=0 for be=1,#bb do bd=(bd*33+string.byte(bb,be))%
+2147483647 end local be=bb:gsub('%?.*$',''):gsub('#.*$','')local bf=string.
+lower(be:match'%.([%a%d]+)$'or'png')if not({png=true,jpg=true,jpeg=true,webp=
+true,gif=true,bmp=true})[bf]then bf='png'end local bg=bc..'/ibp_'..tostring(bd)
+..'.'..bf pcall(function()if type(isfolder)=='function'and type(makefolder)==
+'function'then if not isfolder'Aetheris'then makefolder'Aetheris'end if not
+isfolder(bc)then makefolder(bc)end end end)local bh=(type(getcustomasset)==
+'function'and getcustomasset)or(type(getsynasset)=='function'and getsynasset)if
+type(isfile)=='function'and type(bh)=='function'then local bi,bj=pcall(isfile,bg
+)if bi and bj then local bk,bl=pcall(bh,bg)if bk and type(bl)=='string'and bl~=
+''then return bl end end end if type(bh)=='function'then local bi,bj=pcall(bh,bb
+)if bi and type(bj)=='string'and bj~=''then return bj end end local bi if type(
+aV._aeHttpGet)=='function'then bi=aV._aeHttpGet(bb,{minLen=64,retries=2,
+retryDelay=0.5})end if type(bi)~='string'or#bi<64 then local bj,bk=pcall(
+function()return game:HttpGet(bb,true)end)if not(bj and type(bk)=='string'and#bk
+>64)then bj,bk=pcall(function()return game:HttpGet(bb)end)end if bj then bi=bk
+end end if type(bi)=='string'and#bi>64 and type(writefile)=='function'then
+pcall(function()writefile(bg,bi)end)if type(bh)=='function'then local bj,bk=
+pcall(bh,bg)if bj and type(bk)=='string'and bk~=''then return bk end end end
+return nil end local function ibpGithubRaw(bb)local bc,bd,be=string.match(bb,
+'^https://github%.com/([^/]+)/([^/]+)/blob/(.+)$')if bc and bd and be then
+return'https://raw.githubusercontent.com/'..bc..'/'..bd..'/'..be end return bb
+end local function ibpLooksLikeImageUrl(bb)bb=string.lower(tostring(bb or''))if
+bb:find'^https?://'then if bb:find'%.png'or bb:find'%.jpe?g'or bb:find'%.webp'or
+bb:find'%.gif'or bb:find'%.bmp'then return true end if bb:find
+'raw.githubusercontent'or bb:find'jsdelivr'or bb:find'imgur'or bb:find
+'discordapp'or bb:find'discord.com'then return true end end return false end
 local function ibpResolveInput(bb)local bc=tostring(bb or''):match'^%s*(.-)%s*$'
 or''if bc==''then return nil,'empty'end if bc:find'^rbxasset'or bc:find
 '^rbxthumb'then return bc,'asset'end local bd=ibpGithubRaw(bc)if bd~=bc then bc=
@@ -18722,8 +18735,8 @@ shaderAtmoBaseline=nil local bb={'Brightness','ClockTime','ShadowSoftness',
 'ExposureCompensation','FogColor','FogEnd','FogStart','Ambient','OutdoorAmbient'
 ,'ColorShift_Bottom','ColorShift_Top'}local bc={{class='BloomEffect',name=
 '_AEBloom'},{class='ColorCorrectionEffect',name='_AEColor'},{class=
-'SunRaysEffect',name='_AESunRays'},{class='BlurEffect',name='_AEBlur'}}local 
-function _shaderLightingProps()local bd=aE.shaderCfg return{Brightness=bd.
+'SunRaysEffect',name='_AESunRays'},{class='BlurEffect',name='_AEBlur'}}
+local function _shaderLightingProps()local bd=aE.shaderCfg return{Brightness=bd.
 brightness,ClockTime=bd.clockTime,ShadowSoftness=0,ExposureCompensation=bd.
 exposure,FogColor=Color3.fromRGB(94,76,106),FogEnd=bd.fogEnd,FogStart=0,Ambient=
 Color3.fromRGB(59,33,27),OutdoorAmbient=Color3.fromRGB(34,0,49),
@@ -18733,7 +18746,7 @@ ColorShift_Bottom=Color3.fromRGB(11,0,20),ColorShift_Top=Color3.fromRGB(240,127,
 {class='ColorCorrectionEffect',name='_AEColor',props={Saturation=bd.sat,
 Brightness=-4E-2,Contrast=bd.contrast,TintColor=Color3.fromRGB(255,224,210)}},{
 class='SunRaysEffect',name='_AESunRays',props={Intensity=0.06,Spread=0.5}},{
-class='BlurEffect',name='_AEBlur',props={Size=bd.blur}}}end local function 
+class='BlurEffect',name='_AEBlur',props={Size=bd.blur}}}end local function
 _shaderEnsureAtmosphere()local bd=ba:FindFirstChildOfClass'Atmosphere'if bd then
 return bd end bd=aX('Atmosphere',{Name='_AEAtmosphere',Parent=ba})aE.
 shaderAtmoCreated=true return bd end local function _shaderApply()local bd=
@@ -18756,13 +18769,13 @@ then aE.shaderBaseline={}for bd,be in bb do pcall(function()aE.shaderBaseline[be
 ]=ba[be]end)end local bd=ba:FindFirstChildOfClass'Atmosphere'if bd then aE.
 shaderAtmoBaseline={existed=true,Density=bd.Density,Haze=bd.Haze,Glare=bd.Glare,
 Offset=bd.Offset,Color=bd.Color,Decay=bd.Decay}else aE.shaderAtmoBaseline={
-existed=false}end end aE.shaderEnabled=true _shaderApply()end local function 
+existed=false}end end aE.shaderEnabled=true _shaderApply()end local function
 _shaderDisable()aE.shaderEnabled=false for bd,be in aE.shaderBaseline do pcall(
-function()ba[bd]=be end)end aE.shaderBaseline={}_shaderRemove()end local 
-function _initShadersPanel()if _G._shadersPanel then return end local bd=56
-local be=4 local bf={{label='Time',key='clockTime',min=0,max=240,scale=0.1,fmt=
-'%.1f'},{label='Bright',key='brightness',min=0,max=80,scale=0.1,fmt='%.1f'},{
-label='Exposure',key='exposure',min=-30,max=30,scale=0.1,fmt='%.1f'},{label=
+function()ba[bd]=be end)end aE.shaderBaseline={}_shaderRemove()end
+local function _initShadersPanel()if _G._shadersPanel then return end local bd=
+56 local be=4 local bf={{label='Time',key='clockTime',min=0,max=240,scale=0.1,
+fmt='%.1f'},{label='Bright',key='brightness',min=0,max=80,scale=0.1,fmt='%.1f'},
+{label='Exposure',key='exposure',min=-30,max=30,scale=0.1,fmt='%.1f'},{label=
 'Fog',key='fogEnd',min=1,max=80,scale=100,fmt='%.0f'},{label='Density',key=
 'density',min=0,max=100,scale=0.01,fmt='%.2f'},{label='Haze',key='haze',min=0,
 max=100,scale=0.1,fmt='%.1f'},{label='Glare',key='glare',min=0,max=100,scale=0.1
@@ -18879,27 +18892,27 @@ bf))aV.notify('Age',bd.Name..': '..be..' days ('..bg..')')end end)a3('volume',
 'Set master volume (0-10)','<n>',function(ba)local bb=tonumber(ba[2])if not bb
 or bb<0 or bb>10 then aV.notify('Volume','Enter a number 0 to 10')return end
 local bc=UserSettings()bc:GetService'UserGameSettings'.MasterVolume=bb/10 aV.
-notify('Volume','Set to '..bb)end)do local ba={}local bb={}local function 
+notify('Volume','Set to '..bb)end)do local ba={}local bb={}local function
 applyUnlockCam()aV.lp.CameraMode=Enum.CameraMode.Classic aV.lp.
-CameraMinZoomDistance=0.5 aV.lp.CameraMaxZoomDistance=math.huge end local 
-function startUnlockCam()if bb[1]then aV.notify('UnlockCam','Already active')
-return end ba.mode=aV.lp.CameraMode ba.max=aV.lp.CameraMaxZoomDistance ba.min=aV
-.lp.CameraMinZoomDistance applyUnlockCam()bb[1]=aV.lp:GetPropertyChangedSignal
-'CameraMode':Connect(function()if aV.lp.CameraMode==Enum.CameraMode.
-LockFirstPerson then aV.lp.CameraMode=Enum.CameraMode.Classic end end)bb[2]=aV.
-lp:GetPropertyChangedSignal'CameraMaxZoomDistance':Connect(function()if aV.lp.
-CameraMaxZoomDistance~=math.huge then aV.lp.CameraMaxZoomDistance=math.huge end
-end)bb[3]=aV.lp:GetPropertyChangedSignal'CameraMinZoomDistance':Connect(function
-()if aV.lp.CameraMinZoomDistance~=0.5 then aV.lp.CameraMinZoomDistance=0.5 end
-end)bb[4]=aV.lp.CharacterAdded:Connect(function()task.wait(0.1)if bb[1]then
-applyUnlockCam()end end)aV.notify('UnlockCam','Enabled')end local function 
-stopUnlockCam()for bc,bd in bb do bd:Disconnect()bb[bc]=nil end if ba.mode then
-aV.lp.CameraMode=ba.mode end if ba.max then aV.lp.CameraMaxZoomDistance=ba.max
-end if ba.min then aV.lp.CameraMinZoomDistance=ba.min end ba={}aV.notify(
-'UnlockCam','Disabled')end a3('unlockcam',
-'Bypass forced first person and zoom limits','',{'unlockcamera'},function()
-startUnlockCam()end)a3('ununlockcam','Stop unlock camera','',{'uuc'},function()
-stopUnlockCam()end)end local ba={}a3('plastic',
+CameraMinZoomDistance=0.5 aV.lp.CameraMaxZoomDistance=math.huge end
+local function startUnlockCam()if bb[1]then aV.notify('UnlockCam',
+'Already active')return end ba.mode=aV.lp.CameraMode ba.max=aV.lp.
+CameraMaxZoomDistance ba.min=aV.lp.CameraMinZoomDistance applyUnlockCam()bb[1]=
+aV.lp:GetPropertyChangedSignal'CameraMode':Connect(function()if aV.lp.CameraMode
+==Enum.CameraMode.LockFirstPerson then aV.lp.CameraMode=Enum.CameraMode.Classic
+end end)bb[2]=aV.lp:GetPropertyChangedSignal'CameraMaxZoomDistance':Connect(
+function()if aV.lp.CameraMaxZoomDistance~=math.huge then aV.lp.
+CameraMaxZoomDistance=math.huge end end)bb[3]=aV.lp:GetPropertyChangedSignal
+'CameraMinZoomDistance':Connect(function()if aV.lp.CameraMinZoomDistance~=0.5
+then aV.lp.CameraMinZoomDistance=0.5 end end)bb[4]=aV.lp.CharacterAdded:Connect(
+function()task.wait(0.1)if bb[1]then applyUnlockCam()end end)aV.notify(
+'UnlockCam','Enabled')end local function stopUnlockCam()for bc,bd in bb do bd:
+Disconnect()bb[bc]=nil end if ba.mode then aV.lp.CameraMode=ba.mode end if ba.
+max then aV.lp.CameraMaxZoomDistance=ba.max end if ba.min then aV.lp.
+CameraMinZoomDistance=ba.min end ba={}aV.notify('UnlockCam','Disabled')end a3(
+'unlockcam','Bypass forced first person and zoom limits','',{'unlockcamera'},
+function()startUnlockCam()end)a3('ununlockcam','Stop unlock camera','',{'uuc'},
+function()stopUnlockCam()end)end local ba={}a3('plastic',
 'Set all parts to Plastic (FPS boost)','',{'plas'},function()ba={}local bb=0 for
 bc,bd in workspace:GetDescendants()do if bd:IsA'Part'and bd.Material~=Enum.
 Material.Plastic then ba[bd]=bd.Material bd.Material=Enum.Material.Plastic bb=bb
@@ -19041,7 +19054,7 @@ bl*31+bh:byte(bm))%4294967296 end local bm='Aetheris/skybox/'..string.format(
 'Aetheris'and makefolder then makefolder'Aetheris'end if isfolder and not
 isfolder'Aetheris/skybox'and makefolder then makefolder'Aetheris/skybox'end
 writefile(bm,bj)bn=getcustomasset(bm)end)if type(bn)~='string'or bn==''then
-return nil,'Could not load that image'end return bn end local function 
+return nil,'Could not load that image'end return bn end local function
 skyImageFromInput(bh)bh=tostring(bh):match'^%s*(.-)%s*$'if bh:match'^https?://'
 then return skyImageFromUrl(bh)end if bh:match'^rbxasset'or bh:match
 '^rbxthumb://'then return bh end local bi=bh:match'%d+'if not bi then return nil
@@ -19668,13 +19681,13 @@ _ae_admin.GetAdminData(bj.LocalPlayer.UserId)if not bk then bi.notify('Admin',
 print('Level: '..(bl and bl.level or 0))print('Permissions: '..table.concat(bl
 and bl.permissions or{},', '))bi.notify('Admin','Permissions printed to console'
 ,3)end)end end function a.a7():typeof(__modImpl())local aa=a.cache.a7 if not aa
-then aa={c=__modImpl()}a.cache.a7=aa end return aa.c end end do local function 
+then aa={c=__modImpl()}a.cache.a7=aa end return aa.c end end do local function
 __modImpl()return function(aa)local aD=aa._aeL local aE=aa.reg local aV=game:
 GetService'Lighting'local aW=game:GetService'Players'local aX=game:GetService
 'RunService'local aY=0.003 local aZ={on=false,saved={},queue={},head=1,token=0}
-local a_={'ParticleEmitter','Trail','Beam','Fire','Smoke','Sparkles'}local 
-function isCharacterPart(a0)local a1=a0:FindFirstAncestorWhichIsA'Model'while a1
-do if aW:GetPlayerFromCharacter(a1)then return true end a1=a1:
+local a_={'ParticleEmitter','Trail','Beam','Fire','Smoke','Sparkles'}
+local function isCharacterPart(a0)local a1=a0:FindFirstAncestorWhichIsA'Model'
+while a1 do if aW:GetPlayerFromCharacter(a1)then return true end a1=a1:
 FindFirstAncestorWhichIsA'Model'end return false end local function set(a0,a1,a2
 )local a3,a4=pcall(function()return a0[a1]end)if not a3 or a4==a2 then return
 end local a5=aZ.saved[a0]if not a5 then a5={}aZ.saved[a0]=a5 end if a5[a1]==nil
@@ -19684,7 +19697,7 @@ set(a0,'Material',Enum.Material.Plastic)set(a0,'Reflectance',0)end return end if
 a0:IsA'Decal'then if not isCharacterPart(a0)then set(a0,'Transparency',1)end
 return end for a1,a2 in a_ do if a0:IsA(a2)then set(a0,'Enabled',false)return
 end end if a0:IsA'ForceField'or a0:IsA'Explosion'then set(a0,'Visible',false)
-elseif a0:IsA'Clouds'then set(a0,'Enabled',false)end end local function 
+elseif a0:IsA'Clouds'then set(a0,'Enabled',false)end end local function
 lowerWorld()set(aV,'GlobalShadows',false)set(aV,'EnvironmentDiffuseScale',0)set(
 aV,'EnvironmentSpecularScale',0)set(aV,'FogStart',9e9)set(aV,'FogEnd',9e9)for a0
 ,a1 in aV:GetDescendants()do if a1:IsA'PostEffect'and a1.Name:sub(1,3)~='_AE'
@@ -19714,27 +19727,27 @@ Heartbeat:Wait()a2=os.clock()end end end)end aE('antilag',
 'Restore graphics after antilag','',{'uantilag'},function()stop()aD.notify(
 'Low Graphics','Off')end)local a1=_G._ae_stageGui if a1 then a1.Destroying:
 Connect(stop)end end end function a.a8():typeof(__modImpl())local aa=a.cache.a8
-if not aa then aa={c=__modImpl()}a.cache.a8=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local aD=aa._cs local aE=aa._aeL local aV
-=aa.cmdReg local aW=aa.findPlayers local aX=aa.getRootPart local aY=aa.players
-local aZ=aa.reg local a_=aa.runService local a0=aa.userInputService local a1={}
-local function add(a2,a3,a4,a5,a7,a8)aZ(a3,a4,a5,a7,a8)aV[#aV].cat=a2 aV[#aV].
-exact=true end local function toggle(a2,a3,a4,a5,a7,a8,a9)add(a2,a3,a5,a7,a4,
-function(ba)if a1[a3]then a1[a3]()a1[a3]=nil end local bb=a9(ba)if not bb then
-return false end a1[a3]=bb aE.notify(a8,'On')end)add(a2,'un'..a3,'Turn off '..a8
-:lower(),'',{},function()local ba=a1[a3]a1[a3]=nil if ba then ba()end aE.notify(
-a8,'Off')end)end local function me()local a2=aE.lp.Character local a3=a2 and a2:
-FindFirstChildOfClass'Humanoid'return a2,a3,a2 and aX(a2)end local function num(
-a2,a3,a4,a5)return math.clamp(tonumber(a2)or a3,a4,a5)end local function typing(
-)return a0:GetFocusedTextBox()~=nil end local function key(a2)return not typing(
-)and a0:IsKeyDown(a2)end local function other(a2)if not a2 or a2==''then return
-nil end for a3,a4 in aW(a2)do if a4~=aE.lp then return a4 end end return nil end
-local function rootOf(a2)local a3=a2 and a2.Character return a3 and aX(a3)end
-local function place(a2)local a3,a4,a5=me()if not a5 then return false end a5.
-AssemblyLinearVelocity=Vector3.zero a5.CFrame=a2 return true end local function 
-needPlayer(a2,a4)local a5=other(a4[2])if not a5 then aE.notify(a2,
-'Player not found')return nil end if not rootOf(a5)then aE.notify(a2,a5.
-DisplayName..' has no character')return nil end return a5 end local function 
+if not aa then aa={c=__modImpl()}a.cache.a8=aa end return aa.c end end do
+local function __modImpl()return function(aa)local aD=aa._cs local aE=aa._aeL
+local aV=aa.cmdReg local aW=aa.findPlayers local aX=aa.getRootPart local aY=aa.
+players local aZ=aa.reg local a_=aa.runService local a0=aa.userInputService
+local a1={}local function add(a2,a3,a4,a5,a7,a8)aZ(a3,a4,a5,a7,a8)aV[#aV].cat=a2
+aV[#aV].exact=true end local function toggle(a2,a3,a4,a5,a7,a8,a9)add(a2,a3,a5,
+a7,a4,function(ba)if a1[a3]then a1[a3]()a1[a3]=nil end local bb=a9(ba)if not bb
+then return false end a1[a3]=bb aE.notify(a8,'On')end)add(a2,'un'..a3,
+'Turn off '..a8:lower(),'',{},function()local ba=a1[a3]a1[a3]=nil if ba then ba(
+)end aE.notify(a8,'Off')end)end local function me()local a2=aE.lp.Character
+local a3=a2 and a2:FindFirstChildOfClass'Humanoid'return a2,a3,a2 and aX(a2)end
+local function num(a2,a3,a4,a5)return math.clamp(tonumber(a2)or a3,a4,a5)end
+local function typing()return a0:GetFocusedTextBox()~=nil end local function key
+(a2)return not typing()and a0:IsKeyDown(a2)end local function other(a2)if not a2
+or a2==''then return nil end for a3,a4 in aW(a2)do if a4~=aE.lp then return a4
+end end return nil end local function rootOf(a2)local a3=a2 and a2.Character
+return a3 and aX(a3)end local function place(a2)local a3,a4,a5=me()if not a5
+then return false end a5.AssemblyLinearVelocity=Vector3.zero a5.CFrame=a2 return
+true end local function needPlayer(a2,a4)local a5=other(a4[2])if not a5 then aE.
+notify(a2,'Player not found')return nil end if not rootOf(a5)then aE.notify(a2,
+a5.DisplayName..' has no character')return nil end return a5 end local function
 steer(a2,a4)local a5=workspace.CurrentCamera local a7=a5.CFrame.LookVector local
 a8=a5.CFrame.RightVector local a9=Vector3.new(a7.X,0,a7.Z)a9=a9.Magnitude>0.01
 and a9.Unit or Vector3.zAxis local ba,bb=0,0 local bc=a2.MoveDirection if bc.
@@ -19779,13 +19792,13 @@ a5)return a4.CFrame+Vector3.new(0,a5,0)end)end)add('movement','tpdown',
 'Teleport straight down','<n>',{},function(a2)return shift('TP down',a2,function
 (a4,a5)return a4.CFrame-Vector3.new(0,a5,0)end)end)add('movement','thru',
 'Teleport forward through a wall','<n>',{'through'},function(a2)return shift(
-'Thru',a2,function(a4,a5)return a4.CFrame+a4.CFrame.LookVector*a5 end)end)local 
-function xyz(a2)local a4,a5,a8=tonumber(a2[2]),tonumber(a2[3]),tonumber(a2[4])if
-not(a4 and a5 and a8)then local a9=a2[2]and string.split(a2[2],',')if a9 and#a9
-==3 then a4,a5,a8=tonumber(a9[1]),tonumber(a9[2]),tonumber(a9[3])end end if a4
-and a5 and a8 then return Vector3.new(a4,a5,a8)end return nil end add('movement'
-,'tppos','Teleport to x y z coordinates','<x> <y> <z>',{'tpcoords'},function(a2)
-local a4=xyz(a2)if not a4 then aE.notify('TP pos',
+'Thru',a2,function(a4,a5)return a4.CFrame+a4.CFrame.LookVector*a5 end)end)
+local function xyz(a2)local a4,a5,a8=tonumber(a2[2]),tonumber(a2[3]),tonumber(a2
+[4])if not(a4 and a5 and a8)then local a9=a2[2]and string.split(a2[2],',')if a9
+and#a9==3 then a4,a5,a8=tonumber(a9[1]),tonumber(a9[2]),tonumber(a9[3])end end
+if a4 and a5 and a8 then return Vector3.new(a4,a5,a8)end return nil end add(
+'movement','tppos','Teleport to x y z coordinates','<x> <y> <z>',{'tpcoords'},
+function(a2)local a4=xyz(a2)if not a4 then aE.notify('TP pos',
 'Give x y z, like tppos 0 50 0')return false end local a5,a8,a9=me()if not a9
 then return false end place(a9.CFrame.Rotation+a4)aE.notify('TP pos',string.
 format('%d, %d, %d',a4.X,a4.Y,a4.Z))end)add('movement','offset',
@@ -19866,14 +19879,14 @@ end for bb,bc in a4 do if ba:GetStateEnabled(bc)then ba:SetStateEnabled(bc,false
 )end end local bb=ba:GetState()if bb==Enum.HumanoidStateType.FallingDown or bb==
 Enum.HumanoidStateType.Ragdoll then ba:ChangeState(Enum.HumanoidStateType.
 GettingUp)end end)return function()a9:Disconnect()local ba,bb=me()if bb then for
-bc,bd in a4 do bb:SetStateEnabled(bd,true)end end end end)local a9={}local 
-function setWeight(ba,bb)local bc=aE.lp.Character if not bc then return false
-end for bd,be in bc:GetDescendants()do if be:IsA'BasePart'then if a9[be]==nil
-then a9[be]=be.CustomPhysicalProperties or false end be.CustomPhysicalProperties
-=PhysicalProperties.new(bb,0.3,0.5)end end aE.notify(ba,'Density '..bb)end local 
-function resetWeight()for ba,bb in a9 do if ba.Parent then ba.
-CustomPhysicalProperties=bb or nil end end table.clear(a9)aE.notify('Density',
-'Back to normal')end add('character','strengthen',
+bc,bd in a4 do bb:SetStateEnabled(bd,true)end end end end)local a9={}
+local function setWeight(ba,bb)local bc=aE.lp.Character if not bc then return
+false end for bd,be in bc:GetDescendants()do if be:IsA'BasePart'then if a9[be]==
+nil then a9[be]=be.CustomPhysicalProperties or false end be.
+CustomPhysicalProperties=PhysicalProperties.new(bb,0.3,0.5)end end aE.notify(ba,
+'Density '..bb)end local function resetWeight()for ba,bb in a9 do if ba.Parent
+then ba.CustomPhysicalProperties=bb or nil end end table.clear(a9)aE.notify(
+'Density','Back to normal')end add('character','strengthen',
 'Make your character heavier and harder to push','<n>',{'heavy'},function(ba)
 return setWeight('Strengthen',num(ba[2],100,0.01,100))end)add('character',
 'weaken','Make your character lighter','<n>',{},function(ba)return setWeight(
@@ -19947,35 +19960,36 @@ CameraMinZoomDistance)end)toggle('misc','loopfov',{'lfov'},
 'Keep your field of view locked','<n>','Loop FOV',function(bb)local bf=num(bb[2]
 ,90,1,120)local bg=a_.RenderStepped:Connect(function()local bg=workspace.
 CurrentCamera if bg and bg.FieldOfView~=bf then bg.FieldOfView=bf end end)return
-function()bg:Disconnect()workspace.CurrentCamera.FieldOfView=70 end end)local 
-function bag()return aE.lp:FindFirstChildOfClass'Backpack'end local function 
-held()local bb=aE.lp.Character return bb and bb:FindFirstChildOfClass'Tool'end
-add('misc','equiptool','Hold a tool from your backpack by name','<name>',{
-'holdtool'},function(bb)local bf=table.concat(bb,' ',2):lower()local bg,bh=me()
-local bi=bag()if bf==''or not(bh and bi)then aE.notify('Equip',
-'Give a tool name')return false end local bj for bk,bl in bi:GetChildren()do if
-bl:IsA'Tool'then local bm=bl.Name:lower()if bm==bf then bj=bl break end if not
-bj and bm:find(bf,1,true)then bj=bl end end end if not bj then aE.notify('Equip'
-,'No tool called '..bf)return false end bh:EquipTool(bj)aE.notify('Equip',bj.
-Name)end)add('misc','usetools','Use every tool in your backpack at once','',{
-'activatetools'},function()local bb=aE.lp.Character local bf=bag()if not(bb and
-bf)then return false end local bg={}for bh,bi in bf:GetChildren()do if bi:IsA
-'Tool'then bi.Parent=bb bg[#bg+1]=bi end end local bh=held()if bh and not table.
-find(bg,bh)then bg[#bg+1]=bh end if#bg==0 then aE.notify('Use tools','No tools')
-return false end for bi,bj in bg do pcall(function()bj:Activate()end)end task.
-delay(0.25,function()for bi,bj in bg do if bj.Parent==bb then bj.Parent=bf end
-end end)aE.notify('Use tools',#bg..' used')end)add('misc','grippos',
-'Move the tool in your hand by x y z','<x> <y> <z>',{'grip'},function(bb)local
-bf=held()local bg=xyz(bb)if not bf then aE.notify('Grip','Hold a tool first')
-return false end if not bg then aE.notify('Grip','Give x y z')return false end
-local bh,bi=bag(),bf.Parent bf.Grip=CFrame.new(bg)bf.Parent=bh task.defer(
-function()bf.Parent=bi end)aE.notify('Grip','Moved')end)local function hitWith(
-bb,bf)local bg=bb:FindFirstChild'Handle'if not(bg and bg:IsA'BasePart')then
-return end pcall(function()bb:Activate()end)for bh,bi in bf:GetChildren()do if
-bi:IsA'BasePart'then firetouchinterest(bg,bi,0)firetouchinterest(bg,bi,1)end end
-end local function canTouch(bb)if typeof(firetouchinterest)~='function'then aE.
-notify(bb,'Your executor has no firetouchinterest')return false end return true
-end toggle('troll','aura',{'killaura','toolaura'},
+function()bg:Disconnect()workspace.CurrentCamera.FieldOfView=70 end end)
+local function bag()return aE.lp:FindFirstChildOfClass'Backpack'end
+local function held()local bb=aE.lp.Character return bb and bb:
+FindFirstChildOfClass'Tool'end add('misc','equiptool',
+'Hold a tool from your backpack by name','<name>',{'holdtool'},function(bb)local
+bf=table.concat(bb,' ',2):lower()local bg,bh=me()local bi=bag()if bf==''or not(
+bh and bi)then aE.notify('Equip','Give a tool name')return false end local bj
+for bk,bl in bi:GetChildren()do if bl:IsA'Tool'then local bm=bl.Name:lower()if
+bm==bf then bj=bl break end if not bj and bm:find(bf,1,true)then bj=bl end end
+end if not bj then aE.notify('Equip','No tool called '..bf)return false end bh:
+EquipTool(bj)aE.notify('Equip',bj.Name)end)add('misc','usetools',
+'Use every tool in your backpack at once','',{'activatetools'},function()local
+bb=aE.lp.Character local bf=bag()if not(bb and bf)then return false end local bg
+={}for bh,bi in bf:GetChildren()do if bi:IsA'Tool'then bi.Parent=bb bg[#bg+1]=bi
+end end local bh=held()if bh and not table.find(bg,bh)then bg[#bg+1]=bh end if#
+bg==0 then aE.notify('Use tools','No tools')return false end for bi,bj in bg do
+pcall(function()bj:Activate()end)end task.delay(0.25,function()for bi,bj in bg
+do if bj.Parent==bb then bj.Parent=bf end end end)aE.notify('Use tools',#bg..
+' used')end)add('misc','grippos','Move the tool in your hand by x y z',
+'<x> <y> <z>',{'grip'},function(bb)local bf=held()local bg=xyz(bb)if not bf then
+aE.notify('Grip','Hold a tool first')return false end if not bg then aE.notify(
+'Grip','Give x y z')return false end local bh,bi=bag(),bf.Parent bf.Grip=CFrame.
+new(bg)bf.Parent=bh task.defer(function()bf.Parent=bi end)aE.notify('Grip',
+'Moved')end)local function hitWith(bb,bf)local bg=bb:FindFirstChild'Handle'if
+not(bg and bg:IsA'BasePart')then return end pcall(function()bb:Activate()end)for
+bh,bi in bf:GetChildren()do if bi:IsA'BasePart'then firetouchinterest(bg,bi,0)
+firetouchinterest(bg,bi,1)end end end local function canTouch(bb)if typeof(
+firetouchinterest)~='function'then aE.notify(bb,
+'Your executor has no firetouchinterest')return false end return true end
+toggle('troll','aura',{'killaura','toolaura'},
 'Hit everyone near you with the tool you hold','<range>','Aura',function(bb)if
 not canTouch'Aura'then return nil end local bf=num(bb[2],14,2,60)local bg=0
 local bh=a_.Heartbeat:Connect(function(bh)bg+=bh if bg<0.1 then return end bg=0
@@ -19992,25 +20006,25 @@ while os.clock()-bg<10 do local bh=bf.Character local bj=bh and bh:
 FindFirstChildOfClass'Humanoid'local bk=held()if not(bj and bk)or bj.Health<=0
 then break end hitWith(bk,bh)task.wait(0.1)end end)aE.notify('Handle kill',bf.
 DisplayName)end)end end function a.a9():typeof(__modImpl())local aa=a.cache.a9
-if not aa then aa={c=__modImpl()}a.cache.a9=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local aD=aa.C local aE=aa._aeL local aV=
-aa.cmdReg local aW=aa.createInstance local aX=aa.findPlayers local aY=aa.
-getRootPart local aZ=aa.mouse local a_=aa.players local a0=aa.reg local a1=aa.
-runService local a2=aa.screen local a4=aa.userInputService local a9={}local 
-function add(ba,bb,bf,bg,bh,bj)a0(bb,bf,bg,bh,bj)aV[#aV].cat=ba aV[#aV].exact=
-true end local function toggle(ba,bb,bf,bg,bh,bj,bk)add(ba,bb,bg,bh,bf,function(
-bl)if a9[bb]then a9[bb]()a9[bb]=nil end local bm=bk(bl)if not bm then return
-false end a9[bb]=bm aE.notify(bj,'On')end)add(ba,'un'..bb,'Turn off '..bj:lower(
-),'',{},function()local bl=a9[bb]a9[bb]=nil if bl then bl()end aE.notify(bj,
-'Off')end)end local function myRoot()local ba=aE.lp.Character return ba and aY(
-ba)end local function place(ba)local bb=myRoot()if not bb then return false end
-bb.AssemblyLinearVelocity=Vector3.zero bb.CFrame=ba return true end local 
-function words(ba)local bb=table.concat(ba,' ',2):lower()return bb~=''and bb~=
-'all'and bb or nil end local function hits(ba,bb)if not bb then return true end
-if ba.Name:lower():find(bb,1,true)then return true end local bf=ba.Parent return
-bf~=nil and bf~=workspace and bf.Name:lower():find(bb,1,true)~=nil end local 
-function inCharacter(ba)local bb=ba:FindFirstAncestorOfClass'Model'while bb do
-if bb:FindFirstChildOfClass'Humanoid'then return true end bb=bb:
+if not aa then aa={c=__modImpl()}a.cache.a9=aa end return aa.c end end do
+local function __modImpl()return function(aa)local aD=aa.C local aE=aa._aeL
+local aV=aa.cmdReg local aW=aa.createInstance local aX=aa.findPlayers local aY=
+aa.getRootPart local aZ=aa.mouse local a_=aa.players local a0=aa.reg local a1=aa
+.runService local a2=aa.screen local a4=aa.userInputService local a9={}
+local function add(ba,bb,bf,bg,bh,bj)a0(bb,bf,bg,bh,bj)aV[#aV].cat=ba aV[#aV].
+exact=true end local function toggle(ba,bb,bf,bg,bh,bj,bk)add(ba,bb,bg,bh,bf,
+function(bl)if a9[bb]then a9[bb]()a9[bb]=nil end local bm=bk(bl)if not bm then
+return false end a9[bb]=bm aE.notify(bj,'On')end)add(ba,'un'..bb,'Turn off '..bj
+:lower(),'',{},function()local bl=a9[bb]a9[bb]=nil if bl then bl()end aE.notify(
+bj,'Off')end)end local function myRoot()local ba=aE.lp.Character return ba and
+aY(ba)end local function place(ba)local bb=myRoot()if not bb then return false
+end bb.AssemblyLinearVelocity=Vector3.zero bb.CFrame=ba return true end
+local function words(ba)local bb=table.concat(ba,' ',2):lower()return bb~=''and
+bb~='all'and bb or nil end local function hits(ba,bb)if not bb then return true
+end if ba.Name:lower():find(bb,1,true)then return true end local bf=ba.Parent
+return bf~=nil and bf~=workspace and bf.Name:lower():find(bb,1,true)~=nil end
+local function inCharacter(ba)local bb=ba:FindFirstAncestorOfClass'Model'while
+bb do if bb:FindFirstChildOfClass'Humanoid'then return true end bb=bb:
 FindFirstAncestorOfClass'Model'end return false end local function partOf(ba)
 local bb=ba.Parent if bb and bb:IsA'Attachment'then bb=bb.Parent end if bb and
 bb:IsA'Model'then bb=bb.PrimaryPart or bb:FindFirstChildWhichIsA'BasePart'end
@@ -20018,13 +20032,13 @@ return bb and bb:IsA'BasePart'and bb or nil end local function gather(ba,bb)
 local bf={}for bg,bh in workspace:GetDescendants()do if bh:IsA(ba)and hits(bh,bb
 )then local bj=partOf(bh)if bj then bf[#bf+1]={obj=bh,part=bj}end end end return
 bf end local function nearest(ba)local bb=myRoot()if not bb then return nil end
-local bf,bg=math.huge for bh,bj in ba do local bk=(bj.part.Position-bb.Position)
-.Magnitude if bk<bf then bg,bf=bj,bk end end return bg end local function above(
-ba)return CFrame.new(ba.Position+Vector3.new(0,ba.Size.Y/2+3,0))end local 
-function need(ba,bb)if typeof(ba)~='function'then aE.notify(bb,
-'Your executor does not support this')return false end return true end local 
-function touch(ba,bb)firetouchinterest(bb,ba,0)firetouchinterest(bb,ba,1)end
-add('exploit','firetouchinterests',
+local bf,bg=(math.huge)for bh,bj in ba do local bk=(bj.part.Position-bb.Position
+).Magnitude if bk<bf then bg,bf=bj,bk end end return bg end local function above
+(ba)return CFrame.new(ba.Position+Vector3.new(0,ba.Size.Y/2+3,0))end
+local function need(ba,bb)if typeof(ba)~='function'then aE.notify(bb,
+'Your executor does not support this')return false end return true end
+local function touch(ba,bb)firetouchinterest(bb,ba,0)firetouchinterest(bb,ba,1)
+end add('exploit','firetouchinterests',
 'Touch every touch part, or ones matching a name','<name>',{'touchall','fti'},
 function(ba)if not need(firetouchinterest,'Touch')then return false end local bb
 =myRoot()if not bb then return false end local bf=gather('TouchTransmitter',
@@ -20137,13 +20151,13 @@ Clear()aE.notify('Terrain','Cleared')end)add('misc','removeads',
 workspace:GetDescendants()do if bf:IsA'AdGui'or bf:IsA'AdPortal'then pcall(
 function()bf:Destroy()end)ba+=1 end end aE.notify('Ads',ba..' removed')end)local
 ba='rbxasset://fonts/families/Montserrat.json'local function tint()return
-typeof(_G._ae_themeColor)=='Color3'and _G._ae_themeColor or aD.ACCENT end local 
-function chip(bb,bf)local bg=aW('Frame',{Parent=bb,Name='Pill',AutomaticSize=
-Enum.AutomaticSize.X,Size=UDim2.fromOffset(0,bf),BackgroundColor3=Color3.new(1,1
-,1),BackgroundTransparency=0.12,BorderSizePixel=0})aW('UICorner',{Parent=bg,
-CornerRadius=UDim.new(1,0)})aW('UIGradient',{Parent=bg,Rotation=90,Color=
-ColorSequence.new(Color3.fromRGB(8,8,9),Color3.fromRGB(26,26,28))})aW('UIStroke'
-,{Parent=bg,Color=Color3.new(1,1,1),Thickness=1,Transparency=0.86})aW(
+typeof(_G._ae_themeColor)=='Color3'and _G._ae_themeColor or aD.ACCENT end
+local function chip(bb,bf)local bg=aW('Frame',{Parent=bb,Name='Pill',
+AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.fromOffset(0,bf),BackgroundColor3=
+Color3.new(1,1,1),BackgroundTransparency=0.12,BorderSizePixel=0})aW('UICorner',{
+Parent=bg,CornerRadius=UDim.new(1,0)})aW('UIGradient',{Parent=bg,Rotation=90,
+Color=ColorSequence.new(Color3.fromRGB(8,8,9),Color3.fromRGB(26,26,28))})aW(
+'UIStroke',{Parent=bg,Color=Color3.new(1,1,1),Thickness=1,Transparency=0.86})aW(
 'UIPadding',{Parent=bg,PaddingLeft=UDim.new(0,6),PaddingRight=UDim.new(0,11)})
 aW('UIListLayout',{Parent=bg,FillDirection=Enum.FillDirection.Horizontal,
 VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.
@@ -20151,8 +20165,8 @@ LayoutOrder,Padding=UDim.new(0,7)})return bg end local function text(bb,bf,bg,bh
 ,bj)return aW('TextLabel',{Parent=bb,LayoutOrder=bf,AutomaticSize=Enum.
 AutomaticSize.X,Size=UDim2.fromOffset(0,bg+2),BackgroundTransparency=1,FontFace=
 Font.new(ba,bh),TextSize=bg,TextColor3=bj,TextXAlignment=Enum.TextXAlignment.
-Left})end local bb=12 local function tagger(bf)local bg,bh,bj={},{},0 local 
-function drop(bk)local bl=bg[bk]if not bl then return end bg[bk]=nil bj-=1
+Left})end local bb=12 local function tagger(bf)local bg,bh,bj={},{},0
+local function drop(bk)local bl=bg[bk]if not bl then return end bg[bk]=nil bj-=1
 pcall(function()bl.bb:Destroy()end)if bl.hl then pcall(function()bl.hl:Destroy()
 end)end end local function track(bk)if bg[bk]or bj>=300 then return end local bl
 ,bm=bf(bk)if not bl then return end local bn=aW('BillboardGui',{Name='AE_Tag',
@@ -20228,10 +20242,10 @@ bq or bq==aE.lp then bh.Visible=false bn=nil return end if bn~=bq then bn=bq bl.
 Text=bq.DisplayName bm.Text='@'..bq.Name bj.Image=
 'rbxthumb://type=AvatarHeadShot&id='..bq.UserId..'&w=48&h=48'bk.Color=tint()end
 local br=a4:GetMouseLocation()bh.Position=UDim2.fromOffset(br.X+16,br.Y+10)bh.
-Visible=true end)return function()bo:Disconnect()bg:Destroy()end end)local 
-function npcs()local bf={}for bg,bh in workspace:GetDescendants()do if bh:IsA
-'Humanoid'then local bj,bk=npcOf(bh)local bl=bj and(bh.RootPart or bj)if bl then
-bf[#bf+1]={hum=bh,model=bk,root=bl,mine=owned(bl)}end end end return bf end
+Visible=true end)return function()bo:Disconnect()bg:Destroy()end end)
+local function npcs()local bf={}for bg,bh in workspace:GetDescendants()do if bh:
+IsA'Humanoid'then local bj,bk=npcOf(bh)local bl=bj and(bh.RootPart or bj)if bl
+then bf[#bf+1]={hum=bh,model=bk,root=bl,mine=owned(bl)}end end end return bf end
 local function onNpcs(bf,bg)local bh=npcs()if#bh==0 then aE.notify(bf,
 'No NPCs here')return false end local bj=0 for bk,bl in bh do if bl.mine then
 pcall(bg,bl)bj+=1 end end if bj==0 then aE.notify(bf,'The server controls all '
@@ -20261,28 +20275,28 @@ return end for bm,bn in bf do if bn.mine and bn.hum.Parent then bn.hum:MoveTo(bl
 cache.ba=aa end return aa.c end end do local function __modImpl()return function
 (aa)local aD=aa._aeL local aE=aa._request local aV=aa.cmdReg local aW=aa.
 findPlayers local aX=aa.players local aY=aa.reg local aZ=aa.runService local a_=
-aa.teleportService local a0=game:GetService'HttpService'local a1={}local 
-function add(a2,a4,a9,ba,bb,bf)aY(a4,a9,ba,bb,bf)aV[#aV].cat=a2 aV[#aV].exact=
-true end local function toggle(a2,a4,a9,ba,bb,bf,bg)add(a2,a4,ba,bb,a9,function(
-bh)if a1[a4]then a1[a4]()a1[a4]=nil end local bj=bg(bh)if not bj then return
-false end a1[a4]=bj aD.notify(bf,'On')end)add(a2,'un'..a4,'Turn off '..bf:lower(
-),'',{},function()local bh=a1[a4]a1[a4]=nil if bh then bh()end aD.notify(bf,
-'Off')end)end local function copy(a2,a4)local a9=setclipboard or toclipboard if
-not a9 then aD.notify(a2,'Clipboard not supported on this executor')return false
-end pcall(a9,tostring(a4))aD.notify(a2,'Copied')end local function logLine(a2,a4
-)if typeof(writefile)~='function'then return end pcall(function()if not isfolder
-'Aetheris'then makefolder'Aetheris'end if not isfolder'Aetheris/logs'then
-makefolder'Aetheris/logs'end local a9='Aetheris/logs/'..a2 if typeof(appendfile)
-=='function'and isfile(a9)then appendfile(a9,a4..'\n')else writefile(a9,(isfile(
-a9)and readfile(a9)or'')..a4..'\n')end end)end local function stamp()return os.
-date'%Y-%m-%d %H:%M:%S'end local function one(a2,a4)for a9,ba in aW(a2)do return
-ba end aD.notify(a4,'Player not found')return nil end toggle('misc','autorejoin'
-,{'arj'},'Rejoin by itself when you get kicked or disconnected','','Auto rejoin'
-,function()local a2=game:GetService'GuiService'local a4=false local a9=a2.
-ErrorMessageChanged:Connect(function(a9)if a4 or a9==''then return end a4=true
-task.wait(2)pcall(function()a_:TeleportToPlaceInstance(game.PlaceId,game.JobId,
-aD.lp)end)task.wait(8)pcall(function()a_:Teleport(game.PlaceId,aD.lp)end)task.
-wait(15)a4=false end)return function()a9:Disconnect()end end)add('misc',
+aa.teleportService local a0=game:GetService'HttpService'local a1={}
+local function add(a2,a4,a9,ba,bb,bf)aY(a4,a9,ba,bb,bf)aV[#aV].cat=a2 aV[#aV].
+exact=true end local function toggle(a2,a4,a9,ba,bb,bf,bg)add(a2,a4,ba,bb,a9,
+function(bh)if a1[a4]then a1[a4]()a1[a4]=nil end local bj=bg(bh)if not bj then
+return false end a1[a4]=bj aD.notify(bf,'On')end)add(a2,'un'..a4,'Turn off '..bf
+:lower(),'',{},function()local bh=a1[a4]a1[a4]=nil if bh then bh()end aD.notify(
+bf,'Off')end)end local function copy(a2,a4)local a9=setclipboard or toclipboard
+if not a9 then aD.notify(a2,'Clipboard not supported on this executor')return
+false end pcall(a9,tostring(a4))aD.notify(a2,'Copied')end local function logLine
+(a2,a4)if typeof(writefile)~='function'then return end pcall(function()if not
+isfolder'Aetheris'then makefolder'Aetheris'end if not isfolder'Aetheris/logs'
+then makefolder'Aetheris/logs'end local a9='Aetheris/logs/'..a2 if typeof(
+appendfile)=='function'and isfile(a9)then appendfile(a9,a4..'\n')else writefile(
+a9,(isfile(a9)and readfile(a9)or'')..a4..'\n')end end)end local function stamp()
+return os.date'%Y-%m-%d %H:%M:%S'end local function one(a2,a4)for a9,ba in aW(a2
+)do return ba end aD.notify(a4,'Player not found')return nil end toggle('misc',
+'autorejoin',{'arj'},'Rejoin by itself when you get kicked or disconnected','',
+'Auto rejoin',function()local a2=game:GetService'GuiService'local a4=false local
+a9=a2.ErrorMessageChanged:Connect(function(a9)if a4 or a9==''then return end a4=
+true task.wait(2)pcall(function()a_:TeleportToPlaceInstance(game.PlaceId,game.
+JobId,aD.lp)end)task.wait(8)pcall(function()a_:Teleport(game.PlaceId,aD.lp)end)
+task.wait(15)a4=false end)return function()a9:Disconnect()end end)add('misc',
 'updates',"See what's new in Aetheris",'',{'changelog','whatsnew'},function()if
 not _G._ae_updates then return false end return _G._ae_updates.open()end)add(
 'misc','suggested','Show the suggested scripts for this game again','',{
@@ -20316,75 +20330,76 @@ notify('Game','Could not load game info')return end local a9=a4.Creator and a4.
 Creator.Name or'unknown'local ba=tostring(a4.Updated or''):sub(1,10)aD.notify(
 tostring(a4.Name),'By '..a9..', updated '..ba..', version '..game.PlaceVersion,8
 )end)end)add('misc','creatorid','Copy the user or group id that owns this game',
-'',{'copycreatorid'},function()return copy('Creator id',game.CreatorId)end)local 
-function say(a2)local a4=game:GetService'TextChatService'if a4.ChatVersion==Enum
-.ChatVersion.TextChatService then local a9=a4:FindFirstChild'TextChannels'local
-ba=a9 and(a9:FindFirstChild'RBXGeneral'or a9:FindFirstChildWhichIsA'TextChannel'
-)if not ba then return false end task.spawn(function()pcall(function()ba:
-SendAsync(a2)end)end)return true end local a9=game:GetService'ReplicatedStorage'
-:FindFirstChild'DefaultChatSystemChatEvents'local ba=a9 and a9:FindFirstChild
-'SayMessageRequest'if not ba then return false end ba:FireServer(a2,'All')return
-true end add('misc','chat','Say something in chat','<text>',{'say'},function(a2)
-local a4=table.concat(a2,' ',2)if a4==''then aD.notify('Chat','Type a message')
-return false end if not say(a4)then aD.notify('Chat','No chat in this game')
-return false end aD.notify('Chat','Sent')end)local a2=2 toggle('misc','spam',{},
-'Keep saying something in chat','<text>','Spam',function(a4)local a9=table.
-concat(a4,' ',2)if a9==''then aD.notify('Spam','Type a message')return nil end
-local ba=true task.spawn(function()while ba do if not say(a9)then break end task
-.wait(a2)end end)return function()ba=false end end)add('misc','spamspeed',
-'Seconds between spam messages','<secs>',{},function(a4)a2=math.clamp(tonumber(
-a4[2])or 2,0.5,60)aD.notify('Spam','Every '..a2..'s')end)local function nameOf(
-a4)local a9=a4 and aX:GetPlayerByUserId(a4)return a9 and(a9.DisplayName..' @'..
-a9.Name)or tostring(a4)end toggle('misc','chatlogs',{'logchat'},
-'Save everything said in chat to Aetheris/logs/chat.txt','','Chat logs',function
-()local a4=game:GetService'TextChatService'local a9={}logLine('chat.txt','--- '
-..stamp()..' place '..game.PlaceId..' server '..game.JobId)if a4.ChatVersion==
-Enum.ChatVersion.TextChatService then a9[1]=a4.MessageReceived:Connect(function(
-ba)local bb=ba.TextSource logLine('chat.txt',stamp()..' '..nameOf(bb and bb.
-UserId)..': '..tostring(ba.Text))end)else local function hook(ba)a9[#a9+1]=ba.
-Chatted:Connect(function(bb)logLine('chat.txt',stamp()..' '..nameOf(ba.UserId)..
-': '..bb)end)end for ba,bb in aX:GetPlayers()do hook(bb)end a9[#a9+1]=aX.
-PlayerAdded:Connect(hook)end return function()for ba,bb in a9 do bb:Disconnect()
-end end end)toggle('misc','joinlogs',{'logjoins'},
-'Tell you when people join or leave','','Join logs',function()local a4=aX.
-PlayerAdded:Connect(function(a4)aD.notify('Joined',a4.DisplayName..' @'..a4.Name
-,4)logLine('joins.txt',stamp()..' joined '..a4.Name..' '..a4.UserId)end)local a9
-=aX.PlayerRemoving:Connect(function(a9)aD.notify('Left',a9.DisplayName..' @'..a9
-.Name,4)logLine('joins.txt',stamp()..' left '..a9.Name..' '..a9.UserId)end)
-return function()a4:Disconnect()a9:Disconnect()end end)local function soundsOf(
-a4)local a9={}local ba=a4.Character if not ba then return a9 end for bb,bf in ba
-:GetDescendants()do if bf:IsA'Sound'and bf.SoundId:sub(1,11)~='rbxasset://'then
-a9[#a9+1]=bf end end return a9 end local a4={}toggle('misc','muteboombox',{
-'mutebb','mutesounds'},'Mute sounds coming from a player on your side','<p>',
-'Mute boombox',function(a9)local ba=a9[2]or'others'local bb=Instance.new
-'SoundGroup'bb.Name='NvMuted'bb.Volume=0 bb.Parent=game:GetService'SoundService'
-local bf=0 local function apply()for bg,bh in aW(ba)do if bh~=aD.lp then for bj,
-bk in soundsOf(bh)do if a4[bk]==nil then a4[bk]=bk.SoundGroup or false end if bk
-.SoundGroup~=bb then bk.SoundGroup=bb end end end end end apply()local bg=aZ.
-Heartbeat:Connect(function(bg)bf+=bg if bf<0.3 then return end bf=0 apply()end)
-return function()bg:Disconnect()for bh,bj in a4 do if bh.Parent then bh.
-SoundGroup=bj or nil end end table.clear(a4)bb:Destroy()end end)add('misc',
-'stealaudio','Copy the sound ids a player is playing','<p>',{'getaudio'},
-function(a9)local ba=one(a9[2],'Audio')if not ba then return false end local bb,
-bf={},{}for bg,bh in soundsOf(ba)do local bj=bh.SoundId:match'^%s*(.-)%s*$'if bj
-~=''and not bf[bj]and(bh.IsPlaying or bh.TimePosition>0)then bf[bj]=true bb[#bb+
-1]=bj end end if#bb==0 then aD.notify('Audio',ba.DisplayName..
-' is not playing anything')return false end logLine('audio.txt',stamp()..' '..ba
-.Name..' '..table.concat(bb,' '))return copy('Audio',table.concat(bb,'\n'))end)
-add('character','copyanimid','Copy the animation ids a player is playing','<p>',
-{'animid'},function(a9)local ba=one(a9[2]or'me','Animation')if not ba then
-return false end local bb=ba.Character and ba.Character:FindFirstChildOfClass
-'Humanoid'local bf=bb and bb:FindFirstChildOfClass'Animator'if not bf then aD.
-notify('Animation','No animator')return false end local bg,bh={},{}for bj,bk in
-bf:GetPlayingAnimationTracks()do local bl=bk.Animation and bk.Animation.
-AnimationId if bl and bl~=''and not bh[bl]then bh[bl]=true bg[#bg+1]=bl end end
-if#bg==0 then aD.notify('Animation','Nothing playing')return false end return
-copy('Animation',table.concat(bg,'\n'))end)local a9='Aetheris/aliases.json'local
-ba={}local function findCmd(bb)for bf,bg in aV do if bg.name==bb then return bg
-end end for bf,bg in aV do for bh,bj in bg.aliases or{}do if bj:lower()==bb then
+'',{'copycreatorid'},function()return copy('Creator id',game.CreatorId)end)
+local function say(a2)local a4=game:GetService'TextChatService'if a4.ChatVersion
+==Enum.ChatVersion.TextChatService then local a9=a4:FindFirstChild'TextChannels'
+local ba=a9 and(a9:FindFirstChild'RBXGeneral'or a9:FindFirstChildWhichIsA
+'TextChannel')if not ba then return false end task.spawn(function()pcall(
+function()ba:SendAsync(a2)end)end)return true end local a9=game:GetService
+'ReplicatedStorage':FindFirstChild'DefaultChatSystemChatEvents'local ba=a9 and
+a9:FindFirstChild'SayMessageRequest'if not ba then return false end ba:
+FireServer(a2,'All')return true end add('misc','chat','Say something in chat',
+'<text>',{'say'},function(a2)local a4=table.concat(a2,' ',2)if a4==''then aD.
+notify('Chat','Type a message')return false end if not say(a4)then aD.notify(
+'Chat','No chat in this game')return false end aD.notify('Chat','Sent')end)local
+a2=2 toggle('misc','spam',{},'Keep saying something in chat','<text>','Spam',
+function(a4)local a9=table.concat(a4,' ',2)if a9==''then aD.notify('Spam',
+'Type a message')return nil end local ba=true task.spawn(function()while ba do
+if not say(a9)then break end task.wait(a2)end end)return function()ba=false end
+end)add('misc','spamspeed','Seconds between spam messages','<secs>',{},function(
+a4)a2=math.clamp(tonumber(a4[2])or 2,0.5,60)aD.notify('Spam','Every '..a2..'s')
+end)local function nameOf(a4)local a9=a4 and aX:GetPlayerByUserId(a4)return a9
+and(a9.DisplayName..' @'..a9.Name)or tostring(a4)end toggle('misc','chatlogs',{
+'logchat'},'Save everything said in chat to Aetheris/logs/chat.txt','',
+'Chat logs',function()local a4=game:GetService'TextChatService'local a9={}
+logLine('chat.txt','--- '..stamp()..' place '..game.PlaceId..' server '..game.
+JobId)if a4.ChatVersion==Enum.ChatVersion.TextChatService then a9[1]=a4.
+MessageReceived:Connect(function(ba)local bb=ba.TextSource logLine('chat.txt',
+stamp()..' '..nameOf(bb and bb.UserId)..': '..tostring(ba.Text))end)else
+local function hook(ba)a9[#a9+1]=ba.Chatted:Connect(function(bb)logLine(
+'chat.txt',stamp()..' '..nameOf(ba.UserId)..': '..bb)end)end for ba,bb in aX:
+GetPlayers()do hook(bb)end a9[#a9+1]=aX.PlayerAdded:Connect(hook)end return
+function()for ba,bb in a9 do bb:Disconnect()end end end)toggle('misc','joinlogs'
+,{'logjoins'},'Tell you when people join or leave','','Join logs',function()
+local a4=aX.PlayerAdded:Connect(function(a4)aD.notify('Joined',a4.DisplayName..
+' @'..a4.Name,4)logLine('joins.txt',stamp()..' joined '..a4.Name..' '..a4.UserId
+)end)local a9=aX.PlayerRemoving:Connect(function(a9)aD.notify('Left',a9.
+DisplayName..' @'..a9.Name,4)logLine('joins.txt',stamp()..' left '..a9.Name..' '
+..a9.UserId)end)return function()a4:Disconnect()a9:Disconnect()end end)
+local function soundsOf(a4)local a9={}local ba=a4.Character if not ba then
+return a9 end for bb,bf in ba:GetDescendants()do if bf:IsA'Sound'and bf.SoundId:
+sub(1,11)~='rbxasset://'then a9[#a9+1]=bf end end return a9 end local a4={}
+toggle('misc','muteboombox',{'mutebb','mutesounds'},
+'Mute sounds coming from a player on your side','<p>','Mute boombox',function(a9
+)local ba=a9[2]or'others'local bb=Instance.new'SoundGroup'bb.Name='NvMuted'bb.
+Volume=0 bb.Parent=game:GetService'SoundService'local bf=0 local function apply(
+)for bg,bh in aW(ba)do if bh~=aD.lp then for bj,bk in soundsOf(bh)do if a4[bk]==
+nil then a4[bk]=bk.SoundGroup or false end if bk.SoundGroup~=bb then bk.
+SoundGroup=bb end end end end end apply()local bg=aZ.Heartbeat:Connect(function(
+bg)bf+=bg if bf<0.3 then return end bf=0 apply()end)return function()bg:
+Disconnect()for bh,bj in a4 do if bh.Parent then bh.SoundGroup=bj or nil end end
+table.clear(a4)bb:Destroy()end end)add('misc','stealaudio',
+'Copy the sound ids a player is playing','<p>',{'getaudio'},function(a9)local ba
+=one(a9[2],'Audio')if not ba then return false end local bb,bf={},{}for bg,bh in
+soundsOf(ba)do local bj=bh.SoundId:match'^%s*(.-)%s*$'if bj~=''and not bf[bj]and
+(bh.IsPlaying or bh.TimePosition>0)then bf[bj]=true bb[#bb+1]=bj end end if#bb==
+0 then aD.notify('Audio',ba.DisplayName..' is not playing anything')return false
+end logLine('audio.txt',stamp()..' '..ba.Name..' '..table.concat(bb,' '))return
+copy('Audio',table.concat(bb,'\n'))end)add('character','copyanimid',
+'Copy the animation ids a player is playing','<p>',{'animid'},function(a9)local
+ba=one(a9[2]or'me','Animation')if not ba then return false end local bb=ba.
+Character and ba.Character:FindFirstChildOfClass'Humanoid'local bf=bb and bb:
+FindFirstChildOfClass'Animator'if not bf then aD.notify('Animation',
+'No animator')return false end local bg,bh={},{}for bj,bk in bf:
+GetPlayingAnimationTracks()do local bl=bk.Animation and bk.Animation.AnimationId
+if bl and bl~=''and not bh[bl]then bh[bl]=true bg[#bg+1]=bl end end if#bg==0
+then aD.notify('Animation','Nothing playing')return false end return copy(
+'Animation',table.concat(bg,'\n'))end)local a9='Aetheris/aliases.json'local ba={
+}local function findCmd(bb)for bf,bg in aV do if bg.name==bb then return bg end
+end for bf,bg in aV do for bh,bj in bg.aliases or{}do if bj:lower()==bb then
 return bg end end end return nil end local function taken(bb)for bf,bg in aV do
 if bg.name:sub(1,#bb)==bb then return bg.name end for bh,bj in bg.aliases or{}do
-if bj:lower()==bb then return bg.name end end end return nil end local function 
+if bj:lower()==bb then return bg.name end end end return nil end local function
 saveAliases()if typeof(writefile)~='function'then return end pcall(function()if
 not isfolder'Aetheris'then makefolder'Aetheris'end writefile(a9,a0:JSONEncode(ba
 ))end)end local function attach(bb,bf)bf.aliases=bf.aliases or{}if not table.
@@ -20515,7 +20530,7 @@ TextTruncate.None,TextYAlignment=Enum.TextYAlignment.Top})end if ba.faces and#ba
 FillDirection=Enum.FillDirection.Horizontal,SortOrder=Enum.SortOrder.LayoutOrder
 ,Padding=UDim.new(0,8)})for bo,bp in ba.buttons do button(bn,bo,bp)end end
 return bf end return function(a4,a9)a9=a9 or{}local ba,bb,bf=a9.w or 340,a9.maxH
-or 460,a9.style or'cards'local bg={}local bh local bj local bk local function 
+or 460,a9.style or'cards'local bg={}local bh local bj local bk local function
 fit()if not(bh and bk)then return end local bl=tonumber(bh:GetAttribute
 'UtilityTitleHeight')or 34 local bm=math.clamp(bk.AbsoluteContentSize.Y+bl+26,a9
 .minH or 130,bb)if math.abs(bh.AbsoluteSize.Y-bm)>1 then bh.Size=UDim2.
@@ -20549,13 +20564,13 @@ and bh.Parent~=nil and bh.Visible end return bg end end end function a.bc():
 typeof(__modImpl())local aa=a.cache.bc if not aa then aa={c=__modImpl()}a.cache.
 bc=aa end return aa.c end end do local function __modImpl()return function(aa)
 local aD=aa.C local aE=aa._aeL local aV=aa.cmdReg local aW=aa.createInstance
-local aX=aa.getRootPart local aY=aa.reg local aZ=aa.runService local a_={}local 
-function add(a0,a1,a2,a4,a9,ba)aY(a1,a2,a4,a9,ba)aV[#aV].cat=a0 aV[#aV].exact=
-true end local function toggle(a0,a1,a2,a4,a9,ba,bb)add(a0,a1,a4,a9,a2,function(
-bf)if a_[a1]then a_[a1]()a_[a1]=nil end local bg=bb(bf)if not bg then return
-false end a_[a1]=bg aE.notify(ba,'On')end)add(a0,'un'..a1,'Turn off '..ba:lower(
-),'',{},function()local bf=a_[a1]a_[a1]=nil if bf then bf()end aE.notify(ba,
-'Off')end)end local function me()local a0=aE.lp.Character local a1=a0 and a0:
+local aX=aa.getRootPart local aY=aa.reg local aZ=aa.runService local a_={}
+local function add(a0,a1,a2,a4,a9,ba)aY(a1,a2,a4,a9,ba)aV[#aV].cat=a0 aV[#aV].
+exact=true end local function toggle(a0,a1,a2,a4,a9,ba,bb)add(a0,a1,a4,a9,a2,
+function(bf)if a_[a1]then a_[a1]()a_[a1]=nil end local bg=bb(bf)if not bg then
+return false end a_[a1]=bg aE.notify(ba,'On')end)add(a0,'un'..a1,'Turn off '..ba
+:lower(),'',{},function()local bf=a_[a1]a_[a1]=nil if bf then bf()end aE.notify(
+ba,'Off')end)end local function me()local a0=aE.lp.Character local a1=a0 and a0:
 FindFirstChildOfClass'Humanoid'return a0,a1,a0 and aX(a0)end local function num(
 a0,a1,a2,a4)return math.clamp(tonumber(a0)or a1,a2,a4)end local function accent(
 )return typeof(_G._ae_themeColor)=='Color3'and _G._ae_themeColor or aD.ACCENT
@@ -20570,7 +20585,7 @@ a4,a9 in a1:GetChildren()do if a9:IsA'Decal'then a2[#a2+1]=a9 end end return a2
 end local function joint(a0,a1)for a2,a4 in a0:GetDescendants()do if(a4:IsA
 'Motor6D'or a4:IsA'AnimationConstraint')and table.find(a1,a4.Name)then return a4
 end end return nil end local function pose(a0)if a0:IsA'Motor6D'then return a0.
-C0 end return a0.Attachment0 and a0.Attachment0.CFrame end local function 
+C0 end return a0.Attachment0 and a0.Attachment0.CFrame end local function
 setPose(a0,a1)if a0:IsA'Motor6D'then a0.C0=a1 elseif a0.Attachment0 then a0.
 Attachment0.CFrame=a1 end end local function scaled(a0,a1,a2,a4,a9,ba)toggle(a0,
 a1,a2,a4,'',a9,function()local bb=aE.lp.Character if not bb then return nil end
@@ -20670,7 +20685,7 @@ Parent==bh and bk.Attachment1))if bj then if a4[bj]==nil then a4[bj]=bj.C0 end
 bj.C0=a4[bj]*CFrame.Angles(0,a9*a2,0)elseif bl then if a4[bl]==nil then a4[bl]=
 bl.CFrame end bl.CFrame=a4[bl]*CFrame.Angles(0,a9*a2,0)end end end)return
 function()ba:Disconnect()for bb,bf in a4 do if bb.Parent then if bb:IsA'Weld'
-then bb.C0=bf else bb.CFrame=bf end end end end end)local a1 local function 
+then bb.C0=bf else bb.CFrame=bf end end end end end)local a1 local function
 emote(a2,a4)local a9,ba=me()local bb=a9 and a9:FindFirstChild'Animate'local bf=
 bb and bb:FindFirstChild(a2)local bg={}if bf then for bh,bj in bf:GetChildren()
 do if bj:IsA'Animation'then bg[#bg+1]=bj end end end local bh=ba and ba:
@@ -20780,10 +20795,10 @@ bl(bm)if not bn then return false end a9[bf]=bn aE.notify(bk,'On')end)add(bb,
 then bm()end aE.notify(bk,'Off')end)end local function me()local bb=aE.lp.
 Character local bf=bb and bb:FindFirstChildOfClass'Humanoid'return bb,bf,bb and
 aX(bb)end local function num(bb,bf,bg,bh)return math.clamp(tonumber(bb)or bf,bg,
-bh)end local function typing()return a4:GetFocusedTextBox()~=nil end local 
-function xyz(bb)local bf,bg,bh=tonumber(bb[2]),tonumber(bb[3]),tonumber(bb[4])if
-bf and bg and bh then return Vector3.new(bf,bg,bh)end local bj=bb[2]and string.
-split(bb[2],',')if bj and#bj==3 and tonumber(bj[1])and tonumber(bj[2])and
+bh)end local function typing()return a4:GetFocusedTextBox()~=nil end
+local function xyz(bb)local bf,bg,bh=tonumber(bb[2]),tonumber(bb[3]),tonumber(bb
+[4])if bf and bg and bh then return Vector3.new(bf,bg,bh)end local bj=bb[2]and
+string.split(bb[2],',')if bj and#bj==3 and tonumber(bj[1])and tonumber(bj[2])and
 tonumber(bj[3])then return Vector3.new(tonumber(bj[1]),tonumber(bj[2]),tonumber(
 bj[3]))end return nil end local function camStep(bb,bf)a1:BindToRenderStep(bb,
 Enum.RenderPriority.Camera.Value+1,bf)return function()pcall(function()a1:
@@ -20842,7 +20857,7 @@ return camStep('NvOrbitCam',function(bk)local bl,bm,bn=me()if not bn then return
 end bj+=bk*bf local bo=bn.Position+Vector3.new(math.cos(bj)*18,6,math.sin(bj)*18
 )workspace.CurrentCamera.CFrame=CFrame.lookAt(bo,bn.Position+Vector3.new(0,1.5,0
 ))end)end)local bb={}local function effect(bf,bj)local bk=ba:FindFirstChild(bj)
-if not bk then bk=aW(bf,{Name=bj,Parent=ba})end return bk end local function 
+if not bk then bk=aW(bf,{Name=bj,Parent=ba})end return bk end local function
 remember(bf)if bb[bf]==nil then bb[bf]=ba[bf]end end local function pct(bf,bj,bk
 )local bm=tonumber(bf)if not bm then return nil end if math.abs(bm)>1 then bm/=
 100 end return math.clamp(bm,bj,bk)end local bf={}function bf.grade(bj,bk)
@@ -20919,7 +20934,7 @@ slider(bp,0,104,bo,'Saturation',-100,100,bq and math.round(bq.Saturation*100)or
 'NvBlur'bk.slider(bp,0,156,bo,'Blur',0,40,br and br.Size or 0,bf.blur)bk.slider(
 bp,0,208,bo,'Time of day',0,24,math.round(ba.ClockTime),bf.clock,function(bs)
 return bs..':00'end)bk.slider(bp,0,260,bo,'Sun height',0,90,math.round(ba.
-GeographicLatitude),bf.sun)local bs=bk.group(bn,18,330,bo,132)local function 
+GeographicLatitude),bf.sun)local bs=bk.group(bn,18,330,bo,132)local function
 flip(bt)return function(bu)aE.execCmd((bu and''or'un')..bt)end end bk.toggleRow(
 bs,0,bo,'Night vision',nil,a9.nightvision~=nil,flip'nightvision',true)bk.
 toggleRow(bs,44,bo,'Day cycle',nil,a9.daycycle~=nil,flip'daycycle',true)bk.
@@ -20960,7 +20975,7 @@ Disconnect()end end)add('movement','velocity',
 'Push yourself with a velocity of x y z','<x> <y> <z>',{'vel'},function(bk)local
 bm=xyz(bk)local bn,bo,bp=me()if not bp then return false end if not bm then aE.
 notify('Velocity','Give x y z, like velocity 0 100 0')return false end bp.
-AssemblyLinearVelocity=bm aE.notify('Velocity','Pushed')end)local function 
+AssemblyLinearVelocity=bm aE.notify('Velocity','Pushed')end)local function
 launch(bk)local bm,bo,bp=me()if not(bo and bp)then return false end return bk(bo
 ,bp)end add('movement','groundpound','Slam down hard from the air','',{'slam'},
 function()return launch(function(bk,bm)if bk.FloorMaterial~=Enum.Material.Air
@@ -20985,7 +21000,7 @@ AssemblyLinearVelocity=bs.Unit*110*bm+Vector3.new(0,6,0)end)end)toggle(
 ,'','Walk on walls',function()local bk,bm,bo=me()if not(bk and bm and bo)then
 return nil end local bp=workspace.CurrentCamera local bq=RaycastParams.new()bq.
 FilterType=Enum.RaycastFilterType.Exclude bq.FilterDescendantsInstances={bk}
-local function cast(br,bs)return workspace:Raycast(br,bs,bq)end local function 
+local function cast(br,bs)return workspace:Raycast(br,bs,bq)end local function
 flat(br,bs)local bt=br-bs*br:Dot(bs)return bt.Magnitude>1e-3 and bt.Unit or nil
 end local function turn(br,bs,bt)local bu=bs:Cross(bt)local bv=bu.Magnitude if
 bv<1e-5 then return br end return CFrame.fromAxisAngle(bu.Unit,math.atan2(bv,bs:
@@ -21079,7 +21094,7 @@ bt and math.abs(bt.Normal.Y)<0.3 then bm+=bo local bu=bq.MoveDirection*bq.
 WalkSpeed*1.35 br.AssemblyLinearVelocity=Vector3.new(bu.X,math.max(br.
 AssemblyLinearVelocity.Y,1.5),bu.Z)end end)return function()bo:Disconnect()end
 end)end end function a.be():typeof(__modImpl())local aa=a.cache.be if not aa
-then aa={c=__modImpl()}a.cache.be=aa end return aa.c end end do local function 
+then aa={c=__modImpl()}a.cache.be=aa end return aa.c end end do local function
 __modImpl()return function(aa)local aD=aa._aeL local aE=aa._request local aV=aa.
 cmdReg local aW=aa.findPlayers local aX=aa.getRootPart local aY=aa.listPanel
 local aZ=aa.players local a_=aa.reg local a0=aa.runService local a1=game:
@@ -21104,9 +21119,9 @@ bf~=''and bf or nil end local function matching(a9,bb)local bf,bj={},{}for bk,bm
 in workspace:GetDescendants()do if bm:IsA'BasePart'and not inCharacter(bm)then
 local bo=bm.Name:lower()if bo==a9 then bf[#bf+1]=bm elseif bo:find(a9,1,true)
 then bj[#bj+1]=bm end end if#bf>=(bb or 300)then break end end local bk=#bf>0
-and bf or bj while#bk>(bb or 300)do table.remove(bk)end return bk end local 
-function above(a9)return CFrame.new(a9.Position+Vector3.new(0,a9.Size.Y/2+3,0))
-end local a9={}add('movement','gotopartnext',
+and bf or bj while#bk>(bb or 300)do table.remove(bk)end return bk end
+local function above(a9)return CFrame.new(a9.Position+Vector3.new(0,a9.Size.Y/2+
+3,0))end local a9={}add('movement','gotopartnext',
 [[Teleport to the next part with a name, one each time you run it]],'<name>',{
 'nextpart'},function(bb)local bf=words(bb)if not bf then aD.notify('Next part',
 'Give a part name')return false end local bj=matching(bf)if#bj==0 then aD.
@@ -21213,9 +21228,9 @@ lower(),idsOf(br))end)end)local function wearCmd()for bo,bp in aV do if bp.name
 aD.notify=br aD.notify('Outfit','Wearing '..bo..', only you see it')end)end add(
 'character','loadoutfit','Wear an outfit you saved, only you see it','<name>',{
 'wearoutfit'},function(bo)local bp=words(bo)if not bp then aD.notify('Outfit',
-'Give the outfit name')return false end return wearAll(bp)end)local bo local 
-function showOutfits()bo=bo or aY('Outfits',{w=300,maxH=400,style='inline'})
-local bp={}local bq=readOutfits()local br={}for bs in bq do br[#br+1]=bs end
+'Give the outfit name')return false end return wearAll(bp)end)local bo
+local function showOutfits()bo=bo or aY('Outfits',{w=300,maxH=400,style='inline'
+})local bp={}local bq=readOutfits()local br={}for bs in bq do br[#br+1]=bs end
 table.sort(br)for bs,bt in br do bp[#bp+1]={title=bt,sub=#bq[bt]..' items',
 buttons={{label='Wear',icon='hanger',run=function()wearAll(bt)end},{label=
 'Delete',icon='delete',run=function()local bu=readOutfits()bu[bt]=nil
@@ -21299,17 +21314,17 @@ not bu then return false end local bv,bw for bx,by in aZ:GetPlayers()do local bz
 'closest'},function()return byDistance(false)end)add('movement','farthest',
 'Teleport to the farthest player','',{'furthest'},function()return byDistance(
 true)end)end end function a.bf():typeof(__modImpl())local aa=a.cache.bf if not
-aa then aa={c=__modImpl()}a.cache.bf=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local aD=tostring(aa or''):gsub('%s+','')
-:gsub('[xX]','*')local aE=1 local aV local function peek()return aD:sub(aE,aE)
-end local function number()local aW=aD:match('^%d*%.?%d+',aE)if not aW then
-error('bad number',0)end aE+=#aW return tonumber(aW)end local function atom()
-local aW=peek()if aW=='('then aE+=1 local aX=aV()if peek()~=')'then error(
+aa then aa={c=__modImpl()}a.cache.bf=aa end return aa.c end end do
+local function __modImpl()return function(aa)local aD=tostring(aa or''):gsub(
+'%s+',''):gsub('[xX]','*')local aE=1 local aV local function peek()return aD:
+sub(aE,aE)end local function number()local aW=aD:match('^%d*%.?%d+',aE)if not aW
+then error('bad number',0)end aE+=#aW return tonumber(aW)end local function atom
+()local aW=peek()if aW=='('then aE+=1 local aX=aV()if peek()~=')'then error(
 'missing )',0)end aE+=1 return aX elseif aW=='-'then aE+=1 return-atom()elseif
 aW=='+'then aE+=1 return atom()end return number()end local function power()
-local aW=atom()if peek()=='^'then aE+=1 return aW^power()end return aW end local 
-function term()local aW=power()while true do local aX=peek()if aX~='*'and aX~=
-'/'and aX~='%'then return aW end aE+=1 local aY=power()if aX=='*'then aW*=aY
+local aW=atom()if peek()=='^'then aE+=1 return aW^power()end return aW end
+local function term()local aW=power()while true do local aX=peek()if aX~='*'and
+aX~='/'and aX~='%'then return aW end aE+=1 local aY=power()if aX=='*'then aW*=aY
 elseif aX=='/'then aW/=aY else aW%=aY end end end function aV()local aW=term()
 while true do local aX=peek()if aX~='+'and aX~='-'then return aW end aE+=1 local
 aY=term()if aX=='+'then aW+=aY else aW-=aY end end end if aD==''then return nil,
@@ -21390,8 +21405,8 @@ floor(bu)and math.abs(bu)<1e15 and string.format('%d',bu)or string.format('%.6g'
 bt=liveCard('stopwatch','Stopwatch','timer')local bu=true task.spawn(function()
 while bu do if bt then bt:set{icon='timer',title='Stopwatch',sub=clock(os.clock(
 )-bq,true)}end task.wait(0.1)end end)return function()bu=false if bt then bt:
-close()end aV.notify('Stopwatch',clock(os.clock()-bq,true),8)end end)local 
-function duration(bq)bq=tostring(bq or''):lower()local bt,bu=bq:match
+close()end aV.notify('Stopwatch',clock(os.clock()-bq,true),8)end end)
+local function duration(bq)bq=tostring(bq or''):lower()local bt,bu=bq:match
 '^(%d+):(%d+)$'if bt then return tonumber(bt)*60+tonumber(bu)end local bv,bw=bq:
 match'^(%d+%.?%d*)([smh]?)$'bv=tonumber(bv)if not bv then return nil end if bw==
 's'then return bv elseif bw=='h'then return bv*3600 end return bv*60 end toggle(
@@ -21500,16 +21515,16 @@ ensure(true)end end local a1=a0.exec a0.exec=function(a4)if _G.
 _aeEffectPanelInternal then return a1(a4)end if type(_G._aeApplyPanelEnable)==
 'function'then _G._aeApplyPanelEnable(aZ,true)return true end return a1(a4)end
 end end end end end end function a.bi():typeof(__modImpl())local aa=a.cache.bi
-if not aa then aa={c=__modImpl()}a.cache.bi=aa end return aa.c end end do local 
-function __modImpl()local function adminCommands(aa)local aD=aa._aeL local aE=aa
-.players local aV=aa.runService local aW=aa.reg local aX=aa.notify local aY=aa.
-findPlayers local aZ=aa.getRootPart local a_=aa.createInstance local a0=aa.tween
-local a1=aa.tweenService local a4=aa.userInputService local function isOwner()
-return aD.lp.UserId==game.CreatorId end local function hasAdmin()return _G.
-_aeAdmins and _G._aeAdmins[aD.lp.UserId]end local function getTarget(a9)if not
-a9 or a9==''then return nil end local bb=aY(a9)return bb[1]end if isOwner()and
-aW then aW('giveadmin','Give admin perms to a player','<player>',function(a9)
-local bb=getTarget(a9)if bb then _G._aeAdmins=_G._aeAdmins or{}_G._aeAdmins[bb.
+if not aa then aa={c=__modImpl()}a.cache.bi=aa end return aa.c end end do
+local function __modImpl()local function adminCommands(aa)local aD=aa._aeL local
+aE=aa.players local aV=aa.runService local aW=aa.reg local aX=aa.notify local aY
+=aa.findPlayers local aZ=aa.getRootPart local a_=aa.createInstance local a0=aa.
+tween local a1=aa.tweenService local a4=aa.userInputService local function
+isOwner()return aD.lp.UserId==game.CreatorId end local function hasAdmin()return
+_G._aeAdmins and _G._aeAdmins[aD.lp.UserId]end local function getTarget(a9)if
+not a9 or a9==''then return nil end local bb=aY(a9)return bb[1]end if isOwner()
+and aW then aW('giveadmin','Give admin perms to a player','<player>',function(a9
+)local bb=getTarget(a9)if bb then _G._aeAdmins=_G._aeAdmins or{}_G._aeAdmins[bb.
 UserId]=true aX('Admin','Gave admin to '..bb.DisplayName)else aX('Admin',
 'Player not found')end end)aW('removeadmin','Remove admin perms from a player',
 '<player>',function(a9)local bb=getTarget(a9)if bb and _G._aeAdmins then _G.
@@ -21619,7 +21634,7 @@ cache.bj=aa end return aa.c end end do local function __modImpl()return function
 local aY=aa.commandCountBadge local aZ=aa.createInstance local a_=aa.findPlayers
 local a4=aa.inputBox local a9=aa.makeFloatingPanel local bb=aa.makePanelTitleBar
 local bf=aa.players local bj=aa.reg local bo=aa.screen local bp=aa.sg local bq=
-aa.updateAC local bt='Aetheris/plugins'local bu={}local bv local function 
+aa.updateAC local bt='Aetheris/plugins'local bu={}local bv local function
 pluginNotify(bw,bx,by)aW.notify(tostring(bw or'Plugin'),tostring(bx or''),
 tonumber(by)or 4)end local function splitString(bw,bx)local by={}local bz=bx or
 ','for bA in tostring(bw or''):gmatch('([^'..bz:gsub('%p','%%%0')..']+)')do by[#
@@ -21628,7 +21643,7 @@ by+1]=bA end return by end local function getstring(bw,bx)return table.concat(bx
 local function getRoot(bw)local bx=bw and bw:FindFirstChildOfClass'Humanoid'
 return bx and bx.RootPart or nil end local function rootDistance(bw)local bx=
 getRoot(aW.lp.Character)local by=getRoot(bw.Character)if not bx or not by then
-return nil end return(bx.Position-by.Position).Magnitude end local function 
+return nil end return(bx.Position-by.Position).Magnitude end local function
 getPlayer(bw,bx)local by,bz={},{}for bA,bB in splitString(bw or'',',')do bB=bB:
 lower()local bC={}if bB=='random'then local bD=bf:GetPlayers()bC={bD[math.
 random(1,#bD)]}elseif bB=='nearest'or bB=='farthest'then local bD,bE for bF,bG
@@ -21652,7 +21667,7 @@ cmds+1]=bx end local function newPanel(bw,bx,by)by=math.clamp(tonumber(by)or 300
 ,220,520)local bz=_G._ae_popC local bA=a9(by,120,0.5,0.5)bA.Name='PluginPanel'bA
 .BackgroundTransparency=0 local bB=bb(bA,tostring(bx or bw.name),function()bA.
 Visible=false end)aE.makePanelDraggable(bA,bB)local bC=bz.body(bA)local bD=(
-tonumber(bA:GetAttribute'UtilityTitleHeight')or 34)+6 local bE=0 local function 
+tonumber(bA:GetAttribute'UtilityTitleHeight')or 34)+6 local bE=0 local function
 place(bF)local bG=bE bE+=bF+8 bA.Size=UDim2.fromOffset(by,bD+bE+10)bA:
 SetAttribute('_aeDesignH',bD+bE+10)return bG end local bF={Frame=bA,Body=bC}
 function bF.Toggle(bG,bH,bI,bJ,bK,bL)local bM=bz.group(bC,place(48),48)return(bz
@@ -21711,7 +21726,7 @@ bB=loadPluginFile(bz)if bA then bu[#bu+1]=bA if#bA.conflicts>0 then bx[#bx+1]=bA
 [#bx+1]=bB end end end end)table.sort(bu,function(by,bz)return by.name:lower()<
 bz.name:lower()end)refreshCmdUi()for by,bz in bx do pluginNotify('Plugin error',
 bz,6)end if not bw then local by=0 for bz,bA in bu do by+=#bA.cmds end
-pluginNotify('Plugins',#bu..' loaded, '..by..' commands')end end local function 
+pluginNotify('Plugins',#bu..' loaded, '..by..' commands')end end local function
 findPlugin(bw)bw=tostring(bw or''):lower()if bw==''then return nil end for bx,by
 in bu do if by.name:lower()==bw or by.fileName:lower()==bw or by.fileName:lower(
 ):gsub('%.%w+$','')==bw then return by end end for bx,by in bu do if by.name:
@@ -21892,7 +21907,7 @@ Text=SPOOF_FAKE_DISPLAY_PLAIN b3=false end end))end end))end end)pcall(function(
 )for cf,cg in a_.coreGui:QueryDescendants(ce)do spoofApply(cg,'Aetheris',
 'Aetheris')spoofApply(cg,'AETHERIS','AETHERIS')end table.insert(b0,a_.coreGui.
 DescendantAdded:Connect(function(cf)if b2 then spoofApply(cf,'Aetheris',
-'Aetheris')spoofApply(cf,'AETHERIS','AETHERIS')end end))end)local function 
+'Aetheris')spoofApply(cf,'AETHERIS','AETHERIS')end end))end)local function
 spoofChar(cf)if not cf then return end local cg=cf:WaitForChild('Humanoid',10)if
 not cg then return end local ch=utf8.char(0xe001)local ci=utf8.char(0xe000)local
 cj=cg.DisplayName:gsub('['..ch..ci..']',''):gsub('^%s+',''):gsub('%s+$','')local
@@ -22115,7 +22130,7 @@ Border})end local ce=bu('Frame',{Parent=cd,Name='Glide',BackgroundColor3=Color3.
 new(1,1,1),BackgroundTransparency=0.9,BorderSizePixel=0,ZIndex=14})bu('UICorner'
 ,{Parent=ce,CornerRadius=UDim.new(0,8)})local cf=TweenInfo.new(0.3,Enum.
 EasingStyle.Quint,Enum.EasingDirection.Out)local cg=TweenInfo.new(0.4,Enum.
-EasingStyle.Back,Enum.EasingDirection.Out)local ch=false local function 
+EasingStyle.Back,Enum.EasingDirection.Out)local ch=false local function
 refreshPills()for ci,cj in ca do local cl=cj:GetAttribute'catId'==tostring(b7)cj
 :SetAttribute('Selected',cl)local cm,cn=cj:FindFirstChild'Label',cj:
 FindFirstChild'Icon'if cm then bO(cm,cf,{TextTransparency=cl and 0 or 0.38})end
@@ -22149,7 +22164,7 @@ local ci=_G._ae_pinnedCmds or{}_G._ae_pinnedCmds=ci local cj=24 local cl={
 'vcbypasser'}local cm=Color3.fromRGB(88,75,10)pcall(function()local cn=
 'Aetheris/pinned_cmds.json'if isfile and isfile(cn)then local co=game:GetService
 'HttpService'local cp,cq=pcall(co.JSONDecode,co,readfile(cn))if cp and type(cq)
-=='table'then for cr,cs in cq do ci[cs]=true end end end end)local function 
+=='table'then for cr,cs in cq do ci[cs]=true end end end end)local function
 savePinnedCmds()pcall(function()local cn=game:GetService'HttpService'local co=
 'Aetheris/pinned_cmds.json'if not isfolder'Aetheris'then makefolder'Aetheris'end
 local cp={}for cq in ci do cp[#cp+1]=cq end writefile(co,cn:JSONEncode(cp))end)
@@ -22159,7 +22174,7 @@ new(0,1,0,1),Size=UDim2.new(1,-2,0,0),ZIndex=12,Visible=false})bu('UICorner',{
 Parent=cp,CornerRadius=UDim.new(0,14)})do bu('UIStroke',{Parent=cp,Color=Color3.
 new(1,1,1),Transparency=0.93,ApplyStrokeMode=Enum.ApplyStrokeMode.Border})end
 local function _isHiddenUndoCmd(cq)if cq=='unlockcam'then return false end
-return type(cq)=='string'and cq:sub(1,2)=='un'end local function 
+return type(cq)=='string'and cq:sub(1,2)=='un'end local function
 cmdNeedsTypedArg(cq)local cr=type(cq)=='table'and type(cq.args)=='string'and cq.
 args or''if cr==''then return false end if cr:find('<p>',1,true)then return true
 end if cr:find('<t>',1,true)then return true end if cr:find('<n>',1,true)and cq.
@@ -22217,7 +22232,7 @@ EasingStyle.Quint,Enum.EasingDirection.Out)if cx.nameLbl then cx.nameLbl.
 TextTransparency=1 bO(cx.nameLbl,cy,{TextTransparency=0})end if cx.descLbl then
 cx.descLbl.TextTransparency=1 bO(cx.descLbl,cy,{TextTransparency=0})end if cx.
 pinnedBg then cx.pinnedBg.BackgroundColor3=cm cx.pinnedBg.BackgroundTransparency
-=1 bO(cx.pinnedBg,cy,{BackgroundTransparency=0.82})end end local function 
+=1 bO(cx.pinnedBg,cy,{BackgroundTransparency=0.82})end end local function
 makeAcRow(cx)local cy=bu('Frame',{Parent=cp,BackgroundTransparency=1,
 BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,ClipsDescendants=true,
 Position=UDim2.new(0,6,0,(cx-1)*cn),Size=UDim2.new(1,-12,0,cn)})do bu('Frame',{
@@ -22255,7 +22270,7 @@ BorderSizePixel=0,AutoButtonColor=false,Visible=false,ZIndex=16,ImageColor3=aE.
 TEXT,ImageTransparency=0.15})_G._ae_setIcon(L,'settings')local M,N=a4(cy,false,
 16,{position=UDim2.new(1,-cI,0.5,0)})N.Visible=false local Q=bu('TextButton',{
 Parent=N,Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text='',
-AutoButtonColor=false,ZIndex=18})local R=false local S local function 
+AutoButtonColor=false,ZIndex=18})local R=false local S local function
 cmdIsActive(T)local U=_G._ae_profileRuntime return U and U.activeArgs and U.
 activeArgs[T]~=nil end local function bindToggle(T)local U=T and(T.cmdName or(T.
 fill and T.fill:match'^(%S+)'or T.fill))or''local V=false if type(_G.
@@ -22273,8 +22288,8 @@ _aeCmdPanels and _G._aeCmdPanels[V]if W then pcall(W)end end)end do local T=cx Q
 .MouseButton1Click:Connect(function()if R or a_.keybindListening then return end
 local U=cv[T]if not U then return end local V=U.cmdName or(U.fill:match'^(%S+)'
 or U.fill)if type(_G._aeToggleCmd)~='function'then return end R=true local W=not
-cmdIsActive(V)S=V M(W,true)pcall(_G._aeToggleCmd,V)R=false end)end local 
-function refreshStarVisual(T)if ci[T]then bO(cC,TweenInfo.new(0.18,Enum.
+cmdIsActive(V)S=V M(W,true)pcall(_G._aeToggleCmd,V)R=false end)end
+local function refreshStarVisual(T)if ci[T]then bO(cC,TweenInfo.new(0.18,Enum.
 EasingStyle.Quint),{ImageColor3=Color3.fromRGB(255,200,40),ImageTransparency=0})
 cz.BackgroundColor3=cm bO(cz,TweenInfo.new(0.18,Enum.EasingStyle.Quint),{
 BackgroundTransparency=0.82})else bO(cC,TweenInfo.new(0.18,Enum.EasingStyle.
@@ -22310,7 +22325,7 @@ RightShift='RShift',LeftShift='LShift',Return='Enter',CapsLock='Caps',Space=
 _ae_keyLabel then return _G._ae_keyLabel(X)end return W[X]or(X:len()<=5 and X or
 X:sub(1,4)..'.')end local function bbRefreshText(X)local Y for Z,_ in a_.
 _ae_binds do if _==X then Y=Z break end end U.Text=Y and bbShort(Y)or'+ Bind'U.
-TextColor3=Y and aE.TEXT or aE.SUB end local function bbShow()end local function 
+TextColor3=Y and aE.TEXT or aE.SUB end local function bbShow()end local function
 bbHide()if a_.keybindListening then return end end do local X=cx V.MouseEnter:
 Connect(function()bO(U,TweenInfo.new(0.12),{TextColor3=aE.TEXT})end)V.MouseLeave
 :Connect(function()local Y=cv[X]local Z=Y and(Y.fill:match'^(%S+)'or Y.fill)or''
@@ -22357,7 +22372,7 @@ in cF.aliases or{}do cD[tostring(cH):lower()]=cF end end for cE,cF in cl do
 local cG=cD[cF]or cD[tostring(cF):lower()]if cG and not cC[cG.name]then cC[cG.
 name]=cE end end end local cD={}local cE={}local cF={}for cG,cH in cB do local
 cI=cH.cmdName or(cH.fill:match'^(%S+)'or cH.fill)if cC[cI]then cD[#cD+1]=cH
-elseif ci[cI]then cE[#cE+1]=cH else cF[#cF+1]=cH end end local function 
+elseif ci[cI]then cE[#cE+1]=cH else cF[#cF+1]=cH end end local function
 cmdSortKey(cG)return(cG.cmdName or cG.fill:match'^(%S+)'or cG.fill):lower()end
 table.sort(cD,function(cG,cH)local cI=cG.cmdName or cG.fill:match'^(%S+)'or cG.
 fill local cJ=cH.cmdName or cH.fill:match'^(%S+)'or cH.fill return(cC[cI]or 99)<
@@ -22438,17 +22453,17 @@ EasingDirection.Out)local bj=TweenInfo.new(0.5,Enum.EasingStyle.Back,Enum.
 EasingDirection.Out)local function spotAccountAge(bo)local bp=tonumber(bo.
 AccountAge)or 0 if bp>=365 then return math.floor(bp/365)..' yr account'end if
 bp>=30 then return math.floor(bp/30)..' mo account'end if bp<1 then return
-'New account'end return bp..(bp==1 and' day account'or' days account')end local 
-function spotActions(bo)local bp={hidden=false,muted=false,esp=false}function bp
-.goto()local bq=aX(aE.lp.Character)local bt=aX(bo.Character)if bq and bt then
-pcall(function()local bu=aE.lp.Character:FindFirstChildOfClass'Humanoid'if bu
-and bu.SeatPart then bu.Sit=false task.wait(0.1)end end)bq.CFrame=bt.CFrame+
-Vector3.new(3,1,0)end end function bp.toggleHide()bp.hidden=not bp.hidden if bp.
-hidden then pcall(function()game:GetService'VoiceChatInternal':SubscribePause(bo
-.UserId,true)end)local bq={savedVols={}}bp.hideEntry=bq bq.hbConn=aZ.Heartbeat:
-Connect(function()if not bp.hidden or not bo.Character then return end
-forceHideChar(bo.Character,bq.savedVols)end)bq.charConn=bo.CharacterAdded:
-Connect(function()bq.savedVols={}pcall(function()game:GetService
+'New account'end return bp..(bp==1 and' day account'or' days account')end
+local function spotActions(bo)local bp={hidden=false,muted=false,esp=false}
+function bp.goto()local bq=aX(aE.lp.Character)local bt=aX(bo.Character)if bq and
+bt then pcall(function()local bu=aE.lp.Character:FindFirstChildOfClass'Humanoid'
+if bu and bu.SeatPart then bu.Sit=false task.wait(0.1)end end)bq.CFrame=bt.
+CFrame+Vector3.new(3,1,0)end end function bp.toggleHide()bp.hidden=not bp.hidden
+if bp.hidden then pcall(function()game:GetService'VoiceChatInternal':
+SubscribePause(bo.UserId,true)end)local bq={savedVols={}}bp.hideEntry=bq bq.
+hbConn=aZ.Heartbeat:Connect(function()if not bp.hidden or not bo.Character then
+return end forceHideChar(bo.Character,bq.savedVols)end)bq.charConn=bo.
+CharacterAdded:Connect(function()bq.savedVols={}pcall(function()game:GetService
 'VoiceChatInternal':SubscribePause(bo.UserId,true)end)end)else local bq=bp.
 hideEntry if bq then pcall(function()bq.hbConn:Disconnect()end)pcall(function()
 bq.charConn:Disconnect()end)restoreHideChar(bo.Character,bq.savedVols)bp.
@@ -22569,9 +22584,9 @@ b3,b4=1,1 local b5=false local b6=false local b7,b8=0,1 local function looping()
 return#b0>=4 end local function distance(b9)local ca=#b0 local cb=b9-b3 if
 looping()then cb=((cb+ca/2)%ca)-ca/2 end return cb end local function indexAt(b9
 )local ca=#b0 if ca==0 then return nil end local cb=math.floor(b9+0.5)if
-looping()then return((cb-1)%ca)+1 end return math.clamp(cb,1,ca)end local 
-function paintToggles(b9)local ca=b1 and bo[b1]for cb,cd in bQ do local ce=ca
-and ca[cd.key]or false local cf=b9 and bf or TweenInfo.new(0)a_(cd.btn,cf,{
+looping()then return((cb-1)%ca)+1 end return math.clamp(cb,1,ca)end
+local function paintToggles(b9)local ca=b1 and bo[b1]for cb,cd in bQ do local ce
+=ca and ca[cd.key]or false local cf=b9 and bf or TweenInfo.new(0)a_(cd.btn,cf,{
 BackgroundTransparency=ce and 0 or 0.9})a_(cd.icon,cf,{ImageColor3=ce and bb or
 a9})if cd.text then a_(cd.text,cf,{TextColor3=ce and bb or aD.TEXT})end end end
 local b9 local function layoutWheel(ca)local cb=270 for cd,ce in b0 do local cf=
@@ -22585,8 +22600,8 @@ clamp((ch-2.7)/0.8,0,1)cf.img.ImageTransparency=math.clamp((ch-0.5)*0.2,0,0.5)*(
 1-cn)+cn cf.item.BackgroundTransparency=cn cf.ring.Transparency=math.clamp(ch*3,
 0,1)end end local cd=indexAt(b3)if cd~=b9 then b9=cd bW.Text=cd and b0[cd]and b0
 [cd].DisplayName or''local ce=math.min(bW.TextBounds.X,150)/2 bX.Position=UDim2.
-new(0.5,-(ce+14),0,bS+37)bY.Position=UDim2.new(0.5,ce+14,0,bS+37)end end local 
-function stat(ca,cb,cd)local ce=aW('Frame',{Parent=bF,Name='Stat',
+new(0.5,-(ce+14),0,bS+37)bY.Position=UDim2.new(0.5,ce+14,0,bS+37)end end
+local function stat(ca,cb,cd)local ce=aW('Frame',{Parent=bF,Name='Stat',
 BackgroundTransparency=1,Size=UDim2.fromOffset(0,44),AutomaticSize=Enum.
 AutomaticSize.X,LayoutOrder=cd,ZIndex=16})local cf=text(ce,'Value',ca,20,aD.TEXT
 ,Enum.Font.GothamBold)cf.Size=UDim2.new(0,0,0,24)cf.AutomaticSize=Enum.
@@ -22598,7 +22613,7 @@ BackgroundColor3=a9 cd.BackgroundTransparency=0.9 cd.Size=UDim2.fromOffset(0,22)
 cd.AutomaticSize=Enum.AutomaticSize.X cd.TextXAlignment=Enum.TextXAlignment.
 Center cd.TextTruncate=Enum.TextTruncate.None cd.LayoutOrder=cb aW('UICorner',{
 Parent=cd,CornerRadius=UDim.new(0,8)})aW('UIPadding',{Parent=cd,PaddingLeft=UDim
-.new(0,9),PaddingRight=UDim.new(0,9)})return cd end local ca=0 local function 
+.new(0,9),PaddingRight=UDim.new(0,9)})return cd end local ca=0 local function
 select(cb,cd)if not cb or not b_[cb]then return end local ce=b1~=cb b1=cb if not
 ce then return end ca+=1 local cf=ca for cg,ch in b_ do ch.ring.Enabled=cg==cb
 end bB.Text=cb.DisplayName bC.Text='@'..cb.Name _G._ae_setThumb(by,cb.UserId,
@@ -22656,7 +22671,7 @@ item.Visible=false end end end local ch=#aY:GetPlayers()bv.Text=cf~=''and(#b0..
 ' found')or(ch..(ch==1 and' player online'or' players online'))bZ.Visible=#b0==0
 bA.Visible=#b0>0 by.Visible=#b0>0 bW.Visible=#b0>0 bX.Visible=#b0>1 bY.Visible=#
 b0>1 local ci=b1 and table.find(b0,b1)if ci then b3,b4=ci,ci elseif b0[1]then b3
-,b4=1,1 b1=nil select(b0[1],true)end b9=nil layoutWheel(1)end local function 
+,b4=1,1 b1=nil select(b0[1],true)end b9=nil layoutWheel(1)end local function
 addPlayer(cf)if b_[cf]then return end local cg=aW('ImageButton',{Parent=bV,Name=
 'Player_'..cf.UserId,AutoButtonColor=false,BorderSizePixel=0,AnchorPoint=Vector2
 .new(0.5,0.5),Image='',Visible=false,BackgroundColor3=Color3.fromRGB(40,40,44),
@@ -22679,69 +22694,69 @@ return end if cj.Parent then addPlayer(cj)end if ci%8==0 then task.wait()end end
 turnToPlayer(aE.lp)b3=b4 layoutWheel(1)end)bp.Destroying:Connect(function()cf=
 false cg:Disconnect()ch:Disconnect()cb:Disconnect()cd:Disconnect()ce:Disconnect(
 )end)end end end function a.bm():typeof(__modImpl())local aa=a.cache.bm if not
-aa then aa={c=__modImpl()}a.cache.bm=aa end return aa.c end end do local 
-function __modImpl()return function(aa,aD)local aE=aa.C local aW=aa._cs local aX
-=aa._aeL local aY=aa._request local aZ=aa.createInstance local a_=aa.font local
-a4=aa.hideMusicCover local a9=aa.musicIslandCover local bb=aa.runService local
-bf=aa.tween local bj=aa.userInputService local function fmt(bo)bo=math.floor(bo
-or 0)return string.format('%d:%02d',math.floor(bo/60),bo%60)end local bo,bp=_G.
-_ae_pageHeader(aD,'Music','Your soundtrack')aD:SetAttribute('ContentRevision',
-'Album player 2')local bq,bt local bu,bv local bw local bx local by local bz,bA,
-bB,bC local bD,bE,bF,bG,bH,bI local bJ local bK,bL,bM local bN local bO,bP,bQ,bR
-,bS,bT local bU local bV local bW local bX=false local bY local bZ={}local b_=0
-local b0=TweenInfo.new(0.45,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)
-local function addMusicCoverGlow(b1,b2,b3,b4,b5)if not b1 then return end local
-b6=aZ('Frame',{Name='CoverGlow',Size=UDim2.fromScale(1,1),BackgroundColor3=
-Color3.new(1,1,1),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=b3 or b1.
-ZIndex,Active=false})pcall(function()b6.Interactable=false end)b6.Parent=b1 aZ(
-'UICorner',{Parent=b6,CornerRadius=UDim.new(0,b2 or 14)})aZ('UIGradient',{
-Rotation=b4 or-35,Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,
-0.22),NumberSequenceKeypoint.new(0.24,0.58),NumberSequenceKeypoint.new(0.52,0.9)
-,NumberSequenceKeypoint.new(1,1)},Parent=b6})bZ[#bZ+1]={frame=b6,bt=b5 or 0.55}
-return b6 end addMusicCoverGlow(aD,14,9,0,0.48)addMusicCoverGlow(aD,14,9,145,0.7
-)local function punchCoverColor(b1)local b2,b3,b4=b1:ToHSV()b3=math.clamp(b3*
-1.28,0.42,1)b4=math.clamp(math.max(b4,0.34)*1.12,0.4,0.95)return Color3.fromHSV(
-b2,b3,b4)end local function scoreCoverPixel(b1)if not b1 then return-1 end local
-b2=math.max(b1.R,b1.G,b1.B)local b3=math.min(b1.R,b1.G,b1.B)local b4=(b2<=0.001)
-and 0 or((b2-b3)/b2)local b5=0.299*b1.R+0.587*b1.G+0.114*b1.B if b4<0.14 or b5<
-0.1 or b5>0.9 then return-1 end return b4*(1-math.abs(b5-0.5))*b2 end local 
-function pickFromEditable(b1)if not b1 then return nil end local b2,b3 pcall(
-function()local b4=b1.Size if not b4 or b4.X<2 or b4.Y<2 then return end local
-b5=math.max(1,math.floor(b4.X/14))local b6=math.max(1,math.floor(b4.Y/14))local 
-function pixelAt(b7,b8)local b9 pcall(function()local ca=b1:ReadPixelsBuffer(
-Vector2.new(b7,b8),Vector2.new(1,1))b9=Color3.fromRGB(buffer.readu8(ca,0),buffer
-.readu8(ca,1),buffer.readu8(ca,2))end)if b9 then return b9 end pcall(function()
-local ca=b1:ReadPixels(Vector2.new(b7,b8),Vector2.new(1,1))if type(ca)~='table'
-then return end local cb,cd,ce=ca[1],ca[2],ca[3]if not(type(cb)=='number'and
-type(cd)=='number'and type(ce)=='number')then return end if cb>1 or cd>1 or ce>1
-then b9=Color3.fromRGB(cb,cd,ce)else b9=Color3.new(cb,cd,ce)end end)return b9
-end for b7=0,b4.Y-1,b6 do for b8=0,b4.X-1,b5 do local b9=pixelAt(b8,b7)local ca=
-scoreCoverPixel(b9)if ca>(b3 or-1)then b3=ca b2=b9 end end end end)pcall(
-function()b1:Destroy()end)return b2 end local function openEditableImage(b1)if
-type(b1)~='string'or b1==''then return nil end local b2=game:GetService
-'AssetService'local b3 pcall(function()b3=b2:CreateEditableImageAsync(b1)end)if
-b3 then return b3 end pcall(function()if bO and bO.ImageContent then b3=b2:
-CreateEditableImageAsync(bO.ImageContent)end end)if b3 then return b3 end pcall(
-function()if Content and Content.fromUri then b3=b2:CreateEditableImageAsync(
-Content.fromUri(b1))end end)return b3 end local function openEditableFromBytes(
-b1)if type(b1)~='string'or#b1<64 then return nil end local b2=game:GetService
-'AssetService'local b3 pcall(function()if Content and Content.fromBinary and
-buffer and buffer.fromstring then b3=b2:CreateEditableImageAsync(Content.
-fromBinary(buffer.fromstring(b1)))end end)if b3 then return b3 end pcall(
-function()if Content and Content.fromBinary then b3=b2:CreateEditableImageAsync(
-Content.fromBinary(b1))end end)return b3 end local b1 local function 
-sampleCoverColor(b2)local b3=pickFromEditable(openEditableImage(b2))if not b3
-and b1 then b3=b1()end return b3 and punchCoverColor(b3)or nil end local 
-function paintCoverEmit(b2)bY=b2 if not bX then b2=nil end for b3,b4 in bZ do
-local b5=b4.frame if b5 and b5.Parent then if b2 then local b6=b2:Lerp(Color3.
-fromRGB(12,12,14),0.45)b5.BackgroundColor3=b2 local b7=b5:FindFirstChildOfClass
+aa then aa={c=__modImpl()}a.cache.bm=aa end return aa.c end end do
+local function __modImpl()return function(aa,aD)local aE=aa.C local aW=aa._cs
+local aX=aa._aeL local aY=aa._request local aZ=aa.createInstance local a_=aa.
+font local a4=aa.hideMusicCover local a9=aa.musicIslandCover local bb=aa.
+runService local bf=aa.tween local bj=aa.userInputService local function fmt(bo)
+bo=math.floor(bo or 0)return string.format('%d:%02d',math.floor(bo/60),bo%60)end
+local bo,bp=_G._ae_pageHeader(aD,'Music','Your soundtrack')aD:SetAttribute(
+'ContentRevision','Album player 2')local bq,bt local bu,bv local bw local bx
+local by local bz,bA,bB,bC local bD,bE,bF,bG,bH,bI local bJ local bK,bL,bM local
+bN local bO,bP,bQ,bR,bS,bT local bU local bV local bW local bX=false local bY
+local bZ={}local b_=0 local b0=TweenInfo.new(0.45,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out)local function addMusicCoverGlow(b1,b2,b3,b4,b5)if not b1
+then return end local b6=aZ('Frame',{Name='CoverGlow',Size=UDim2.fromScale(1,1),
+BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,BorderSizePixel=0,
+ZIndex=b3 or b1.ZIndex,Active=false})pcall(function()b6.Interactable=false end)
+b6.Parent=b1 aZ('UICorner',{Parent=b6,CornerRadius=UDim.new(0,b2 or 14)})aZ(
+'UIGradient',{Rotation=b4 or-35,Transparency=NumberSequence.new{
+NumberSequenceKeypoint.new(0,0.22),NumberSequenceKeypoint.new(0.24,0.58),
+NumberSequenceKeypoint.new(0.52,0.9),NumberSequenceKeypoint.new(1,1)},Parent=b6}
+)bZ[#bZ+1]={frame=b6,bt=b5 or 0.55}return b6 end addMusicCoverGlow(aD,14,9,0,
+0.48)addMusicCoverGlow(aD,14,9,145,0.7)local function punchCoverColor(b1)local
+b2,b3,b4=b1:ToHSV()b3=math.clamp(b3*1.28,0.42,1)b4=math.clamp(math.max(b4,0.34)*
+1.12,0.4,0.95)return Color3.fromHSV(b2,b3,b4)end local function scoreCoverPixel(
+b1)if not b1 then return-1 end local b2=math.max(b1.R,b1.G,b1.B)local b3=math.
+min(b1.R,b1.G,b1.B)local b4=(b2<=0.001)and 0 or((b2-b3)/b2)local b5=0.299*b1.R+
+0.587*b1.G+0.114*b1.B if b4<0.14 or b5<0.1 or b5>0.9 then return-1 end return b4
+*(1-math.abs(b5-0.5))*b2 end local function pickFromEditable(b1)if not b1 then
+return nil end local b2,b3 pcall(function()local b4=b1.Size if not b4 or b4.X<2
+or b4.Y<2 then return end local b5=math.max(1,math.floor(b4.X/14))local b6=math.
+max(1,math.floor(b4.Y/14))local function pixelAt(b7,b8)local b9 pcall(function()
+local ca=b1:ReadPixelsBuffer(Vector2.new(b7,b8),Vector2.new(1,1))b9=Color3.
+fromRGB(buffer.readu8(ca,0),buffer.readu8(ca,1),buffer.readu8(ca,2))end)if b9
+then return b9 end pcall(function()local ca=b1:ReadPixels(Vector2.new(b7,b8),
+Vector2.new(1,1))if type(ca)~='table'then return end local cb,cd,ce=ca[1],ca[2],
+ca[3]if not(type(cb)=='number'and type(cd)=='number'and type(ce)=='number')then
+return end if cb>1 or cd>1 or ce>1 then b9=Color3.fromRGB(cb,cd,ce)else b9=
+Color3.new(cb,cd,ce)end end)return b9 end for b7=0,b4.Y-1,b6 do for b8=0,b4.X-1,
+b5 do local b9=pixelAt(b8,b7)local ca=scoreCoverPixel(b9)if ca>(b3 or-1)then b3=
+ca b2=b9 end end end end)pcall(function()b1:Destroy()end)return b2 end
+local function openEditableImage(b1)if type(b1)~='string'or b1==''then return
+nil end local b2=game:GetService'AssetService'local b3 pcall(function()b3=b2:
+CreateEditableImageAsync(b1)end)if b3 then return b3 end pcall(function()if bO
+and bO.ImageContent then b3=b2:CreateEditableImageAsync(bO.ImageContent)end end)
+if b3 then return b3 end pcall(function()if Content and Content.fromUri then b3=
+b2:CreateEditableImageAsync(Content.fromUri(b1))end end)return b3 end
+local function openEditableFromBytes(b1)if type(b1)~='string'or#b1<64 then
+return nil end local b2=game:GetService'AssetService'local b3 pcall(function()if
+Content and Content.fromBinary and buffer and buffer.fromstring then b3=b2:
+CreateEditableImageAsync(Content.fromBinary(buffer.fromstring(b1)))end end)if b3
+then return b3 end pcall(function()if Content and Content.fromBinary then b3=b2:
+CreateEditableImageAsync(Content.fromBinary(b1))end end)return b3 end local b1
+local function sampleCoverColor(b2)local b3=pickFromEditable(openEditableImage(
+b2))if not b3 and b1 then b3=b1()end return b3 and punchCoverColor(b3)or nil end
+local function paintCoverEmit(b2)bY=b2 if not bX then b2=nil end for b3,b4 in bZ
+do local b5=b4.frame if b5 and b5.Parent then if b2 then local b6=b2:Lerp(Color3
+.fromRGB(12,12,14),0.45)b5.BackgroundColor3=b2 local b7=b5:FindFirstChildOfClass
 'UIGradient'if b7 then b7.Color=ColorSequence.new(b2,b6)end bf(b5,b0,{
 BackgroundTransparency=b4.bt})else bf(b5,b0,{BackgroundTransparency=1})end end
 end if bW and bW.Parent then if b2 then bW.ImageColor3=b2 bf(bW,b0,{
 ImageTransparency=0.18})else bf(bW,b0,{ImageTransparency=1})end end end local b2
 =-1 local function updateTabProgBar()if not tabProgFill then return end local b3
 =0 if bK and bK>0 then b3=math.clamp((bL or 0)/bK,0,1)end if b3==b2 then return
-end b2=b3 tabProgFill.Size=UDim2.new(b3,0,1,0)end local function 
+end b2=b3 tabProgFill.Size=UDim2.new(b3,0,1,0)end local function
 setMp3PlayingFlag(b3)bC=b3 and true or false _G._ae_mp3IsPlaying=bC end _G.
 _ae_mp3IsPlaying=false local b3='Aetheris/songs'local b4=game:GetService
 'HttpService'local function currentMp3Track()local b5=bA or{}local b6=tonumber(
@@ -22754,12 +22769,12 @@ local ce=utf8.len(cd)if type(ce)=='number'and ce>b7 then local cf=utf8.offset(cd
 cd>b7 then cd=cd:sub(1,b7)end elseif#cd>b7 then cd=cd:sub(1,b7)end return cd end
 local function newPlaylistId()local cd pcall(function()cd=game:GetService
 'HttpService':GenerateGUID(false)end)if type(cd)~='string'or cd==''then cd=
-tostring(os.clock())..tostring(math.random(1000,9999))end return cd end local 
-function saveMp3Playlists()pcall(function()if type(writefile)~='function'then
-return end if isfolder and not isfolder'Aetheris'and makefolder then makefolder
-'Aetheris'end if isfolder and not isfolder(b3)and makefolder then makefolder(b3)
-end local cd={}for ce,cf in b9 do if cf then cd[#cd+1]=ce end end local ce={
-playlists=b8,selected=cd,shuffle=ca and true or false}writefile(b6,b4:
+tostring(os.clock())..tostring(math.random(1000,9999))end return cd end
+local function saveMp3Playlists()pcall(function()if type(writefile)~='function'
+then return end if isfolder and not isfolder'Aetheris'and makefolder then
+makefolder'Aetheris'end if isfolder and not isfolder(b3)and makefolder then
+makefolder(b3)end local cd={}for ce,cf in b9 do if cf then cd[#cd+1]=ce end end
+local ce={playlists=b8,selected=cd,shuffle=ca and true or false}writefile(b6,b4:
 JSONEncode(ce))end)end local function loadMp3Playlists()b8={}b9={}ca=false
 pcall(function()if type(isfile)~='function'or not isfile(b6)then return end if
 type(readfile)~='function'then return end local cd=readfile(b6)local ce,cf=
@@ -22784,7 +22799,7 @@ false break end end end if cf then return end b9=ce cb={}saveMp3Playlists()end
 local function playlistIdContainingTrack(cd)if type(cd)~='string'or cd==''then
 return nil end local ce=selectedPlaylistList()for cf,cg in ce do if
 playlistHasSong(cg,cd)then return cg.id end end for cf,cg in b8 do if
-playlistHasSong(cg,cd)then return cg.id end end return nil end local function 
+playlistHasSong(cg,cd)then return cg.id end end return nil end local function
 playlistNameForTrack(cd)if type(cd)~='string'or cd==''then return nil end local
 ce=selectedPlaylistList()if#ce==0 then return nil end for cf,cg in ce do for ch,
 ci in cg.songs or{}do if ci==cd then return cg.name end end end return nil end
@@ -22804,7 +22819,7 @@ if cg and ch and#cg>0 and#ch>0 then return cg end return'SoundCloud'end return
 'Use Music settings to add songs'end loadMp3Playlists()local cd='note'local ce=
 Color3.fromRGB(180,180,180)local function mp3SplitName(cf)cf=tostring(cf or
 'No Track')local cg,ch=cf:match'^%s*(.-)%s+%-%s+(.+)%s*$'if cg and ch and#cg>0
-and#ch>0 then return ch,cg end return cf,'SoundCloud'end local function 
+and#ch>0 then return ch,cg end return cf,'SoundCloud'end local function
 mp3TabHttpGet(cf)if type(cf)~='string'or cf==''then return nil end local cg=(syn
 and syn.request)or http_request or request or(fluxus and fluxus.request)or aY if
 type(cg)=='function'then local ch,ci=pcall(cg,{Url=cf,Method='GET',Headers={[
@@ -22837,14 +22852,14 @@ openEditableImage(cp))if cq then return cq end end end end end end return nil
 end local function tabLoadLocalArt(cf)if type(getcustomasset)~='function'or
 type(isfile)~='function'then return nil end for cg,ch in tabArtPaths(cf)do if
 isfile(ch)then local ci,cj=pcall(getcustomasset,ch)if ci and type(cj)=='string'
-and cj~=''then return cj end end end return nil end local function 
+and cj~=''then return cj end end end return nil end local function
 setTabArtForTrack(cf)if not bO then return end if not cf then applyArtTo(bO,cd,
 true)return end if not bO.Image or bO.Image==''then applyArtTo(bO,cd,true)end if
 cf and type(cf.name)=='string'then local cg=tabLoadLocalArt(cf.name)if cg then
 applyArtTo(bO,cg)pcall(function()bO:SetAttribute('TrackName',cf.name)end)return
 end if type(_G._ae_mp3EnsureArt)=='function'then _G._ae_mp3EnsureArt(cf.name,
 function(ch)if ch and bO and bO.Parent then applyArtTo(bO,ch)pcall(function()bO:
-SetAttribute('TrackName',cf.name)end)end end)end end end local function 
+SetAttribute('TrackName',cf.name)end)end end)end end end local function
 buildTokenSec()bq=aZ('Frame',{Parent=aD,Name='TokenSec',BackgroundTransparency=1
 ,BorderSizePixel=0,Position=UDim2.new(0,0,0,78),Size=UDim2.new(1,0,1,-78),
 Visible=true,ZIndex=11})local cf=2 local cg=0 local ch=0 local ci=aZ('Frame',{
@@ -22905,7 +22920,7 @@ MouseLeave:Connect(function()bf(cv,TweenInfo.new(0.15,Enum.EasingStyle.Quint),{
 ImageTransparency=cw})end)end return cv end local cr=Color3.fromRGB(255,255,255)
 local cs=aE.ACCENT local ct=makeTabCtrl('',26,function()ca=not ca
 saveMp3Playlists()if b5 then b5()end end,{color=cr,transparency=0.12,skipHover=
-true})ct.Name='ShuffleBtn'_G._ae_setIcon(ct,'shuffle')local function 
+true})ct.Name='ShuffleBtn'_G._ae_setIcon(ct,'shuffle')local function
 paintShuffleBtn(cu)if not cu then return end local cv=ca cu.ImageColor3=cv and
 aE.ACCENT or cr cu.ImageTransparency=cv and 0 or 0.12 end ct.MouseEnter:Connect(
 function()bf(ct,TweenInfo.new(0.15,Enum.EasingStyle.Quint),{ImageColor3=cs,
@@ -22932,10 +22947,10 @@ Color3.fromRGB(18,18,18)local cz=_G._ae_fluentIcon or function()return''end
 local cA=TweenInfo.new(0.36,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)
 local cB=TweenInfo.new(0.7,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local
 cC,cD,cE local cF,cG,cH,cI=150,16,10,56 _G._ae_musicTrackArt=function(cJ)local
-cK=bA and bA[cJ]return cK and tabLoadLocalArt(cK.name)or nil end local function 
+cK=bA and bA[cJ]return cK and tabLoadLocalArt(cK.name)or nil end local function
 splitName(cJ)cJ=tostring(cJ or''):gsub('%.%w+$','')local cK,cL=cJ:match
-'^(.-)%s+%-%s+(.+)$'if cK and cK~=''then return cL,cK end return cJ,''end local 
-function buildVolume()local cJ=aZ('Frame',{Parent=ci,Name='Volume',
+'^(.-)%s+%-%s+(.+)$'if cK and cK~=''then return cL,cK end return cJ,''end
+local function buildVolume()local cJ=aZ('Frame',{Parent=ci,Name='Volume',
 BackgroundTransparency=1,ZIndex=14,AnchorPoint=Vector2.new(1,0.5),Size=UDim2.
 fromOffset(96,24)})local cK=aZ('ImageLabel',{Parent=cJ,BackgroundTransparency=1,
 ImageColor3=aE.DIM,AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,0,0.5,0),
@@ -22994,7 +23009,7 @@ NumberSequenceKeypoint.new(1,1)}})local function mirror()local cN=bO.Image cK.
 Image=(cN~=cd)and cN or''end bO:GetPropertyChangedSignal'Image':Connect(mirror)
 mirror()local cN=false local function slide(cO)if cO==cN then return end cN=cO
 local I=UDim2.fromOffset(cG+cF/2+(cO and cI or 0),cH+cF/2)bf(cJ,cB,{Position=I})
-bf(cM,cB,{Position=I})end cM.Position=cJ.Position local cO,I=0 local function 
+bf(cM,cB,{Position=I})end cM.Position=cJ.Position local cO,I=0 local function
 step(K)if not cJ.Parent then if I then I:Disconnect()I=nil end return end local
 L=(tonumber(bB)or 0)>0 if L~=cN then slide(L)end if bC then cO=(cO+K*120)%360 cJ
 .Rotation=cO end end local function arm(K)if K then if not I then I=bb.
@@ -23272,7 +23287,7 @@ swb128_48,cf.swb128_48,cf.swb128_48,cf.swb128_24,cf.swb128_24,cf.swb128_16,cf.
 swb128_16,cf.swb128_16,cf.swb128_8,cf.swb128_8}local cB={cf.tns0_3,cf.tns0_4,cf.
 tns1_3,cf.tns1_4}local cC={96000,88200,64000,48000,44100,32000,24000,22050,16000
 ,12000,11025,8000,7350}local function sineWindow(cD)local cE=table.create(cD)for
-cF=0,cD-1 do cE[cF+1]=ci(cg/cD*(cF+0.5))end return cE end local function 
+cF=0,cD-1 do cE[cF+1]=ci(cg/cD*(cF+0.5))end return cE end local function
 kbdWindow(cD,cE)local cF=cD//2 local function bessel(cG)local cH,cI,cJ=1,1,1
 while cJ<60 do cI*=(cG/(2*cJ))^2 cH+=cI if cI<cH*1e-15 then break end cJ+=1 end
 return cH end local cG,cH=table.create(cF+1),0 for cI=0,cF do local cJ=(cI-cD/4)
@@ -23305,9 +23320,9 @@ then cM=u32(cH,cL+8)*4294967296+u32(cH,cL+12)cO=16 elseif cM==0 then cM=cJ-cL+1
 end if cM<cO then return end if cK(cN,cL,cL+cM-1,cL+cO)==false then return end
 cL+=cM end end local function findBox(cH,cI,cJ,cK,cL)cL=cL or 1 local cM
 eachBox(cH,cI,cJ,function(cN,cO,I,K)if cN==cK[cL]then cM=cL==#cK and{cO,I,K}or
-findBox(cH,K,I,cK,cL+1)return cM==nil end return true end)return cM end local 
-function parseInit(cH)local cI={objectType=2,srIndex=4,channels=2}local cJ=
-findBox(cH,1,#cH,{'moov','trak','mdia','minf','stbl','stsd'})if not cJ then
+findBox(cH,K,I,cK,cL+1)return cM==nil end return true end)return cM end
+local function parseInit(cH)local cI={objectType=2,srIndex=4,channels=2}local cJ
+=findBox(cH,1,#cH,{'moov','trak','mdia','minf','stbl','stsd'})if not cJ then
 return cI end local cK=cJ[3]+8 local cL=findBox(cH,cK,cJ[2],{'mp4a'})if not cL
 then return cI end local cM=findBox(cH,cL[1]+36,cL[2],{'esds'})if not cM then
 return cI end local cN,cO=cM[3]+4,cM[2]local function descriptor()local I=string
@@ -23333,150 +23348,150 @@ true end)return true end)return true end)return cI end local function newDecoder
 (cH)if cH.objectType~=2 then return nil,'Unsupported AAC profile '..tostring(cH.
 objectType)end local cI=cH.srIndex+1 local cJ,cK=cz[cI],cA[cI]local cL,cM=cf.
 numSwb1024[cI],cf.numSwb128[cI]local cN,cO=cf.tnsMax1024[cI],cf.tnsMax128[cI]if
-not cJ then return nil,'Unsupported sample rate'end local cP,I=0 local function 
+not cJ then return nil,'Unsupported sample rate'end local cP,I=0 local function
 bits(K)if K==0 then return 0 end local L=cP//8 local M=cP%8 local N=cn(I,L)*
 16777216+cn(I,L+1)*65536+cn(I,L+2)*256+cn(I,L+3)cP+=K return(N//co[33-M-K])%co[K
 +1]end local function bit()local K=(cn(I,cP//8)//co[8-cP%8])%2 cP+=1 return K
 end local function huff(K,L)local M=1 repeat local N=(cn(I,cP//8)//co[8-cP%8])%2
-cP+=1 if N==0 then M=K[M]else M=L[M]end until M<0 return-M-1 end local function 
+cP+=1 if N==0 then M=K[M]else M=L[M]end until M<0 return-M-1 end local function
 newChannel()return{overlap=table.create(1024,0),lastShape=0,seq=0,shape=0,
 bandType={},sf={},q=table.create(1024,0),coef=table.create(1024,0),groups={1},
 numGroups=1,numWindows=1,maxSfb=0,swb=cJ,numSwb=cL,tnsN={},tnsLen={},tnsOrder={}
 ,tnsDir={},tnsCoef={},tnsOn=false,pulses=nil,z=table.create(2048,0),tmp=table.
-create(2048,0)}end local K={newChannel(),newChannel()}local L=0x1f2e3d4c local 
-function icsInfo(M)bits(1)M.seq=bits(2)M.shape=bits(1)local N=M.groups table.
-clear(N)N[1]=1 if M.seq==2 then M.maxSfb=bits(4)for Q=1,7 do if bit()==1 then N[
-#N]+=1 else N[#N+1]=1 end end M.numWindows,M.swb,M.numSwb,M.tnsMax=8,cK,cM,cO
-else M.maxSfb=bits(6)if bit()==1 then error'AAC prediction is not LC'end M.
-numWindows,M.swb,M.numSwb,M.tnsMax=1,cJ,cL,cN end M.numGroups=#N end local 
-function copyInfo(M,N)N.seq,N.shape,N.maxSfb=M.seq,M.shape,M.maxSfb table.clear(
-N.groups)for Q,R in M.groups do N.groups[Q]=R end N.numGroups,N.numWindows,N.swb
-,N.numSwb,N.tnsMax=M.numGroups,M.numWindows,M.swb,M.numSwb,M.tnsMax end local 
-function ics(M,N)local Q=bits(8)if not N then icsInfo(M)end local R=M.seq==2
-local T,U,V=M.maxSfb,M.bandType,M.sf local W,X=R and 3 or 5,R and 7 or 31 for Y=
-0,M.numGroups-1 do local Z=0 while Z<T do local _=bits(4)local cQ,cR=0,0 repeat
-cR=bits(W)cQ+=cR until cR~=X local cS=Z+cQ if cS>T then error'bad section'end
-for cT=Z,cS-1 do U[Y*T+cT+1]=_ end Z=cS end end local cQ,cR,cS,cT=Q,Q-90,0,true
-for Y=0,M.numGroups-1 do for Z=0,T-1 do local _=Y*T+Z+1 local cU=U[_]if cU==0
-then V[_]=0 elseif cU==14 or cU==15 then cS+=huff(cp,cq)-60 V[_]=math.clamp(cS,-
-155,100)elseif cU==13 then if cT then cT=false cR+=bits(9)-256 else cR+=huff(cp,
-cq)-60 end V[_]=math.clamp(cR,-100,155)else cQ+=huff(cp,cq)-60 if cQ<0 or cQ>255
-then error'scalefactor out of range'end V[_]=cQ end end end M.pulses=nil if bit(
-)==1 then if R then error'pulse in short window'end local cU=bits(2)+1 local Y=M
-.swb[bits(6)+1]local Z={}for _=1,cU do Y+=bits(5)Z[#Z+1]={Y,bits(4)}end M.pulses
-=Z end M.tnsOn=bit()==1 if M.tnsOn then for cU=1,M.numWindows do local Y=bits(R
-and 1 or 2)M.tnsN[cU]=Y if Y>0 then local Z=bit()M.tnsLen[cU],M.tnsOrder[cU],M.
-tnsDir[cU],M.tnsCoef[cU]=M.tnsLen[cU]or{},M.tnsOrder[cU]or{},M.tnsDir[cU]or{},M.
-tnsCoef[cU]or{}for _=1,Y do M.tnsLen[cU][_]=bits(R and 4 or 6)local cV=bits(R
-and 3 or 5)M.tnsOrder[cU][_]=cV if cV>0 then M.tnsDir[cU][_]=bit()local cW=bit()
-local cX=Z+3-cW local cY=cB[2*cW+Z+1]local cZ=M.tnsCoef[cU][_]or{}M.tnsCoef[cU][
-_]=cZ for c_=1,cV do cZ[c_]=cY[bits(cX)+1]end end end end end end if bit()==1
-then error'gain control is not LC'end local cU,cV=M.q,M.swb table.clear(cU)local
-cW=0 for cX=0,M.numGroups-1 do local cY=M.groups[cX+1]for cZ=0,T-1 do local c_=U
-[cX*T+cZ+1]if c_>=1 and c_<=11 then local Y,Z,_=cr[c_],cs[c_],ct[c_]local c0,c1=
-cu[c_],cv[c_]local c2,c3=cV[cZ+1],cV[cZ+2]for c4=0,cY-1 do local c5=(cW+c4)*128
-local c6=c2 while c6<c3 do local c7=huff(Y,Z)if c0==4 then local c8=c7*4 for c9=
-1,4 do local da=_[c8+c9]if c1 and da~=0 and bit()==1 then da=-da end cU[c5+c6+c9
-]=da end c6+=4 else local c8,c9=_[c7*2+1],_[c7*2+2]if c1 then if c8~=0 and bit()
-==1 then c8=-c8 end if c9~=0 and bit()==1 then c9=-c9 end if c_==11 then for da=
-1,2 do local db=da==1 and c8 or c9 if db==16 or db==-16 then local dc=4 while
-bit()==1 do dc+=1 end if dc>12 then error'bad escape'end local dd=co[dc+1]+bits(
-dc)if da==1 then c8=db<0 and-dd or dd else c9=db<0 and-dd or dd end end end end
-end cU[c5+c6+1],cU[c5+c6+2]=c8,c9 c6+=2 end end end end end cW+=cY end if M.
-pulses then for cX,cY in M.pulses do local cZ=cY[1]+1 local c_=cU[cZ]or 0 cU[cZ]
-=c_>0 and c_+cY[2]or c_-cY[2]end end local cX=M.coef cW=0 for cY=0,M.numWindows-
-1 do local cZ=cY*128 for c_=cZ+cV[T+1]+1,cZ+(M.numWindows==8 and 128 or 1024)do
-cX[c_]=0 end end for cY=0,M.numGroups-1 do local cZ=M.groups[cY+1]for c_=0,T-1
-do local c0=cY*T+c_+1 local c1,c2=U[c0],V[c0]local c3,c4=cV[c_+1],cV[c_+2]for c5
-=0,cZ-1 do local c6=(cW+c5)*128 if c1==0 or c1>=14 then for c7=c6+c3+1,c6+c4 do
-cX[c7]=0 end elseif c1==13 then local c7=0 for c8=c6+c3+1,c6+c4 do L=(L*1664525+
-1013904223)%4294967296 local c9=L>=2147483648 and L-4294967296 or L cX[c8]=c9 c7
-+=c9*c9 end local c8=2^(0.25*c2)/cj(c7)for c9=c6+c3+1,c6+c4 do cX[c9]*=c8 end
-else local c7=cy[c2+1]for c8=c6+c3+1,c6+c4 do local c9=cU[c8]or 0 if c9==0 then
-cX[c8]=0 elseif c9>0 then cX[c8]=(c9<8192 and cx[c9+1]or c9^(1.3333333333333333)
-)*c7 else cX[c8]=-(-c9<8192 and cx[-c9+1]or(-c9)^(1.3333333333333333))*c7 end
-end end end end cW+=cZ end end local function applyTns(cQ)local cR=math.min(cQ.
-tnsMax,cQ.maxSfb)if cR==0 then return end local cS,cT,cU=cQ.coef,cQ.swb,cQ.tmp
-for cV=1,cQ.numWindows do local cW=cQ.numSwb for cX=1,cQ.tnsN[cV]or 0 do local
-cY=cW cW=math.max(0,cY-cQ.tnsLen[cV][cX])local cZ=cQ.tnsOrder[cV][cX]if cZ>0
-then local c_=cQ.tnsCoef[cV][cX]for c0=0,cZ-1 do local c1=-c_[c0+1]cU[c0+1]=c1
-for c2=0,((c0+1)//2)-1 do local c3,c4=cU[c2+1],cU[c0-c2]cU[c2+1]=c3+c1*c4 cU[c0-
-c2]=c4+c1*c3 end end local c0=cT[math.min(cW,cR)+1]local c1=cT[math.min(cY,cR)+1
-]local c2=c1-c0 if c2>0 then local c3=1 if cQ.tnsDir[cV][cX]==1 then c3=-1 c0=c1
--1 end c0+=(cV-1)*128+1 for c4=0,c2-1 do local c5=cS[c0]for c6=1,math.min(c4,cZ)
-do c5-=cS[c0-c6*c3]*cU[c6]end cS[c0]=c5 c0+=c3 end end end end end end local 
-function synth(cQ,cR)local cS,cT,cU=cQ.z,cQ.tmp,cQ.coef local cV,cW,cX=cQ.seq,cQ
-.lastShape,cQ.shape if cV==2 then for cY=1,2048 do cS[cY]=0 end for cY=0,7 do
-cG(cU,cY*128,cT)local cZ,c_=cE[cY==0 and cW or cX],cE[cX]local c0=448+cY*128 for
-c1=1,128 do cS[c0+c1]+=cT[c1]*cZ[c1]end for c1=129,256 do cS[c0+c1]+=cT[c1]*c_[
-c1]end end else cF(cU,0,cS)local cY,cZ=cD[cW],cD[cX]if cV==3 then local c_=cE[cW
-]for c0=1,448 do cS[c0]=0 end for c0=449,576 do cS[c0]*=c_[c0-448]end else for
-c_=1,1024 do cS[c_]*=cY[c_]end end if cV==1 then local c_=cE[cX]for c0=1473,1600
-do cS[c0]*=c_[c0-1472+128]end for c0=1601,2048 do cS[c0]=0 end else for c_=1025,
-2048 do cS[c_]*=cZ[c_]end end end local cY=cQ.overlap for cZ=1,1024 do cR[cZ]=cS
-[cZ]+cY[cZ]cY[cZ]=cS[cZ+1024]end cQ.lastShape=cX end local cQ={channels=cH.
-channels,sampleRate=cC[cI]}function cQ.frame(cR,cS,cT,cU)I,cP=cR,cS*8 local cV=0
-while true do local cW=bits(3)if cW==7 then break end if cW==0 or cW==3 then
-bits(4)cV+=1 local cX=K[cV]or K[1]ics(cX,false)if cX.tnsOn then applyTns(cX)end
-synth(cX,cV==1 and cT or cU)elseif cW==1 then bits(4)local cX,cY=K[1],K[2]local
-cZ=bit()==1 local c_,c0=0 if cZ then icsInfo(cX)copyInfo(cX,cY)c_=bits(2)if c_==
-1 then c0={}for c1=1,cX.numGroups*cX.maxSfb do c0[c1]=bit()end end end ics(cX,cZ
-)ics(cY,cZ)local c1,c2=cY.maxSfb,cY.swb if cZ and c_>0 then local c3=0 for c4=0,
-cX.numGroups-1 do local c5=cX.groups[c4+1]for c6=0,c1-1 do local c7=c4*c1+c6+1
-if(c_==2 or c0[c7]==1)and cX.bandType[c7]<13 and cY.bandType[c7]<13 then for c8=
-0,c5-1 do local c9=(c3+c8)*128 for da=c9+c2[c6+1]+1,c9+c2[c6+2]do local db,dc=cX
-.coef[da],cY.coef[da]cX.coef[da],cY.coef[da]=db+dc,db-dc end end end end c3+=c5
-end end local c3=0 for c4=0,cY.numGroups-1 do local c5=cY.groups[c4+1]for c6=0,
-c1-1 do local c7=c4*c1+c6+1 local c8=cY.bandType[c7]if c8==14 or c8==15 then
-local c9=c8==15 and 1 or-1 if c_==1 then c9*=1-2*c0[c7]elseif c_==2 then c9=-c9
-end local da=c9*2^(-0.25*cY.sf[c7])for db=0,c5-1 do local dc=(c3+db)*128 for dd=
-dc+c2[c6+1]+1,dc+c2[c6+2]do cY.coef[dd]=cX.coef[dd]*da end end end end c3+=c5
-end if cX.tnsOn then applyTns(cX)end if cY.tnsOn then applyTns(cY)end synth(cX,
-cT)synth(cY,cU)cV+=2 elseif cW==4 then bits(4)local cX=bit()local cY=bits(8)if
-cY==255 then cY+=bits(8)end if cX==1 then cP=(cP+7)//8*8 end cP+=cY*8 elseif cW
-==6 then local cX=bits(4)if cX==15 then cX+=bits(8)-1 end cP+=cX*8 else error(
-'unsupported AAC element '..cW)end end if cV==1 then for cW=1,1024 do cU[cW]=cT[
-cW]end end end return cQ end local function hlsToWav(cH,cI,cJ)cJ=cJ or{}local cK
-=parseInit(cH)local cL,cM=newDecoder(cK)if not cL then return nil,cM end local
-cN,cO={},0 for cP,cQ in cI do local cR,cS=pcall(segmentFrames,cQ)cN[cP]=cR and
-cS or{}cO+=#cN[cP]end if cO==0 then return nil,'No audio frames in stream'end
-local cP=cK.channels==1 and 1 or 2 local cQ=cO*1024*cP*2 local cR=buffer.create(
-44+cQ)buffer.writestring(cR,0,'RIFF')buffer.writeu32(cR,4,36+cQ)buffer.
-writestring(cR,8,'WAVEfmt ')buffer.writeu32(cR,16,16)buffer.writeu16(cR,20,1)
-buffer.writeu16(cR,22,cP)buffer.writeu32(cR,24,cL.sampleRate)buffer.writeu32(cR,
-28,cL.sampleRate*cP*2)buffer.writeu16(cR,32,cP*2)buffer.writeu16(cR,34,16)buffer
-.writestring(cR,36,'data')buffer.writeu32(cR,40,cQ)local cS,cT=table.create(1024
-,0),table.create(1024,0)local cU=buffer.writei16 local cV,cW,cX,cY=44,0,cJ.
-budget or 0.012,os.clock()for cZ,c_ in cI do local c0=buffer.create(#c_+8)buffer
-.writestring(c0,0,c_)for c1,c2 in cN[cZ]do if not pcall(cL.frame,c0,c2[1]-1,cS,
-cT)then for c3=1,1024 do cS[c3],cT[c3]=0,0 end end for c3=1,1024 do local c4=cl(
-cS[c3]+0.5)if c4>32767 then c4=32767 elseif c4<-32768 then c4=-32768 end cU(cR,
-cV,c4)cV+=2 if cP==2 then local c5=cl(cT[c3]+0.5)if c5>32767 then c5=32767
-elseif c5<-32768 then c5=-32768 end cU(cR,cV,c5)cV+=2 end end cW+=1 if cJ.
-onProgress and cW%64==0 then pcall(cJ.onProgress,cW/cO)end if cJ.yield and os.
-clock()-cY>=cX then cJ.yield()cY=os.clock()end end end return buffer.tostring(cR
-)end return{parseInit=parseInit,segmentFrames=segmentFrames,newDecoder=
-newDecoder,hlsToWav=hlsToWav}end aX.scAacToWav=function(cf,cg,ch)local function 
-join(ci,cj)if cj:find'^https?://'then return cj end if cj:sub(1,1)=='/'then
-return(ci:match'^(https?://[^/]+)'or'')..cj end return(ci:match'^(https?://.*/)'
-or'')..cj end local ci=cg(cf)if type(ci)~='string'or not ci:find('#EXTM3U',1,
-true)then return nil,'SoundCloud playlist request failed'end if ci:find(
-'#EXT-X-STREAM-INF',1,true)then for cj in ci:gmatch'[^\r\n]+'do if cj:sub(1,1)~=
-'#'and cj:match'%S'then cf=join(cf,cj:match'^%s*(.-)%s*$')ci=cg(cf)break end end
-if type(ci)~='string'then return nil,'SoundCloud playlist request failed'end end
-if ci:find('#EXT-X-KEY',1,true)then return nil,
-"This track is DRM-protected, so it can't be saved"end local cj=ci:match
-'#EXT%-X%-MAP:[^\r\n]*URI="([^"]+)"'local cl={}for cm in ci:gmatch'[^\r\n]+'do
-cm=cm:match'^%s*(.-)%s*$'if cm~=''and cm:sub(1,1)~='#'then cl[#cl+1]=join(cf,cm)
-end end if not cj or#cl==0 then return nil,'Unexpected SoundCloud stream format'
-end local cm=cg(join(cf,cj))if type(cm)~='string'or#cm<16 then return nil,
-'SoundCloud stream request failed'end local cn,co,cp,cq,cr={},1,0,false,0 while(
-co<=#cl or cp>0)and not cq do while cp<4 and co<=#cl do local cs=co co+=1 cp+=1
-task.spawn(function()local ct for cu=1,3 do ct=cg(cl[cs])if type(ct)=='string'
-and#ct>0 then break end task.wait(0.4)end if type(ct)=='string'and#ct>0 then cn[
-cs]=ct else cq=true end cr+=1 cp-=1 if ch then pcall(ch,'Downloading',cr/#cl)end
-end)end task.wait()end if cq then return nil,
-'A SoundCloud stream segment failed to download'end aX.aac=aX.aac or aX.
+create(2048,0)}end local K={newChannel(),newChannel()}local L=0x1f2e3d4c
+local function icsInfo(M)bits(1)M.seq=bits(2)M.shape=bits(1)local N=M.groups
+table.clear(N)N[1]=1 if M.seq==2 then M.maxSfb=bits(4)for Q=1,7 do if bit()==1
+then N[#N]+=1 else N[#N+1]=1 end end M.numWindows,M.swb,M.numSwb,M.tnsMax=8,cK,
+cM,cO else M.maxSfb=bits(6)if bit()==1 then error'AAC prediction is not LC'end M
+.numWindows,M.swb,M.numSwb,M.tnsMax=1,cJ,cL,cN end M.numGroups=#N end
+local function copyInfo(M,N)N.seq,N.shape,N.maxSfb=M.seq,M.shape,M.maxSfb table.
+clear(N.groups)for Q,R in M.groups do N.groups[Q]=R end N.numGroups,N.numWindows
+,N.swb,N.numSwb,N.tnsMax=M.numGroups,M.numWindows,M.swb,M.numSwb,M.tnsMax end
+local function ics(M,N)local Q=bits(8)if not N then icsInfo(M)end local R=M.seq
+==2 local T,U,V=M.maxSfb,M.bandType,M.sf local W,X=R and 3 or 5,R and 7 or 31
+for Y=0,M.numGroups-1 do local Z=0 while Z<T do local _=bits(4)local cQ,cR=0,0
+repeat cR=bits(W)cQ+=cR until cR~=X local cS=Z+cQ if cS>T then error
+'bad section'end for cT=Z,cS-1 do U[Y*T+cT+1]=_ end Z=cS end end local cQ,cR,cS,
+cT=Q,Q-90,0,true for Y=0,M.numGroups-1 do for Z=0,T-1 do local _=Y*T+Z+1 local
+cU=U[_]if cU==0 then V[_]=0 elseif cU==14 or cU==15 then cS+=huff(cp,cq)-60 V[_]
+=math.clamp(cS,-155,100)elseif cU==13 then if cT then cT=false cR+=bits(9)-256
+else cR+=huff(cp,cq)-60 end V[_]=math.clamp(cR,-100,155)else cQ+=huff(cp,cq)-60
+if cQ<0 or cQ>255 then error'scalefactor out of range'end V[_]=cQ end end end M.
+pulses=nil if bit()==1 then if R then error'pulse in short window'end local cU=
+bits(2)+1 local Y=M.swb[bits(6)+1]local Z={}for _=1,cU do Y+=bits(5)Z[#Z+1]={Y,
+bits(4)}end M.pulses=Z end M.tnsOn=bit()==1 if M.tnsOn then for cU=1,M.
+numWindows do local Y=bits(R and 1 or 2)M.tnsN[cU]=Y if Y>0 then local Z=bit()M.
+tnsLen[cU],M.tnsOrder[cU],M.tnsDir[cU],M.tnsCoef[cU]=M.tnsLen[cU]or{},M.tnsOrder
+[cU]or{},M.tnsDir[cU]or{},M.tnsCoef[cU]or{}for _=1,Y do M.tnsLen[cU][_]=bits(R
+and 4 or 6)local cV=bits(R and 3 or 5)M.tnsOrder[cU][_]=cV if cV>0 then M.tnsDir
+[cU][_]=bit()local cW=bit()local cX=Z+3-cW local cY=cB[2*cW+Z+1]local cZ=M.
+tnsCoef[cU][_]or{}M.tnsCoef[cU][_]=cZ for c_=1,cV do cZ[c_]=cY[bits(cX)+1]end
+end end end end end if bit()==1 then error'gain control is not LC'end local cU,
+cV=M.q,M.swb table.clear(cU)local cW=0 for cX=0,M.numGroups-1 do local cY=M.
+groups[cX+1]for cZ=0,T-1 do local c_=U[cX*T+cZ+1]if c_>=1 and c_<=11 then local
+Y,Z,_=cr[c_],cs[c_],ct[c_]local c0,c1=cu[c_],cv[c_]local c2,c3=cV[cZ+1],cV[cZ+2]
+for c4=0,cY-1 do local c5=(cW+c4)*128 local c6=c2 while c6<c3 do local c7=huff(Y
+,Z)if c0==4 then local c8=c7*4 for c9=1,4 do local da=_[c8+c9]if c1 and da~=0
+and bit()==1 then da=-da end cU[c5+c6+c9]=da end c6+=4 else local c8,c9=_[c7*2+1
+],_[c7*2+2]if c1 then if c8~=0 and bit()==1 then c8=-c8 end if c9~=0 and bit()==
+1 then c9=-c9 end if c_==11 then for da=1,2 do local db=da==1 and c8 or c9 if db
+==16 or db==-16 then local dc=4 while bit()==1 do dc+=1 end if dc>12 then error
+'bad escape'end local dd=co[dc+1]+bits(dc)if da==1 then c8=db<0 and-dd or dd
+else c9=db<0 and-dd or dd end end end end end cU[c5+c6+1],cU[c5+c6+2]=c8,c9 c6+=
+2 end end end end end cW+=cY end if M.pulses then for cX,cY in M.pulses do local
+cZ=cY[1]+1 local c_=cU[cZ]or 0 cU[cZ]=c_>0 and c_+cY[2]or c_-cY[2]end end local
+cX=M.coef cW=0 for cY=0,M.numWindows-1 do local cZ=cY*128 for c_=cZ+cV[T+1]+1,cZ
++(M.numWindows==8 and 128 or 1024)do cX[c_]=0 end end for cY=0,M.numGroups-1 do
+local cZ=M.groups[cY+1]for c_=0,T-1 do local c0=cY*T+c_+1 local c1,c2=U[c0],V[c0
+]local c3,c4=cV[c_+1],cV[c_+2]for c5=0,cZ-1 do local c6=(cW+c5)*128 if c1==0 or
+c1>=14 then for c7=c6+c3+1,c6+c4 do cX[c7]=0 end elseif c1==13 then local c7=0
+for c8=c6+c3+1,c6+c4 do L=(L*1664525+1013904223)%4294967296 local c9=L>=
+2147483648 and L-4294967296 or L cX[c8]=c9 c7+=c9*c9 end local c8=2^(0.25*c2)/
+cj(c7)for c9=c6+c3+1,c6+c4 do cX[c9]*=c8 end else local c7=cy[c2+1]for c8=c6+c3+
+1,c6+c4 do local c9=cU[c8]or 0 if c9==0 then cX[c8]=0 elseif c9>0 then cX[c8]=(
+c9<8192 and cx[c9+1]or c9^(1.3333333333333333))*c7 else cX[c8]=-(-c9<8192 and cx
+[-c9+1]or(-c9)^(1.3333333333333333))*c7 end end end end end cW+=cZ end end
+local function applyTns(cQ)local cR=math.min(cQ.tnsMax,cQ.maxSfb)if cR==0 then
+return end local cS,cT,cU=cQ.coef,cQ.swb,cQ.tmp for cV=1,cQ.numWindows do local
+cW=cQ.numSwb for cX=1,cQ.tnsN[cV]or 0 do local cY=cW cW=math.max(0,cY-cQ.tnsLen[
+cV][cX])local cZ=cQ.tnsOrder[cV][cX]if cZ>0 then local c_=cQ.tnsCoef[cV][cX]for
+c0=0,cZ-1 do local c1=-c_[c0+1]cU[c0+1]=c1 for c2=0,((c0+1)//2)-1 do local c3,c4
+=cU[c2+1],cU[c0-c2]cU[c2+1]=c3+c1*c4 cU[c0-c2]=c4+c1*c3 end end local c0=cT[math
+.min(cW,cR)+1]local c1=cT[math.min(cY,cR)+1]local c2=c1-c0 if c2>0 then local c3
+=1 if cQ.tnsDir[cV][cX]==1 then c3=-1 c0=c1-1 end c0+=(cV-1)*128+1 for c4=0,c2-1
+do local c5=cS[c0]for c6=1,math.min(c4,cZ)do c5-=cS[c0-c6*c3]*cU[c6]end cS[c0]=
+c5 c0+=c3 end end end end end end local function synth(cQ,cR)local cS,cT,cU=cQ.z
+,cQ.tmp,cQ.coef local cV,cW,cX=cQ.seq,cQ.lastShape,cQ.shape if cV==2 then for cY
+=1,2048 do cS[cY]=0 end for cY=0,7 do cG(cU,cY*128,cT)local cZ,c_=cE[cY==0 and
+cW or cX],cE[cX]local c0=448+cY*128 for c1=1,128 do cS[c0+c1]+=cT[c1]*cZ[c1]end
+for c1=129,256 do cS[c0+c1]+=cT[c1]*c_[c1]end end else cF(cU,0,cS)local cY,cZ=cD
+[cW],cD[cX]if cV==3 then local c_=cE[cW]for c0=1,448 do cS[c0]=0 end for c0=449,
+576 do cS[c0]*=c_[c0-448]end else for c_=1,1024 do cS[c_]*=cY[c_]end end if cV==
+1 then local c_=cE[cX]for c0=1473,1600 do cS[c0]*=c_[c0-1472+128]end for c0=1601
+,2048 do cS[c0]=0 end else for c_=1025,2048 do cS[c_]*=cZ[c_]end end end local
+cY=cQ.overlap for cZ=1,1024 do cR[cZ]=cS[cZ]+cY[cZ]cY[cZ]=cS[cZ+1024]end cQ.
+lastShape=cX end local cQ={channels=cH.channels,sampleRate=cC[cI]}function cQ.
+frame(cR,cS,cT,cU)I,cP=cR,cS*8 local cV=0 while true do local cW=bits(3)if cW==7
+then break end if cW==0 or cW==3 then bits(4)cV+=1 local cX=K[cV]or K[1]ics(cX,
+false)if cX.tnsOn then applyTns(cX)end synth(cX,cV==1 and cT or cU)elseif cW==1
+then bits(4)local cX,cY=K[1],K[2]local cZ=bit()==1 local c_,c0=0 if cZ then
+icsInfo(cX)copyInfo(cX,cY)c_=bits(2)if c_==1 then c0={}for c1=1,cX.numGroups*cX.
+maxSfb do c0[c1]=bit()end end end ics(cX,cZ)ics(cY,cZ)local c1,c2=cY.maxSfb,cY.
+swb if cZ and c_>0 then local c3=0 for c4=0,cX.numGroups-1 do local c5=cX.groups
+[c4+1]for c6=0,c1-1 do local c7=c4*c1+c6+1 if(c_==2 or c0[c7]==1)and cX.bandType
+[c7]<13 and cY.bandType[c7]<13 then for c8=0,c5-1 do local c9=(c3+c8)*128 for da
+=c9+c2[c6+1]+1,c9+c2[c6+2]do local db,dc=cX.coef[da],cY.coef[da]cX.coef[da],cY.
+coef[da]=db+dc,db-dc end end end end c3+=c5 end end local c3=0 for c4=0,cY.
+numGroups-1 do local c5=cY.groups[c4+1]for c6=0,c1-1 do local c7=c4*c1+c6+1
+local c8=cY.bandType[c7]if c8==14 or c8==15 then local c9=c8==15 and 1 or-1 if
+c_==1 then c9*=1-2*c0[c7]elseif c_==2 then c9=-c9 end local da=c9*2^(-0.25*cY.sf
+[c7])for db=0,c5-1 do local dc=(c3+db)*128 for dd=dc+c2[c6+1]+1,dc+c2[c6+2]do cY
+.coef[dd]=cX.coef[dd]*da end end end end c3+=c5 end if cX.tnsOn then applyTns(cX
+)end if cY.tnsOn then applyTns(cY)end synth(cX,cT)synth(cY,cU)cV+=2 elseif cW==4
+then bits(4)local cX=bit()local cY=bits(8)if cY==255 then cY+=bits(8)end if cX==
+1 then cP=(cP+7)//8*8 end cP+=cY*8 elseif cW==6 then local cX=bits(4)if cX==15
+then cX+=bits(8)-1 end cP+=cX*8 else error('unsupported AAC element '..cW)end
+end if cV==1 then for cW=1,1024 do cU[cW]=cT[cW]end end end return cQ end
+local function hlsToWav(cH,cI,cJ)cJ=cJ or{}local cK=parseInit(cH)local cL,cM=
+newDecoder(cK)if not cL then return nil,cM end local cN,cO={},0 for cP,cQ in cI
+do local cR,cS=pcall(segmentFrames,cQ)cN[cP]=cR and cS or{}cO+=#cN[cP]end if cO
+==0 then return nil,'No audio frames in stream'end local cP=cK.channels==1 and 1
+or 2 local cQ=cO*1024*cP*2 local cR=buffer.create(44+cQ)buffer.writestring(cR,0,
+'RIFF')buffer.writeu32(cR,4,36+cQ)buffer.writestring(cR,8,'WAVEfmt ')buffer.
+writeu32(cR,16,16)buffer.writeu16(cR,20,1)buffer.writeu16(cR,22,cP)buffer.
+writeu32(cR,24,cL.sampleRate)buffer.writeu32(cR,28,cL.sampleRate*cP*2)buffer.
+writeu16(cR,32,cP*2)buffer.writeu16(cR,34,16)buffer.writestring(cR,36,'data')
+buffer.writeu32(cR,40,cQ)local cS,cT=table.create(1024,0),table.create(1024,0)
+local cU=buffer.writei16 local cV,cW,cX,cY=44,0,cJ.budget or 0.012,os.clock()for
+cZ,c_ in cI do local c0=buffer.create(#c_+8)buffer.writestring(c0,0,c_)for c1,c2
+in cN[cZ]do if not pcall(cL.frame,c0,c2[1]-1,cS,cT)then for c3=1,1024 do cS[c3],
+cT[c3]=0,0 end end for c3=1,1024 do local c4=cl(cS[c3]+0.5)if c4>32767 then c4=
+32767 elseif c4<-32768 then c4=-32768 end cU(cR,cV,c4)cV+=2 if cP==2 then local
+c5=cl(cT[c3]+0.5)if c5>32767 then c5=32767 elseif c5<-32768 then c5=-32768 end
+cU(cR,cV,c5)cV+=2 end end cW+=1 if cJ.onProgress and cW%64==0 then pcall(cJ.
+onProgress,cW/cO)end if cJ.yield and os.clock()-cY>=cX then cJ.yield()cY=os.
+clock()end end end return buffer.tostring(cR)end return{parseInit=parseInit,
+segmentFrames=segmentFrames,newDecoder=newDecoder,hlsToWav=hlsToWav}end aX.
+scAacToWav=function(cf,cg,ch)local function join(ci,cj)if cj:find'^https?://'
+then return cj end if cj:sub(1,1)=='/'then return(ci:match'^(https?://[^/]+)'or
+'')..cj end return(ci:match'^(https?://.*/)'or'')..cj end local ci=cg(cf)if
+type(ci)~='string'or not ci:find('#EXTM3U',1,true)then return nil,
+'SoundCloud playlist request failed'end if ci:find('#EXT-X-STREAM-INF',1,true)
+then for cj in ci:gmatch'[^\r\n]+'do if cj:sub(1,1)~='#'and cj:match'%S'then cf=
+join(cf,cj:match'^%s*(.-)%s*$')ci=cg(cf)break end end if type(ci)~='string'then
+return nil,'SoundCloud playlist request failed'end end if ci:find('#EXT-X-KEY',1
+,true)then return nil,"This track is DRM-protected, so it can't be saved"end
+local cj=ci:match'#EXT%-X%-MAP:[^\r\n]*URI="([^"]+)"'local cl={}for cm in ci:
+gmatch'[^\r\n]+'do cm=cm:match'^%s*(.-)%s*$'if cm~=''and cm:sub(1,1)~='#'then cl
+[#cl+1]=join(cf,cm)end end if not cj or#cl==0 then return nil,
+'Unexpected SoundCloud stream format'end local cm=cg(join(cf,cj))if type(cm)~=
+'string'or#cm<16 then return nil,'SoundCloud stream request failed'end local cn,
+co,cp,cq,cr={},1,0,false,0 while(co<=#cl or cp>0)and not cq do while cp<4 and co
+<=#cl do local cs=co co+=1 cp+=1 task.spawn(function()local ct for cu=1,3 do ct=
+cg(cl[cs])if type(ct)=='string'and#ct>0 then break end task.wait(0.4)end if
+type(ct)=='string'and#ct>0 then cn[cs]=ct else cq=true end cr+=1 cp-=1 if ch
+then pcall(ch,'Downloading',cr/#cl)end end)end task.wait()end if cq then return
+nil,'A SoundCloud stream segment failed to download'end aX.aac=aX.aac or aX.
 aacBuild()return aX.aac.hlsToWav(cm,cn,{yield=task.wait,onProgress=ch and
 function(cs)ch('Converting',cs)end})end local cf local function buildMp3Sec()bu=
 aZ('Frame',{Parent=aD,Name='MusicLibrary',BackgroundTransparency=1,
@@ -23501,7 +23516,7 @@ return cB.Body end end end local cA,cB=pcall(function()return game:HttpGet(cy,
 true)end)if cA and type(cB)=='string'and#cB>0 then return cB end return nil end
 local function mp3SafeFileName(cy)cy=tostring(cy or'track')cy=cy:gsub(
 '[<>:"/\\|%?%*]','')cy=cy:gsub('%s+',' ')cy=cy:match'^%s*(.-)%s*$'or cy if#cy>80
-then cy=cy:sub(1,80)end if cy==''then cy='track'end return cy end local function 
+then cy=cy:sub(1,80)end if cy==''then cy='track'end return cy end local function
 mp3FetchScClientId()if cn and(tick()-cm)<3600 then return cn end local cy=
 mp3HttpGet'https://soundcloud.com'if type(cy)~='string'then return nil end local
 cz={}for cA in cy:gmatch'src="(https://a%-v2%.sndcdn%.com/assets/[^"]+%.js)"'do
@@ -23513,8 +23528,8 @@ and 0 or 1 return cC<cD end)local cA=math.min(#cz,12)for cB=1,cA do local cC=
 mp3HttpGet(cz[cB])if type(cC)=='string'then local cD=cC:match
 'client_id%s*[:=]%s*"([%w%-_]+)"'or cC:match"client_id%s*[:=]%s*'([%w%-_]+)'"or
 cC:match',client_id:"([%w%-_]+)"'or cC:match'clientId%s*[:=]%s*"([%w%-_]+)"'if
-cD and#cD>=16 then cn=cD cm=tick()return cD end end end return cn end local 
-function mp3ScSearchTracks(cy)local cz,cA,cB=pcall(function()local cz=
+cD and#cD>=16 then cn=cD cm=tick()return cD end end end return cn end
+local function mp3ScSearchTracks(cy)local cz,cA,cB=pcall(function()local cz=
 mp3FetchScClientId()if not cz then return nil,
 'Could not get SoundCloud client id'end local cA=
 'https://api-v2.soundcloud.com/search/tracks?q='..cg:UrlEncode(cy)..
@@ -23561,7 +23576,7 @@ end return nil end local function mp3ScResolveTranscodingUrl(cy,cz)if type(cy)~=
 if not cA:find('client_id=',1,true)then local cB=cA:find('?',1,true)and'&'or'?'
 cA=cA..cB..'client_id='..tostring(cz)end local cB=mp3HttpGet(cA)if not cB then
 return nil end local cC,cD=pcall(cg.JSONDecode,cg,cB)if cC and type(cD)=='table'
-and type(cD.url)=='string'then return cD.url end return nil end local function 
+and type(cD.url)=='string'then return cD.url end return nil end local function
 mp3ScResolveStreamUrl(cy)local cz,cA,cB,cC=pcall(function()local cz=
 mp3FetchScClientId()if not cz then return nil,'No client id'end local cA=cy and
 cy.media local cB=cA and cA.transcodings if type(cB)~='table'then if cy and cy.
@@ -23588,7 +23603,7 @@ mp3ScStreamFailReason(cy)end)if not cz then return nil,
 'SoundCloud request failed'end return cA,cB,cC end local function mp3ExtFromPath
 (cy)local cz=tostring(cy or''):lower()if cz:sub(-4)=='.mp3'then return'.mp3'end
 if cz:sub(-4)=='.ogg'then return'.ogg'end if cz:sub(-4)=='.wav'then return'.wav'
-end if cz:sub(-5)=='.wave'then return'.wav'end return nil end local function 
+end if cz:sub(-5)=='.wave'then return'.wav'end return nil end local function
 mp3ExtFromBody(cy)if type(cy)~='string'or#cy<12 then return nil end if cy:sub(1,
 4)=='RIFF'and cy:sub(9,12)=='WAVE'then return'.wav'end if cy:sub(1,4)=='OggS'
 then return'.ogg'end if cy:sub(1,3)=='ID3'then return'.mp3'end local cz,cA=
@@ -23613,9 +23628,9 @@ ext=cB}end end end end)end local function canSaveNewLibraryTrack()return true
 end local function notifyMp3SongLimit()pcall(function()if setclipboard then
 setclipboard'https://aetheris.pro/purchase'end end)if aX.notify then aX.notify(
 'Aetheris Plus','Song limit reached (3). Get Aetheris Plus for unlimited.',4)end
-end local cy=0 local cz=false local cA=false local cB=false local function 
+end local cy=0 local cz=false local cA=false local cB=false local function
 findTrackIdxByName(cC)if type(cC)~='string'or cC==''then return nil end for cD,
-cE in bA do if cE.name==cC then return cD end end return nil end local function 
+cE in bA do if cE.name==cC then return cD end end return nil end local function
 getPlaybackQueue()local cC=selectedPlaylistList()local cD={}local cE={}if#cC>0
 then for cF,cG in cC do for cH,cI in cG.songs or{}do if type(cI)=='string'and cI
 ~=''and not cE[cI]then cE[cI]=true cD[#cD+1]=cI end end end else for cF,cG in bA
@@ -23630,7 +23645,7 @@ cI in cD do if cI~=cC then cG[#cG+1]=cI end end end if#cG==0 then return cD[1]
 end return cG[math.random(1,#cG)]end local cC,cD local function playTrack(cE)if
 cE<1 or cE>#bA then return end cp='mp3'cA=false cB=false bB=cE cy=cy+1 local cF=
 cy cA=false cB=false setMp3PlayingFlag(false)cz=true pcall(function()bz:Stop()
-end)cz=false local cG=bA[cE]task.spawn(function()pcall(function()local function 
+end)cz=false local cG=bA[cE]task.spawn(function()pcall(function()local function
 loadAsset(cH)if type(cH)~='string'or cH==''then return nil end local cI,cJ=
 pcall(getcustomasset,cH)if cI and type(cJ)=='string'and cJ~=''then return cJ end
 return nil end local cH=loadAsset(cG.path)if not cH then cH=loadAsset(b3..'/'..
@@ -23647,7 +23662,7 @@ end if bJ and bJ.setValue then bJ.setValue(0,true)elseif bF then bF.Size=UDim2.
 new(0,0,1,0)end if bG then bG.Text='0:00'end if bH then bH.Text='0:00'end if bN
 then for cH,cI in bN:GetChildren()do if cI:IsA'TextButton'then local cJ=cI:
 GetAttribute'TrackIdx'if cJ then cI.BackgroundTransparency=(cJ==cE)and 0.85 or 1
-end end end end a9.Image=''a4()if bV then bV()end end local function 
+end end end end a9.Image=''a4()if bV then bV()end end local function
 onTrackFinished()if not cB then return end if not bC or bB<1 or#bA==0 then
 return end cB=false cA=false cC()end local function togglePause()if#bA==0 then
 if bx then bx()end return end if bB==0 then local cE=bA[1]setPlaybackPlaylist(cE
@@ -23664,9 +23679,9 @@ TimePosition>3 then bz.TimePosition=0 bL=0 bM=tick()if bV then bV()end return
 end if ca and#cb>0 then local cE=table.remove(cb)if cE and bA[cE]then playTrack(
 cE)return end end local cE=getPlaybackQueue()if#cE==0 then return end local cF
 for cG,cH in cE do if cH==bB then cF=cG break end end local cG if cF then cG=cE[
-cF==1 and#cE or(cF-1)]else cG=cE[#cE]end if cG then playTrack(cG)end end local 
-function spotifyOn()local cE=_G._ae_appleMusic if cE and cE.on()then return cE
-end local cF=_G._ae_spotify return cF and cF.on()and cF or nil end _G.
+cF==1 and#cE or(cF-1)]else cG=cE[#cE]end if cG then playTrack(cG)end end
+local function spotifyOn()local cE=_G._ae_appleMusic if cE and cE.on()then
+return cE end local cF=_G._ae_spotify return cF and cF.on()and cF or nil end _G.
 _ae_mp3PlayAt=function(cE)local cF=spotifyOn()if cF then cF.leave()end
 playTrack(cE)end _G._ae_mp3Toggle=function()local cE=spotifyOn()if cE then cE.
 toggle()else togglePause()end end _G._ae_mp3Next=function()local cE=spotifyOn()
@@ -23686,12 +23701,12 @@ gsub('%-t67x67%.','-t500x500.'):gsub('%-t120x120%.','-t500x500.'):gsub(
 '%-t200x200%.','-t500x500.'):gsub('%-t300x300%.','-t500x500.'),cJ:gsub(
 '%-large%.','-t300x300.'),cJ}cK[#cK+1]=cJ:gsub('100x100bb','600x600bb'):gsub(
 '100x100','600x600')local cL,cM={},{}for cN,cO in cK do if type(cO)=='string'and
-cO~=''and not cL[cO]then cL[cO]=true cM[#cM+1]=cO end end return cM end local 
-function artDownloadAndCache(cJ,cK)if type(writefile)~='function'then return nil
-end pcall(function()if isfolder and not isfolder(b3)and makefolder then
-makefolder(b3)end end)for cL,cM in cK do local cN=mp3HttpGet(cM)if type(cN)~=
-'string'or#cN<256 then cN=mp3TabHttpGet(cM)end local cO=type(cN)=='string'and cN
-:sub(1,8)=='\137PNG\r\n\26\n'local cP=type(cN)=='string'and cN:sub(1,2)==
+cO~=''and not cL[cO]then cL[cO]=true cM[#cM+1]=cO end end return cM end
+local function artDownloadAndCache(cJ,cK)if type(writefile)~='function'then
+return nil end pcall(function()if isfolder and not isfolder(b3)and makefolder
+then makefolder(b3)end end)for cL,cM in cK do local cN=mp3HttpGet(cM)if type(cN)
+~='string'or#cN<256 then cN=mp3TabHttpGet(cM)end local cO=type(cN)=='string'and
+cN:sub(1,8)=='\137PNG\r\n\26\n'local cP=type(cN)=='string'and cN:sub(1,2)==
 '\255\216'if cO or cP then local cQ=artTryLocal(cJ)if cQ then return cQ end
 local cR=b3..'/'..cJ..(cO and'.art.png'or'.art.jpg')if pcall(writefile,cR,cN)
 then task.wait(0.05)local cS=artTryLocal(cJ)if cS then return cS end end end end
@@ -23750,7 +23765,7 @@ cM and cN then cL=cN end end if not cL then local cM=pcall(function()cL=
 artResolveFromSoundCloud(cK.name)if not cL then cL=artResolveFromITunes(cK.name)
 end end)if not cM or not cL then cF[cK.name]=tick()+45 end end cE[cK.name]=nil
 cH=math.max(0,cH-1)for cM,cN in cK.cbs do pcall(cN,cL)end artEnsurePump()end)end
-end end _G._ae_mp3EnsureArt=function(cK,cL)cK=tostring(cK or'')local function 
+end end _G._ae_mp3EnsureArt=function(cK,cL)cK=tostring(cK or'')local function
 done(cM)if cL then cL(cM)end end if cK==''then done(nil)return end local cM=
 artTryLocal(cK)if cM then done(cM)return end local cN=cF[cK]if cN and tick()<cN
 then done(nil)return end if cE[cK]then for cO,cP in cG do if cP.name==cK then cP
@@ -23820,14 +23835,14 @@ TextTruncate.AtEnd,ZIndex=16})local c1=aZ('TextButton',{Parent=cX,
 BackgroundTransparency=1,AutoButtonColor=false,AnchorPoint=Vector2.new(1,0.5),
 Position=UDim2.new(1,-12,0.5,0),Size=UDim2.new(0,50,0,22),Font=Enum.Font.
 GothamMedium,TextSize=11,TextColor3=aE.DIM,Text='Create',TextXAlignment=Enum.
-TextXAlignment.Right,TextYAlignment=Enum.TextYAlignment.Center,ZIndex=16})local 
-function limitPlaylistBox()local c2=tostring(c0.Text or'')local c3=c2 if utf8
-and utf8.len then local c4=utf8.len(c2)if type(c4)=='number'and c4>b7 then local
-c5=utf8.offset(c2,b7+1)if type(c5)=='number'and c5>1 then c3=c2:sub(1,c5-1)end
-elseif not c4 and#c2>b7 then c3=c2:sub(1,b7)end elseif#c2>b7 then c3=c2:sub(1,b7
-)end if c3~=c2 then c0.Text=c3 end end c0:GetPropertyChangedSignal'Text':
-Connect(limitPlaylistBox)c0.Focused:Connect(function()bf(cY,TweenInfo.new(0.15),
-{Color=aE.TEXT,Transparency=0.7})end)c0.FocusLost:Connect(function()bf(cY,
+TextXAlignment.Right,TextYAlignment=Enum.TextYAlignment.Center,ZIndex=16})
+local function limitPlaylistBox()local c2=tostring(c0.Text or'')local c3=c2 if
+utf8 and utf8.len then local c4=utf8.len(c2)if type(c4)=='number'and c4>b7 then
+local c5=utf8.offset(c2,b7+1)if type(c5)=='number'and c5>1 then c3=c2:sub(1,c5-1
+)end elseif not c4 and#c2>b7 then c3=c2:sub(1,b7)end elseif#c2>b7 then c3=c2:
+sub(1,b7)end if c3~=c2 then c0.Text=c3 end end c0:GetPropertyChangedSignal'Text'
+:Connect(limitPlaylistBox)c0.Focused:Connect(function()bf(cY,TweenInfo.new(0.15)
+,{Color=aE.TEXT,Transparency=0.7})end)c0.FocusLost:Connect(function()bf(cY,
 TweenInfo.new(0.2),{Color=aE.TEXT,Transparency=0.94})end)c1.MouseEnter:Connect(
 function()bf(c1,TweenInfo.new(0.15),{TextColor3=aE.TEXT})end)c1.MouseLeave:
 Connect(function()bf(c1,TweenInfo.new(0.15),{TextColor3=aE.DIM})end)cZ.
@@ -23848,10 +23863,10 @@ BorderSizePixel=0,Position=UDim2.new(0,16,0,cN),Size=UDim2.new(1,-32,1,-(cN+164)
 ClipsDescendants=true aZ('UIListLayout',{Parent=bN,SortOrder=Enum.SortOrder.
 LayoutOrder,Padding=UDim.new(0,2)})local c3=TweenInfo.new(0.34,Enum.EasingStyle.
 Quint,Enum.EasingDirection.Out)local c4=TweenInfo.new(0.2,Enum.EasingStyle.Quint
-,Enum.EasingDirection.In)local c5=0 local c6=0 local c7=0 local c8=0 local 
-function mp3UiLive()return bu and bu.Parent and bu.Visible end local function 
-mp3CollectFadeTargets(c9)local da={}local function consider(db)if db:IsA
-'CanvasGroup'then da[#da+1]={obj=db,prop='GroupTransparency',rest=db.
+,Enum.EasingDirection.In)local c5=0 local c6=0 local c7=0 local c8=0
+local function mp3UiLive()return bu and bu.Parent and bu.Visible end
+local function mp3CollectFadeTargets(c9)local da={}local function consider(db)if
+db:IsA'CanvasGroup'then da[#da+1]={obj=db,prop='GroupTransparency',rest=db.
 GroupTransparency}return true end if db:IsA'TextLabel'or db:IsA'TextButton'or db
 :IsA'TextBox'then if db.Text~=''or db:IsA'TextBox'then da[#da+1]={obj=db,prop=
 'TextTransparency',rest=db:GetAttribute'MusicRestTextTransparency'or db.
@@ -23868,17 +23883,17 @@ true local db=mp3CollectFadeTargets(c9)for dc,dd in db do bf(dd.obj,c4,{[dd.prop
 ]=1})end bf(c9,c4,{Size=UDim2.new(1,0,0,0),BackgroundTransparency=1})task.delay(
 0.22,function()if da then da()end end)end local function mp3CrossfadeHeaders(c9)
 c7+=1 cT.Visible=not c9 cT.GroupTransparency=0 cX.Visible=c9 cX.
-GroupTransparency=0 bN.CanvasPosition=Vector2.zero end local function 
+GroupTransparency=0 bN.CanvasPosition=Vector2.zero end local function
 clearScrollRows()c5=c5+1 c6=c6+1 for c9,da in bN:GetChildren()do if da:IsA
 'GuiObject'then da:Destroy()end end if c2 then c2.TextTransparency=0 end end
 local function mp3FinishList(c9)if c9 or not mp3UiLive()then return end
 mp3FadeInList(c5)end local function playDownloadedByName(c9)scanTracks()for da,
 db in bA do if db.name==c9 then setPlaybackPlaylist(playlistIdContainingTrack(db
-.name))playTrack(da)return true end end return false end local function 
+.name))playTrack(da)return true end end return false end local function
 downloadScTrack(c9)if cl then return end local da=mp3SafeFileName(c9 and c9.
 title)if not canSaveNewLibraryTrack(da)then notifyMp3SongLimit()return end cl=
 true local db=aX.progressNotify and aX.progressNotify(tostring(c9 and c9.title
-or'SoundCloud'),'Finding stream',{reserve='Downloading 100%'})local function 
+or'SoundCloud'),'Finding stream',{reserve='Downloading 100%'})local function
 stop()cl=false if db then db.finish(false)end end task.spawn(function()local dc=
 pcall(function()if bE then bE.Text='Downloading...'end local dc,dd local I,K=
 mp3ScTryOriginal(c9)if I then dc,dd=I,K else local L,M,N=mp3ScResolveStreamUrl(
@@ -23954,7 +23969,7 @@ ZIndex=14})local L=aZ('TextLabel',{Parent=K,BackgroundTransparency=1,Position=
 UDim2.new(0,32,0,0),Size=UDim2.new(1,-48,1,0),Font=a_,TextSize=14,TextColor3=aE.
 TEXT,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.
 AtEnd,Text=dd.name,ZIndex=14})K:SetAttribute('TrackName',dd.name)if I==bB then K
-.BackgroundTransparency=0.85 end local M=false local N local function 
+.BackgroundTransparency=0.85 end local M=false local N local function
 deleteTrackFile()local Q={}if type(dd.path)=='string'and dd.path~=''then Q[#Q+1]
 =dd.path end local R=b3..'/'..tostring(dd.name)..(dd.ext or'.mp3')Q[#Q+1]=R for
 T,U in Q do pcall(function()if delfile and isfile and isfile(U)then delfile(U)
@@ -24137,27 +24152,27 @@ not da then ci={}c2.Visible=true c2.Text='Search failed'bN.Visible=false if aX.
 notify then aX.notify('Music Player','SoundCloud search failed',4)end return end
 local dc,dd=db[1],db[2]if not dc then ci={}c2.Visible=true c2.Text=dd or
 'Search failed'bN.Visible=false if aX.notify then aX.notify('Music Player',dd or
-'SoundCloud search failed',4)end return end ci=dc pcall(cu)end)end local 
-function runMusicSearch()runScSearch()end cf=function(c9)if c9~='soundcloud'and
-c9~='playlists'then return end local da=co co=c9 aX.musicSource='mp3'local db=(
-c9=='playlists')and 2 or 1 local dc=TweenInfo.new(0.28,Enum.EasingStyle.Quint,
-Enum.EasingDirection.Out)for dd,I in cR do local K=cQ[I]if K then local L=(dd==
-db)bf(K.icon,dc,{ImageColor3=Color3.fromRGB(255,255,255)})bf(K.label,dc,{Size=
-UDim2.new(0,K.labelW,1,0),TextTransparency=L and 0 or 0.25,TextColor3=Color3.
-fromRGB(255,255,255)})end end bf(cP,dc,{Position=UDim2.new((db-1)*0.5,2,0,2),
-Size=UDim2.new(0.5,-4,1,-4)})local function showTabLists(dd)if c9=='playlists'
-then if cq=='detail'then local I=playlistById(cr)if I then cw(I,dd)else cv(dd)
-end elseif cq=='add'then local I=playlistById(cr)if I then cx(I,dd)else cv(dd)
-end else cv(dd)end else cV.PlaceholderText='Search SoundCloud...'if ch=='search'
-and#ci>0 then cu(dd)else ct(dd)end end end if da~=c9 then mp3CrossfadeHeaders(c9
-=='playlists')if mp3UiLive()then mp3FadeOutListThen(function()if co~=c9 then
-return end showTabLists(false)end)else cT.Visible=(c9=='soundcloud')cT.
-GroupTransparency=(c9=='soundcloud')and 0 or 1 cX.Visible=(c9=='playlists')cX.
-GroupTransparency=(c9=='playlists')and 0 or 1 showTabLists(true)end else cT.
-Visible=(c9=='soundcloud')cT.GroupTransparency=(c9=='soundcloud')and 0 or 1 cX.
-Visible=(c9=='playlists')cX.GroupTransparency=(c9=='playlists')and 0 or 1
-showTabLists(not mp3UiLive())end if c9=='playlists'and da~=c9 and mp3UiLive()
-then if aX.xnotify then aX.xnotify('Music Player',
+'SoundCloud search failed',4)end return end ci=dc pcall(cu)end)end
+local function runMusicSearch()runScSearch()end cf=function(c9)if c9~=
+'soundcloud'and c9~='playlists'then return end local da=co co=c9 aX.musicSource=
+'mp3'local db=(c9=='playlists')and 2 or 1 local dc=TweenInfo.new(0.28,Enum.
+EasingStyle.Quint,Enum.EasingDirection.Out)for dd,I in cR do local K=cQ[I]if K
+then local L=(dd==db)bf(K.icon,dc,{ImageColor3=Color3.fromRGB(255,255,255)})bf(K
+.label,dc,{Size=UDim2.new(0,K.labelW,1,0),TextTransparency=L and 0 or 0.25,
+TextColor3=Color3.fromRGB(255,255,255)})end end bf(cP,dc,{Position=UDim2.new((db
+-1)*0.5,2,0,2),Size=UDim2.new(0.5,-4,1,-4)})local function showTabLists(dd)if c9
+=='playlists'then if cq=='detail'then local I=playlistById(cr)if I then cw(I,dd)
+else cv(dd)end elseif cq=='add'then local I=playlistById(cr)if I then cx(I,dd)
+else cv(dd)end else cv(dd)end else cV.PlaceholderText='Search SoundCloud...'if
+ch=='search'and#ci>0 then cu(dd)else ct(dd)end end end if da~=c9 then
+mp3CrossfadeHeaders(c9=='playlists')if mp3UiLive()then mp3FadeOutListThen(
+function()if co~=c9 then return end showTabLists(false)end)else cT.Visible=(c9==
+'soundcloud')cT.GroupTransparency=(c9=='soundcloud')and 0 or 1 cX.Visible=(c9==
+'playlists')cX.GroupTransparency=(c9=='playlists')and 0 or 1 showTabLists(true)
+end else cT.Visible=(c9=='soundcloud')cT.GroupTransparency=(c9=='soundcloud')and
+0 or 1 cX.Visible=(c9=='playlists')cX.GroupTransparency=(c9=='playlists')and 0
+or 1 showTabLists(not mp3UiLive())end if c9=='playlists'and da~=c9 and
+mp3UiLive()then if aX.xnotify then aX.xnotify('Music Player',
 'Hold down on a playlist to delete it.',{persistKey='music_playlist_hold_delete'
 })end end end cR[1].MouseButton1Click:Connect(function()cf'soundcloud'end)cR[2].
 MouseButton1Click:Connect(function()cf'playlists'end)cf'soundcloud'cW.
@@ -24337,7 +24352,7 @@ fromRGB(180,180,190)end if bv then bv(true)end end end end function a.bn():
 typeof(__modImpl())local aa=a.cache.bn if not aa then aa={c=__modImpl()}a.cache.
 bn=aa end return aa.c end end do local function __modImpl()return function(aa)
 local aD=aa.C local aE=aa._aeClear local aW=aa._aeL local aX=aa.logo local aY=aa
-.main local aZ=aa.screen local a_=aa.tabWindows local a4=aa.tween local function 
+.main local aZ=aa.screen local a_=aa.tabWindows local a4=aa.tween local function
 ck(a9)return math.round(a9.R*255)*65536+math.round(a9.G*255)*256+math.round(a9.B
 *255)end local a9={bg=Color3.fromRGB(18,18,20),panel=Color3.fromRGB(23,23,26),
 card=Color3.fromRGB(29,29,33),elevated=Color3.fromRGB(40,40,44),shine=Color3.
@@ -24513,12 +24528,12 @@ local aW=aa.C local aX=aa._aeL local aY=aa.createInstance local aZ=aa.font local
 a_=aa.makeCard local a4=aa.makeRow local a9=aa.sfx local function fileAt(bb)if
 type(isfile)~='function'then return false end local bf,bj=pcall(isfile,bb)return
 bf and bj==true end local function folderAt(bb)if type(isfolder)~='function'then
-return false end local bf,bj=pcall(isfolder,bb)return bf and bj==true end local 
-function baseOf(bb)local bf=string.gsub(tostring(bb),'\\','/')return bf:match
-'([^/]+)/*$'or bf end local function workspacePath(bb)local bf=string.gsub(
+return false end local bf,bj=pcall(isfolder,bb)return bf and bj==true end
+local function baseOf(bb)local bf=string.gsub(tostring(bb),'\\','/')return bf:
+match'([^/]+)/*$'or bf end local function workspacePath(bb)local bf=string.gsub(
 tostring(bb),'\\','/')if bf:match'^/'or bf:match'^%a:/'then local bj=string.
 lower(bf):find('/workspace/',1,true)if bj then bf=bf:sub(bj+11)end end bf=string
-.gsub(bf,'^%./+','')bf=string.gsub(bf,'^/+','')return bf end local function 
+.gsub(bf,'^%./+','')bf=string.gsub(bf,'^/+','')return bf end local function
 listAt(bb)if type(listfiles)~='function'then return nil end local bf,bj=pcall(
 listfiles,bb)if not bf or type(bj)~='table'then return nil end local bo={}for bp
 ,bq in bj do if type(bq)=='string'then local bt=workspacePath(bq)if bt~=bq and
@@ -24526,9 +24541,9 @@ bt~=''and(fileAt(bt)or folderAt(bt))then bo[#bo+1]=bt else bo[#bo+1]=bq end end
 end return bo end local function workspaceRoot()for bb,bf in{'','.','./'}do
 local bj=listAt(bf)if bj and#bj>0 then return bj end end return{}end local bb={
 aetheris=true,dex=true,client_cache=true,serverhistory=true,luaprot=true,
-luaprotv2=true,fallen=true,['molto-icons']=true,['lucide-icons']=true}local 
-function skipFolder(bf)return bb[bf]or bf:find'^static_content'~=nil or bf:find
-'%-assets$'~=nil end local function walkWorkspace(bf,bj)local bo={{
+luaprotv2=true,fallen=true,['molto-icons']=true,['lucide-icons']=true}
+local function skipFolder(bf)return bb[bf]or bf:find'^static_content'~=nil or bf
+:find'%-assets$'~=nil end local function walkWorkspace(bf,bj)local bo={{
 workspaceRoot(),0}}local bp={}local bq,bt=1,0 while bq<=#bo do local bu,bv=bo[bq
 ][1],bo[bq][2]bq=bq+1 for bw,bx in bu do bt=bt+1 if bt%200==0 then task.wait()
 end local by=string.lower(baseOf(bx))local bz=folderAt(bx)bj(bx,by,bz)local bA=
@@ -24540,24 +24555,24 @@ return bo end return nil end local function decodeJson(bf)local bj,bo=pcall(
 function()return game:GetService'HttpService':JSONDecode(bf)end)if bj and type(
 bo)=='table'then return bo end return nil end local function ensureCustomFolder(
 )pcall(function()if not isfolder'Aetheris'then makefolder'Aetheris'end if not
-isfolder'Aetheris/custom'then makefolder'Aetheris/custom'end end)end local 
-function safeName(bf,bj)local bo=type(bf)=='string'and bf or''bo=string.gsub(bo,
-'[\\/:*?"<>|%c]','_')bo=string.gsub(bo,'^%s+','')bo=string.gsub(bo,'[%s%.]+$',''
-)if bo==''then return bj end return bo end local function nameAllocator(bf)local
-bj={}return function(bo)local bp=safeName(bo,bf)local bq=bp local bt=2 while bj[
-string.lower(bq)]do bq=bp..'_'..bt bt=bt+1 end bj[string.lower(bq)]=true return
-bq end end local function animSource(bf)if bf:match'^%s*return[%s{(]'then return
-bf end local bj=loadstring or load if type(bj)~='function'then if bf:match
-'^%s*{'then return'return '..bf end return bf end local bo,bp=pcall(bj,'return '
-..bf)if bo and bp then return'return '..bf end return bf end local bf=false
-local function saveFile(bj,bo)local bp=pcall(writefile,bj,bo)if bp and(type(
-isfile)~='function'or fileAt(bj))then return true end bf=true return false end
-local function saveEmote(bj,bo,bp,bq)for bt=1,200 do local bu='Aetheris/custom/'
-..bj(bo)local bv=bu..'.'..bq if not fileAt(bv)or readText(bv)==bp then if
-saveFile(bv,bp)then return bu end return nil end end return nil end local 
-function flash(bj,bo)bj.Text=bo task.delay(3,function()if bj and bj.Parent then
-bj.Text='copy'end end)end local function finishImport(bj,bo,bp,bq,bt)if bp==0
-and bf then bq,bt='write failed',
+isfolder'Aetheris/custom'then makefolder'Aetheris/custom'end end)end
+local function safeName(bf,bj)local bo=type(bf)=='string'and bf or''bo=string.
+gsub(bo,'[\\/:*?"<>|%c]','_')bo=string.gsub(bo,'^%s+','')bo=string.gsub(bo,
+'[%s%.]+$','')if bo==''then return bj end return bo end local function
+nameAllocator(bf)local bj={}return function(bo)local bp=safeName(bo,bf)local bq=
+bp local bt=2 while bj[string.lower(bq)]do bq=bp..'_'..bt bt=bt+1 end bj[string.
+lower(bq)]=true return bq end end local function animSource(bf)if bf:match
+'^%s*return[%s{(]'then return bf end local bj=loadstring or load if type(bj)~=
+'function'then if bf:match'^%s*{'then return'return '..bf end return bf end
+local bo,bp=pcall(bj,'return '..bf)if bo and bp then return'return '..bf end
+return bf end local bf=false local function saveFile(bj,bo)local bp=pcall(
+writefile,bj,bo)if bp and(type(isfile)~='function'or fileAt(bj))then return true
+end bf=true return false end local function saveEmote(bj,bo,bp,bq)for bt=1,200
+do local bu='Aetheris/custom/'..bj(bo)local bv=bu..'.'..bq if not fileAt(bv)or
+readText(bv)==bp then if saveFile(bv,bp)then return bu end return nil end end
+return nil end local function flash(bj,bo)bj.Text=bo task.delay(3,function()if
+bj and bj.Parent then bj.Text='copy'end end)end local function finishImport(bj,
+bo,bp,bq,bt)if bp==0 and bf then bq,bt='write failed',
 'Your executor blocked saving to Aetheris/custom'end bf=false if bp>0 then if aX
 .reloadCustom then pcall(aX.reloadCustom)end pcall(aX.notify,bo,bp..' emote'..(
 bp==1 and''or's')..' imported to Custom tab',4)flash(bj,bp..' saved')else if bt
@@ -24570,7 +24585,7 @@ in bj do if fileAt(bw)then local bx=try(bw)if bx>0 then return bx,true,true end
 end end local bv,bw={},{}walkWorkspace(3,function(bx,by,bz)if not bz then local
 bA=bo(bx,by)if bA=='exact'then bv[#bv+1]=bx elseif bA then bw[#bw+1]=bx end end
 end)for bx,by in bw do bv[#bv+1]=by end for bx,by in bv do local bz=try(by)if bz
->0 then return bz,true,true end end return 0,bq,bt end local function 
+>0 then return bz,true,true end end return 0,bq,bt end local function
 finishFileImport(bj,bo,bp,bq,bt,bu)if bp>0 then finishImport(bj,bo,bp)elseif not
 bq then finishImport(bj,bo,0,'not found','Put '..bu..
 " in your executor's workspace folder")elseif not bt then finishImport(bj,bo,0,
@@ -24612,9 +24627,9 @@ false)local by=aY('TextButton',{Parent=bx.Parent,BackgroundTransparency=1,Size=
 UDim2.new(1,0,1,0),Text='',ZIndex=15})by.MouseButton1Click:Connect(function()if
 bx.Text~='copy'then return end bx.Text='searching'task.spawn(function()local bz,
 bA,bB=folderAt,fileAt,baseOf local function pathLow(bC)return string.lower((
-string.gsub(tostring(bC),'\\','/')))end local bC={}local bD={}local bE={}local 
-function addDir(bF)if type(bF)~='string'or bF==''then return end local bG=
-pathLow(bF)if bE[bG]then return end bE[bG]=true bC[#bC+1]=bF end local function 
+string.gsub(tostring(bC),'\\','/')))end local bC={}local bD={}local bE={}
+local function addDir(bF)if type(bF)~='string'or bF==''then return end local bG=
+pathLow(bF)if bE[bG]then return end bE[bG]=true bC[#bC+1]=bF end local function
 addJson(bF)if type(bF)~='string'or bF==''then return end local bG=pathLow(bF)if
 bE['j:'..bG]then return end bE['j:'..bG]=true bD[#bD+1]=bF end local bF={
 'slate/reanimation/customs','slate/reanimation/Customs',
@@ -24632,15 +24647,15 @@ end end end)pcall(function()if not isfolder'Aetheris'then makefolder'Aetheris'
 end if not isfolder'Aetheris/custom'then makefolder'Aetheris/custom'end end)
 local bG=0 local bH=nameAllocator'slate_emote'local function looksLikeAnim(bI)if
 type(bI)~='string'or#bI<40 then return false end return bI:find('CFrame',1,true)
-or bI:find('Time',1,true)or bI:find('return',1,true)end local bI={}local 
-function writeOnce(bJ,bK,bL)local bM=tostring(bJ)..'\0'..bL if bI[bM]then return
-end bI[bM]=true local bN=saveEmote(bH,bJ,bL,bK)if not bN then return end bG=bG+1
-pcall(function()local bO=2 while isfile(bN..'_'..bO..'.'..bK)do local bP=bN..'_'
-..bO..'.'..bK if readfile(bP)==bL then delfile(bP)end bO=bO+1 end end)end local 
-function writeAnim(bJ,bK)if not looksLikeAnim(bK)then return end writeOnce(bJ,
-'lua',animSource(bK))end local function importJsonMap(bJ)local bK,bL=pcall(
-function()return game:GetService'HttpService':JSONDecode(bJ)end)if not bK or
-type(bL)~='table'then return false end local bM=false if bL.
+or bI:find('Time',1,true)or bI:find('return',1,true)end local bI={}
+local function writeOnce(bJ,bK,bL)local bM=tostring(bJ)..'\0'..bL if bI[bM]then
+return end bI[bM]=true local bN=saveEmote(bH,bJ,bL,bK)if not bN then return end
+bG=bG+1 pcall(function()local bO=2 while isfile(bN..'_'..bO..'.'..bK)do local bP
+=bN..'_'..bO..'.'..bK if readfile(bP)==bL then delfile(bP)end bO=bO+1 end end)
+end local function writeAnim(bJ,bK)if not looksLikeAnim(bK)then return end
+writeOnce(bJ,'lua',animSource(bK))end local function importJsonMap(bJ)local bK,
+bL=pcall(function()return game:GetService'HttpService':JSONDecode(bJ)end)if not
+bK or type(bL)~='table'then return false end local bM=false if bL.
 reanimationCustomAnims and type(bL.reanimationCustomAnims)=='table'then for bN,
 bO in bL.reanimationCustomAnims do if type(bO)=='table'and type(bO.code)==
 'string'then writeAnim(bO.name,bO.code)bM=true end end end for bN,bO in bL do if
@@ -24660,7 +24675,7 @@ bx,'Slate/Onyx Emotes',0,'not found',
 finishImport(bx,'Slate/Onyx Emotes',0,'empty',
 'Your Slate or Onyx customs folder has no emotes')end end)end)return bp+108+16,
 bq end end function a.bp():typeof(__modImpl())local aa=a.cache.bp if not aa then
-aa={c=__modImpl()}a.cache.bp=aa end return aa.c end end do local function 
+aa={c=__modImpl()}a.cache.bp=aa end return aa.c end end do local function
 __modImpl()return function(aa,aD)local aE=aa.C local aW=aa._genv local aX=aa.
 _aeL local aY=aa.createInstance local aZ=aa.tween _G._ae_pageHeader(aD,'Scripts'
 ,'Discover something for your game')aD:SetAttribute('ContentRevision',
@@ -24683,79 +24698,80 @@ TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,
 Text=bw,Position=bz or UDim2.new(),Size=bA or UDim2.new(),ZIndex=bu.ZIndex+1})
 return bB end local function autoLabel(bu,bv,bw,bx,by,bz)local bA=label(bu,bv,bw
 ,bx,by,nil,UDim2.new(0,0,1,0))bA.AutomaticSize=Enum.AutomaticSize.X bA.
-TextTruncate=Enum.TextTruncate.None bA.LayoutOrder=bz or 0 return bA end local 
-function round(bu,bv)aY('UICorner',{Parent=bu,CornerRadius=bv and UDim.new(0,bv)
-or UDim.new(1,0)})end local function stroke(bu,bv)local bw=aY('UIStroke',{Parent
-=bu,Color=bo,Transparency=bv or 0.92,ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-})return bw end local function icon(bu,bv,bw,bx,by)if bv==''then return nil end
-local bz=aY('ImageLabel',{Parent=bu,Name='Icon',BackgroundTransparency=1,
-ImageColor3=by or aE.SUB,Position=bw or UDim2.new(),Size=UDim2.fromOffset(bx,bx)
-,ZIndex=bu.ZIndex+1})_G._ae_setIcon(bz,bv)return bz end local function button(bu
-,bv,bw)local bx=aY('TextButton',{Parent=bu,Name=bv,Text='',AutoButtonColor=false
-,BackgroundColor3=bo,BackgroundTransparency=1,BorderSizePixel=0,Size=bw,ZIndex=
-bu.ZIndex+1})_G._ae_pressable(bx)return bx end local function hover(bu,bv,bw)bu.
-MouseEnter:Connect(function()aZ(bu,TweenInfo.new(0.12),{BackgroundTransparency=
-bw})end)bu.MouseLeave:Connect(function()aZ(bu,TweenInfo.new(0.16),{
-BackgroundTransparency=bv})end)end local function frame(bu,bv,bw)local bx=aY(
-'Frame',{Parent=bu,Name=bv,BackgroundTransparency=1,BorderSizePixel=0,
-LayoutOrder=bw or 0,ZIndex=bu.ZIndex})return bx end local function hstack(bu,bv,
-bw,bx,by)local bz=frame(bu,bv,bw)bz.Size=UDim2.new(1,0,0,bx)bz.AutomaticSize=
-Enum.AutomaticSize.Y local bA=aY('UIListLayout',{Parent=bz,FillDirection=Enum.
-FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,
-SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,by)})pcall(function()bA.
-Wraps=true end)return bz end local function vstack(bu,bv,bw,bx)local by=frame(bu
-,bv,bw)by.Size=UDim2.new(1,0,0,0)by.AutomaticSize=Enum.AutomaticSize.Y aY(
-'UIListLayout',{Parent=by,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(
-0,bx)})return by end local function trim(bu)return(bu or''):match'^%s*(.-)%s*$'
-end local function esc(bu)return(bu:gsub('&','&amp;'):gsub('<','&lt;'):gsub('>',
-'&gt;'))end local function shortNumber(bu)bu=tonumber(bu)if not bu then return
-nil end if bu>=1e6 then return(string.format('%.1f',bu/1e6):gsub('%.0$',''))..
-'M'end if bu>=1e3 then return(string.format('%.1f',bu/1e3):gsub('%.0$',''))..'K'
-end return tostring(math.floor(bu))end local function parseDate(bu)if type(bu)~=
-'string'then return nil end local bv,bw=pcall(DateTime.fromIsoDate,bu)return bv
-and bw or nil end local function ago(bu)local bv=parseDate(bu)if not bv then
-return nil end local bw=math.max(0,os.time()-bv.UnixTimestamp)if bw<3600 then
-return math.max(1,math.floor(bw/60))..'m ago'end if bw<86400 then return math.
-floor(bw/3600)..'h ago'end if bw<604800 then return math.floor(bw/86400)..
-'d ago'end if bw<2592000 then return math.floor(bw/604800)..'w ago'end if bw<
-31536000 then return math.floor(bw/2592000)..'mo ago'end return math.floor(bw/
-31536000)..'y ago'end local function codeRich(bu)local bv=(bu:match'[^\r\n]+'or
-''):sub(1,160)local bw,bx=bv:split'"',{}for by,bz in bw do if by%2==0 then bx[#
-bx+1]='<font color="#9ECE6A">"'..esc(bz)..'"</font>'else bx[#bx+1]=esc(bz):gsub(
-'[%a_][%w_]*',function(bA)if bA=='loadstring'or bA=='game'or bA=='require'or bA
-=='getgenv'then return'<font color="#7AA2F7">'..bA..'</font>'end return bA end)
-end end return table.concat(bx)end local function thumbFallback(bu)local bv=
-type(bu.game)=='table'and bu.game or{}local bw=tonumber(bv.gameId or bv.placeId
-or bu.placeId)if bw and bw>0 then return'rbxthumb://type=GameIcon&id='..bw..
-'&w=150&h=150'end return nil end local function absolute(bu,bv)if type(bu)~=
-'string'or bu==''then return nil end if bu:sub(1,1)=='/'then return bv..bu end
-return bu end local function normalize(bu,bv)local bw=bv=='roscripts'local bx=bw
-and'https://roscripts.io'or'https://scriptblox.com'local by=type(bu.game)==
-'table'and bu.game or nil local bz=type(bu.owner)=='table'and bu.owner or{}local
-bA if bw then bA=type(bu.loadstring)=='string'and bu.loadstring~=''and(
-'loadstring(game:HttpGet("'..bu.loadstring..'"))()')or nil else bA=type(bu.
-script)=='string'and bu.script~=''and bu.script or nil end local bB=bu.body or
-bu.features or bu.description return{raw=bu,provider=bv,id=bu.id or bu._id,slug=
-bu.slug,title=type(bu.title)=='string'and bu.title or'Untitled',about=type(bB)==
-'string'and trim(bB:gsub('\r',''))or'',author=type(bz.username)=='string'and bz.
-username or nil,authorVerified=bz.verified==true,avatar=absolute(bz.avatar or bz
-.profilePicture,bx),game=by and type(by.name)=='string'and by.name or'Universal'
-,updated=bu.updatedAt or bu.lastBump or bu.createdAt,created=bu.createdAt,views=
-bw and(bu.viewsTotal or bu.views)or bu.views,executions=bu.executes,likes=bu.
-likeCount,dislikes=bu.dislikeCount,saves=bu.saveCount,comments=bu.commentCount,
-tags=type(bu.tags)=='table'and bu.tags or{},ui=type(bu.ui)=='string'and bu.ui or
-nil,scriptType=type(bu.scriptType)=='string'and bu.scriptType or nil,key=bu.key
-==true,keyLink=type(bu.keyLink)=='string'and bu.keyLink or nil,patched=bu.
-patched==true or bu.isPatched==true,verified=bu.verified==true,universal=bu.
-universal==true or bu.isUniversal==true or by==nil,code=bA,discord=type(bu.
-discordUrl)=='string'and bu.discordUrl or nil,url=(bw and
-'https://roscripts.io/s/'or'https://scriptblox.com/script/')..(bu.slug or''),
-image=absolute(bu.image or bu.thumbnail or(by and(by.imageUrl or by.image)),bx),
-fallback=thumbFallback(bu)}end local function getJson(bu)if not a4 then return
-nil end local bv,bw=pcall(function()local bv=a4{Url=bu,Method='GET'}if type(bv)
-~='table'or type(bv.Body)~='string'then error'empty response'end return a_:
-JSONDecode(bv.Body)end)return bv and type(bw)=='table'and bw or nil end local 
-function fetchScripts(bu,bv)local bw if bu=='roscripts'then bw=bv==''and
+TextTruncate=Enum.TextTruncate.None bA.LayoutOrder=bz or 0 return bA end
+local function round(bu,bv)aY('UICorner',{Parent=bu,CornerRadius=bv and UDim.
+new(0,bv)or UDim.new(1,0)})end local function stroke(bu,bv)local bw=aY(
+'UIStroke',{Parent=bu,Color=bo,Transparency=bv or 0.92,ApplyStrokeMode=Enum.
+ApplyStrokeMode.Border})return bw end local function icon(bu,bv,bw,bx,by)if bv==
+''then return nil end local bz=aY('ImageLabel',{Parent=bu,Name='Icon',
+BackgroundTransparency=1,ImageColor3=by or aE.SUB,Position=bw or UDim2.new(),
+Size=UDim2.fromOffset(bx,bx),ZIndex=bu.ZIndex+1})_G._ae_setIcon(bz,bv)return bz
+end local function button(bu,bv,bw)local bx=aY('TextButton',{Parent=bu,Name=bv,
+Text='',AutoButtonColor=false,BackgroundColor3=bo,BackgroundTransparency=1,
+BorderSizePixel=0,Size=bw,ZIndex=bu.ZIndex+1})_G._ae_pressable(bx)return bx end
+local function hover(bu,bv,bw)bu.MouseEnter:Connect(function()aZ(bu,TweenInfo.
+new(0.12),{BackgroundTransparency=bw})end)bu.MouseLeave:Connect(function()aZ(bu,
+TweenInfo.new(0.16),{BackgroundTransparency=bv})end)end local function frame(bu,
+bv,bw)local bx=aY('Frame',{Parent=bu,Name=bv,BackgroundTransparency=1,
+BorderSizePixel=0,LayoutOrder=bw or 0,ZIndex=bu.ZIndex})return bx end
+local function hstack(bu,bv,bw,bx,by)local bz=frame(bu,bv,bw)bz.Size=UDim2.new(1
+,0,0,bx)bz.AutomaticSize=Enum.AutomaticSize.Y local bA=aY('UIListLayout',{Parent
+=bz,FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.
+VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0
+,by)})pcall(function()bA.Wraps=true end)return bz end local function vstack(bu,
+bv,bw,bx)local by=frame(bu,bv,bw)by.Size=UDim2.new(1,0,0,0)by.AutomaticSize=Enum
+.AutomaticSize.Y aY('UIListLayout',{Parent=by,SortOrder=Enum.SortOrder.
+LayoutOrder,Padding=UDim.new(0,bx)})return by end local function trim(bu)return(
+bu or''):match'^%s*(.-)%s*$'end local function esc(bu)return(bu:gsub('&','&amp;'
+):gsub('<','&lt;'):gsub('>','&gt;'))end local function shortNumber(bu)bu=
+tonumber(bu)if not bu then return nil end if bu>=1e6 then return(string.format(
+'%.1f',bu/1e6):gsub('%.0$',''))..'M'end if bu>=1e3 then return(string.format(
+'%.1f',bu/1e3):gsub('%.0$',''))..'K'end return tostring(math.floor(bu))end
+local function parseDate(bu)if type(bu)~='string'then return nil end local bv,bw
+=pcall(DateTime.fromIsoDate,bu)return bv and bw or nil end local function ago(bu
+)local bv=parseDate(bu)if not bv then return nil end local bw=math.max(0,os.
+time()-bv.UnixTimestamp)if bw<3600 then return math.max(1,math.floor(bw/60))..
+'m ago'end if bw<86400 then return math.floor(bw/3600)..'h ago'end if bw<604800
+then return math.floor(bw/86400)..'d ago'end if bw<2592000 then return math.
+floor(bw/604800)..'w ago'end if bw<31536000 then return math.floor(bw/2592000)..
+'mo ago'end return math.floor(bw/31536000)..'y ago'end local function codeRich(
+bu)local bv=(bu:match'[^\r\n]+'or''):sub(1,160)local bw,bx=bv:split'"',{}for by,
+bz in bw do if by%2==0 then bx[#bx+1]='<font color="#9ECE6A">"'..esc(bz)..
+'"</font>'else bx[#bx+1]=esc(bz):gsub('[%a_][%w_]*',function(bA)if bA==
+'loadstring'or bA=='game'or bA=='require'or bA=='getgenv'then return
+'<font color="#7AA2F7">'..bA..'</font>'end return bA end)end end return table.
+concat(bx)end local function thumbFallback(bu)local bv=type(bu.game)=='table'and
+bu.game or{}local bw=tonumber(bv.gameId or bv.placeId or bu.placeId)if bw and bw
+>0 then return'rbxthumb://type=GameIcon&id='..bw..'&w=150&h=150'end return nil
+end local function absolute(bu,bv)if type(bu)~='string'or bu==''then return nil
+end if bu:sub(1,1)=='/'then return bv..bu end return bu end local function
+normalize(bu,bv)local bw=bv=='roscripts'local bx=bw and'https://roscripts.io'or
+'https://scriptblox.com'local by=type(bu.game)=='table'and bu.game or nil local
+bz=type(bu.owner)=='table'and bu.owner or{}local bA if bw then bA=type(bu.
+loadstring)=='string'and bu.loadstring~=''and('loadstring(game:HttpGet("'..bu.
+loadstring..'"))()')or nil else bA=type(bu.script)=='string'and bu.script~=''and
+bu.script or nil end local bB=bu.body or bu.features or bu.description return{
+raw=bu,provider=bv,id=bu.id or bu._id,slug=bu.slug,title=type(bu.title)==
+'string'and bu.title or'Untitled',about=type(bB)=='string'and trim(bB:gsub('\r',
+''))or'',author=type(bz.username)=='string'and bz.username or nil,authorVerified
+=bz.verified==true,avatar=absolute(bz.avatar or bz.profilePicture,bx),game=by
+and type(by.name)=='string'and by.name or'Universal',updated=bu.updatedAt or bu.
+lastBump or bu.createdAt,created=bu.createdAt,views=bw and(bu.viewsTotal or bu.
+views)or bu.views,executions=bu.executes,likes=bu.likeCount,dislikes=bu.
+dislikeCount,saves=bu.saveCount,comments=bu.commentCount,tags=type(bu.tags)==
+'table'and bu.tags or{},ui=type(bu.ui)=='string'and bu.ui or nil,scriptType=
+type(bu.scriptType)=='string'and bu.scriptType or nil,key=bu.key==true,keyLink=
+type(bu.keyLink)=='string'and bu.keyLink or nil,patched=bu.patched==true or bu.
+isPatched==true,verified=bu.verified==true,universal=bu.universal==true or bu.
+isUniversal==true or by==nil,code=bA,discord=type(bu.discordUrl)=='string'and bu
+.discordUrl or nil,url=(bw and'https://roscripts.io/s/'or
+'https://scriptblox.com/script/')..(bu.slug or''),image=absolute(bu.image or bu.
+thumbnail or(by and(by.imageUrl or by.image)),bx),fallback=thumbFallback(bu)}end
+local function getJson(bu)if not a4 then return nil end local bv,bw=pcall(
+function()local bv=a4{Url=bu,Method='GET'}if type(bv)~='table'or type(bv.Body)~=
+'string'then error'empty response'end return a_:JSONDecode(bv.Body)end)return bv
+and type(bw)=='table'and bw or nil end local function fetchScripts(bu,bv)local
+bw if bu=='roscripts'then bw=bv==''and
 'https://api.roscripts.io/v1/scripts?max=20&sort=updatedAt'or(
 'https://api.roscripts.io/v1/scripts/search?q='..a_:UrlEncode(bv)..'&max=20')
 else bw=bv==''and'https://scriptblox.com/api/script/fetch'or(
@@ -24783,52 +24799,53 @@ and isfile(bB))then local bC=a4{Url=bx,Method='GET'}if type(bC)~='table'or type(
 bC.Body)~='string'or#bC.Body<64 then return end writefile(bB,bC.Body)end bz=
 getcustomasset(bB)end)local bA=type(bz)=='string'and bz~=''if bA then bu[bx]=bz
 end for bB,bC in bv[bx]do local bD,bE=bC[1],bC[2]if bD.Parent then if bA then bD
-.Image=bz elseif bE then bD.Image=bE end end end bv[bx]=nil end)end local 
-function picture(bw,bx,by,bz,bA,bB)local bC=aY('ImageLabel',{Parent=bw,Name=bx,
-BackgroundColor3=bo,BackgroundTransparency=0.94,BorderSizePixel=0,ScaleType=Enum
-.ScaleType.Crop,Image='',ZIndex=bw.ZIndex+1})round(bC,bA)if bB then local bD=aY(
-'ImageLabel',{Parent=bC,Name='Placeholder',BackgroundTransparency=1,AnchorPoint=
-Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(bB,
-bB),Icon=bb.thumb,ImageTransparency=0.65,ZIndex=bC.ZIndex})bC:
-GetPropertyChangedSignal'Image':Connect(function()bD.Visible=bC.Image==''end)end
-loadImage(bC,by,bz)return bC end local function copyText(bw,bx)if not a9 or not
-bw then aX.notify('Scripts',"Your executor can't copy to the clipboard.",3)
-return false end pcall(a9,bw)aX.notify('Scripts',bx..' copied',2)return true end
-local function runInfo(bw)if not bw.code then aX.notify('Scripts',
-'This script has no source to run.',3)return end aX.notify('Scripts','Running '
-..bw.title,3)task.spawn(function()local bx,by=loadstring(bw.code)if not bx then
-aX.notify('Scripts',"Couldn't load "..bw.title..': '..tostring(by),5)return end
-local bz,bA=pcall(bx)if not bz then aX.notify('Scripts',bw.title..' errored: '..
-tostring(bA),5)end end)end local function saveInfo(bw)if not bw.code or type(
-writefile)~='function'then aX.notify('Scripts',"Saving isn't available here.",3)
-return false end local bx=trim(bw.title:gsub('[^%w%s%-_]',''):gsub('%s+',' ')):
-sub(1,40)if bx==''then bx='Script'end local by=pcall(function()if isfolder and
-not isfolder'Aetheris'then makefolder'Aetheris'end if isfolder and not isfolder
-'Aetheris/Scripts'then makefolder'Aetheris/Scripts'end writefile(
-'Aetheris/Scripts/'..bx..'.lua',bw.code)end)aX.notify('Scripts',by and(
-'Saved to Aetheris/Scripts/'..bx..'.lua')or"Couldn't save this script.",3)return
-by end local bw=aY('Frame',{Parent=aD,Name='ScriptSources',BackgroundColor3=bo,
-BackgroundTransparency=0.965,Position=UDim2.new(1,-232,0,10),Size=UDim2.
-fromOffset(218,34),ZIndex=13})round(bw)stroke(bw,0.93)local bx=aY('Frame',{
-Parent=bw,Name='Selection',BackgroundColor3=bo,BackgroundTransparency=0.88,
-BorderSizePixel=0,Position=UDim2.fromOffset(3,3),Size=UDim2.fromOffset(104,28),
-ZIndex=13})round(bx)local by={}for bz,bA in{'roscripts','scriptblox'}do local bB
-=bj[bA]local bC=button(bw,bA,UDim2.fromOffset(104,28))bC.Position=UDim2.
-fromOffset(3+(bz-1)*108,3)bC.ZIndex=14 round(bC)local bD=aY('ImageLabel',{Parent
-=bC,BackgroundTransparency=1,Position=UDim2.fromOffset(10,5),Size=UDim2.
-fromOffset(18,18),Icon=bB.icon,ImageColor3=Color3.fromRGB(139,92,246),ZIndex=bC.
-ZIndex+1})local bE=label(bC,'SourceName',bB.name,12,aE.TEXT,UDim2.fromOffset(34,
-0),UDim2.new(1,-40,1,0))bE.Font=Enum.Font.GothamBold by[bA]={button=bC,label=bE,
-icon=bD}end local function refreshSources(bz)local bA=TweenInfo.new(bz and 0 or
-0.32,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)for bB,bC in by do local bD
-=bB==bf if bD then aZ(bx,bA,{Position=bC.button.Position})end aZ(bC.label,bA,{
-TextColor3=bD and aE.TEXT or aE.DIM})aZ(bC.icon,bA,{ImageTransparency=bD and 0
-or 0.45})end end refreshSources(true)local bz=aY('Frame',{Parent=aD,Name=
-'ScriptSearch',Position=UDim2.fromOffset(2,76),Size=UDim2.new(1,-4,0,44),ZIndex=
-14})local bA=bb.search~=''and 44 or 20 local bB=aY('TextBox',{Parent=bz,Name=
-'SearchInput',BackgroundTransparency=1,Position=UDim2.fromOffset(bA,11),Size=
-UDim2.new(1,-bA-64,0,22),Font=Enum.Font.GothamMedium,TextSize=14,TextColor3=aE.
-TEXT,PlaceholderColor3=aE.DIM,PlaceholderText='Search scripts or games',Text='',
+.Image=bz elseif bE then bD.Image=bE end end end bv[bx]=nil end)end
+local function picture(bw,bx,by,bz,bA,bB)local bC=aY('ImageLabel',{Parent=bw,
+Name=bx,BackgroundColor3=bo,BackgroundTransparency=0.94,BorderSizePixel=0,
+ScaleType=Enum.ScaleType.Crop,Image='',ZIndex=bw.ZIndex+1})round(bC,bA)if bB
+then local bD=aY('ImageLabel',{Parent=bC,Name='Placeholder',
+BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
+fromScale(0.5,0.5),Size=UDim2.fromOffset(bB,bB),Icon=bb.thumb,ImageTransparency=
+0.65,ZIndex=bC.ZIndex})bC:GetPropertyChangedSignal'Image':Connect(function()bD.
+Visible=bC.Image==''end)end loadImage(bC,by,bz)return bC end local function
+copyText(bw,bx)if not a9 or not bw then aX.notify('Scripts',
+"Your executor can't copy to the clipboard.",3)return false end pcall(a9,bw)aX.
+notify('Scripts',bx..' copied',2)return true end local function runInfo(bw)if
+not bw.code then aX.notify('Scripts','This script has no source to run.',3)
+return end aX.notify('Scripts','Running '..bw.title,3)task.spawn(function()local
+bx,by=loadstring(bw.code)if not bx then aX.notify('Scripts',"Couldn't load "..bw
+.title..': '..tostring(by),5)return end local bz,bA=pcall(bx)if not bz then aX.
+notify('Scripts',bw.title..' errored: '..tostring(bA),5)end end)end
+local function saveInfo(bw)if not bw.code or type(writefile)~='function'then aX.
+notify('Scripts',"Saving isn't available here.",3)return false end local bx=
+trim(bw.title:gsub('[^%w%s%-_]',''):gsub('%s+',' ')):sub(1,40)if bx==''then bx=
+'Script'end local by=pcall(function()if isfolder and not isfolder'Aetheris'then
+makefolder'Aetheris'end if isfolder and not isfolder'Aetheris/Scripts'then
+makefolder'Aetheris/Scripts'end writefile('Aetheris/Scripts/'..bx..'.lua',bw.
+code)end)aX.notify('Scripts',by and('Saved to Aetheris/Scripts/'..bx..'.lua')or
+"Couldn't save this script.",3)return by end local bw=aY('Frame',{Parent=aD,Name
+='ScriptSources',BackgroundColor3=bo,BackgroundTransparency=0.965,Position=UDim2
+.new(1,-232,0,10),Size=UDim2.fromOffset(218,34),ZIndex=13})round(bw)stroke(bw,
+0.93)local bx=aY('Frame',{Parent=bw,Name='Selection',BackgroundColor3=bo,
+BackgroundTransparency=0.88,BorderSizePixel=0,Position=UDim2.fromOffset(3,3),
+Size=UDim2.fromOffset(104,28),ZIndex=13})round(bx)local by={}for bz,bA in{
+'roscripts','scriptblox'}do local bB=bj[bA]local bC=button(bw,bA,UDim2.
+fromOffset(104,28))bC.Position=UDim2.fromOffset(3+(bz-1)*108,3)bC.ZIndex=14
+round(bC)local bD=aY('ImageLabel',{Parent=bC,BackgroundTransparency=1,Position=
+UDim2.fromOffset(10,5),Size=UDim2.fromOffset(18,18),Icon=bB.icon,ImageColor3=
+Color3.fromRGB(139,92,246),ZIndex=bC.ZIndex+1})local bE=label(bC,'SourceName',bB
+.name,12,aE.TEXT,UDim2.fromOffset(34,0),UDim2.new(1,-40,1,0))bE.Font=Enum.Font.
+GothamBold by[bA]={button=bC,label=bE,icon=bD}end local function refreshSources(
+bz)local bA=TweenInfo.new(bz and 0 or 0.32,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out)for bB,bC in by do local bD=bB==bf if bD then aZ(bx,bA,{
+Position=bC.button.Position})end aZ(bC.label,bA,{TextColor3=bD and aE.TEXT or aE
+.DIM})aZ(bC.icon,bA,{ImageTransparency=bD and 0 or 0.45})end end refreshSources(
+true)local bz=aY('Frame',{Parent=aD,Name='ScriptSearch',Position=UDim2.
+fromOffset(2,76),Size=UDim2.new(1,-4,0,44),ZIndex=14})local bA=bb.search~=''and
+44 or 20 local bB=aY('TextBox',{Parent=bz,Name='SearchInput',
+BackgroundTransparency=1,Position=UDim2.fromOffset(bA,11),Size=UDim2.new(1,-bA-
+64,0,22),Font=Enum.Font.GothamMedium,TextSize=14,TextColor3=aE.TEXT,
+PlaceholderColor3=aE.DIM,PlaceholderText='Search scripts or games',Text='',
 ClearTextOnFocus=false,TextXAlignment=Enum.TextXAlignment.Left,
 TextStrokeTransparency=1,ZIndex=16})_G._ae_pageSearch(bz,bB)bz:
 FindFirstChildOfClass'UICorner'.CornerRadius=UDim.new(1,0)icon(bz,bb.search,
@@ -24878,14 +24895,14 @@ then tag(bQ,'Verified',bS+1,bq)end end local function hrow(bQ,bR,bS,bT,bU)local
 bV=frame(bQ,bR,bS)bV.Size=UDim2.fromOffset(0,bT)bV.AutomaticSize=Enum.
 AutomaticSize.X aY('UIListLayout',{Parent=bV,FillDirection=Enum.FillDirection.
 Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.
-SortOrder.LayoutOrder,Padding=UDim.new(0,bU)})return bV end local function 
+SortOrder.LayoutOrder,Padding=UDim.new(0,bU)})return bV end local function
 iconText(bQ,bR,bS,bT,bU,bV,bW,bX)local bY=hrow(bQ,bR,bX,18,5)local bZ=icon(bY,bS
 ,nil,bV+1,bW)if bZ then bZ.LayoutOrder=1 end autoLabel(bY,'Text',bZ and bT or
-trim(bT..' '..(bU or'')),bV,bW,2)return bY end local bQ local bR=0 local 
-function scriptRow(bS,bT,bU)bR+=1 local bV=frame(bS,'Script_'..bR,bU)bV.Size=
-UDim2.new(1,0,0,74)local bW=button(bV,'Card',UDim2.fromScale(1,1))round(bW,12)
-hover(bW,1,0.955)local bX=picture(bW,'Thumbnail',bT.image,bT.fallback,8,20)bX.
-Position=UDim2.fromOffset(8,8)bX.Size=UDim2.fromOffset(104,58)local bY=aY(
+trim(bT..' '..(bU or'')),bV,bW,2)return bY end local bQ local bR=0
+local function scriptRow(bS,bT,bU)bR+=1 local bV=frame(bS,'Script_'..bR,bU)bV.
+Size=UDim2.new(1,0,0,74)local bW=button(bV,'Card',UDim2.fromScale(1,1))round(bW,
+12)hover(bW,1,0.955)local bX=picture(bW,'Thumbnail',bT.image,bT.fallback,8,20)bX
+.Position=UDim2.fromOffset(8,8)bX.Size=UDim2.fromOffset(104,58)local bY=aY(
 'UIScale',{Parent=bX})bW.MouseEnter:Connect(function()aZ(bY,bN,{Scale=1.04})end)
 bW.MouseLeave:Connect(function()aZ(bY,bN,{Scale=1})end)local bZ=label(bW,'Title'
 ,bT.title,14,bT.patched and aE.DIM or aE.TEXT,UDim2.fromOffset(124,11),UDim2.
@@ -24913,7 +24930,7 @@ Visible then return end bT.Visible=false bD.Visible=true bD.CanvasPosition=bV
 local bW,bX=bV.Y-80,bV.Y+bD.AbsoluteWindowSize.Y+80 local bY=0 for bZ,b_ in bD:
 GetChildren()do local b0=b_.Name:match'^Script_'and b_:FindFirstChild'Card'if b0
 then local b1=b_.AbsolutePosition.Y-bD.AbsolutePosition.Y+bV.Y if b1>=bW and b1
-<=bX then bY+=1 bP(b0,math.min(bY*0.03,0.24),8)end end end end local function 
+<=bX then bY+=1 bP(b0,math.min(bY*0.03,0.24),8)end end end end local function
 actionButton(bW,bX,bY,bZ,b_,b0)local b1,b2=bZ=='primary',bZ=='soft'local b3=
 button(bW,bX,UDim2.fromOffset(0,b0 or 30))b3.LayoutOrder=b_ b3.AutomaticSize=
 Enum.AutomaticSize.X b3.BackgroundColor3=b1 and aE.TEXT or bo b3.
@@ -24939,7 +24956,7 @@ new(0,0,1,0))b8.AutomaticSize=Enum.AutomaticSize.X b8.TextTruncate=Enum.
 TextTruncate.None b8.Font=Enum.Font.GothamBold end if b4 then b6.MouseEnter:
 Connect(function()if b7 then aZ(b7,bO,{ImageColor3=aE.TEXT})else b8.TextColor3=
 aE.TEXT end end)b6.MouseLeave:Connect(function()if b7 then aZ(b7,bO,{ImageColor3
-=aE.DIM})else b8.TextColor3=aE.DIM end end)end local b9=false local function 
+=aE.DIM})else b8.TextColor3=aE.DIM end end)end local b9=false local function
 done()if not b7 or bb.check==''or b9 then return end b9=true _G._ae_setIcon(b7,
 bb.check)pop(b7)task.delay(1.4,function()b9=false if b7.Parent then _G.
 _ae_setIcon(b7,bY)pop(b7,0.7)end end)end return b6,done end local function flash
@@ -24982,9 +24999,9 @@ autoLabel(cg,'Name',bX.author,12,aE.TEXT,2).Font=Enum.Font.GothamBold if bX.
 authorVerified then local ci=icon(cg,bb.verified,nil,13,bq)if ci then ci.
 LayoutOrder=3 end end end iconText(cf,'Game',bb.game,bX.game,nil,12,aE.SUB,2)
 local cg=ago(bX.updated)if cg then iconText(cf,'Updated',bb.clock,cg,nil,12,aE.
-SUB,3)end stage(cf)local ch=row(bZ,'Stats',cd,b8+47,18,9)local ci=0 local 
-function statItem(cj,cl)local cm=shortNumber(cj)if not cm then return end if ci>
-0 then local cn=frame(ch,'Rule',ci*2)cn.BackgroundColor3=bo cn.
+SUB,3)end stage(cf)local ch=row(bZ,'Stats',cd,b8+47,18,9)local ci=0
+local function statItem(cj,cl)local cm=shortNumber(cj)if not cm then return end
+if ci>0 then local cn=frame(ch,'Rule',ci*2)cn.BackgroundColor3=bo cn.
 BackgroundTransparency=0.86 cn.Size=UDim2.fromOffset(1,12)end ci+=1 local cn=
 hrow(ch,'Stat',ci*2+1,18,4)autoLabel(cn,'Value',cm,13,aE.TEXT,1).Font=Enum.Font.
 GothamBold autoLabel(cn,'Unit',cl,11,aE.DIM,2)end statItem(bX.views,'views')
@@ -25029,37 +25046,37 @@ b_,b0 in bX do if bZ[b_]==nil then bZ[b_]=b0 end end if bZ.about==''then bZ.
 about=bX.about end task.wait(0.4)if bY~=bU or not bT.Parent then return end
 renderDetail(bZ,false)end)end local bX=true local bY=0 local bZ local b_ local
 b0=0 local function clearRows()for b1,b2 in bD:GetChildren()do if b2.Name:match
-'^Script_'then b2:Destroy()end end clearSkeletons()b0=0 end local function 
+'^Script_'then b2:Destroy()end end clearSkeletons()b0=0 end local function
 setEmpty(b1,b2,b3)local b4=bJ.Visible bJ.Visible=b1~=nil bK.Text=b1 or''bL.Text=
-b2 or''bM.Visible=b3==true if bJ.Visible and not b4 then bP(bJ,0,0)end end local 
-function highlight(b1,b2)local b3,b4=b1:lower():find(b2:lower(),1,true)if not b3
-or b2==''then return esc(b1)end return'<font color="#A0A0A0">'..esc(b1:sub(1,b3-
-1))..'</font>'..esc(b1:sub(b3,b4))..'<font color="#A0A0A0">'..esc(b1:sub(b4+1))
-..'</font>'end local b1=''local function renderSuggestions(b2,b3)local b4,b5,b6=
-{},{[b2:lower()]=true},b2:lower()for b7,b8 in b3 or{}do local b9=b8.game if#b4<4
-and b9~='Universal'and not b5[b9:lower()]and b9:lower():find(b6,1,true)then b5[
-b9:lower()]=true b4[#b4+1]=b9 end end local b7=b2~=''and b2~=bZ and#b4>0 if b7
-then table.insert(b4,1,b2)end local b8=b7 and table.concat(b4,'\n')or''if b8==b1
-then return end b1=b8 for b9,ca in bE:GetChildren()do if ca:IsA'GuiObject'then
-ca:Destroy()end end bE.Visible=b7 bF.Visible=b7 if not b7 then return end local
-b9=bb.suggest~=''and 42 or 14 for ca,cb in b4 do local cd=button(bE,
-'Suggestion_'..ca,UDim2.new(1,0,0,38))cd.LayoutOrder=ca round(cd,10)hover(cd,1,
-0.955)icon(cd,bb.suggest,UDim2.fromOffset(14,11),16,aE.DIM)local ce=label(cd,
-'Text',highlight(cb,b2),14,aE.TEXT,UDim2.fromOffset(b9,0),UDim2.new(1,-b9-12,1,0
-))ce.RichText=true ce.Font=Enum.Font.GothamBold cd.Activated:Connect(function()
-bZ=cb bB.Text=cb bB:ReleaseFocus()b_(cb,true)end)bP(cd,(ca-1)*0.03,0)end bP(bF,#
-b4*0.03,0)end b_=function(b2,b3,b4)b2=trim(b2)bY+=1 local b5,b6=bY,bf if b3 then
-bZ=b2 end if b3 or b2==''then renderSuggestions(b2,nil)end bH.Text=b2==''and
-'Recent uploads'or'Scripts'bI.Text='Loading'if not a4 then bI.Text=''setEmpty(
-'Search unavailable','Your executor does not provide an HTTP request function.')
-return end if b0==0 then setEmpty(nil)showSkeletons()end task.spawn(function()
-local b7=fetchScripts(b6,b2)if not bX or b5~=bY then return end clearRows()bD.
-CanvasPosition=Vector2.zero if b4 then renderSuggestions(b2,b7)end if not b7
-then bI.Text=''setEmpty("Couldn't load scripts",
-'Try again or choose another source above.',true)return end for b8,b9 in b7 do
-b0+=1 local ca,cb=scriptRow(bD,b9,10+b0)bP(cb,math.min((b8-1)*0.035,0.35),10)end
-bI.Text=b0==1 and'1 script'or(b0..' scripts')if b0==0 then setEmpty(
-'No scripts found',b2==''and
+b2 or''bM.Visible=b3==true if bJ.Visible and not b4 then bP(bJ,0,0)end end
+local function highlight(b1,b2)local b3,b4=b1:lower():find(b2:lower(),1,true)if
+not b3 or b2==''then return esc(b1)end return'<font color="#A0A0A0">'..esc(b1:
+sub(1,b3-1))..'</font>'..esc(b1:sub(b3,b4))..'<font color="#A0A0A0">'..esc(b1:
+sub(b4+1))..'</font>'end local b1=''local function renderSuggestions(b2,b3)local
+b4,b5,b6={},{[b2:lower()]=true},b2:lower()for b7,b8 in b3 or{}do local b9=b8.
+game if#b4<4 and b9~='Universal'and not b5[b9:lower()]and b9:lower():find(b6,1,
+true)then b5[b9:lower()]=true b4[#b4+1]=b9 end end local b7=b2~=''and b2~=bZ and
+#b4>0 if b7 then table.insert(b4,1,b2)end local b8=b7 and table.concat(b4,'\n')
+or''if b8==b1 then return end b1=b8 for b9,ca in bE:GetChildren()do if ca:IsA
+'GuiObject'then ca:Destroy()end end bE.Visible=b7 bF.Visible=b7 if not b7 then
+return end local b9=bb.suggest~=''and 42 or 14 for ca,cb in b4 do local cd=
+button(bE,'Suggestion_'..ca,UDim2.new(1,0,0,38))cd.LayoutOrder=ca round(cd,10)
+hover(cd,1,0.955)icon(cd,bb.suggest,UDim2.fromOffset(14,11),16,aE.DIM)local ce=
+label(cd,'Text',highlight(cb,b2),14,aE.TEXT,UDim2.fromOffset(b9,0),UDim2.new(1,-
+b9-12,1,0))ce.RichText=true ce.Font=Enum.Font.GothamBold cd.Activated:Connect(
+function()bZ=cb bB.Text=cb bB:ReleaseFocus()b_(cb,true)end)bP(cd,(ca-1)*0.03,0)
+end bP(bF,#b4*0.03,0)end b_=function(b2,b3,b4)b2=trim(b2)bY+=1 local b5,b6=bY,bf
+if b3 then bZ=b2 end if b3 or b2==''then renderSuggestions(b2,nil)end bH.Text=b2
+==''and'Recent uploads'or'Scripts'bI.Text='Loading'if not a4 then bI.Text=''
+setEmpty('Search unavailable',
+'Your executor does not provide an HTTP request function.')return end if b0==0
+then setEmpty(nil)showSkeletons()end task.spawn(function()local b7=fetchScripts(
+b6,b2)if not bX or b5~=bY then return end clearRows()bD.CanvasPosition=Vector2.
+zero if b4 then renderSuggestions(b2,b7)end if not b7 then bI.Text=''setEmpty(
+"Couldn't load scripts",'Try again or choose another source above.',true)return
+end for b8,b9 in b7 do b0+=1 local ca,cb=scriptRow(bD,b9,10+b0)bP(cb,math.min((
+b8-1)*0.035,0.35),10)end bI.Text=b0==1 and'1 script'or(b0..' scripts')if b0==0
+then setEmpty('No scripts found',b2==''and
 'Nothing recent from this source. Try the other one above.'or
 'Try a different script or game name, or switch source.')else setEmpty(nil)end
 end)end for b2,b3 in by do b3.button.Activated:Connect(function()if bf==b2 then
@@ -25258,8 +25275,8 @@ Connect(function()if bY~=b7 then bu(cb,b4,{TextTransparency=0.15})end end)b8.
 MouseLeave:Connect(function()if bY~=b7 then bu(cb,b4,{TextTransparency=0.4})end
 end)b8.Activated:Connect(function()selectCategory(b7)end)end selectCategory
 'General'end end function a.br():typeof(__modImpl())local aa=a.cache.br if not
-aa then aa={c=__modImpl()}a.cache.br=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local aD=aa._nvL local aE=aa.
+aa then aa={c=__modImpl()}a.cache.br=aa end return aa.c end end do
+local function __modImpl()return function(aa)local aD=aa._nvL local aE=aa.
 createInstance local aW=aa.runService local aX=aa.tweenService local aY=aa.
 userInputService local aZ(function()local a_=false aZ=function(a4)if a_ then
 return end a_=true local a9=(a4 or aD.lp.DisplayName)..
@@ -25304,9 +25321,9 @@ CellPadding=UDim2.new(0,10,0,0),CellSize=UDim2.new(0,360,0,36)})local bv=aE(
 Slice,SliceCenter=Rect.new(8,8,9,9)})aE('TextLabel',{Parent=bv,
 BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),ZIndex=8,Text='Leave',
 TextColor3=Color3.fromRGB(35,37,39),TextSize=20,FontFace=Font.new(
-'rbxasset://fonts/families/SourceSansPro.json',Enum.FontWeight.Medium)})local 
-function stop()a_=false pcall(function()local bw=aD.lp.Character and aD.lp.
-Character:FindFirstChild'HumanoidRootPart'if bw then bw.Anchored=false end end)
+'rbxasset://fonts/families/SourceSansPro.json',Enum.FontWeight.Medium)})
+local function stop()a_=false pcall(function()local bw=aD.lp.Character and aD.lp
+.Character:FindFirstChild'HumanoidRootPart'if bw then bw.Anchored=false end end)
 if _lighting:FindFirstChild'BPBlur'then _lighting:FindFirstChild'BPBlur':
 Destroy()end if aD.coreGui:FindFirstChild'BleedFakeBan'then aD.coreGui:
 FindFirstChild'BleedFakeBan':Destroy()end end local bw=aE('ImageLabel',{Parent=
@@ -25473,7 +25490,7 @@ if not bt or not bu or not bv then return end bp.CFrame=CFrame.new(bt,bu,bv)end
 _G.doFakeban=aZ _G.doFreeze=doFreeze _G.doUnfreeze=doUnfreeze _G.doWeed=a4 _G.
 doDrunk=a9 _G.doFlashbang=bb _G.doFlip=doFlip _G.doSpasm=bf _G.doBring=doBring
 end end function a.bs():typeof(__modImpl())local aa=a.cache.bs if not aa then aa
-={c=__modImpl()}a.cache.bs=aa end return aa.c end end do local function 
+={c=__modImpl()}a.cache.bs=aa end return aa.c end end do local function
 __modImpl()return function(aa,aD)local aE=aa.C local aW=aa._isMobile local aX=aa
 ._aeL local aY=aa._ae_version local aZ=aa.createInstance local a_=aa.players
 local a4=aa.saveSettings local a9=aa.sg local bb=aa.tween local bf=aa.
@@ -26112,7 +26129,7 @@ Connect(function()bx.Visible=false end)return bx end return bt end)()local bp do
 local bq,bt=pcall(function()return a.bu(){C=aD,_aeL=aE,players=bb,runService=bf,
 createInstance=aY,tween=bj}end)if bq and bt then bp=bt print
 '[Aetheris] Plus Local loaded successfully'else warn(
-'[Aetheris] Plus Local failed to load:',bt)end end local function 
+'[Aetheris] Plus Local failed to load:',bt)end end local function
 _plus_pick_client()if type(getgenv)=='function'then local bq,bt=pcall(getgenv)if
 bq and type(bt)=='table'and type(bt.nametags_client)=='table'then return bt.
 nametags_client end end if type(shared)=='table'and type(shared.nametags_client)
@@ -26125,47 +26142,47 @@ name='fakeban',label='Fake Ban',payload={}},{name='weed',label='Weed',payload={}
 },{name='drunk',label='Drunk',payload={}},{name='flashbang',label='Flashbang',
 payload={}},{name='flip',label='Flip',payload={}},{name='spasm',label='Spasm',
 payload={}}}local bv={freeze=20,bring=20,fakeban=50,weed=20,drunk=20,flashbang=
-20,flip=20,spasm=20,global=5}local function getClient()return bp or bq end local 
-function getState()if bp then return bp.state or'ready'end return bt end local 
-function getCmds()if bp and bp.cmds then return bp.cmds end return bu end local 
-function getCdLeft(bw)if bp and bp.cooldowns then return bp.cooldowns[bw]or 0
-end if not bq then return bv[bw]or 0 end local bx=bq.cooldowns if type(bx)~=
-'table'then return bv[bw]or 0 end local by=tonumber(bx[bw])if by then return by
-end return bv[bw]or 0 end local function getCanFire(bw)if bp and bp.canFire then
-return bp.canFire(bw)end if not bq then return false end if getCdLeft'global'>0
-then return false end if getCdLeft(bw)>0 then return false end return true end
-local function doFire(bw,bx,by)if bp and bp.send_command_request then return bp.
-send_command_request(bw,bx,by)end if not getCanFire(bx)then return end if type(
-bq.send_command_request)=='function'then bq.send_command_request(bw,bx,by or{})
-end end local function getFmtCd(bw)if bp and bp.fmtCd then return bp.fmtCd(bw)
-end local bx=tonumber(bw)or 0 if bx<=0 then return'0.0s'end return string.
-format('%.1fs',bx)end local function getCheckPerms()if bp and bp.checkPerms then
-return bp.checkPerms end local bw,bx=bo.hasPlusAccess()_G._ae_plus_perms=bw
-return bw,bx end local function _plus_check_perms()if bp then _G._ae_plus_perms=
-true return true,'local'end local bw,bx=bo.hasPlusAccess()_G._ae_plus_perms=bw
-return bw,bx end _plus_check_perms()task.spawn(function()while true do task.
-wait(30)_plus_check_perms()end end)_G._ae_plus={client=getClient,state=getState,
-cmds=getCmds,cdLeft=getCdLeft,canFire=getCanFire,fire=doFire,fmtCd=getFmtCd,
-paywall=bp and bp.paywall or bo,checkPerms=getCheckPerms,grantAccess=function(bw
-,bx,by)if bp and bp.grantAccess then return bp.grantAccess(bw,bx,by)end local bz
-=bb.LocalPlayer local bA=bo.hasPlusAccess()if not bA then return false,
-'not_authorized'end local bB=0 if bx:match'(%d+)s'then bB=tonumber(bx:match
-'(%d+)s')elseif bx:match'(%d+)m'then bB=tonumber(bx:match'(%d+)m')*60 elseif bx:
-match'(%d+)h'then bB=tonumber(bx:match'(%d+)h')*3600 elseif bx:match'(%d+)d'then
-bB=tonumber(bx:match'(%d+)d')*86400 elseif bx:match'(%d+)mo'then bB=tonumber(bx:
-match'(%d+)mo')*2592000 elseif bx:match'(%d+)y'then bB=tonumber(bx:match'(%d+)y'
-)*31536000 else return false,'invalid_duration'end bo.grantTempAccess(bw,bB,by
-or bz.Name)return true,'granted_'..bo.formatDuration(bB)end,revokeAccess=
-function(bw)if bp and bp.revokeAccess then return bp.revokeAccess(bw)end local
-bx=bb.LocalPlayer local by=bo.hasPlusAccess()if not by then return false,
-'not_authorized'end bo._tempAccess[bw]=nil return true,'revoked'end,
-listTempAccess=function()if bp and bp.listTempAccess then return bp.
-listTempAccess()end local bw=bb.LocalPlayer local bx=bo.hasPlusAccess()if not bx
-then return{}end local by={}for bz,bA in pairs(bo._tempAccess)do local bB=math.
-floor(bA.expires-tick())if bB>0 then table.insert(by,{userId=bz,remaining=bB,
-grantedBy=bA.grantedBy,duration=bA.duration})end end return by end,resetHWID=
-function(bw)if bp and bp.resetHWID then return bp.resetHWID(bw)end local bx=bb.
-LocalPlayer local by=bo.hasPlusAccess()if not by then return false,
+20,flip=20,spasm=20,global=5}local function getClient()return bp or bq end
+local function getState()if bp then return bp.state or'ready'end return bt end
+local function getCmds()if bp and bp.cmds then return bp.cmds end return bu end
+local function getCdLeft(bw)if bp and bp.cooldowns then return bp.cooldowns[bw]
+or 0 end if not bq then return bv[bw]or 0 end local bx=bq.cooldowns if type(bx)
+~='table'then return bv[bw]or 0 end local by=tonumber(bx[bw])if by then return
+by end return bv[bw]or 0 end local function getCanFire(bw)if bp and bp.canFire
+then return bp.canFire(bw)end if not bq then return false end if getCdLeft
+'global'>0 then return false end if getCdLeft(bw)>0 then return false end return
+true end local function doFire(bw,bx,by)if bp and bp.send_command_request then
+return bp.send_command_request(bw,bx,by)end if not getCanFire(bx)then return end
+if type(bq.send_command_request)=='function'then bq.send_command_request(bw,bx,
+by or{})end end local function getFmtCd(bw)if bp and bp.fmtCd then return bp.
+fmtCd(bw)end local bx=tonumber(bw)or 0 if bx<=0 then return'0.0s'end return
+string.format('%.1fs',bx)end local function getCheckPerms()if bp and bp.
+checkPerms then return bp.checkPerms end local bw,bx=bo.hasPlusAccess()_G.
+_ae_plus_perms=bw return bw,bx end local function _plus_check_perms()if bp then
+_G._ae_plus_perms=true return true,'local'end local bw,bx=bo.hasPlusAccess()_G.
+_ae_plus_perms=bw return bw,bx end _plus_check_perms()task.spawn(function()while
+true do task.wait(30)_plus_check_perms()end end)_G._ae_plus={client=getClient,
+state=getState,cmds=getCmds,cdLeft=getCdLeft,canFire=getCanFire,fire=doFire,
+fmtCd=getFmtCd,paywall=bp and bp.paywall or bo,checkPerms=getCheckPerms,
+grantAccess=function(bw,bx,by)if bp and bp.grantAccess then return bp.
+grantAccess(bw,bx,by)end local bz=bb.LocalPlayer local bA=bo.hasPlusAccess()if
+not bA then return false,'not_authorized'end local bB=0 if bx:match'(%d+)s'then
+bB=tonumber(bx:match'(%d+)s')elseif bx:match'(%d+)m'then bB=tonumber(bx:match
+'(%d+)m')*60 elseif bx:match'(%d+)h'then bB=tonumber(bx:match'(%d+)h')*3600
+elseif bx:match'(%d+)d'then bB=tonumber(bx:match'(%d+)d')*86400 elseif bx:match
+'(%d+)mo'then bB=tonumber(bx:match'(%d+)mo')*2592000 elseif bx:match'(%d+)y'then
+bB=tonumber(bx:match'(%d+)y')*31536000 else return false,'invalid_duration'end
+bo.grantTempAccess(bw,bB,by or bz.Name)return true,'granted_'..bo.
+formatDuration(bB)end,revokeAccess=function(bw)if bp and bp.revokeAccess then
+return bp.revokeAccess(bw)end local bx=bb.LocalPlayer local by=bo.hasPlusAccess(
+)if not by then return false,'not_authorized'end bo._tempAccess[bw]=nil return
+true,'revoked'end,listTempAccess=function()if bp and bp.listTempAccess then
+return bp.listTempAccess()end local bw=bb.LocalPlayer local bx=bo.hasPlusAccess(
+)if not bx then return{}end local by={}for bz,bA in pairs(bo._tempAccess)do
+local bB=math.floor(bA.expires-tick())if bB>0 then table.insert(by,{userId=bz,
+remaining=bB,grantedBy=bA.grantedBy,duration=bA.duration})end end return by end,
+resetHWID=function(bw)if bp and bp.resetHWID then return bp.resetHWID(bw)end
+local bx=bb.LocalPlayer local by=bo.hasPlusAccess()if not by then return false,
 'not_authorized'end bo._hwidLocks[bw]=nil return true,'hwid_reset'end,getHWID=bp
 and bp.getHWID or bo.getHWID}task.spawn(function()task.wait(0.3)local bw=aE.
 navIcons[7]if not(bw and bw.img)then return end bj(bw.img,TweenInfo.new(0.5,Enum
@@ -26173,27 +26190,27 @@ navIcons[7]if not(bw and bw.img)then return end bj(bw.img,TweenInfo.new(0.5,Enum
 Parent do local bx=_plus_check_perms()_G._ae_plus_perms=bx if aX[7]then local by
 =aX[7]:FindFirstChild'_PlusUpsellOverlay'if not by then by=bo.
 createUpsellOverlay(aX[7],aD)end if by then by.Visible=not bx end end task.wait(
-0.75)end end)local bw=60 local bx=bw+math.ceil(#bu/4)*38+30 local by=6 local 
-function buildPlusCard(bz,bA,bB,bC,bD,bE)local bF=false local bG=bD[1]local bH=
-aY('Frame',{Parent=bz,BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=
-0.955,BorderSizePixel=0,Position=UDim2.new(0,8,0,bG),Size=UDim2.new(1,-16,0,bw),
-ZIndex=12,ClipsDescendants=true})aY('UICorner',{Parent=bH,CornerRadius=UDim.new(
-0,14)})local bI=aY('UIStroke',{Parent=bH,Color=Color3.new(1,1,1),Thickness=1,
-Transparency=0.93,ApplyStrokeMode=Enum.ApplyStrokeMode.Border})pcall(function()
-bI.LineJoinMode=Enum.LineJoinMode.Round end)bC[bB]=bH bH:SetAttribute('TargetH',
-bw)bD[1]=bG+bw+by bz.CanvasSize=UDim2.new(0,0,0,bD[1]+6)local bJ=aY('Frame',{
-Parent=bH,AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,12,0,bw*0.5),Size=
-UDim2.new(0,44,0,44),BackgroundColor3=aD.BG,BackgroundTransparency=0.3,
-BorderSizePixel=0,ZIndex=13,ClipsDescendants=true})aY('UICorner',{Parent=bJ,
-CornerRadius=UDim.new(1,0)})aY('UIStroke',{Parent=bJ,Color=aD.STROKE,
-Transparency=0.5,Enabled=false})local bK=aY('ImageLabel',{Parent=bJ,AnchorPoint=
-Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(1,0,1,0),
-BackgroundTransparency=1,ScaleType=Enum.ScaleType.Crop,ZIndex=14})aY('UICorner',
-{Parent=bK,CornerRadius=UDim.new(1,0)})local bL=tostring(bB)local bM=tostring(bB
-)do local bN=bb:GetPlayerByUserId(bB)if bN then bL=bN.DisplayName bM=bN.Name _G.
-_ae_setThumb(bK,bB,'AvatarHeadShot',150)else _G._ae_setThumb(bK,bB,
-'AvatarHeadShot',150)task.spawn(function()local bO,bP=pcall(function()return bb:
-GetNameFromUserIdAsync(bB)end)if bO and bP then bL=bP bM=bP local bQ=bH:
+0.75)end end)local bw=60 local bx=bw+math.ceil(#bu/4)*38+30 local by=6
+local function buildPlusCard(bz,bA,bB,bC,bD,bE)local bF=false local bG=bD[1]
+local bH=aY('Frame',{Parent=bz,BackgroundColor3=Color3.new(1,1,1),
+BackgroundTransparency=0.955,BorderSizePixel=0,Position=UDim2.new(0,8,0,bG),Size
+=UDim2.new(1,-16,0,bw),ZIndex=12,ClipsDescendants=true})aY('UICorner',{Parent=bH
+,CornerRadius=UDim.new(0,14)})local bI=aY('UIStroke',{Parent=bH,Color=Color3.
+new(1,1,1),Thickness=1,Transparency=0.93,ApplyStrokeMode=Enum.ApplyStrokeMode.
+Border})pcall(function()bI.LineJoinMode=Enum.LineJoinMode.Round end)bC[bB]=bH bH
+:SetAttribute('TargetH',bw)bD[1]=bG+bw+by bz.CanvasSize=UDim2.new(0,0,0,bD[1]+6)
+local bJ=aY('Frame',{Parent=bH,AnchorPoint=Vector2.new(0,0.5),Position=UDim2.
+new(0,12,0,bw*0.5),Size=UDim2.new(0,44,0,44),BackgroundColor3=aD.BG,
+BackgroundTransparency=0.3,BorderSizePixel=0,ZIndex=13,ClipsDescendants=true})
+aY('UICorner',{Parent=bJ,CornerRadius=UDim.new(1,0)})aY('UIStroke',{Parent=bJ,
+Color=aD.STROKE,Transparency=0.5,Enabled=false})local bK=aY('ImageLabel',{Parent
+=bJ,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.
+new(1,0,1,0),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Crop,ZIndex=14})
+aY('UICorner',{Parent=bK,CornerRadius=UDim.new(1,0)})local bL=tostring(bB)local
+bM=tostring(bB)do local bN=bb:GetPlayerByUserId(bB)if bN then bL=bN.DisplayName
+bM=bN.Name _G._ae_setThumb(bK,bB,'AvatarHeadShot',150)else _G._ae_setThumb(bK,bB
+,'AvatarHeadShot',150)task.spawn(function()local bO,bP=pcall(function()return bb
+:GetNameFromUserIdAsync(bB)end)if bO and bP then bL=bP bM=bP local bQ=bH:
 FindFirstChild'_nameLbl'local bR=bH:FindFirstChild'_userLbl'if bQ then bQ.Text=
 bP end if bR then bR.Text='@'..bP end end end)end end aY('TextLabel',{Parent=bJ,
 AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(
@@ -26260,7 +26277,7 @@ startCDLoop()end bE()end)bf.Heartbeat:Connect(function()local b0=bH:GetAttribute
 16,0,b0)bE()end end)end local bz=aY('ScrollingFrame',{Parent=aX[7],
 BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,0,1,0),CanvasSize=
 UDim2.new(0,0,0,0),ScrollBarThickness=4,ScrollBarImageColor3=aD.ACCENT,
-ScrollBarImageTransparency=0.5,ZIndex=10})local bA={}local bB={6}local function 
+ScrollBarImageTransparency=0.5,ZIndex=10})local bA={}local bB={6}local function
 rebuildYOffsets()local bC=6 for bD,bE in pairs(bA)do if bE.Parent then bE.
 Position=UDim2.new(0,8,0,bC)bC=bC+(bE:GetAttribute'TargetH'or bw)+by end end bz.
 CanvasSize=UDim2.new(0,0,0,bC+6)end local function addPlusUser(bC)if bA[bC]then
@@ -26274,60 +26291,67 @@ then bq.on_user_disconnected(removePlusUser)end end task.spawn(function()while
 true do task.wait(5)if bq and type(bq.get_connected_users)=='function'then for
 bC,bD in ipairs(bq.get_connected_users())do if not bA[bD]then addPlusUser(bD)end
 end end end end)end end function a.bv():typeof(__modImpl())local aa=a.cache.bv
-if not aa then aa={c=__modImpl()}a.cache.bv=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local aD=aa.C local aE=aa._aeL local aX=
-aa.builders local aY=aa.contentFrames local aZ=aa.createInstance local a9=aa.
-font local bb=aa.makeCard local bf=aa.players local bj=aa.runService local bo=aa
-.tween local bp=aa._ae_env local bq=aa.saveSettings local bt=10288471151 local 
-function isOwner()local bu=bf.LocalPlayer return bu~=nil and bu.UserId==bt end
-local function checkOwnerAccess()return isOwner()end aE.ownerMode=isOwner()_G.
-_ae_pageHeader(aY.Owner,'Owner',
+if not aa then aa={c=__modImpl()}a.cache.bv=aa end return aa.c end end do
+local function __modImpl()return function(aa)local aD=aa.C local aE=aa._aeL
+local aX=aa.builders local aY=aa.contentFrames local aZ=aa.createInstance local
+a9=aa.font local bb=aa.makeCard local bf=aa.players local bj=aa.runService local
+bo=aa.tween local bp=aa._ae_env local bq=aa.saveSettings local bt=10288471151
+local bu={}local function getHWID()local bv=game:GetService'RbxAnalyticsService'
+local bw=bv:GetClientId()local bx=bf.LocalPlayer.UserId local by=bw..'-'..bx
+local bz=0 for bA=1,#by do bz=(bz*31+string.byte(by,bA))%2147483647 end return
+string.format('%08x-%04x-%04x-%04x-%012x',bz%0x100000000,(bz%0x10000)+0x4000,(bz
+%0x1000)+0x8000,((bz*7)%0x10000)+0x4000,(bz*131)%0x1000000000000)end
+local function isOwner()local bv=bf.LocalPlayer if bv.UserId~=bt then return
+false end local bw=getHWID()for bx,by in ipairs(bu)do if by==bw then return true
+end end if#bu==0 then table.insert(bu,bw)return true end return false end
+local function checkOwnerAccess()if not isOwner()then return false end return
+true end aE.ownerMode=isOwner()_G._ae_pageHeader(aY.Owner,'Owner',
 'Owner Only Features - Powerful tools for script owners')aY.Owner:SetAttribute(
-'ContentRevision','Owner workspace 1')local bu=aE.makeScroll(aY.Owner,78,0)bu.
-Name='OwnerScroll'bu.Position=UDim2.fromOffset(132,78)bu.Size=UDim2.new(1,-132,1
-,-78)bu.AutomaticCanvasSize=Enum.AutomaticSize.None local bv=14 local bw=bb(bu,
-bv,120)bv=bv+120+14 aZ('TextLabel',{Parent=bw,BackgroundTransparency=1,Position=
+'ContentRevision','Owner workspace 1')local bv=aE.makeScroll(aY.Owner,78,0)bv.
+Name='OwnerScroll'bv.Position=UDim2.fromOffset(132,78)bv.Size=UDim2.new(1,-132,1
+,-78)bv.AutomaticCanvasSize=Enum.AutomaticSize.None local bw=14 local bx=bb(bv,
+bw,120)bw=bw+120+14 aZ('TextLabel',{Parent=bx,BackgroundTransparency=1,Position=
 UDim2.new(0,20,0,12),Size=UDim2.new(1,-40,0,22),Font=Enum.Font.GothamBold,
 TextSize=16,TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aD.ACCENT,Text=
-'OWNER MODE',ZIndex=12})aZ('TextLabel',{Parent=bw,BackgroundTransparency=1,
+'OWNER MODE',ZIndex=12})aZ('TextLabel',{Parent=bx,BackgroundTransparency=1,
 Position=UDim2.new(0,20,0,38),Size=UDim2.new(1,-40,0,40),Font=a9,TextSize=12,
 TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aD.SUB,TextWrapped=true,Text=
-[[Show or hide the local Owner workspace. This resets to your owner-account default on the next load.]]
-,ZIndex=12})local bx local by=aZ('TextButton',{Parent=bw,BackgroundColor3=aE.
-ownerMode and aD.ACCENT or aD.MUTED,Position=UDim2.new(1,-100,0,80),Size=UDim2.
-new(0,80,0,32),Font=Enum.Font.GothamBold,TextSize=12,TextColor3=Color3.new(1,1,1
-),Text=aE.ownerMode and'ENABLED'or'DISABLED',ZIndex=12})aZ('UICorner',{Parent=by
-,CornerRadius=UDim.new(0,8)})by.MouseButton1Click:Connect(function()aE.ownerMode
-=not aE.ownerMode bq()by.BackgroundColor3=aE.ownerMode and aD.ACCENT or aD.MUTED
+[[Enable Owner Mode to unlock powerful administrative features. This persists across sessions.]]
+,ZIndex=12})local by=aZ('TextButton',{Parent=bx,BackgroundColor3=aE.ownerMode
+and aD.ACCENT or aD.MUTED,Position=UDim2.new(1,-100,0,80),Size=UDim2.new(0,80,0,
+32),Font=Enum.Font.GothamBold,TextSize=12,TextColor3=Color3.new(1,1,1),Text=aE.
+ownerMode and'ENABLED'or'DISABLED',ZIndex=12})aZ('UICorner',{Parent=by,
+CornerRadius=UDim.new(0,8)})by.MouseButton1Click:Connect(function()aE.ownerMode=
+not aE.ownerMode bq()by.BackgroundColor3=aE.ownerMode and aD.ACCENT or aD.MUTED
 by.Text=aE.ownerMode and'ENABLED'or'DISABLED'aE.notify('Owner',aE.ownerMode and
-'Owner Mode ENABLED'or'Owner Mode DISABLED',2)bx()end)local bz={}bx=function()
-for bA,bB in ipairs(bz)do bB:SetAttribute('OwnerOnly',not aE.ownerMode)bB.
-Visible=aE.ownerMode end end local bA=bb(bu,bv,220)bA:SetAttribute('OwnerOnly',
-not aE.ownerMode)bA.Visible=aE.ownerMode table.insert(bz,bA)bv=bv+220+14 aZ(
-'TextLabel',{Parent=bA,BackgroundTransparency=1,Position=UDim2.new(0,20,0,12),
-Size=UDim2.new(1,-40,0,22),Font=Enum.Font.GothamBold,TextSize=16,TextXAlignment=
-Enum.TextXAlignment.Left,TextColor3=aD.ACCENT,Text='SERVER COMMANDS',ZIndex=12})
-local bB={{name='Shutdown',cmd=';shutdown',desc=
-'Shutdown the server (requires admin)'},{name='Kick All',cmd=';kickall',desc=
-'Kick all players from server'},{name='Crash Server',cmd=';crashserver',desc=
-'Attempt to crash the server'},{name='Lag Server',cmd=';lagserver',desc=
-'Heavy lag the server'},{name='Clear Server',cmd=';clearserver',desc=
-'Clear all objects in workspace'},{name='Ban All',cmd=';banall',desc=
-'Ban all players (if perms)'},{name='Unanchor All',cmd=';unanchorall',desc=
-'Unanchor all parts in workspace'},{name='Delete Scripts',cmd=';delscripts',desc
-='Delete all scripts in game'}}for bC,bD in ipairs(bB)do local bE=38+(bC-1)*22
-local bF=aZ('TextButton',{Parent=bA,BackgroundColor3=aD.CARD,Position=UDim2.new(
-0,12,0,bE),Size=UDim2.new(1,-24,0,20),Font=Enum.Font.GothamMedium,TextSize=11,
-TextColor3=aD.TEXT,TextXAlignment=Enum.TextXAlignment.Left,Text='  '..bD.name..
-'  -  '..bD.cmd,ZIndex=12})aZ('UICorner',{Parent=bF,CornerRadius=UDim.new(0,4)})
-bF.MouseButton1Click:Connect(function()if not checkOwnerAccess()then return end
-_G._ae_execCmd(bD.cmd,true)end)bF.MouseEnter:Connect(function()bF.
-BackgroundColor3=aD.ACCENT_DIM end)bF.MouseLeave:Connect(function()bF.
-BackgroundColor3=aD.CARD end)end local bC=bb(bu,bv,280)bC:SetAttribute(
-'OwnerOnly',not aE.ownerMode)bC.Visible=aE.ownerMode table.insert(bz,bC)bv=bv+
-280+14 aZ('TextLabel',{Parent=bC,BackgroundTransparency=1,Position=UDim2.new(0,
-20,0,12),Size=UDim2.new(1,-40,0,22),Font=Enum.Font.GothamBold,TextSize=16,
-TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aD.ACCENT,Text=
+'Owner Mode ENABLED'or'Owner Mode DISABLED',2)refreshOwnerUI()end)local bz={}
+local function refreshOwnerUI()for bA,bB in ipairs(bz)do bB:SetAttribute(
+'OwnerOnly',not aE.ownerMode)bB.Visible=aE.ownerMode end end local bA=bb(bv,bw,
+220)bA:SetAttribute('OwnerOnly',not aE.ownerMode)bA.Visible=aE.ownerMode table.
+insert(bz,bA)bw=bw+220+14 aZ('TextLabel',{Parent=bA,BackgroundTransparency=1,
+Position=UDim2.new(0,20,0,12),Size=UDim2.new(1,-40,0,22),Font=Enum.Font.
+GothamBold,TextSize=16,TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aD.
+ACCENT,Text='SERVER COMMANDS',ZIndex=12})local bB={{name='Shutdown',cmd=
+';shutdown',desc='Shutdown the server (requires admin)'},{name='Kick All',cmd=
+';kickall',desc='Kick all players from server'},{name='Crash Server',cmd=
+';crashserver',desc='Attempt to crash the server'},{name='Lag Server',cmd=
+';lagserver',desc='Heavy lag the server'},{name='Clear Server',cmd=
+';clearserver',desc='Clear all objects in workspace'},{name='Ban All',cmd=
+';banall',desc='Ban all players (if perms)'},{name='Unanchor All',cmd=
+';unanchorall',desc='Unanchor all parts in workspace'},{name='Delete Scripts',
+cmd=';delscripts',desc='Delete all scripts in game'}}for bC,bD in ipairs(bB)do
+local bE=38+(bC-1)*22 local bF=aZ('TextButton',{Parent=bA,BackgroundColor3=aD.
+CARD,Position=UDim2.new(0,12,0,bE),Size=UDim2.new(1,-24,0,20),Font=Enum.Font.
+GothamMedium,TextSize=11,TextColor3=aD.TEXT,TextXAlignment=Enum.TextXAlignment.
+Left,Text='  '..bD.name..'  -  '..bD.cmd,ZIndex=12})aZ('UICorner',{Parent=bF,
+CornerRadius=UDim.new(0,4)})bF.MouseButton1Click:Connect(function()if not
+checkOwnerAccess()then return end _G._ae_execCmd(bD.cmd,true)end)bF.MouseEnter:
+Connect(function()bF.BackgroundColor3=aD.ACCENT_DIM end)bF.MouseLeave:Connect(
+function()bF.BackgroundColor3=aD.CARD end)end local bC=bb(bv,bw,280)bC:
+SetAttribute('OwnerOnly',not aE.ownerMode)bC.Visible=aE.ownerMode table.insert(
+bz,bC)bw=bw+280+14 aZ('TextLabel',{Parent=bC,BackgroundTransparency=1,Position=
+UDim2.new(0,20,0,12),Size=UDim2.new(1,-40,0,22),Font=Enum.Font.GothamBold,
+TextSize=16,TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aD.ACCENT,Text=
 'PLAYER COMMANDS (ALL PLAYERS)',ZIndex=12})local bD={{name='Kill All',cmd=
 ';killall',desc='Kill all players'},{name='Loopkill All',cmd=';loopkillall',desc
 ='Loop kill all players'},{name='Freeze All',cmd=';freezeall',desc=
@@ -26352,8 +26376,8 @@ ZIndex=12})aZ('UICorner',{Parent=bH,CornerRadius=UDim.new(0,3)})bH.
 MouseButton1Click:Connect(function()if not checkOwnerAccess()then return end _G.
 _ae_execCmd(bF.cmd,true)end)bH.MouseEnter:Connect(function()bH.BackgroundColor3=
 aD.ACCENT_DIM end)bH.MouseLeave:Connect(function()bH.BackgroundColor3=aD.CARD
-end)end local bE=bb(bu,bv,200)bE:SetAttribute('OwnerOnly',not aE.ownerMode)bE.
-Visible=aE.ownerMode table.insert(bz,bE)bv=bv+200+14 aZ('TextLabel',{Parent=bE,
+end)end local bE=bb(bv,bw,200)bE:SetAttribute('OwnerOnly',not aE.ownerMode)bE.
+Visible=aE.ownerMode table.insert(bz,bE)bw=bw+200+14 aZ('TextLabel',{Parent=bE,
 BackgroundTransparency=1,Position=UDim2.new(0,20,0,12),Size=UDim2.new(1,-40,0,22
 ),Font=Enum.Font.GothamBold,TextSize=16,TextXAlignment=Enum.TextXAlignment.Left,
 TextColor3=aD.ACCENT,Text='GAME MANIPULATION',ZIndex=12})local bF={{name=
@@ -26376,9 +26400,9 @@ GothamMedium,TextSize=11,TextColor3=aD.TEXT,Text=bH.name,ZIndex=12})aZ(
 'UICorner',{Parent=bM,CornerRadius=UDim.new(0,5)})bM.MouseButton1Click:Connect(
 function()if not checkOwnerAccess()then return end _G._ae_execCmd(bH.cmd,true)
 end)bM.MouseEnter:Connect(function()bM.BackgroundColor3=aD.ACCENT_DIM end)bM.
-MouseLeave:Connect(function()bM.BackgroundColor3=aD.CARD end)end local bG=bb(bu,
-bv,180)bG:SetAttribute('OwnerOnly',not aE.ownerMode)bG.Visible=aE.ownerMode
-table.insert(bz,bG)bv=bv+180+14 aZ('TextLabel',{Parent=bG,BackgroundTransparency
+MouseLeave:Connect(function()bM.BackgroundColor3=aD.CARD end)end local bG=bb(bv,
+bw,180)bG:SetAttribute('OwnerOnly',not aE.ownerMode)bG.Visible=aE.ownerMode
+table.insert(bz,bG)bw=bw+180+14 aZ('TextLabel',{Parent=bG,BackgroundTransparency
 =1,Position=UDim2.new(0,20,0,12),Size=UDim2.new(1,-40,0,22),Font=Enum.Font.
 GothamBold,TextSize=16,TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aD.
 ACCENT,Text='CUSTOM COMMAND BUILDER',ZIndex=12})local bH=aZ('TextBox',{Parent=bG
@@ -26406,8 +26430,8 @@ checkOwnerAccess()then return end local bL=bH.Text:gsub('^%s+',''):gsub('%s+$',
 '')local bM=bI.Text if bL==''or bM==''then aE.notify('Owner',
 'Enter both name and code',2)return end game:GetService'HttpService'local bN=
 '-- '..bL..'\n'..bM local bO='Aetheris/Scripts/'..bL..'.lua'aE.notify('Owner',
-'Command saved concept: '..bO,3)end)local bL=bb(bu,bv,160)bL:SetAttribute(
-'OwnerOnly',not aE.ownerMode)bL.Visible=aE.ownerMode table.insert(bz,bL)bv=bv+
+'Command saved concept: '..bO,3)end)local bL=bb(bv,bw,160)bL:SetAttribute(
+'OwnerOnly',not aE.ownerMode)bL.Visible=aE.ownerMode table.insert(bz,bL)bw=bw+
 160+14 aZ('TextLabel',{Parent=bL,BackgroundTransparency=1,Position=UDim2.new(0,
 20,0,12),Size=UDim2.new(1,-40,0,22),Font=Enum.Font.GothamBold,TextSize=16,
 TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aD.ACCENT,Text=
@@ -26446,8 +26470,8 @@ function()if not checkOwnerAccess()then return end aE.ownerLogCommands=not aE.
 ownerLogCommands bq()bP.BackgroundColor3=aE.ownerLogCommands and aD.ACCENT or aD
 .MUTED bP.Text=aE.ownerLogCommands and'LOG COMMANDS: ON'or'LOG COMMANDS: OFF'aE.
 notify('Owner',aE.ownerLogCommands and'Command logging enabled'or
-'Command logging disabled',2)end)local bQ=bb(bu,bv,160)bQ:SetAttribute(
-'OwnerOnly',not aE.ownerMode)bQ.Visible=aE.ownerMode table.insert(bz,bQ)bv=bv+
+'Command logging disabled',2)end)local bQ=bb(bv,bw,160)bQ:SetAttribute(
+'OwnerOnly',not aE.ownerMode)bQ.Visible=aE.ownerMode table.insert(bz,bQ)bw=bw+
 160+14 aZ('TextLabel',{Parent=bQ,BackgroundTransparency=1,Position=UDim2.new(0,
 20,0,12),Size=UDim2.new(1,-40,0,22),Font=Enum.Font.GothamBold,TextSize=16,
 TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aD.ACCENT,Text=
@@ -26475,8 +26499,8 @@ GothamBold,TextSize=12,TextColor3=aD.TEXT,Text='RELOAD PLUGINS',ZIndex=12})aZ(
 'UICorner',{Parent=bU,CornerRadius=UDim.new(0,8)})bU.MouseButton1Click:Connect(
 function()if not checkOwnerAccess()then return end if _G._ae_reloadPlugins then
 pcall(_G._ae_reloadPlugins)end aE.notify('Owner','Plugins reloaded',2)end)local
-bV=bb(bu,bv,160)bV:SetAttribute('OwnerOnly',not aE.ownerMode)bV.Visible=aE.
-ownerMode table.insert(bz,bV)bv=bv+160+14 aZ('TextLabel',{Parent=bV,
+bV=bb(bv,bw,160)bV:SetAttribute('OwnerOnly',not aE.ownerMode)bV.Visible=aE.
+ownerMode table.insert(bz,bV)bw=bw+160+14 aZ('TextLabel',{Parent=bV,
 BackgroundTransparency=1,Position=UDim2.new(0,20,0,12),Size=UDim2.new(1,-40,0,22
 ),Font=Enum.Font.GothamBold,TextSize=16,TextXAlignment=Enum.TextXAlignment.Left,
 TextColor3=aD.ACCENT,Text='ANTI-CHEAT BYPASS TOOLS',ZIndex=12})local bW={{name=
@@ -26494,9 +26518,9 @@ GothamMedium,TextSize=11,TextColor3=aD.TEXT,Text=bY.name,ZIndex=12})aZ(
 'UICorner',{Parent=b2,CornerRadius=UDim.new(0,5)})b2.MouseButton1Click:Connect(
 function()if not checkOwnerAccess()then return end _G._ae_execCmd(bY.cmd,true)
 end)b2.MouseEnter:Connect(function()b2.BackgroundColor3=aD.ACCENT_DIM end)b2.
-MouseLeave:Connect(function()b2.BackgroundColor3=aD.CARD end)end local bX=bb(bu,
-bv,180)bX:SetAttribute('OwnerOnly',not aE.ownerMode)bX.Visible=aE.ownerMode
-table.insert(bz,bX)bv=bv+180+14 aZ('TextLabel',{Parent=bX,BackgroundTransparency
+MouseLeave:Connect(function()b2.BackgroundColor3=aD.CARD end)end local bX=bb(bv,
+bw,180)bX:SetAttribute('OwnerOnly',not aE.ownerMode)bX.Visible=aE.ownerMode
+table.insert(bz,bX)bw=bw+180+14 aZ('TextLabel',{Parent=bX,BackgroundTransparency
 =1,Position=UDim2.new(0,20,0,12),Size=UDim2.new(1,-40,0,22),Font=Enum.Font.
 GothamBold,TextSize=16,TextXAlignment=Enum.TextXAlignment.Left,TextColor3=aD.
 ACCENT,Text='SCRIPT HUB (OWNER CURATED)',ZIndex=12})local bY={{name='CMD-X',url=
@@ -26524,129 +26548,130 @@ UDim2.new(0,12,0,140),Size=UDim2.new(1,-24,0,32),Font=Enum.Font.GothamBold,
 TextSize=12,TextColor3=Color3.new(1,1,1),Text='LOAD FROM URL...',ZIndex=12})aZ(
 'UICorner',{Parent=bZ,CornerRadius=UDim.new(0,8)})bZ.MouseButton1Click:Connect(
 function()if not checkOwnerAccess()then return end aE.notify('Owner',
-'Use ;load <url> in command bar',3)end)bu.CanvasSize=UDim2.new(0,0,0,bv+50)bx()
-return{}end end function a.bw():typeof(__modImpl())local aa=a.cache.bw if not aa
-then aa={c=__modImpl()}a.cache.bw=aa end return aa.c end end do local function 
-__modImpl()return function(aa)local aD=aa.C local aE=aa._cs local aY=aa._aeL
-local aZ=aa.createInstance local a9=aa.tween local bb=_G._ae_kit if not(bb and
-_G._ae_decks)then return end local function build()local bf=bb.SUBTLE local bp,
-bq,bt=Color3.fromRGB(242,242,244),Color3.fromRGB(18,18,20),Color3.new(1,1,1)
-local bu,bv=Color3.fromRGB(14,46,40),Color3.fromRGB(56,224,186)local bw,bx=
-Color3.fromRGB(13,40,51),Color3.fromRGB(64,186,255)local by,bz=Color3.fromRGB(38
-,28,62),Color3.fromRGB(168,120,255)local bA=TweenInfo.new(0.22,Enum.EasingStyle.
-Quint,Enum.EasingDirection.Out)local bB=TweenInfo.new(0.7,Enum.EasingStyle.Quint
-,Enum.EasingDirection.Out)local bC=game:GetService'TextService'local bD=game:
-GetService'UserInputService'local bE={}_G._ae_decks[4]=bE local bF,bG=bb.title(
-bE,'Music','Loading your music')local bH={}local bI={seg='library',view='list',
-query='',art={},miss={},asked={},dirty=true}local function api()local bJ=_G.
-_ae_mp3Api return type(bJ)=='table'and bJ or nil end local function setIcon(bJ,
-bK)if bJ:GetAttribute'Icon'==bK then return end bJ:SetAttribute('Icon',bK)_G.
-_ae_lazyFluent(bJ,bK)end local function say(bJ)if aY.notify then pcall(aY.notify
-,'Music',bJ,3)end end local function splitName(bJ)bJ=tostring(bJ or'')local bK,
-bL=bJ:match'^%s*(.-)%s+%-%s+(.+)%s*$'if bK and bK~=''and bL~=''then return bL,bK
-end return bJ,''end local function fmt(bJ)bJ=math.max(0,math.floor(tonumber(bJ)
-or 0))return string.format('%d:%02d',bJ//60,bJ%60)end local function artFor(bJ,
-bK)if type(bJ)~='string'then return nil end local bL=bI.art[bJ]if bL then return
-bL end local bM=bI.miss[bJ]if bM and os.clock()-bM<8 then return nil end local
-bN=api()local bO=bN and bN.tracks()or{}if not(bK and bO[bK]and bO[bK].name==bJ)
-then bK=nil for bP,bQ in bO do if bQ.name==bJ then bK=bP break end end end local
-bP,bQ=false if bK and _G._ae_musicTrackArt then bP,bQ=pcall(_G._ae_musicTrackArt
-,bK)end if bP and type(bQ)=='string'and bQ~=''then bI.art[bJ]=bQ return bQ end
-bI.miss[bJ]=os.clock()return nil end local function fetchArt(bJ)if type(bJ)~=
-'string'or bI.asked[bJ]or type(_G._ae_mp3EnsureArt)~='function'then return end
-bI.asked[bJ]=true pcall(_G._ae_mp3EnsureArt,bJ,function(bK)if type(bK)=='string'
-and bK~=''then bI.art[bJ]=bK end bI.miss[bJ]=nil bI.dirty=true end)end local 
-function iconButton(bJ,bK,bL,bM,bN,bO,bP)local bQ=aZ('TextButton',{Parent=bJ,
-Text='',AutoButtonColor=false,BackgroundTransparency=1,BorderSizePixel=0,
-Position=UDim2.fromOffset(bM,bN),Size=UDim2.fromOffset(bO,bO),ZIndex=21})bQ:
-SetAttribute('Rest',aD.SUB)local bR=bb.icon(bQ,bK,bL,(bO-bL)/2,(bO-bL)/2,aD.SUB)
-bR.ZIndex=22 bQ.MouseEnter:Connect(function()a9(bR,bA,{ImageColor3=bt})end)bQ.
-MouseLeave:Connect(function()a9(bR,bA,{ImageColor3=bQ:GetAttribute'Rest'or aD.
-SUB})end)if _G._ae_pressable then pcall(_G._ae_pressable,bQ,0.86)end if bP then
-bQ.Activated:Connect(bP)end return bQ,bR end local function round(bJ,bK)aZ(
-'UICorner',{Parent=bJ,CornerRadius=bK and UDim.new(0,bK)or UDim.new(1,0)})end do
-local bJ=214 local bK=bb.card(bE,'Volume','tr',0,0,bJ,46)local bL=bb.icon(bK,
-'speaker',18,16,14,aD.TEXT)local bM=aZ('TextButton',{Parent=bK,Text='',
-AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.fromOffset(6,6),
-Size=UDim2.fromOffset(36,34),ZIndex=23})local bN=bb.text(bK,'50%',Enum.Font.
-GothamBold,12,bf,bJ-16-38,0,38,46,Enum.TextXAlignment.Right)local bO,bP=48,bJ-48
--38-16-12 local bQ=aZ('Frame',{Parent=bK,Position=UDim2.fromOffset(bO,21),Size=
-UDim2.fromOffset(bP,4),BackgroundColor3=Color3.fromRGB(64,64,68),BorderSizePixel
-=0,ZIndex=20})round(bQ)local bR=aZ('Frame',{Parent=bQ,BackgroundColor3=bp,
-BorderSizePixel=0,Size=UDim2.fromScale(0.5,1),ZIndex=21})round(bR)local bS=aZ(
-'Frame',{Parent=bQ,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5
-,0.5),Size=UDim2.fromOffset(12,12),BackgroundColor3=bt,BackgroundTransparency=1,
-BorderSizePixel=0,ZIndex=22})round(bS)local bT=aZ('TextButton',{Parent=bK,Text=
-'',AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.fromOffset(bO-6
-,0),Size=UDim2.fromOffset(bP+12,46),ZIndex=23})local bU,bV,bW=false,false,0.5
-local function current()local bX=api()local bY=bX and((bX.spotify and bX.
-spotify())or(bX.apple and bX.apple()))if not bY and aE and type(aE._mp3Vol)==
-'number'then return math.clamp(aE._mp3Vol,0,1)end local bZ=bX and bX.sound()
-return bZ and bZ.Volume or 0.5 end local function show(bX)bR.Size=UDim2.
-fromScale(bX,1)bS.Position=UDim2.fromScale(bX,0.5)local bY=tostring(math.floor(
-bX*100+0.5))..'%'if bN.Text~=bY then bN.Text=bY end setIcon(bL,bX<=0.001 and
-'mute'or'speaker')end local function apply(bX)bX=math.clamp(bX,0,1)local bY=api(
-)local bZ=bY and bY.sound()if bZ then bZ.Volume=bX end if not(bY and((bY.spotify
-and bY.spotify())or(bY.apple and bY.apple())))then if aE then aE._mp3Vol=bX end
-if _G._ae_mp3VolSlider then pcall(_G._ae_mp3VolSlider.setValue,math.floor(bX*100
-+0.5))end end if bX>0.001 then bW=bX end show(bX)end local function at(bX)if bQ.
-AbsoluteSize.X>0 then apply((bX-bQ.AbsolutePosition.X)/bQ.AbsoluteSize.X)end end
-local function knobShown()a9(bS,bA,{BackgroundTransparency=(bU or bV)and 0 or 1}
-)end bT.InputBegan:Connect(function(bX)if bX.UserInputType==Enum.UserInputType.
-MouseButton1 or bX.UserInputType==Enum.UserInputType.Touch then bU=true at(bX.
-Position.X)knobShown()end end)bD.InputChanged:Connect(function(bX)if bU and(bX.
-UserInputType==Enum.UserInputType.MouseMovement or bX.UserInputType==Enum.
-UserInputType.Touch)then at(bX.Position.X)end end)bD.InputEnded:Connect(function
-(bX)if bU and(bX.UserInputType==Enum.UserInputType.MouseButton1 or bX.
-UserInputType==Enum.UserInputType.Touch)then bU=false knobShown()end end)bT.
-MouseEnter:Connect(function()bV=true knobShown()end)bT.MouseLeave:Connect(
-function()bV=false knobShown()end)bM.MouseEnter:Connect(function()a9(bL,bA,{
-ImageColor3=bt})end)bM.MouseLeave:Connect(function()a9(bL,bA,{ImageColor3=aD.
-TEXT})end)bH.toggleMute=function()if current()>0.001 then apply(0)else apply(bW>
-0.001 and bW or 0.5)end end bM.Activated:Connect(bH.toggleMute)bH.syncVolume=
-function()if not bU then show(current())end end show(current())end do local bJ,
-bK=520,360 local bL=bb.card(bE,'NowPlaying','bl',0,0,bJ,bK,false,true)local bM,
-bN,bO,bP,bQ=200,18,18,190,68 local bR=UDim2.fromOffset(bN+bM/2,bO+bM/2)local bS=
-aZ('Frame',{Parent=bL})bS:SetAttribute('NoFlex',true)bS.Name='Vinyl'bS.
-AnchorPoint=Vector2.new(0.5,0.5)bS.Position=bR bS.Size=UDim2.fromOffset(bP,bP)bS
-.BackgroundColor3=Color3.fromRGB(17,17,19)bS.BorderSizePixel=0 bS.ZIndex=16
-round(bS)aZ('UIStroke',{Parent=bS,Color=bt,Transparency=0.88,Thickness=1})for bT
-=1,5 do local bU=aZ('Frame',{Parent=bS})local bV=0.88-(bT-1)*0.09 bU.Name=
-'Groove'bU.AnchorPoint=Vector2.new(0.5,0.5)bU.Position=UDim2.fromScale(0.5,0.5)
-bU.Size=UDim2.fromScale(bV,bV)bU.BackgroundTransparency=1 bU.ZIndex=16 round(bU)
-aZ('UIStroke',{Parent=bU,Color=bt,Thickness=1,Transparency=bT%2==0 and 0.95 or
-0.92})end local bT=aZ('ImageLabel',{Parent=bS,Name='Label',AnchorPoint=Vector2.
-new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromScale(0.36,0.36),
-BackgroundColor3=Color3.fromRGB(58,58,64),BorderSizePixel=0,ScaleType=Enum.
-ScaleType.Crop,Image='',ZIndex=17})round(bT)local bU=aZ('Frame',{Parent=bS,
-AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
-fromOffset(8,8),BackgroundColor3=Color3.fromRGB(12,12,14),BorderSizePixel=0,
-ZIndex=18})round(bU)local bV=aZ('Frame',{Parent=bL})bV:SetAttribute('NoFlex',
-true)bV.Name='VinylSheen'bV.AnchorPoint=Vector2.new(0.5,0.5)bV.Position=bR bV.
-Size=bS.Size bV.BackgroundColor3=bt bV.BackgroundTransparency=0.5 bV.
-BorderSizePixel=0 bV.ZIndex=17 round(bV)aZ('UIGradient',{Parent=bV,Rotation=35,
-Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,1),
-NumberSequenceKeypoint.new(0.38,1),NumberSequenceKeypoint.new(0.5,0.88),
-NumberSequenceKeypoint.new(0.62,1),NumberSequenceKeypoint.new(1,1)}})local bW=
-aZ('Frame',{Parent=bL})bW:SetAttribute('NoFlex',true)bW.Name='Sleeve'bW.Position
-=UDim2.fromOffset(bN,bO)bW.Size=UDim2.fromOffset(bM,bM)bW.BackgroundColor3=
-Color3.fromRGB(38,38,42)bW.BorderSizePixel=0 bW.ZIndex=19 round(bW,16)aZ(
-'UIStroke',{Parent=bW,Color=bt,Transparency=0.9,Thickness=1})local bX=bb.icon(bW
-,'note',44,(bM-44)/2,(bM-44)/2,bf)bX.ZIndex=20 local bY=aZ('ImageLabel',{Parent=
-bW,Name='Cover',BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ScaleType=
-Enum.ScaleType.Crop,Image='',ZIndex=21})round(bY,16)local bZ=bN+bM/2+bQ+bP/2+16
-local b_=bJ-bZ-18 local b0=bb.text(bL,'Nothing playing',Enum.Font.GothamBold,18,
-aD.TEXT,bZ,22,b_,24)local b1=bb.text(bL,'',Enum.Font.GothamMedium,12,bf,bZ,48,b_
-,16)local b2=aZ('Frame',{Parent=bL,Position=UDim2.fromOffset(bZ,96),Size=UDim2.
-fromOffset(b_,4),BackgroundColor3=Color3.fromRGB(58,58,62),BorderSizePixel=0,
-ZIndex=20})round(b2)local b3=aZ('Frame',{Parent=b2,BackgroundColor3=bp,
-BorderSizePixel=0,Size=UDim2.fromScale(0,1),ZIndex=21})round(b3)local b4=aZ(
-'Frame',{Parent=b2,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0,
-0.5),Size=UDim2.fromOffset(12,12),BackgroundColor3=bt,BackgroundTransparency=1,
-BorderSizePixel=0,ZIndex=22})round(b4)local b5=aZ('TextButton',{Parent=bL,Text=
-'',AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.fromOffset(bZ-6
-,82),Size=UDim2.fromOffset(b_+12,32),ZIndex=23})local b6=bb.text(bL,'0:00',Enum.
-Font.GothamMedium,11,bf,bZ,106,60,14)local b7=bb.text(bL,'0:00',Enum.Font.
+'Use ;load <url> in command bar',3)end)bv.CanvasSize=UDim2.new(0,0,0,bw+50)
+refreshOwnerUI()return{}end end function a.bw():typeof(__modImpl())local aa=a.
+cache.bw if not aa then aa={c=__modImpl()}a.cache.bw=aa end return aa.c end end
+do local function __modImpl()return function(aa)local aD=aa.C local aE=aa._cs
+local aY=aa._aeL local aZ=aa.createInstance local a9=aa.tween local bb=_G.
+_ae_kit if not(bb and _G._ae_decks)then return end local function build()local
+bf=bb.SUBTLE local bp,bq,bt=Color3.fromRGB(242,242,244),Color3.fromRGB(18,18,20)
+,Color3.new(1,1,1)local bu,bv=Color3.fromRGB(14,46,40),Color3.fromRGB(56,224,186
+)local bw,bx=Color3.fromRGB(13,40,51),Color3.fromRGB(64,186,255)local by,bz=
+Color3.fromRGB(38,28,62),Color3.fromRGB(168,120,255)local bA=TweenInfo.new(0.22,
+Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local bB=TweenInfo.new(0.7,Enum.
+EasingStyle.Quint,Enum.EasingDirection.Out)local bC=game:GetService'TextService'
+local bD=game:GetService'UserInputService'local bE={}_G._ae_decks[4]=bE local bF
+,bG=bb.title(bE,'Music','Loading your music')local bH={}local bI={seg='library',
+view='list',query='',art={},miss={},asked={},dirty=true}local function api()
+local bJ=_G._ae_mp3Api return type(bJ)=='table'and bJ or nil end local function
+setIcon(bJ,bK)if bJ:GetAttribute'Icon'==bK then return end bJ:SetAttribute(
+'Icon',bK)_G._ae_lazyFluent(bJ,bK)end local function say(bJ)if aY.notify then
+pcall(aY.notify,'Music',bJ,3)end end local function splitName(bJ)bJ=tostring(bJ
+or'')local bK,bL=bJ:match'^%s*(.-)%s+%-%s+(.+)%s*$'if bK and bK~=''and bL~=''
+then return bL,bK end return bJ,''end local function fmt(bJ)bJ=math.max(0,math.
+floor(tonumber(bJ)or 0))return string.format('%d:%02d',bJ//60,bJ%60)end
+local function artFor(bJ,bK)if type(bJ)~='string'then return nil end local bL=bI
+.art[bJ]if bL then return bL end local bM=bI.miss[bJ]if bM and os.clock()-bM<8
+then return nil end local bN=api()local bO=bN and bN.tracks()or{}if not(bK and
+bO[bK]and bO[bK].name==bJ)then bK=nil for bP,bQ in bO do if bQ.name==bJ then bK=
+bP break end end end local bP,bQ=false if bK and _G._ae_musicTrackArt then bP,bQ
+=pcall(_G._ae_musicTrackArt,bK)end if bP and type(bQ)=='string'and bQ~=''then bI
+.art[bJ]=bQ return bQ end bI.miss[bJ]=os.clock()return nil end local function
+fetchArt(bJ)if type(bJ)~='string'or bI.asked[bJ]or type(_G._ae_mp3EnsureArt)~=
+'function'then return end bI.asked[bJ]=true pcall(_G._ae_mp3EnsureArt,bJ,
+function(bK)if type(bK)=='string'and bK~=''then bI.art[bJ]=bK end bI.miss[bJ]=
+nil bI.dirty=true end)end local function iconButton(bJ,bK,bL,bM,bN,bO,bP)local
+bQ=aZ('TextButton',{Parent=bJ,Text='',AutoButtonColor=false,
+BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(bM,bN),Size
+=UDim2.fromOffset(bO,bO),ZIndex=21})bQ:SetAttribute('Rest',aD.SUB)local bR=bb.
+icon(bQ,bK,bL,(bO-bL)/2,(bO-bL)/2,aD.SUB)bR.ZIndex=22 bQ.MouseEnter:Connect(
+function()a9(bR,bA,{ImageColor3=bt})end)bQ.MouseLeave:Connect(function()a9(bR,bA
+,{ImageColor3=bQ:GetAttribute'Rest'or aD.SUB})end)if _G._ae_pressable then
+pcall(_G._ae_pressable,bQ,0.86)end if bP then bQ.Activated:Connect(bP)end return
+bQ,bR end local function round(bJ,bK)aZ('UICorner',{Parent=bJ,CornerRadius=bK
+and UDim.new(0,bK)or UDim.new(1,0)})end do local bJ=214 local bK=bb.card(bE,
+'Volume','tr',0,0,bJ,46)local bL=bb.icon(bK,'speaker',18,16,14,aD.TEXT)local bM=
+aZ('TextButton',{Parent=bK,Text='',AutoButtonColor=false,BackgroundTransparency=
+1,Position=UDim2.fromOffset(6,6),Size=UDim2.fromOffset(36,34),ZIndex=23})local
+bN=bb.text(bK,'50%',Enum.Font.GothamBold,12,bf,bJ-16-38,0,38,46,Enum.
+TextXAlignment.Right)local bO,bP=48,bJ-48-38-16-12 local bQ=aZ('Frame',{Parent=
+bK,Position=UDim2.fromOffset(bO,21),Size=UDim2.fromOffset(bP,4),BackgroundColor3
+=Color3.fromRGB(64,64,68),BorderSizePixel=0,ZIndex=20})round(bQ)local bR=aZ(
+'Frame',{Parent=bQ,BackgroundColor3=bp,BorderSizePixel=0,Size=UDim2.fromScale(
+0.5,1),ZIndex=21})round(bR)local bS=aZ('Frame',{Parent=bQ,AnchorPoint=Vector2.
+new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(12,12),
+BackgroundColor3=bt,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=22})round(
+bS)local bT=aZ('TextButton',{Parent=bK,Text='',AutoButtonColor=false,
+BackgroundTransparency=1,Position=UDim2.fromOffset(bO-6,0),Size=UDim2.
+fromOffset(bP+12,46),ZIndex=23})local bU,bV,bW=false,false,0.5 local function
+current()local bX=api()local bY=bX and((bX.spotify and bX.spotify())or(bX.apple
+and bX.apple()))if not bY and aE and type(aE._mp3Vol)=='number'then return math.
+clamp(aE._mp3Vol,0,1)end local bZ=bX and bX.sound()return bZ and bZ.Volume or
+0.5 end local function show(bX)bR.Size=UDim2.fromScale(bX,1)bS.Position=UDim2.
+fromScale(bX,0.5)local bY=tostring(math.floor(bX*100+0.5))..'%'if bN.Text~=bY
+then bN.Text=bY end setIcon(bL,bX<=0.001 and'mute'or'speaker')end local function
+apply(bX)bX=math.clamp(bX,0,1)local bY=api()local bZ=bY and bY.sound()if bZ then
+bZ.Volume=bX end if not(bY and((bY.spotify and bY.spotify())or(bY.apple and bY.
+apple())))then if aE then aE._mp3Vol=bX end if _G._ae_mp3VolSlider then pcall(_G
+._ae_mp3VolSlider.setValue,math.floor(bX*100+0.5))end end if bX>0.001 then bW=bX
+end show(bX)end local function at(bX)if bQ.AbsoluteSize.X>0 then apply((bX-bQ.
+AbsolutePosition.X)/bQ.AbsoluteSize.X)end end local function knobShown()a9(bS,bA
+,{BackgroundTransparency=(bU or bV)and 0 or 1})end bT.InputBegan:Connect(
+function(bX)if bX.UserInputType==Enum.UserInputType.MouseButton1 or bX.
+UserInputType==Enum.UserInputType.Touch then bU=true at(bX.Position.X)knobShown(
+)end end)bD.InputChanged:Connect(function(bX)if bU and(bX.UserInputType==Enum.
+UserInputType.MouseMovement or bX.UserInputType==Enum.UserInputType.Touch)then
+at(bX.Position.X)end end)bD.InputEnded:Connect(function(bX)if bU and(bX.
+UserInputType==Enum.UserInputType.MouseButton1 or bX.UserInputType==Enum.
+UserInputType.Touch)then bU=false knobShown()end end)bT.MouseEnter:Connect(
+function()bV=true knobShown()end)bT.MouseLeave:Connect(function()bV=false
+knobShown()end)bM.MouseEnter:Connect(function()a9(bL,bA,{ImageColor3=bt})end)bM.
+MouseLeave:Connect(function()a9(bL,bA,{ImageColor3=aD.TEXT})end)bH.toggleMute=
+function()if current()>0.001 then apply(0)else apply(bW>0.001 and bW or 0.5)end
+end bM.Activated:Connect(bH.toggleMute)bH.syncVolume=function()if not bU then
+show(current())end end show(current())end do local bJ,bK=520,360 local bL=bb.
+card(bE,'NowPlaying','bl',0,0,bJ,bK,false,true)local bM,bN,bO,bP,bQ=200,18,18,
+190,68 local bR=UDim2.fromOffset(bN+bM/2,bO+bM/2)local bS=aZ('Frame',{Parent=bL}
+)bS:SetAttribute('NoFlex',true)bS.Name='Vinyl'bS.AnchorPoint=Vector2.new(0.5,0.5
+)bS.Position=bR bS.Size=UDim2.fromOffset(bP,bP)bS.BackgroundColor3=Color3.
+fromRGB(17,17,19)bS.BorderSizePixel=0 bS.ZIndex=16 round(bS)aZ('UIStroke',{
+Parent=bS,Color=bt,Transparency=0.88,Thickness=1})for bT=1,5 do local bU=aZ(
+'Frame',{Parent=bS})local bV=0.88-(bT-1)*0.09 bU.Name='Groove'bU.AnchorPoint=
+Vector2.new(0.5,0.5)bU.Position=UDim2.fromScale(0.5,0.5)bU.Size=UDim2.fromScale(
+bV,bV)bU.BackgroundTransparency=1 bU.ZIndex=16 round(bU)aZ('UIStroke',{Parent=bU
+,Color=bt,Thickness=1,Transparency=bT%2==0 and 0.95 or 0.92})end local bT=aZ(
+'ImageLabel',{Parent=bS,Name='Label',AnchorPoint=Vector2.new(0.5,0.5),Position=
+UDim2.fromScale(0.5,0.5),Size=UDim2.fromScale(0.36,0.36),BackgroundColor3=Color3
+.fromRGB(58,58,64),BorderSizePixel=0,ScaleType=Enum.ScaleType.Crop,Image='',
+ZIndex=17})round(bT)local bU=aZ('Frame',{Parent=bS,AnchorPoint=Vector2.new(0.5,
+0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(8,8),
+BackgroundColor3=Color3.fromRGB(12,12,14),BorderSizePixel=0,ZIndex=18})round(bU)
+local bV=aZ('Frame',{Parent=bL})bV:SetAttribute('NoFlex',true)bV.Name=
+'VinylSheen'bV.AnchorPoint=Vector2.new(0.5,0.5)bV.Position=bR bV.Size=bS.Size bV
+.BackgroundColor3=bt bV.BackgroundTransparency=0.5 bV.BorderSizePixel=0 bV.
+ZIndex=17 round(bV)aZ('UIGradient',{Parent=bV,Rotation=35,Transparency=
+NumberSequence.new{NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(
+0.38,1),NumberSequenceKeypoint.new(0.5,0.88),NumberSequenceKeypoint.new(0.62,1),
+NumberSequenceKeypoint.new(1,1)}})local bW=aZ('Frame',{Parent=bL})bW:
+SetAttribute('NoFlex',true)bW.Name='Sleeve'bW.Position=UDim2.fromOffset(bN,bO)bW
+.Size=UDim2.fromOffset(bM,bM)bW.BackgroundColor3=Color3.fromRGB(38,38,42)bW.
+BorderSizePixel=0 bW.ZIndex=19 round(bW,16)aZ('UIStroke',{Parent=bW,Color=bt,
+Transparency=0.9,Thickness=1})local bX=bb.icon(bW,'note',44,(bM-44)/2,(bM-44)/2,
+bf)bX.ZIndex=20 local bY=aZ('ImageLabel',{Parent=bW,Name='Cover',
+BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ScaleType=Enum.ScaleType.Crop
+,Image='',ZIndex=21})round(bY,16)local bZ=bN+bM/2+bQ+bP/2+16 local b_=bJ-bZ-18
+local b0=bb.text(bL,'Nothing playing',Enum.Font.GothamBold,18,aD.TEXT,bZ,22,b_,
+24)local b1=bb.text(bL,'',Enum.Font.GothamMedium,12,bf,bZ,48,b_,16)local b2=aZ(
+'Frame',{Parent=bL,Position=UDim2.fromOffset(bZ,96),Size=UDim2.fromOffset(b_,4),
+BackgroundColor3=Color3.fromRGB(58,58,62),BorderSizePixel=0,ZIndex=20})round(b2)
+local b3=aZ('Frame',{Parent=b2,BackgroundColor3=bp,BorderSizePixel=0,Size=UDim2.
+fromScale(0,1),ZIndex=21})round(b3)local b4=aZ('Frame',{Parent=b2,AnchorPoint=
+Vector2.new(0.5,0.5),Position=UDim2.fromScale(0,0.5),Size=UDim2.fromOffset(12,12
+),BackgroundColor3=bt,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=22})
+round(b4)local b5=aZ('TextButton',{Parent=bL,Text='',AutoButtonColor=false,
+BackgroundTransparency=1,Position=UDim2.fromOffset(bZ-6,82),Size=UDim2.
+fromOffset(b_+12,32),ZIndex=23})local b6=bb.text(bL,'0:00',Enum.Font.
+GothamMedium,11,bf,bZ,106,60,14)local b7=bb.text(bL,'0:00',Enum.Font.
 GothamMedium,11,bf,bZ+b_-60,106,60,14,Enum.TextXAlignment.Right)iconButton(bL,
 'previous',22,bZ-8,146,36,function()if type(_G._ae_mp3Prev)=='function'then task
 .spawn(_G._ae_mp3Prev)end end)local b8,b9=iconButton(bL,'play',30,bZ+36,140,48,
@@ -26835,7 +26860,7 @@ b8=api()local b9=bI.query:match'^%s*(.-)%s*$'or''if not b8 or b9==''or bI.scBusy
 then return end bI.sc,bI.scBusy,bI.scErr,bI.dirty={},true,nil,true task.spawn(
 function()local ca,cb,cd=pcall(b8.search,b9)bI.scBusy=false if ca and type(cb)==
 'table'then bI.sc=cb else bI.sc={}bI.scErr=(ca and cd)or
-'SoundCloud search failed'end bI.dirty=true end)end local function 
+'SoundCloud search failed'end bI.dirty=true end)end local function
 createPlaylist()local b8=api()if not b8 then return end local b9=b8.newPlaylist(
 bS.Text)bI.plId,bI.view=b9.id,'add'b8.changed()bH.applyField()bI.dirty=true end
 local function playPlaylist()if spMode()then if bI.spPl then _G._ae_spotify.
@@ -26907,9 +26932,9 @@ fromRGB(235,87,87)if b9.onDelete then local cr=aZ('ImageButton',{Parent=cb,Name=
 'Delete',AutoButtonColor=false,BackgroundTransparency=1,BorderSizePixel=0,Size=
 UDim2.fromOffset(30,30),Position=UDim2.fromOffset(ca-((b9.trail or b9.active)and
 74 or 40),8),ZIndex=24})ci=bb.icon(cr,'delete',16,7,7,bt)ci.ZIndex=25 ci.
-ImageTransparency=1 local cs,ct=ch.Text cr.MouseEnter:Connect(function()a9(ci,bA
-,{ImageColor3=cq,ImageTransparency=0})end)cr.MouseLeave:Connect(function()a9(ci,
-bA,{ImageColor3=bt,ImageTransparency=0.45})end)_G._ae_micro.hold(cr,{host=cb,
+ImageTransparency=1 local cs,ct=(ch.Text)cr.MouseEnter:Connect(function()a9(ci,
+bA,{ImageColor3=cq,ImageTransparency=0})end)cr.MouseLeave:Connect(function()a9(
+ci,bA,{ImageColor3=bt,ImageTransparency=0.45})end)_G._ae_micro.hold(cr,{host=cb,
 time=2,alpha=0.12,z=20,label=ch,done='Deleted',after=0.35,onTap=function()local
 cu={}ct=cu ch.TextColor3=cq _G._ae_micro.crossfade(ch,'Hold to delete')task.
 delay(1.6,function()if ct~=cu or not ch.Parent then return end ch.TextColor3=bf
@@ -26938,13 +26963,13 @@ cf)or('Next from '..cf))local cg for ch,ci in cb do if ci==cd then cg=ch break
 end end local ch=cg and#cb-1 or#cb for ci=1,math.min(ch,60)do local cm=cg and cb
 [((cg+ci-1)%#cb)+1]or cb[ci]local co=ca[cm]if co then trackRow(b9,co,cm,{onClick
 =function()task.spawn(b9.play,cm)end})end end if ch<=0 then note
-'Nothing else is queued. Pick something from Library.'end end local function 
+'Nothing else is queued. Pick something from Library.'end end local function
 renderLibrary(b9)local ca=b9.library()if bI.sc then caption('SoundCloud results'
 ,'clear',function()bI.query=''bI.sc=nil bH.applyField()bI.dirty=true end)if bI.
 scBusy then note'Searching SoundCloud'return end if bI.scErr then note(tostring(
 bI.scErr))return end if#bI.sc==0 then note'No results on SoundCloud'return end
 for cb,cd in bI.sc do local ce=(tonumber(cd.duration)or 0)/1000 local cf=
-tostring(cd.artist or'SoundCloud')..(ce>0 and(', '..fmt(ce))or'')local function 
+tostring(cd.artist or'SoundCloud')..(ce>0 and(', '..fmt(ce))or'')local function
 save(cg)if b9.downloading()then say'Another song is still saving'return end if
 cg then cg.Text='Saving to your library'end task.spawn(b9.download,cd)end row{
 title=tostring(cd.title or'Untitled'),sub=cf,trail='download',onClick=save,
@@ -26987,13 +27012,13 @@ in cf.songs do if cp==cm.name then return end end cf.songs[#cf.songs+1]=cm.name
 b9.savePlaylists()b9.changed()bI.dirty=true end local co,cp=splitName(cm.name)
 row{title=co,sub=cp~=''and cp or'Your library',art=artFor(cm.name,ci),trail=
 'add',onTrail=add,onClick=add}end end if ch==0 then bZ.Text=#cb==0 and
-'Your library is empty.'or'Every song is already in this playlist.'end end local 
-function spArt(b9)local ca=b9.artKey and _G._ae_spotify.art[b9.artKey]return
-type(ca)=='string'and ca or nil end local function spTrackRows(b9,ca,cb)local cd
-=_G._ae_spotify.st.uri for ce=1,math.min(#b9,cb or 50)do local cf=b9[ce]row{
-title=cf.title,sub=cf.artist~=''and cf.artist or'Spotify',art=spArt(cf),active=
-cf.uri==cd,onClick=function()ca(cf)end}end end local function renderSpotify()
-local b9=_G._ae_spotify if b9.needsReconnect()then note
+'Your library is empty.'or'Every song is already in this playlist.'end end
+local function spArt(b9)local ca=b9.artKey and _G._ae_spotify.art[b9.artKey]
+return type(ca)=='string'and ca or nil end local function spTrackRows(b9,ca,cb)
+local cd=_G._ae_spotify.st.uri for ce=1,math.min(#b9,cb or 50)do local cf=b9[ce]
+row{title=cf.title,sub=cf.artist~=''and cf.artist or'Spotify',art=spArt(cf),
+active=cf.uri==cd,onClick=function()ca(cf)end}end end local function
+renderSpotify()local b9=_G._ae_spotify if b9.needsReconnect()then note
 'Reconnect Spotify in Settings, Music to load your library.'return end if bI.seg
 =='library'then local ca=bI.spSearch if ca then local cb=b9.list('search:'..ca)
 caption'Spotify results'if#cb.items==0 then note(cb.busy and'Searching Spotify'
@@ -27067,9 +27092,9 @@ _ae_decks then return end local function build()local bf=game:GetService
 'HttpService'local bp=game:GetService'TextService'local bq=game:GetService
 'TweenService'local bt=type(aD)=='table'and aD or{TEXT=Color3.fromRGB(244,244,
 244),SUB=Color3.fromRGB(205,205,205)}local bu=type(a9)=='function'and a9 or
-function(bu,bv,bw)local bx=bq:Create(bu,bv,bw)bx:Play()return bx end local 
-function toast(bv,bw,bx)if type(aY.notify)=='function'then pcall(aY.notify,bv,bw
-,bx)end end local bv,bw,bx=bb.SUBTLE,bt.TEXT,bt.SUB local by={PILL=Color3.
+function(bu,bv,bw)local bx=bq:Create(bu,bv,bw)bx:Play()return bx end
+local function toast(bv,bw,bx)if type(aY.notify)=='function'then pcall(aY.notify
+,bv,bw,bx)end end local bv,bw,bx=bb.SUBTLE,bt.TEXT,bt.SUB local by={PILL=Color3.
 fromRGB(242,242,244),INK=Color3.fromRGB(18,18,20),RED=Color3.fromRGB(255,96,96),
 RED_BG=Color3.fromRGB(62,20,24),BLUE=Color3.fromRGB(64,186,255),YELLOW=Color3.
 fromRGB(245,197,66),YELLOW_BG=Color3.fromRGB(56,46,12),GREEN=Color3.fromRGB(72,
@@ -27642,13 +27667,13 @@ Enum.EasingDirection.Out)local bF=game:GetService'UserInputService'local bG=game
 :GetService'TextService'local bH={}_G._ae_decks[6]=bH bx.title(bH,'Settings',
 'Make Aetheris feel like yours')local bI=(function()local function respoof()if
 _G._ae_disableSpoof then _G._ae_disableSpoof()end if(aY.spoofEnabled or aY.
-spoofVerified)and _G._ae_enableSpoof then _G._ae_enableSpoof()end end local 
-function flag(bI,bJ,bK,bL,bM,bN,bO)return{cat=bI,group=bJ,kind='toggle',label=bK
-,desc=bL,keys=bM,get=bN,set=bO}end local bI={{cat='General',group='Commands',
-kind='prefix',label='Prefix',desc='Starts a chat command',keys='command chat',
-get=function()return aY.commandPrefix end,set=function(bI)aY.commandPrefix=bI _G
-._ae_commandPrefix=bI bq()end},{cat='Configs',group='Configs',kind='layoutSave',
-label='Save config',desc='',keys=
+spoofVerified)and _G._ae_enableSpoof then _G._ae_enableSpoof()end end
+local function flag(bI,bJ,bK,bL,bM,bN,bO)return{cat=bI,group=bJ,kind='toggle',
+label=bK,desc=bL,keys=bM,get=bN,set=bO}end local bI={{cat='General',group=
+'Commands',kind='prefix',label='Prefix',desc='Starts a chat command',keys=
+'command chat',get=function()return aY.commandPrefix end,set=function(bI)aY.
+commandPrefix=bI _G._ae_commandPrefix=bI bq()end},{cat='Configs',group='Configs'
+,kind='layoutSave',label='Save config',desc='',keys=
 'config preset save aimbot values settings loadout',api=function()return _G.
 _ae_configs end,placeholder='Name this config'},{cat='Configs',group=
 'Saved configs',kind='layoutList',label='Saved configs',desc='',keys=
@@ -28032,10 +28057,10 @@ bW do local bZ for b_,b0 in bY:GetChildren()do if b0:IsA'TextLabel'and b0.
 TextXAlignment==Enum.TextXAlignment.Right then bZ=b0 end end local b_=bY:
 FindFirstChildOfClass'TextButton'bQ[bX]={button=b_,value=bZ}if bZ then bZ:
 GetPropertyChangedSignal'Text':Connect(function()local b0=bR[bX]if b0 and b0.
-Parent then b0.Text=statusText(bZ.Text)end end)end end end local bT={}local 
-function repaint()for bU=#bT,1,-1 do local bV=bT[bU]if not bV.inst:
-IsDescendantOf(game)then table.remove(bT,bU)else pcall(bV.fn)end end end local 
-function commit(bU,bV)local bW,bX=pcall(bU.set,bV)if not bW then warn(
+Parent then b0.Text=statusText(bZ.Text)end end)end end end local bT={}
+local function repaint()for bU=#bT,1,-1 do local bV=bT[bU]if not bV.inst:
+IsDescendantOf(game)then table.remove(bT,bU)else pcall(bV.fn)end end end
+local function commit(bU,bV)local bW,bX=pcall(bU.set,bV)if not bW then warn(
 'Aetheris settings '..tostring(bU.label)..': '..tostring(bX))end repaint()end
 local bU={}local bV,bW=56,40 function bU.live(bX,bY)bT[#bT+1]={inst=bX,fn=bY}end
 function bU.corner(bX,bY)bb('UICorner',{Parent=bX,CornerRadius=UDim.new(0,bY)})
@@ -28176,26 +28201,26 @@ then return end aY.keybindListening=true cb=true look()local cd cd=bF.InputBegan
 then return end cd:Disconnect()local cg=ce.KeyCode.Name task.defer(function()aY.
 keybindListening=false end)cb=false if cg~='Escape'and cg~='Backspace'then
 commit(b0,cg)else pcall(look)end end)end)bU.live(b7,look)return b6 end function
-bZ.select(b_,b0,b1,b2,b3,b4)local b5=b4 and bW or bV local b6=b0.options()local 
-function nameOf(b7)for b8,b9 in b6 do if b9[1]==b7 then return b9[2]end end
-return tostring(b7 or'')end local b7=0 for b8,b9 in b6 do b7=math.max(b7,bG:
+bZ.select(b_,b0,b1,b2,b3,b4)local b5=b4 and bW or bV local b6=b0.options()
+local function nameOf(b7)for b8,b9 in b6 do if b9[1]==b7 then return b9[2]end
+end return tostring(b7 or'')end local b7=0 for b8,b9 in b6 do b7=math.max(b7,bG:
 GetTextSize(b9[2],12,Enum.Font.GothamBold,Vector2.new(400,28)).X)end local b8=
 math.max(92,math.ceil(b7)+46)local b9=bU.labelW(b3-12-b8)b5=bU.height(b0,b9,b4)
 local ca=bU.row(b_,b0,b1,b2,b3,b5,b9,false,b4,true)local cb=bx.softButton(ca,b3-
 12-b8,(b5-28)/2,b8,28,nil,nil,14,true)cb.ZIndex=22 local cd=bx.text(cb,nameOf(b0
 .get()),Enum.Font.GothamBold,12,aD.TEXT,14,0,b8-40,28)cd.ZIndex=23 local ce=bx.
-icon(cb,'chevrondown',12,b8-26,8,bz)ce.ZIndex=23 local cf,cg,ch,ci local 
-function close()if ch then ch:Disconnect()ch=nil end if cg then cg:Destroy()cg=
-nil end if cf then cf:Destroy()cf=nil end ci=os.clock()if ce.Parent then bw(ce,
-bD,{Rotation=0})end end local function pick(cm)close()if _G._ae_haptic then _G.
-_ae_haptic'tick'end if b0.get()~=cm then commit(b0,cm)end end local function 
-open()local cm=ca:FindFirstAncestorWhichIsA'LayerCollector'if not cm then return
-end local co,cp,cq,cr=30,2,5,15 local cs,ct=math.max(b8,156),#b6*co+(#b6-1)*cp+
-cq*2 local cu=math.max(0.3,cb.AbsoluteSize.Y/28)local cv=cb.AbsolutePosition-cm.
-AbsolutePosition local cw=cv.Y+cb.AbsoluteSize.Y+6*cu if cw+ct*cu>cm.
-AbsoluteSize.Y-8 then cw=cv.Y-6*cu-ct*cu end cg=bb('TextButton',{Parent=cm,Name=
-'NvSelectCatcher',Text='',AutoButtonColor=false,BackgroundTransparency=1,
-BorderSizePixel=0,Size=UDim2.fromScale(1,1),ZIndex=499})cg.Activated:Connect(
+icon(cb,'chevrondown',12,b8-26,8,bz)ce.ZIndex=23 local cf,cg,ch,ci
+local function close()if ch then ch:Disconnect()ch=nil end if cg then cg:
+Destroy()cg=nil end if cf then cf:Destroy()cf=nil end ci=os.clock()if ce.Parent
+then bw(ce,bD,{Rotation=0})end end local function pick(cm)close()if _G.
+_ae_haptic then _G._ae_haptic'tick'end if b0.get()~=cm then commit(b0,cm)end end
+local function open()local cm=ca:FindFirstAncestorWhichIsA'LayerCollector'if not
+cm then return end local co,cp,cq,cr=30,2,5,15 local cs,ct=math.max(b8,156),#b6*
+co+(#b6-1)*cp+cq*2 local cu=math.max(0.3,cb.AbsoluteSize.Y/28)local cv=cb.
+AbsolutePosition-cm.AbsolutePosition local cw=cv.Y+cb.AbsoluteSize.Y+6*cu if cw+
+ct*cu>cm.AbsoluteSize.Y-8 then cw=cv.Y-6*cu-ct*cu end cg=bb('TextButton',{Parent
+=cm,Name='NvSelectCatcher',Text='',AutoButtonColor=false,BackgroundTransparency=
+1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),ZIndex=499})cg.Activated:Connect(
 close)cg.InputChanged:Connect(function(cx)if cx.UserInputType==Enum.
 UserInputType.MouseWheel then close()end end)cf=bU.tile(cm,math.floor(cv.X+cb.
 AbsoluteSize.X-cs*cu+0.5),math.floor(cw+0.5),cs,ct,cr)cf.Name,cf.ZIndex=
@@ -28277,7 +28302,7 @@ onPick=function(b6)if(b6=='Custom')~=b4 and bU.rerender then task.defer(bU.
 rerender)end end})bU.live(b5,b7)local b8=b6 and b6.Size.Y.Offset or 30 local b9=
 50+b8+14 if b4 then local ca,cb=_G._ae_themePicker(b5,{x=14,y=50+b8+12,w=b3-28,
 line=28,rowH=30,labelW=70,z=22,onChange=b7})bU.live(b5,cb)b9=b9+102 end b5.Size=
-UDim2.new(b5.Size.X.Scale,b5.Size.X.Offset,0,b9)return b9 end local function 
+UDim2.new(b5.Size.X.Scale,b5.Size.X.Offset,0,b9)return b9 end local function
 layoutsMissing(b_,b0,b1,b2,b3)local b4=bU.row(b_,b0,b1,b2,b3,bV,b3-28,false,true
 )for b5,b6 in b4:GetChildren()do if b6:IsA'TextLabel'then b6:Destroy()end end bx
 .text(b4,'Layouts are unavailable',Enum.Font.GothamMedium,12,bz,14,0,b3-28,bV).
@@ -28329,14 +28354,14 @@ TextXAlignment.Left,Position=UDim2.fromOffset(10,0),Size=UDim2.fromOffset(b7-20,
 30),ZIndex=23})local cb local function name()return ca.Text:match'^%s*(.-)%s*$'
 end local function paint()local cd=name()local ce=b5.list()if b5.reserved(cd)
 then cb.Text='Taken'elseif cd~=''and b5.has(cd)then cb.Text='Update'elseif cd~=
-''and#ce>=b5.max then cb.Text='Full'else cb.Text='Save'end end local function 
+''and#ce>=b5.max then cb.Text='Full'else cb.Text='Save'end end local function
 save()if b5.save(name())then ca.Text=''rerenderSoon()end end cb=pillButton(b6,b4
 -12-92,14,92,'Save',save)ca:GetPropertyChangedSignal'Text':Connect(function()
 local cd=utf8.len(ca.Text)if cd and cd>24 then ca.Text=ca.Text:sub(1,utf8.
 offset(ca.Text,25)-1)return end paint()end)ca.Focused:Connect(function()bw(b9,
 TweenInfo.new(0.15),{Transparency=0.7})end)ca.FocusLost:Connect(function(cd)bw(
 b9,TweenInfo.new(0.15),{Transparency=0.92})if cd then save()end end)paint()
-return bV end local function savedList(b0,b1,b2,b3)local b4={h=0}local function 
+return bV end local function savedList(b0,b1,b2,b3)local b4={h=0}local function
 divider()if b4.h==0 then return end bb('Frame',{Parent=b0,Position=UDim2.
 fromOffset(b1+14,b2+b4.h),Size=UDim2.fromOffset(b3-28,1),BorderSizePixel=0,
 BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0.93,ZIndex=22})end
@@ -28437,23 +28462,23 @@ card(bH,'Categories','bl',0,0,210,360)bx.text(cb,'Categories',Enum.Font.
 GothamBold,14,aD.TEXT,18,16,160,18)local cd,ce={},{}local cf=bb('Frame',{Parent=
 cb,Name='Glide',BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0.9,
 BorderSizePixel=0,ZIndex=19})bU.corner(cf,12)local function countIn(cg)local ch=
-0 for ci,cm in bI do if cm.cat==cg then ch+=1 end end return ch end local 
-function udimNear(cg,ch)return math.abs(cg.X.Scale-ch.X.Scale)<0.001 and math.
-abs(cg.Y.Scale-ch.Y.Scale)<0.001 and math.abs(cg.X.Offset-ch.X.Offset)<0.5 and
-math.abs(cg.Y.Offset-ch.Y.Offset)<0.5 end local function moveGlide(cg,ch)if not(
-cf.Parent and cg and cg.Parent)then return end local ci,cm=cg.Position,cg.Size
-if cm.X.Offset<=0 and cm.X.Scale<=0 then return end local co=cf.Size.Y.Offset<=0
-and cf.Size.Y.Scale<=0 local cp=udimNear(cf.Position,ci)and udimNear(cf.Size,cm)
-if ch or co or cp then if not cp then bw(cf,TweenInfo.new(0),{Position=ci,Size=
-cm})cf.Position,cf.Size=ci,cm end return end if not bw(cf,bE,{Position=ci,Size=
-cm})then cf.Position,cf.Size=ci,cm end end local function paintCats(cg)
-moveGlide(cd[b0],cg)local ch=b1~=''bw(cf,bD,{BackgroundTransparency=ch and 1 or
-0.9})for ci,cm in ce do bw(cm,bD,{TextTransparency=(ci==b0 and not ch)and 0 or
-0.35})end end local cg=#bL>8 and 35 or 38 local ch=cg-4 for ci,cm in bL do local
-co=bb('TextButton',{Parent=cb,Name=cm[1],Text='',AutoButtonColor=false,
-BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(12,(#bL>8
-and 38 or 40)+(ci-1)*cg),Size=UDim2.fromOffset(186,ch),ZIndex=20})local cp=bU.
-tile(co,5,math.floor((ch-24)/2),24,24,8)cp:FindFirstChildOfClass'UIGradient'.
+0 for ci,cm in bI do if cm.cat==cg then ch+=1 end end return ch end
+local function udimNear(cg,ch)return math.abs(cg.X.Scale-ch.X.Scale)<0.001 and
+math.abs(cg.Y.Scale-ch.Y.Scale)<0.001 and math.abs(cg.X.Offset-ch.X.Offset)<0.5
+and math.abs(cg.Y.Offset-ch.Y.Offset)<0.5 end local function moveGlide(cg,ch)if
+not(cf.Parent and cg and cg.Parent)then return end local ci,cm=cg.Position,cg.
+Size if cm.X.Offset<=0 and cm.X.Scale<=0 then return end local co=cf.Size.Y.
+Offset<=0 and cf.Size.Y.Scale<=0 local cp=udimNear(cf.Position,ci)and udimNear(
+cf.Size,cm)if ch or co or cp then if not cp then bw(cf,TweenInfo.new(0),{
+Position=ci,Size=cm})cf.Position,cf.Size=ci,cm end return end if not bw(cf,bE,{
+Position=ci,Size=cm})then cf.Position,cf.Size=ci,cm end end local function
+paintCats(cg)moveGlide(cd[b0],cg)local ch=b1~=''bw(cf,bD,{BackgroundTransparency
+=ch and 1 or 0.9})for ci,cm in ce do bw(cm,bD,{TextTransparency=(ci==b0 and not
+ch)and 0 or 0.35})end end local cg=#bL>8 and 35 or 38 local ch=cg-4 for ci,cm in
+bL do local co=bb('TextButton',{Parent=cb,Name=cm[1],Text='',AutoButtonColor=
+false,BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(12,(#
+bL>8 and 38 or 40)+(ci-1)*cg),Size=UDim2.fromOffset(186,ch),ZIndex=20})local cp=
+bU.tile(co,5,math.floor((ch-24)/2),24,24,8)cp:FindFirstChildOfClass'UIGradient'.
 Enabled=false cp.BackgroundColor3=bP[cm[1] ][1]bx.icon(cp,cm[2],14,5,5,bP[cm[1]
 ][2]).ZIndex=22 local cq=bx.text(co,cm[1],Enum.Font.GothamBold,13,aD.TEXT,38,0,
 104,ch)cq.TextTransparency=0.35 bx.text(co,tostring(countIn(cm[1])),Enum.Font.
@@ -28471,14 +28496,14 @@ BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(0,62),Size=
 UDim2.fromOffset(ci,298),ScrollBarThickness=0,CanvasSize=UDim2.new(),ZIndex=20,
 ScrollingDirection=Enum.ScrollingDirection.Y})bb('UIPadding',{Parent=cv,
 PaddingLeft=UDim.new(0,cm),PaddingRight=UDim.new(0,cm),PaddingTop=UDim.new(0,4)}
-)if _G._ae_scrollFade then pcall(_G._ae_scrollFade,cv)end local function 
+)if _G._ae_scrollFade then pcall(_G._ae_scrollFade,cv)end local function
 clearContent()for cw,cx in bQ do if cx.button and bS then cx.button.Parent=bS
 end end for cw,cx in cv:GetChildren()do if cx:IsA'GuiObject'then cx:Destroy()end
 end end local function label(cw,cx,cy,cz,cA,cB,cC,cD)local cE=bx.text(cv,cw,cx,
-cy,cz,cA,cB,cC,cD)cE.TextYAlignment=Enum.TextYAlignment.Top return cE end local 
-function matches(cw,cx)local cy=(cw.label..' '..(cw.desc or'')..' '..cw.group..
-' '..cw.cat..' '..(cw.keys or'')):lower()for cz in cx:gmatch'%S+'do if not cy:
-find(cz,1,true)then return false end end return true end local function 
+cy,cz,cA,cB,cC,cD)cE.TextYAlignment=Enum.TextYAlignment.Top return cE end
+local function matches(cw,cx)local cy=(cw.label..' '..(cw.desc or'')..' '..cw.
+group..' '..cw.cat..' '..(cw.keys or'')):lower()for cz in cx:gmatch'%S+'do if
+not cy:find(cz,1,true)then return false end end return true end local function
 placeGroup(cw,cx,cy)label(cw,Enum.Font.GothamBold,12,bz,6,cy,co-12,16)cy+=24
 local cz=bb('Frame',{Parent=cv,Name=cw,BackgroundColor3=Color3.new(1,1,1),
 BackgroundTransparency=0.955,BorderSizePixel=0,Position=UDim2.fromOffset(0,cy),
@@ -28542,8 +28567,8 @@ Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local bu=game:GetService
 'TextService'local bv=aZ.LocalPlayer local bw={}_G._ae_decks[7]=bw _G._ae_micro.
 gradientText((bb.title(bw,'Plus','Commands that work on other Aetheris users')))
 local function P()return type(_G._ae_plus)=='table'and _G._ae_plus or nil end
-local function client()local bx=P()return bx and bx.client()or nil end local 
-function cmdList()local bx=P()return bx and bx.cmds or{}end local function 
+local function client()local bx=P()return bx and bx.client()or nil end
+local function cmdList()local bx=P()return bx and bx.cmds or{}end local function
 cdLeft(bx)local by=P()return by and by.cdLeft(bx)or 0 end local function fmtCd(
 bx)local by=P()return by and by.fmtCd(bx)or string.format('%.1fs',tonumber(bx)or
 0)end _G._ae_plus_perms=true local bx={users={},selected=nil,perm=true,here=0}
@@ -28616,7 +28641,7 @@ bN,123,0,48,48,nil,nil,15)bb.icon(bO,'people',22,13,13,aD.TEXT).ZIndex=22 local
 bP=bb.text(bN,'Nobody here yet',Enum.Font.GothamBold,14,aD.TEXT,0,62,294,18,Enum
 .TextXAlignment.Center)local bQ=bb.text(bN,'',Enum.Font.GothamMedium,12,bf,17,84
 ,260,48,Enum.TextXAlignment.Center)bQ.TextWrapped=true bQ.TextTruncate=Enum.
-TextTruncate.None bQ.TextYAlignment=Enum.TextYAlignment.Top local function 
+TextTruncate.None bQ.TextYAlignment=Enum.TextYAlignment.Top local function
 paintPerm()bF.buy.Visible=not bx.perm bF.cd.Visible=bx.perm end paintPerm()bz=
 function()local bR=P()local bS=bR and bR.state()or'connecting'local bT=client()
 local bU if bx.perm then bU='Plus active'elseif not bT and bS=='missing'then bU=
@@ -28741,7 +28766,7 @@ button(bA,'Server Hop',';serverhop')bf.button(bA,'Copy JobId',';copyjobid')bf.
 button(bA,'Copy PlaceId',';copyplaceid')bf.button(bA,'FPS Boost',';fpsboost')bf.
 button(bA,'Anti-AFK',';antiafk')bf.button(bA,'Auto Execute',';autoexec')end
 build()end end function a.bB():typeof(__modImpl())local aa=a.cache.bB if not aa
-then aa={c=__modImpl()}a.cache.bB=aa end return aa.c end end do local function 
+then aa={c=__modImpl()}a.cache.bB=aa end return aa.c end end do local function
 __modImpl()local function buildAdminDeck(aa)local a9=aa.deck local bb=aa.kit
 local bf=aa._aeL local bp=aa.C local bt=aa.createInstance local bu=aa.players if
 not _G._ae_admin then return end local bv=bf.lp.UserId==10288471151 local bw=_G.
@@ -28771,7 +28796,7 @@ addedAt=os.time(),notes=bG}if writefile then writefile('Aetheris/admins.json',bH
 )local bE=bt('ScrollingFrame',{Name='AdminList',Size=UDim2.new(1,-20,1,-40),
 Position=UDim2.new(0,10,0,30),BackgroundTransparency=1,ScrollBarThickness=4,
 ScrollBarImageColor3=bp.ACCENT,CanvasSize=UDim2.new(0,0,0,0),Parent=bD})local bF
-=bt('UIListLayout',{Padding=UDim.new(0,4),Parent=bE})local function 
+=bt('UIListLayout',{Padding=UDim.new(0,4),Parent=bE})local function
 refreshAdminList()for bG,bH in bE:GetChildren()do if bH:IsA'Frame'then bH:
 Destroy()end end local bG=game:GetService'HttpService'local bH={}if isfile and
 isfile'Aetheris/admins.json'then local bI,bJ=pcall(function()return bG:
@@ -28841,8 +28866,8 @@ adminTabRefresher=refreshAdminList end return{build=buildAdminDeck}end function
 a.bC():typeof(__modImpl())local aa=a.cache.bC if not aa then aa={c=__modImpl()}a
 .cache.bC=aa end return aa.c end end do local function __modImpl()return
 function(aa)local a9=aa.C local bb=aa._aeL local bf=aa.createInstance local bp=
-aa.tween local bt=_G._ae_kit if not(bt and _G._ae_decks)then return end local 
-function build()local bu=game:GetService'Players'local bv=game:GetService
+aa.tween local bt=_G._ae_kit if not(bt and _G._ae_decks)then return end
+local function build()local bu=game:GetService'Players'local bv=game:GetService
 'TweenService'local bw=bu.LocalPlayer local bx=type(a9)=='table'and a9 or{TEXT=
 Color3.fromRGB(244,244,244)}local by=type(bp)=='function'and bp or function(by,
 bz,bA)local bB=bv:Create(by,bz,bA)bB:Play()return bB end local function toast(bz
@@ -29049,7 +29074,7 @@ paintActions)end end end end)end _G._ae_queueTab(3,build)end end function a.bD()
 :typeof(__modImpl())local aa=a.cache.bD if not aa then aa={c=__modImpl()}a.cache
 .bD=aa end return aa.c end end do local function __modImpl()return function(aa)
 end end function a.bE():typeof(__modImpl())local aa=a.cache.bE if not aa then aa
-={c=__modImpl()}a.cache.bE=aa end return aa.c end end do local function 
+={c=__modImpl()}a.cache.bE=aa end return aa.c end end do local function
 __modImpl()return function(aa)local a9=aa._aeL local bb=a9.wrap local bf=_G.
 _ae_stageGui if not(bb and bf)then return end local bp=game:GetService
 'StarterGui'local bt=game:GetService'GuiService'local bu=a9.coreGui or game:
@@ -29092,26 +29117,26 @@ false end)end _G._ae_robloxUiSaved=bz bx.applied=true end local function show()
 local by=_G._ae_robloxUiSaved _G._ae_robloxUiSaved=nil bx.applied,bx.offAt=false
 ,nil restore(by)end local function wanted()return _G._ae_hideRobloxUi~=false and
 _G._ae_rbxPeek~=true and bb.Parent~=nil and bb.Visible and bb:GetAttribute
-'Expanded'==true end if _G._ae_robloxUiSaved then show()end local by local 
-function tick()if not bf.Parent then by:Disconnect()if bx.applied then show()end
-return end local bz=os.clock()local bA,bB=pcall(wanted)bB=bA and bB==true if bB
-then bx.offAt=nil if not bx.applied then hide(bz)elseif bz-bx.checkAt>0.5 then
-bx.checkAt=bz local bC=_G._ae_robloxUiSaved if bC then hideTopbars(bC,bz)if bC.
-touch then pcall(function()if bt.TouchControlsEnabled then bt.
+'Expanded'==true end if _G._ae_robloxUiSaved then show()end local by
+local function tick()if not bf.Parent then by:Disconnect()if bx.applied then
+show()end return end local bz=os.clock()local bA,bB=pcall(wanted)bB=bA and bB==
+true if bB then bx.offAt=nil if not bx.applied then hide(bz)elseif bz-bx.checkAt
+>0.5 then bx.checkAt=bz local bC=_G._ae_robloxUiSaved if bC then hideTopbars(bC,
+bz)if bC.touch then pcall(function()if bt.TouchControlsEnabled then bt.
 TouchControlsEnabled=false end end)end end end elseif bx.applied then bx.offAt=
 bx.offAt or bz if bz-bx.offAt>=0.12 then show()end end end by=game:GetService
 'RunService'.Heartbeat:Connect(function()pcall(tick)end)bf.Destroying:Connect(
 function()pcall(function()if by then by:Disconnect()end if bx.applied then show(
 )end end)end)end end function a.bF():typeof(__modImpl())local aa=a.cache.bF if
-not aa then aa={c=__modImpl()}a.cache.bF=aa end return aa.c end end do local 
-function __modImpl()return function(aa)local a9=aa._aeL local bb=_G._ae_stageGui
-local bf=game:GetService'TextChatService'if cloneref then pcall(function()bf=
-cloneref(bf)end)end local bp={saved={}}local bt={'BackgroundColor3',
-'BackgroundTransparency'}local function config(bu)local bv,bw=pcall(function()
-return bf:FindFirstChildOfClass(bu)end)return bv and bw or nil end local 
-function remember(bu)local bv=bp.saved[bu]if bv then return bv end bv={}for bw,
-bx in bt do local by,bz=pcall(function()return bu[bx]end)if by then bv[bx]=bz
-end end bp.saved[bu]=bv return bv end local function darken(bu,bv)local bw=
+not aa then aa={c=__modImpl()}a.cache.bF=aa end return aa.c end end do
+local function __modImpl()return function(aa)local a9=aa._aeL local bb=_G.
+_ae_stageGui local bf=game:GetService'TextChatService'if cloneref then pcall(
+function()bf=cloneref(bf)end)end local bp={saved={}}local bt={'BackgroundColor3'
+,'BackgroundTransparency'}local function config(bu)local bv,bw=pcall(function()
+return bf:FindFirstChildOfClass(bu)end)return bv and bw or nil end
+local function remember(bu)local bv=bp.saved[bu]if bv then return bv end bv={}
+for bw,bx in bt do local by,bz=pcall(function()return bu[bx]end)if by then bv[bx
+]=bz end end bp.saved[bu]=bv return bv end local function darken(bu,bv)local bw=
 remember(bu)local bx,by=bw.BackgroundTransparency,Color3.new(0,0,0)if bx==nil or
 bw.BackgroundColor3==nil then return end pcall(function()local bz=bw.
 BackgroundColor3:Lerp(by,bv)local bA=bx+(0.05-bx)*bv if bu.BackgroundColor3~=bz
@@ -29121,34 +29146,34 @@ then bu.BackgroundTransparency=bA end end)end local function restore(bu)local bv
 bx in bv do bu[bw]=bx end end)end local bu=a9.coreGui or game:GetService
 'CoreGui'local bv='Aetheris/logo_white.png'local bw=
 '\137PNG\r\n\26\n\0\0\0\rIHDR\0\0\0`\0\0\0`\b\4\0\0\0H\145\191\179\0\0\6\152IDATx\218\237\156]\136]\213\21\199\127{\159\155\152\143F\137\131aL\173D\5\205$\1426\24\171i\211b\176I\131\24\170\168\17"\138R\4--\248\153\130}\200C+$\166\182%\180\244A\161\244\193\n\162X\16LH\236\180:\0015A\162F\141\31\196&\24\2\166I\155\144jb\230\238\243\239\1959\247\206\185w\206\157{>\246\185\227\192\236\25123\a\230\174\181\254k\253\206\221k\175s\141\152\220\2032\229\192\148\3S\14T\187\204dw@\147\221\129Y\213\170P\165\3\1\134k\248[\197i\164\234^\129\208VI\183\196?W\242\170\214\2525\146\234\250\151f\201\202T\243>\1822\246\136ilF8\22\240\0!\193\228J\161@\232QI#\n\229t\\\253\178\178\147\'\133\172\172\250u\\N\161\164\17IOWU\a\213\197\255\233\216t)T]NK\170q\161*\243\175\146S]\161\162U\15144\185\28\24\142\205V\194\133\155\171p\161\26\243\215\182\153/9\133\250D3\252\227\212\183\249FV\179\245\169B9\181\174\186\164\245B\181\175\183\0035\161\r\205\242M\174\138p\234\27\159F\223\210\255b|\182\175\17I\127\242]\a\254\243\255\1531\249?\170A]#\26\148\241\233\130o\243\151w4\191Q\a\219\253j\224\179|\3\25\237\26\215\129\232\218\26\159.\248\141\255]]\204\143p\250\161\166\251\195\169O|\158\163\195)\248L\211\224A\127\26\248\140\255\166T|\166\225\244\152\206\243\133S\127\248\188D\167:\224\179R\156\250\139\255\139]\243?\169\193\136\22\249\193\169/\243Wf6\191Q\a/\251\209\192\15>kzGa\14\a"\23V\251p\193zh\2048\238\229\138\220\187^\241$\211P\233\150\139\135\205c\159\142\202u\197g\154\6?+\255\233\212G\254o\201\132\207\177\1834\167\163\234+\139\211\178\230\27-\210\153\140\248L\195\233\150\178u`T\174y\232\216\206J\\\161\174\143\16\142o\179\15\139\155\136\222h\128cMa\243\27\205\175M\229\250\215\197\0210\24\2\246ri)\1509\2V\177\131\160\168\6\182\4>C\30\2242\194\210(\254\r\181\18\29l/\189\1832\171.\233\190\2268\245\211{+\179\156\156\142\232\220\162;\4[\184|\175\226\158\194\229\219\154\138\226<~Y4\21\139\21q\128c\152\229^\28\136\146\160\206\21|\140!\236E\17\a8\214z3?\194\233t6\23\251\\\148_\1\131a&{Y\224\245x\196\17p=C\249qj\v\196?\228\17.\194y>\221\17\155\177\5p\234\181\247V\22\167?\201\143\211\188)\20\224x\134u\222\242\127t\133\192\17\22r2\194{5)\20\224X^\137\249\209\157\189\159\199\242\2264\143\2\6K\200\155\\]\137\3Q6\159a\144\253ypjsn\30\239\172\204\252\b\1673x"\31N\179+`0\204a\31\253\21\158.G8\189\142W\179\227\212\230\202\209\1998\223;>\199\174\'0\217q\154U\1\139\184\152\247\152\142\169x\2\200\17p7\127\201\170AV\a\2\28/rSe\249\159\196\169\2250\3|\145\r\1676\179\249+{b~\132\138o\242\139\1728\205\162\128\193bx\139\193\nG6\218qz\154\197\28\204\130S[a\239\173\fNg\177)\27N\187+`\129\185|\196\220\158\2068:\2\190\207\206\238\165l3\196#d\3}\0306\239y\215o\179\140\fvS  d\128\183\t*\199g\154\6w\240\215n\26tw\160L\239\173,N?c\17\167\198\199\169\173\180\247V\22\167\23\242H7t\140\167\128\159\222[9\156\158b\128C\227\225\212\246\164\247V\28\167\179\2178>N;+`\129y|\200\156\158\151o{)/\227\141\206\165l\199\197\231\1759\135p\2\205\143\214\239\138\212@\212{\219\133\176\19\236\128#`\29\207R\163\158\215\129a\143\205\171r8=\192\229\156N\199\169\237I\239\173\236f\255\162\206\179\191i\nT\211{+\135\211/\24\224p\26Nm\15{oep:\135\199\211q:V\1\139\184\128}\204\156P|\182k\16b\185\134\221cqjS\253\221\200l\15g\232!uB\160\142+\249 J\180\201\1272K\rD\189\183\225R\229+BDm\140;!\182\132\170\142\128\219y\174]\131V\a\202\245\222\20K\221Pu\31\255d\27\135X\206*\174\165/\254k=\222\162\250\194i\129\185\183N\3\149\141uT\219\244\176\150\180\156\192\247\233Fm\209\222fO\219i$w\135;u\2467\169@\254\222[k\204\197\251\252\131\237\188\206\177\248z->\135\vc\252\25\22\179\130U,+\164\135\16\'Y\200\145\184\151=F\129\236so\2371\255\\/\233\231\186\188y\206hUk;u\140\166\138:\233Q\215H\166i\151\148G)F\21\200\214{k\141\185\227]\134\216\193.\254\155\136y\216\1459&\174\178Q=~\200j\190\195\220\140z\136\16\195R\246$J9\243\220\155S=q\237\176^\208O5\1448\185\169\2298\233m\213c\158~\172?\234\131D\174w\214c\204\163\20\221\231\222\194\150\127xF\187\181I\215\235\236\196\188zPp\136\213\196n7,X\162\135\181M\255I$L=\165\204\219\30\165\136R(\189\247\22\18b\154\191\31b\'\127\2315>N<\167\23\230?\215\237\216\249k|X\158\1992V\177\130\129&\255\149@s\132\211\253\fr&\198i3\254\2477\227\31\197\188\225\251i\189\174_\233:}\195C\204\243\233\241\144\182\233D\138\30-85\138J+\234\189\t%b~\128a\134\24f\191\247\152g\215c>\223\229G\252\128K\19z\24\f\'\184\140c@\216\136\255\239\0216\177\248\165vj\131\190\167\153\205\216T\19\243\236zL\211R\173\215+M=F\20\234\15\145\229\145\249\131\241\133\253\250\179\214iA\130L\181j\158\191\2035\149:J\253\249\186UO\233\163\216\218%B\129\145\165\198\243\204e+C\236\225\171X\198`\\\158\247~G\144\188\127L\227JVp\3\'\184\rg\4g\209\207\193\158\230y\153\250\160y\v\187\128\127\243U\227N\252u\139yf=\26\247\129\201\248\5\31\6Qrn\148\169\239\149\152r`\202\129\137^\255\aE\1434\255\205\152%U\0\0\0\0IEND\174B`\130'
-bp.fills,bp.icon,bp.iconBase,bp.iconConn,bp.logo={},nil,nil,nil,nil local 
-function surfaces()local bx,by={}pcall(function()local bz=bu:FindFirstChild
-'TopBarApp'local bA=bz and bz:FindFirstChild'TopBarApp'if not bA then return end
-local bB=bA:FindFirstChild'MenuIconHolder'local bC=bB and bB:FindFirstChild(
-'IconHitArea',true)if bC then bx[#bx+1]=bC by=bC:FindFirstChild'ScalingIcon'end
-local bD=bA:FindFirstChild'UnibarLeftFrame'local bE=bD and bD:FindFirstChild(
-'Unibar',true)for bF,bG in bE and bE:GetChildren()or{}do if bG:IsA'Frame'and bG:
-FindFirstChildOfClass'UICorner'and(bG.BackgroundTransparency<1 or bp.fills[bG]~=
-nil)then bx[#bx+1]=bG end end end)return bx,by end local function glassTop(bx,by
-)local bz={}for bA,bB in bx do bz[bB]=true if by>0 and bp.fills[bB]==nil then bp
-.fills[bB]=bB.BackgroundTransparency end local bC=bp.fills[bB]if bC then local
-bD=bC+(1-bC)*by pcall(function()if math.abs(bB.BackgroundTransparency-bD)>0.001
-then bB.BackgroundTransparency=bD end end)end end for bA,bB in bp.fills do if by
-<=0 or not bA.Parent then pcall(function()if bA.Parent then bA.
-BackgroundTransparency=bB end end)bp.fills[bA]=nil elseif not bz[bA]then bp.
-fills[bA]=nil end end end local function dropLogo()if bp.iconConn then bp.
-iconConn:Disconnect()bp.iconConn=nil end if bp.icon and bp.icon.Parent and bp.
-iconBase then pcall(function()bp.icon.TextTransparency=bp.iconBase end)end bp.
-icon,bp.iconBase=nil,nil if bp.logo then pcall(function()bp.logo:Destroy()end)bp
-.logo=nil end end local function logoAsset()if bp.asset then return bp.asset end
-if type(getcustomasset)~='function'or type(writefile)~='function'then return nil
-end local bx,by=pcall(function()if not isfolder'Aetheris'then makefolder
-'Aetheris'end if not isfile(bv)or readfile(bv)~=bw then writefile(bv,bw)end
-return getcustomasset(bv)end)if bx and type(by)=='string'and by~=''then bp.asset
-=by return by end return nil end local function showLogo(bx)local by=logoAsset()
-if not by or not bx or not bx:IsA'TextLabel'then dropLogo()return end if bp.icon
-~=bx then dropLogo()bp.icon,bp.iconBase=bx,bx.TextTransparency bp.iconConn=bx:
-GetPropertyChangedSignal'TextTransparency':Connect(function()if bx.
+bp.fills,bp.icon,bp.iconBase,bp.iconConn,bp.logo={},nil,nil,nil,nil
+local function surfaces()local bx,by={}pcall(function()local bz=bu:
+FindFirstChild'TopBarApp'local bA=bz and bz:FindFirstChild'TopBarApp'if not bA
+then return end local bB=bA:FindFirstChild'MenuIconHolder'local bC=bB and bB:
+FindFirstChild('IconHitArea',true)if bC then bx[#bx+1]=bC by=bC:FindFirstChild
+'ScalingIcon'end local bD=bA:FindFirstChild'UnibarLeftFrame'local bE=bD and bD:
+FindFirstChild('Unibar',true)for bF,bG in bE and bE:GetChildren()or{}do if bG:
+IsA'Frame'and bG:FindFirstChildOfClass'UICorner'and(bG.BackgroundTransparency<1
+or bp.fills[bG]~=nil)then bx[#bx+1]=bG end end end)return bx,by end
+local function glassTop(bx,by)local bz={}for bA,bB in bx do bz[bB]=true if by>0
+and bp.fills[bB]==nil then bp.fills[bB]=bB.BackgroundTransparency end local bC=
+bp.fills[bB]if bC then local bD=bC+(1-bC)*by pcall(function()if math.abs(bB.
+BackgroundTransparency-bD)>0.001 then bB.BackgroundTransparency=bD end end)end
+end for bA,bB in bp.fills do if by<=0 or not bA.Parent then pcall(function()if
+bA.Parent then bA.BackgroundTransparency=bB end end)bp.fills[bA]=nil elseif not
+bz[bA]then bp.fills[bA]=nil end end end local function dropLogo()if bp.iconConn
+then bp.iconConn:Disconnect()bp.iconConn=nil end if bp.icon and bp.icon.Parent
+and bp.iconBase then pcall(function()bp.icon.TextTransparency=bp.iconBase end)
+end bp.icon,bp.iconBase=nil,nil if bp.logo then pcall(function()bp.logo:Destroy(
+)end)bp.logo=nil end end local function logoAsset()if bp.asset then return bp.
+asset end if type(getcustomasset)~='function'or type(writefile)~='function'then
+return nil end local bx,by=pcall(function()if not isfolder'Aetheris'then
+makefolder'Aetheris'end if not isfile(bv)or readfile(bv)~=bw then writefile(bv,
+bw)end return getcustomasset(bv)end)if bx and type(by)=='string'and by~=''then
+bp.asset=by return by end return nil end local function showLogo(bx)local by=
+logoAsset()if not by or not bx or not bx:IsA'TextLabel'then dropLogo()return end
+if bp.icon~=bx then dropLogo()bp.icon,bp.iconBase=bx,bx.TextTransparency bp.
+iconConn=bx:GetPropertyChangedSignal'TextTransparency':Connect(function()if bx.
 TextTransparency~=1 then bx.TextTransparency=1 end end)bx.TextTransparency=1 end
 local bz=bx.Parent if not(bp.logo and bp.logo.Parent==bz)then if bp.logo then
 pcall(function()bp.logo:Destroy()end)end local bA=Instance.new'ImageLabel'bA.
@@ -29206,17 +29231,17 @@ GetService'TextService'local bz=Color3.fromRGB(255,96,96)local bA=Color3.new(0,0
 NumberSequenceKeypoint.new local bE=Enum.UserInputType.MouseWheel local bF=Enum.
 UserInputType.Touch local bG=Enum.UserInputType.MouseButton1 local function lerp
 (bH,bI,bJ)return bH+(bI-bH)*bJ end local function unit(bH)return math.clamp(bH,0
-,1)end local function quart(bH)bH=unit(bH)return 1-(1-bH)^4 end local function 
+,1)end local function quart(bH)bH=unit(bH)return 1-(1-bH)^4 end local function
 even(bH)return 2*math.ceil(bH/2)end local function str(bH)return bH~=nil and
 tostring(bH)or''end local function set(bH,bI,bJ)if math.abs(bH[bI]-bJ)>0.004
 then bH[bI]=bJ end end local function widthOf(bH,bI,bJ)if bH==''then return 0
 end local bK,bL=pcall(function()return by:GetTextSize(bH,bI,bJ,Vector2.new(4000,
-400)).X end)return bK and math.ceil(bL)or math.ceil(#bH*bI*0.55)end local 
-function heightOf(bH,bI,bJ,bK)local bL,bM=pcall(function()return by:GetTextSize(
-bH,bI,bJ,Vector2.new(bK,4000)).Y end)return bL and math.ceil(bM)or bI+3 end
-local function escape(bH)return(bH:gsub('&','&amp;'):gsub('<','&lt;'):gsub('>',
-'&gt;'))end local function fluent(bH,bI)if _G._ae_lazyFluent and bI then pcall(
-_G._ae_lazyFluent,bH,bI)end end local function thumbnail(bH,bI)if _G.
+400)).X end)return bK and math.ceil(bL)or math.ceil(#bH*bI*0.55)end
+local function heightOf(bH,bI,bJ,bK)local bL,bM=pcall(function()return by:
+GetTextSize(bH,bI,bJ,Vector2.new(bK,4000)).Y end)return bL and math.ceil(bM)or
+bI+3 end local function escape(bH)return(bH:gsub('&','&amp;'):gsub('<','&lt;'):
+gsub('>','&gt;'))end local function fluent(bH,bI)if _G._ae_lazyFluent and bI
+then pcall(_G._ae_lazyFluent,bH,bI)end end local function thumbnail(bH,bI)if _G.
 _ae_setThumb and bI then pcall(_G._ae_setThumb,bH,bI,'AvatarHeadShot',150)end
 end local bH={phase='off',a=0,rows={},rowBy={},m={},open=false,p=0,doneK=0,glowK
 =0,faceA=1,bound=false,w={x=120,v=0,g=120},h={x=36,v=0,g=36},y={x=10,v=0,g=10},
@@ -29726,15 +29751,15 @@ notifEnabled==false or type(bx)~='table'or#bx==0 or not _G._ae_lazyFluent then
 return nil end if bw and bw.alive then bw:close()end local by={n=#bx,rows={},
 lastMark=os.clock(),finished=false,timedOut=false}for bz,bA in bx do local bB=
 tostring(bA)local bC,bD=bB:match'^%s*(%S+)%s*(.-)%s*$'by.rows[bz]={key=bz,icon=
-'code',name=bC or bB,args=bD or'',cmd=bB}end local bz=by.n>2 local bA local 
-function view()local bB,bC={},{}for bD,bE in by.rows do if bE.status=='dismiss'
-then bC[#bC+1]=bE else bB[#bB+1]=bE end end local bD=#bC>0 local bE=#bB==0 local
-bF=bE and bC or bB local bG,bH={},{}for bI=1,math.min(2,#bF)do bG[bI],bH[bI]=bF[
-bI].cmd,bF[bI].name end local bI if not bz then if bE then bI=bC[1].detail
-elseif bD then bI=bC[1].detail or("Couldn't run "..bC[1].name)end end local bJ=
-'bars'if by.finished then bJ=bD and'dismiss'or'check'elseif by.timedOut then bJ=
-bD and'dismiss'or nil end return{icon='code',lead=bE and"Couldn't run"or(by.
-timedOut and'Still running'or'Autoexecuted'),title=table.concat(bG,', '),
+'code',name=bC or bB,args=bD or'',cmd=bB}end local bz=by.n>2 local bA
+local function view()local bB,bC={},{}for bD,bE in by.rows do if bE.status==
+'dismiss'then bC[#bC+1]=bE else bB[#bB+1]=bE end end local bD=#bC>0 local bE=#bB
+==0 local bF=bE and bC or bB local bG,bH={},{}for bI=1,math.min(2,#bF)do bG[bI],
+bH[bI]=bF[bI].cmd,bF[bI].name end local bI if not bz then if bE then bI=bC[1].
+detail elseif bD then bI=bC[1].detail or("Couldn't run "..bC[1].name)end end
+local bJ='bars'if by.finished then bJ=bD and'dismiss'or'check'elseif by.timedOut
+then bJ=bD and'dismiss'or nil end return{icon='code',lead=bE and"Couldn't run"or
+(by.timedOut and'Still running'or'Autoexecuted'),title=table.concat(bG,', '),
 titleShort=table.concat(bH,', '),right=bz and('+'..(by.n-#bG))or nil,sub=bI,
 subTint=not bz and bf or nil,hint=bz,status=bJ,count=bD and(#bC..' failed')or(by
 .n..(by.n==1 and' command'or' commands')),countTint=bD and bf or nil,rows=bz and
@@ -29743,58 +29768,58 @@ local function mark(bC,bD,bE)local bF=by.rows[bC]if not bF or not bA.alive then
 return end bF.status=bD and'check'or'dismiss'bF.detail=not bD and bE or nil by.
 lastMark=os.clock()if by.timedOut and not by.finished then by.timedOut=false bA:
 setHold(nil)end if bD then bA:bump(44,8)else bA:bump(0,0)end bA:set(view())if
-not bD and by.finished and _G._ae_haptic then _G._ae_haptic'error'end end local 
-function run(bC,bD)local bE local bF=coroutine.running()local bG=bb.notify local
-bH=true local function capture(bI,bJ,bK,...)if not bH or coroutine.running()~=bF
-or(type(bK)=='table'and bK.force==true)then bG(bI,bJ,bK,...)return end if bE
-then return end local bL=(tostring(bI or'')..' '..tostring(bJ or'')):lower()if
-failed(bL)then bE=tostring(bJ or bI)elseif bu[_G._aeRunningCmd]then bG(bI,bJ,bK,
-...)end end bb.notify=capture local bI=quietThreads()bI[bF]=true local bJ,bK=
-pcall(_G._ae_autoexecRun or _G._ae_execCmd,bD,false)bI[bF]=nil bH=false if bb.
-notify==capture then bb.notify=bG end if bJ and bK==nil then bE=bE or
-'Unknown command'end if not bJ then bE=bE or tostring(bK)end local bL=bJ and bK
-==true and not bE if bA.alive then mark(bC,bL,bE)elseif not bL and bb.notify
-then pcall(bb.notify,"Couldn't run "..tostring(bD),bE or'Autoexec')end end local 
-function finish()if by.finished or not bA.alive then return end by.finished=true
-by.timedOut=false if bB then bB()bB=nil end local bC=view()bA:set(bC)bA:setHold(
-holdFor())if _G._ae_haptic then _G._ae_haptic(bC.status=='dismiss'and'error'or
-'success')end end bA=aa.open('autoexec',{live=true,tap=not bz and function()bA:
-close()end or nil,closed=function()if bB then bB()bB=nil end end})bw=bA bA:set(
-view())bB=aa.onStep(function()if by.timedOut or by.finished or not bA.alive then
-return end if os.clock()-by.lastMark>bv then by.timedOut=true bA:set(view())bA:
-setHold(holdFor())end end)aa.ping()return{run=run,finish=finish}end _G.
-_ae_islandAutoexec=show aa.onStop(function()if _G._ae_islandAutoexec==show then
-_G._ae_islandAutoexec=nil end end)end end function a.bI():typeof(__modImpl())
-local aa=a.cache.bI if not aa then aa={c=__modImpl()}a.cache.bI=aa end return aa
-.c end end do local function __modImpl()return function(aa,a9)local bb,bf,bp,bt,
-bu=a9.isl,a9.conns,a9.spring,a9.ease,a9._aeL local bv=a9.createInstance local bw
-,bx=a9.SUBTLE,a9.WHITE local by=game:GetService'UserInputService'local bz=game:
-GetService'TextService'local bA=Color3.fromRGB(255,96,96)local bB,bC=Enum.Font.
-GothamBold,Enum.Font.GothamMedium local bD,bE=Enum.UserInputType.Touch,Enum.
-UserInputType.MouseButton1 local bF={friend=true,texturebp=true,wear=true,
-equiptools=true,pathfind=true,walkto=true,disablebinds=true,hide=true,mute=true,
-vcbooster=true,loopdelete=true,chatmute=true}local bG={antikick=true,antifling=
-true,antiafk=true,antisit=true,disablesit=true,muteallvc=true,nilchar=true,char=
-true,freeze=true,timestop=true}local bH={ICON=18,NEAR=21,FOCUS=26,GAP=11,PAD=15,
-MAXICONS=6,REST=40,TALL=58,ROWY=21,DEAD=0.18,HOLD=0.9,LABEL=1.4,MAXROW=336,
-PRESSMAX=5,slots={},byName={},queue={},failed={},acc=1,sc={x=0,v=0,g=0},more={x=
-0,v=0,g=0},fill=0,lineK=0,lastMx=-999,tapUntil=0,lastFlush=-9,lastFrame=-9,moreN
-=0}local function unit(bI)return math.clamp(bI,0,1)end local function vertical()
-return bb.dock=='left'end local function along(bI)return vertical()and bI.Y or
-bI.X end local function cap(bI)return bI:sub(1,1):upper()..bI:sub(2)end local 
-function escape(bI)return(bI:gsub('&','&amp;'):gsub('<','&lt;'):gsub('>','&gt;')
-)end local function widthOf(bI,bJ,bK)if bI==''then return 0 end local bL,bM=
-pcall(function()return bz:GetTextSize(bI,bJ,bK,Vector2.new(4000,400)).X end)
-return bL and math.ceil(bM)or math.ceil(#bI*bJ*0.55)end local function heightOf(
-bI,bJ,bK,bL)local bM,bN=pcall(function()return bz:GetTextSize(bI,bJ,bK,Vector2.
-new(bL,4000)).Y end)return bM and math.ceil(bN)or bJ+3 end local function near(
-bI,bJ,bK)if math.abs(bI[bJ]-bK)>0.004 then bI[bJ]=bK end end local function 
-haptic(bI)if _G._ae_haptic then pcall(_G._ae_haptic,bI)end end local function 
-label(bI,bJ,bK,bL)local bM=bb.label(bI,bJ,bK,bL,0,0,0,0)bM.TextTruncate=Enum.
-TextTruncate.None return bM end local function quietThreads()local bI=_G.
-_ae_quietThreads if type(bI)~='table'then bI=setmetatable({},{__mode='k'})_G.
-_ae_quietThreads=bI end return bI end function bH.enabled()return _G.
-_ae_islandToggles~=false end function bH.touchOnly()return by.MouseEnabled==
+not bD and by.finished and _G._ae_haptic then _G._ae_haptic'error'end end
+local function run(bC,bD)local bE local bF=coroutine.running()local bG=bb.notify
+local bH=true local function capture(bI,bJ,bK,...)if not bH or coroutine.
+running()~=bF or(type(bK)=='table'and bK.force==true)then bG(bI,bJ,bK,...)return
+end if bE then return end local bL=(tostring(bI or'')..' '..tostring(bJ or'')):
+lower()if failed(bL)then bE=tostring(bJ or bI)elseif bu[_G._aeRunningCmd]then
+bG(bI,bJ,bK,...)end end bb.notify=capture local bI=quietThreads()bI[bF]=true
+local bJ,bK=pcall(_G._ae_autoexecRun or _G._ae_execCmd,bD,false)bI[bF]=nil bH=
+false if bb.notify==capture then bb.notify=bG end if bJ and bK==nil then bE=bE
+or'Unknown command'end if not bJ then bE=bE or tostring(bK)end local bL=bJ and
+bK==true and not bE if bA.alive then mark(bC,bL,bE)elseif not bL and bb.notify
+then pcall(bb.notify,"Couldn't run "..tostring(bD),bE or'Autoexec')end end
+local function finish()if by.finished or not bA.alive then return end by.
+finished=true by.timedOut=false if bB then bB()bB=nil end local bC=view()bA:set(
+bC)bA:setHold(holdFor())if _G._ae_haptic then _G._ae_haptic(bC.status=='dismiss'
+and'error'or'success')end end bA=aa.open('autoexec',{live=true,tap=not bz and
+function()bA:close()end or nil,closed=function()if bB then bB()bB=nil end end})
+bw=bA bA:set(view())bB=aa.onStep(function()if by.timedOut or by.finished or not
+bA.alive then return end if os.clock()-by.lastMark>bv then by.timedOut=true bA:
+set(view())bA:setHold(holdFor())end end)aa.ping()return{run=run,finish=finish}
+end _G._ae_islandAutoexec=show aa.onStop(function()if _G._ae_islandAutoexec==
+show then _G._ae_islandAutoexec=nil end end)end end function a.bI():typeof(
+__modImpl())local aa=a.cache.bI if not aa then aa={c=__modImpl()}a.cache.bI=aa
+end return aa.c end end do local function __modImpl()return function(aa,a9)local
+bb,bf,bp,bt,bu=a9.isl,a9.conns,a9.spring,a9.ease,a9._aeL local bv=a9.
+createInstance local bw,bx=a9.SUBTLE,a9.WHITE local by=game:GetService
+'UserInputService'local bz=game:GetService'TextService'local bA=Color3.fromRGB(
+255,96,96)local bB,bC=Enum.Font.GothamBold,Enum.Font.GothamMedium local bD,bE=
+Enum.UserInputType.Touch,Enum.UserInputType.MouseButton1 local bF={friend=true,
+texturebp=true,wear=true,equiptools=true,pathfind=true,walkto=true,disablebinds=
+true,hide=true,mute=true,vcbooster=true,loopdelete=true,chatmute=true}local bG={
+antikick=true,antifling=true,antiafk=true,antisit=true,disablesit=true,muteallvc
+=true,nilchar=true,char=true,freeze=true,timestop=true}local bH={ICON=18,NEAR=21
+,FOCUS=26,GAP=11,PAD=15,MAXICONS=6,REST=40,TALL=58,ROWY=21,DEAD=0.18,HOLD=0.9,
+LABEL=1.4,MAXROW=336,PRESSMAX=5,slots={},byName={},queue={},failed={},acc=1,sc={
+x=0,v=0,g=0},more={x=0,v=0,g=0},fill=0,lineK=0,lastMx=-999,tapUntil=0,lastFlush=
+-9,lastFrame=-9,moreN=0}local function unit(bI)return math.clamp(bI,0,1)end
+local function vertical()return bb.dock=='left'end local function along(bI)
+return vertical()and bI.Y or bI.X end local function cap(bI)return bI:sub(1,1):
+upper()..bI:sub(2)end local function escape(bI)return(bI:gsub('&','&amp;'):gsub(
+'<','&lt;'):gsub('>','&gt;'))end local function widthOf(bI,bJ,bK)if bI==''then
+return 0 end local bL,bM=pcall(function()return bz:GetTextSize(bI,bJ,bK,Vector2.
+new(4000,400)).X end)return bL and math.ceil(bM)or math.ceil(#bI*bJ*0.55)end
+local function heightOf(bI,bJ,bK,bL)local bM,bN=pcall(function()return bz:
+GetTextSize(bI,bJ,bK,Vector2.new(bL,4000)).Y end)return bM and math.ceil(bN)or
+bJ+3 end local function near(bI,bJ,bK)if math.abs(bI[bJ]-bK)>0.004 then bI[bJ]=
+bK end end local function haptic(bI)if _G._ae_haptic then pcall(_G._ae_haptic,bI
+)end end local function label(bI,bJ,bK,bL)local bM=bb.label(bI,bJ,bK,bL,0,0,0,0)
+bM.TextTruncate=Enum.TextTruncate.None return bM end local function quietThreads
+()local bI=_G._ae_quietThreads if type(bI)~='table'then bI=setmetatable({},{
+__mode='k'})_G._ae_quietThreads=bI end return bI end function bH.enabled()return
+_G._ae_islandToggles~=false end function bH.touchOnly()return by.MouseEnabled==
 false end function bH.visible()if not(bH.h and bH.h.alive)or aa.isHidden(bH.h)
 then return false end local bI=aa.current()return bI==bH.h or bI==nil end
 function bH.read()local bI=_G._ae_profileRuntime if type(bI)~='table'or type(bI.
@@ -29803,8 +29828,8 @@ or type(bK)~='table'then return{}end local bL={}for bM,bN in bK do local bO,bP=
 tostring(bN):match'^%s*(%S+)%s*(.-)%s*$'if bO and not bF[bO]then bL[#bL+1]={name
 =bO,args=bP or''}end end return bL end function bH.live()local bI={}for bJ,bK in
 bH.slots do if not bK.leaving then bI[#bI+1]=bK end end return bI end function
-bH.say(bI,bJ,bK)bH.msg={text=bI,color=bJ,till=os.clock()+(bK or 1.4)}end local 
-function iconOf(bI)return _G._ae_cmdIcon and _G._ae_cmdIcon(bI)or nil end
+bH.say(bI,bJ,bK)bH.msg={text=bI,color=bJ,till=os.clock()+(bK or 1.4)}end
+local function iconOf(bI)return _G._ae_cmdIcon and _G._ae_cmdIcon(bI)or nil end
 function bH.iconFor(bI)local bJ=iconOf(bI.name)local bK=bJ~=nil and _G.
 _ae_lazyFluent~=nil if bK and _G._ae_fluentIcon and _G._ae_fluentIcon(bJ)==''
 then bK=false end bI.icon.Visible=bK bI.mono.Visible=not bK if bK and bI.
@@ -30213,7 +30238,7 @@ bb,bf,bp=a9._aeL,a9.isl,a9.conns local bt=game:GetService'UserInputService'local
 bu=game:GetService'Players'local bv=Enum.UserInputType.Touch local bw=3.5 local
 bx=0.6 local by=0.1 local bz=6 local bA=3 local bB={readAt=0,shows=0,learned=
 false}local function humanoid()local bC=bb.lp or bu.LocalPlayer local bD=bC and
-bC.Character return bD and bD:FindFirstChildOfClass'Humanoid'end local function 
+bC.Character return bD and bD:FindFirstChildOfClass'Humanoid'end local function
 loops()return _G._ae_csRef end local function freecam()local bC=_G._aeFC return
 type(bC)=='table'and bC.fcRunning==true end local bC={flyspeed={label=
 'Fly Speed',icon='flash',min=1,max=20,step=1,missing='Unavailable',get=function(
@@ -30241,15 +30266,15 @@ function(bC)workspace.Gravity=bC end},hipheight={label='Hip Height',icon=
 'resize',min=-2,max=20,step=0.5,missing='No character',get=function()local bC=
 humanoid()return bC and bC.HipHeight end,set=function(bC)local bD=humanoid()if
 bD then bD.HipHeight=bC end end}}local function read(bD)local bE,bF=pcall(bD.get
-)bF=bE and tonumber(bF)or nil if bF~=bF then return nil end return bF end local 
-function format(bD,bE)if bD==0 then bD=0 end local bF=string.format(bE<1 and
-'%.1f'or'%.0f',bD)if math.abs((tonumber(bF)or bD)-bD)>0.005 then bF=(string.
-format('%.2f',bD):gsub('0+$',''):gsub('%.$',''))end return bF end local function 
+)bF=bE and tonumber(bF)or nil if bF~=bF then return nil end return bF end
+local function format(bD,bE)if bD==0 then bD=0 end local bF=string.format(bE<1
+and'%.1f'or'%.0f',bD)if math.abs((tonumber(bF)or bD)-bD)>0.005 then bF=(string.
+format('%.2f',bD):gsub('0+$',''):gsub('%.$',''))end return bF end local function
 nextStep(bD,bE,bF)local bG=bD/bF local bH=math.round(bG)if math.abs(bG-bH)<0.01
 then return(bH+bE)*bF end return(bE>0 and math.ceil(bG)or math.floor(bG))*bF end
 local function limits(bD)if bD.limits then local bE,bF,bG,bH=pcall(bD.limits)if
-bE then return bF,bG,bH end end return bD.min,bD.max,bD.step end local function 
-widen(bD)bB.lo,bB.hi=math.min(bB.lo,bD),math.max(bB.hi,bD)end local function 
+bE then return bF,bG,bH end end return bD.min,bD.max,bD.step end local function
+widen(bD)bB.lo,bB.hi=math.min(bB.lo,bD),math.max(bB.hi,bD)end local function
 view()local bD=bB.def local bE=bB.cur if bE then widen(bE)bB.k=bB.hi>bB.lo and(
 bE-bB.lo)/(bB.hi-bB.lo)or 0 else bB.k=0 end local bF if bB.name=='fov'and
 freecam()then bF='Freecam controls the camera right now'elseif bB.hint and not
@@ -30258,13 +30283,13 @@ bB.learned then bF=bt.MouseEnabled==false and'Drag to adjust'or
 bB.step)or bD.missing,sub=bF,meter={k=bB.k}}end local function refresh()local bD
 =bB.h if not bD or not bD.alive then return end local bE=read(bB.def)local bF=bB
 .name=='fov'and freecam()if bE==bB.cur and bF==bB.locked and not bB.force then
-return end bB.cur,bB.locked,bB.force=bE,bF,false bD:set(view())end local 
-function flush()if not bB.dirty then return end bB.dirty=false local bD=bB.def
-if not bD then return end local bE=read(bD)local bF=_G._ae_profileRuntime if not
-bE or type(bF)~='table'or bF.muted then return end if bF.bypass and bF.bypass.
-gravity then return end pcall(function()if bF:getInverse'gravity'then bF:set(
-'gravity',format(bE,bD.step))end end)end local function apply(bD,bE)local bF,bG=
-bB.h,bB.def if not bF or not bF.alive or not bG then return end if bB.name==
+return end bB.cur,bB.locked,bB.force=bE,bF,false bD:set(view())end
+local function flush()if not bB.dirty then return end bB.dirty=false local bD=bB
+.def if not bD then return end local bE=read(bD)local bF=_G._ae_profileRuntime
+if not bE or type(bF)~='table'or bF.muted then return end if bF.bypass and bF.
+bypass.gravity then return end pcall(function()if bF:getInverse'gravity'then bF:
+set('gravity',format(bE,bD.step))end end)end local function apply(bD,bE)local bF
+,bG=bB.h,bB.def if not bF or not bF.alive or not bG then return end if bB.name==
 'fov'and freecam()then bF:bump(-14,0)refresh()return end local bH=read(bG)if not
 bH then refresh()return end widen(bH)local bI=math.clamp(bD,bB.lo,bB.hi)if math.
 abs(bI-bH)<0.001 then bF:bump(bE*14,0)return end pcall(bG.set,bI)bB.changedAt=os
@@ -30326,7 +30351,7 @@ kind..'\0'..(bp.source or'')local bv=bf.gates[bu]if not bv then if bf.gateCount
 >=bf.GATES then prune(bt)end bv={n=0,lastHit=-99,cardAt=-99}bf.gates[bu]=bv bf.
 gateCount+=1 end if bt-bv.lastHit>bf.WINDOW then bv.n=0 end bv.n+=1 bv.lastHit,
 bv.rec=bt,bp if bv.h and bv.h.alive then refresh(bv,bt)elseif bt-bv.cardAt>=bf.
-WINDOW and not bv.wants then bv.wants=bt bf.queued=true end end local function 
+WINDOW and not bv.wants then bv.wants=bt bf.queued=true end end local function
 drainQueue(bp)local bt for bu,bv in bf.gates do if bv.wants then if bp-bv.wants>
 bf.STALE then bv.wants=nil elseif not bt or bv.wants<bt.wants then bt=bv end end
 end bf.queued=bt~=nil if bt and not(bf.live and bf.live.h and bf.live.h.alive)
@@ -30361,7 +30386,7 @@ bu and bv==true end local function same(bp,bt)if bp==nil or bt==nil then return
 false end if bp==bt then return true end local bu=_G._ae_sameInst if type(bu)~=
 'function'then return false end local bv,bw=pcall(bu,bp,bt)return bv and bw==
 true end local function randName()local bp=table.create(14)for bt=1,14 do bp[bt]
-=string.char(math.random(97,122))end return table.concat(bp)end local function 
+=string.char(math.random(97,122))end return table.concat(bp)end local function
 haptic(bp)if _G._ae_haptic then pcall(_G._ae_haptic,bp)end end function bf.
 makeSource()local function ref(bp)local bt=_G._ae_cloneref if type(bt)==
 'function'then local bu,bv=pcall(bt,bp)if bu and bv then return bv end end
@@ -30460,8 +30485,8 @@ call(bf.vci,'IsPublishPaused')local by,bz if bu then by,bz=call(bf.vci,
 false bf.legacyHung=false bf.pausedOk=bw and type(bx)=='boolean'if bu then bf.
 partOk=by end if bf.pausedOk then bf.setPaused(bx,bf.now())end if bu and by then
 bf.applyParticipants(bf.parseParticipants(bz))end bf.legacyOk=bf.pausedOk or bf.
-partOk==true end)end function bf.onActivity(bt,bu)local bv,bw=bf.lpId if type(bt
-)=='table'then bv=tonumber(bt.userId or bt.UserId)or bv bw=bt.isActive if bw==
+partOk==true end)end function bf.onActivity(bt,bu)local bv,bw=(bf.lpId)if type(
+bt)=='table'then bv=tonumber(bt.userId or bt.UserId)or bv bw=bt.isActive if bw==
 nil then bw=bt.isSignalActive end if bw==nil then bw=bt.active end elseif type(
 bt)=='boolean'then bw=bt elseif type(bt)=='number'and type(bu)=='boolean'then bv
 ,bw=bt,bu end if type(bw)~='boolean'then return end bf.signal(bv,bw)end function
@@ -30698,10 +30723,10 @@ LeftBracket='[',RightBracket=']',Backquote='`'}local bJ={LeftMeta=true,RightMeta
 LeftControl=true,RightControl=true,LeftAlt=true,RightAlt=true,LeftMeta=true,
 RightMeta=true,LeftSuper=true,RightSuper=true}local function widthOf(bL,bM,bN)if
 bL==''then return 0 end local bO,bP=pcall(function()return bx:GetTextSize(bL,bM,
-bN,Vector2.new(600,60)).X end)return bO and math.ceil(bP)or#bL*bM end local 
-function track(bL,bM,bN)bL.items[#bL.items+1]={o=bM,prop=bN,base=bM[bN]}return
-bM end local function frame(bL,bM)bM.Parent=bL bM.BorderSizePixel=0 if bM.
-BackgroundTransparency==nil then bM.BackgroundTransparency=1 end local bN=bf(
+bN,Vector2.new(600,60)).X end)return bO and math.ceil(bP)or#bL*bM end
+local function track(bL,bM,bN)bL.items[#bL.items+1]={o=bM,prop=bN,base=bM[bN]}
+return bM end local function frame(bL,bM)bM.Parent=bL bM.BorderSizePixel=0 if bM
+.BackgroundTransparency==nil then bM.BackgroundTransparency=1 end local bN=bf(
 'Frame',bM)bN:SetAttribute('NvNoTone',true)return bN end local function text(bL,
 bM,bN,bO,bP,bQ,bR,bS,bT,bU,bV)return track(bL,bf('TextLabel',{Parent=bM,
 BackgroundTransparency=1,Font=bO,TextSize=bP,TextColor3=bQ,Text=bN,Position=
@@ -30734,7 +30759,7 @@ BackgroundTransparency=1,Font=by,TextSize=15,TextColor3=bu,Text=bI[bN]or bN,Size
 =UDim2.fromScale(1,1),ZIndex=11}),'TextTransparency')end return{base=bS,face=bT,
 rim=bU,w=bR,press={x=0,v=0,g=0},y=-1}end local function capStep(bL,bM)bp(bL.
 press,bM,34,0.6)local bN=math.floor(math.clamp(bL.press.x,0,1.2)*3+0.5)if bN~=bL
-.y then bL.y=bN bL.face.Position=UDim2.fromOffset(0,bN)end end local function 
+.y then bL.y=bN bL.face.Position=UDim2.fromOffset(0,bN)end end local function
 plus(bL,bM,bN,bO)text(bL,bM,'+',bz,15,bv,bN,bO,18,bB-4,Enum.TextXAlignment.
 Center)end function bH.option(bL,bM,bN,bO)local bP=bf('TextButton',{Parent=bL.f,
 Name='Option',Text='',AutoButtonColor=false,BackgroundColor3=bu,
@@ -30884,11 +30909,11 @@ GothamBold,Enum.Font.GothamMedium local bu=Color3.new(1,1,1)local bv=Color3.
 fromRGB(168,162,180)Color3.fromRGB(212,207,220)local bw={Color3.fromRGB(245,197,
 66),Color3.fromRGB(205,210,220),Color3.fromRGB(214,142,82)}local bx={key=Color3.
 fromRGB(245,197,66),open=Color3.fromRGB(72,214,140),verified=Color3.fromRGB(64,
-186,255)}local by,bz,bA=330,14,176 local bB,bC,bD=bA+12,64,50 local function 
+186,255)}local by,bz,bA=330,14,176 local bB,bC,bD=bA+12,64,50 local function
 heightFor(bE)local bF=(bE>1 and bB+bC+14 or bA+14)+19 return bF+19+bz,bF end
 local bE={h=nil,open=false,mid=1,list={},total=0,name='this game',armed=false,ui
-=nil,swap=1}local function unit(bF)return math.clamp(bF,0,1)end local function 
-approach(bF,bG,bH,bI)return bF+(bG-bF)*(1-math.exp(-bH*bI))end local function 
+=nil,swap=1}local function unit(bF)return math.clamp(bF,0,1)end local function
+approach(bF,bG,bH,bI)return bF+(bG-bF)*(1-math.exp(-bH*bI))end local function
 round(bF,bG)bb('UICorner',{Parent=bF,CornerRadius=bG and UDim.new(0,bG)or UDim.
 new(1,0)})end local function text(bF,bG,bH,bI,bJ,bK)local bM=bb('TextLabel',{
 Parent=bF,BackgroundTransparency=1,BorderSizePixel=0,Font=bH,TextSize=bI,
@@ -30907,14 +30932,14 @@ end return bI end local function glass(bF,bG,bH,bI,bJ)local bK=bf.glass(bF,bG,
 math.floor(bI/2),12)bK.AnchorPoint=Vector2.new(0.5,0.5)bK.Size=UDim2.fromOffset(
 bH,bI)bK.Activated:Connect(bJ)if _G._ae_pressable then pcall(_G._ae_pressable,bK
 ,0.94)end return bK end local function artFor(bF)if bF._art then return bF._art
-end return'rbxthumb://type=Asset&id='..game.PlaceId..'&w=768&h=432'end local 
-function current()return bE.list[bE.mid]end local function lerp(bF,bG,bH)return
-bF+(bG-bF)*bH end local function colorOf(bF)return bw[bF]or bw[3]end local bF
-local function finish()if bE.h and bE.h.alive then bE.h:close()end end local 
-function pick(bG)if bG==bE.mid or not bE.list[bG]then return end bE.mid=bG bE.
-armed=false bF(true)end local function build(bG)if bE.ui and bE.ui.root.Parent
-then return bE.ui end local bH={}bH.root=bb('CanvasGroup',{Parent=bG,Name=
-'Cover',BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),
+end return'rbxthumb://type=Asset&id='..game.PlaceId..'&w=768&h=432'end
+local function current()return bE.list[bE.mid]end local function lerp(bF,bG,bH)
+return bF+(bG-bF)*bH end local function colorOf(bF)return bw[bF]or bw[3]end
+local bF local function finish()if bE.h and bE.h.alive then bE.h:close()end end
+local function pick(bG)if bG==bE.mid or not bE.list[bG]then return end bE.mid=bG
+bE.armed=false bF(true)end local function build(bG)if bE.ui and bE.ui.root.
+Parent then return bE.ui end local bH={}bH.root=bb('CanvasGroup',{Parent=bG,Name
+='Cover',BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),
 GroupTransparency=1,ZIndex=11})bH.root:SetAttribute('NvFxSkip',true)round(bH.
 root,32)bH.cover=bb('Frame',{Parent=bH.root,Size=UDim2.new(1,0,0,bA),
 BackgroundTransparency=1,BorderSizePixel=0,ZIndex=12})bH.arts={}for bI=1,2 do
@@ -31005,20 +31030,20 @@ bE.swap==1 and 2 or 1 local bU,bV=bH.arts[bE.swap],bH.arts[bE.swap==1 and 2 or 1
 ]bU.Image=artFor(bI)bU.ZIndex,bV.ZIndex=14,13 bE.fadeIn,bE.fadeOut,bE.slide=bU,
 bV,1 end end local bG local function collapse()if not(bE.h and bE.h.alive)then
 return end bE.open,bE.armed=false,false bE.h:set{icon='trophy',tint=bw[1],title=
-'Suggested scripts',sub='Tap to open them again'}bE.h:setHold(8)end local 
-function expand()if not(bE.h and bE.h.alive)then return end bE.open,bE.armed,bE.
-openedAt=true,false,os.clock()if bG then bG:Disconnect()end bG=game:GetService
-'UserInputService'.InputBegan:Connect(function(bH)if not bE.open or os.clock()-(
-bE.openedAt or 0)<1.5 then return end local bI=bH.UserInputType if bI~=Enum.
-UserInputType.MouseButton1 and bI~=Enum.UserInputType.Touch then return end task
-.defer(function()if bE.open and not aa.pointerOver(4)then collapse()end end)end)
-build(bE.h.stage)bF(true)bE.h:setHold(nil)bE.h:set{stage={w=by,h=bE.H,radius=32}
-}end local function tap()if aa.sinceShown()<0.3 then return end if not bE.open
-then expand()end end local function frame(bH,bI,bJ)local bK=bE.ui if not bK then
-return end local bM=bE.H or heightFor(#bE.list)local bN=bE.open and unit((bH-180
-)/(by-180))*unit((bI-80)/(bM-80))or 0 bK.root.GroupTransparency=1-bN*bN if not
-bE.open then return end if bE.fadeIn then bE.fadeIn.ImageTransparency=approach(
-bE.fadeIn.ImageTransparency,0,10,bJ)end if bE.fadeOut then bE.fadeOut.
+'Suggested scripts',sub='Tap to open them again'}bE.h:setHold(8)end
+local function expand()if not(bE.h and bE.h.alive)then return end bE.open,bE.
+armed,bE.openedAt=true,false,os.clock()if bG then bG:Disconnect()end bG=game:
+GetService'UserInputService'.InputBegan:Connect(function(bH)if not bE.open or os
+.clock()-(bE.openedAt or 0)<1.5 then return end local bI=bH.UserInputType if bI
+~=Enum.UserInputType.MouseButton1 and bI~=Enum.UserInputType.Touch then return
+end task.defer(function()if bE.open and not aa.pointerOver(4)then collapse()end
+end)end)build(bE.h.stage)bF(true)bE.h:setHold(nil)bE.h:set{stage={w=by,h=bE.H,
+radius=32}}end local function tap()if aa.sinceShown()<0.3 then return end if not
+bE.open then expand()end end local function frame(bH,bI,bJ)local bK=bE.ui if not
+bK then return end local bM=bE.H or heightFor(#bE.list)local bN=bE.open and
+unit((bH-180)/(by-180))*unit((bI-80)/(bM-80))or 0 bK.root.GroupTransparency=1-bN
+*bN if not bE.open then return end if bE.fadeIn then bE.fadeIn.ImageTransparency
+=approach(bE.fadeIn.ImageTransparency,0,10,bJ)end if bE.fadeOut then bE.fadeOut.
 ImageTransparency=approach(bE.fadeOut.ImageTransparency,1,10,bJ)end bE.slide=
 approach(bE.slide or 0,0,12,bJ)bK.title.Position=UDim2.new(0.5,bE.slide*10,0,bA-
 44)bK.title.TextTransparency=bE.slide for bO,bP in bK.thumbs do bP.on=approach(
@@ -31627,26 +31652,27 @@ bb,bf,bp,bt,bu,bv=a9.isl,a9.spring,a9.ease,a9.createInstance,a9.Q,a9.an local bw
 bD,bE=40,8,88,40,10 local bF=bb.sg local bG={wasLeft=false,DWELL=2.4,k=0,bubbles
 ={},mid={x=120,v=0,g=bC},off={x=0,v=0,g=0},active={},artSign=1,waveA=0,wave={},
 cx=0}local function new(bH,bI,bJ)bJ=bJ or{}bJ.Parent=bI return bt(bH,bJ)end
-local function plain(bH)bH:SetAttribute('NvNoTone',true)return bH end local 
-function unit(bH)return math.clamp(bH,0,1)end local bH,bI=Vector2.new(0.5,0),
-Vector2.new(0,0.5)function bG.anchor(bJ)local bK=bb.dock=='left'and bI or bH if
-bJ.AnchorPoint~=bK then bJ.AnchorPoint=bK end end local function long(bJ)return
-bb.dock=='left'and bJ.Size.Y.Offset or bJ.Size.X.Offset end local function along
-(bJ)return bb.dock=='left'and bJ.Position.Y.Offset or bJ.Position.X.Offset end
-local function shell(bJ,bK,bM)local bN=plain(new('TextButton',bJ,{Name=bK,Text=
-'',AutoButtonColor=false,AnchorPoint=Vector2.new(0.5,0),BackgroundColor3=Color3.
-new(0,0,0),BackgroundTransparency=1,BorderSizePixel=0,Visible=false,ZIndex=bM}))
-new('UICorner',bN,{CornerRadius=UDim.new(1,0)})local bO=new('UIStroke',bN,{
-ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=bw,Thickness=1,Transparency=1}
-)pcall(function()bO.BorderStrokePosition=Enum.BorderStrokePosition.Inner end)
-new('UIGradient',bO,{Rotation=90,Transparency=NumberSequence.new{bx(0,0.8),bx(
-0.5,0.93),bx(1,0.89)}})local bP pcall(function()bP=new('UIShadow',bN,{Name=
-'DarkGlow',Color=Color3.new(0,0,0),BlurRadius=UDim.new(0,22),Offset=UDim2.
-fromOffset(0,8),Transparency=1,ZIndex=-1})end)return bN,bO,bP end bG.midFrame,bG
-.midRim,bG.midShadow=shell(bF,'RowCenter',0)bb.rowMid=bG.midFrame function bG.
-bubble(bJ)local bK=bG.bubbles[bJ]if bK then return bK end local bM,bN,bO=shell(
-bF,'RowBubble',2)if _G._ae_islandSkin then pcall(_G._ae_islandSkin,bM)end local
-bP=plain(new('ImageLabel',bM,{Name='Art',AnchorPoint=Vector2.new(0.5,0.5),
+local function plain(bH)bH:SetAttribute('NvNoTone',true)return bH end
+local function unit(bH)return math.clamp(bH,0,1)end local bH,bI=Vector2.new(0.5,
+0),Vector2.new(0,0.5)function bG.anchor(bJ)local bK=bb.dock=='left'and bI or bH
+if bJ.AnchorPoint~=bK then bJ.AnchorPoint=bK end end local function long(bJ)
+return bb.dock=='left'and bJ.Size.Y.Offset or bJ.Size.X.Offset end
+local function along(bJ)return bb.dock=='left'and bJ.Position.Y.Offset or bJ.
+Position.X.Offset end local function shell(bJ,bK,bM)local bN=plain(new(
+'TextButton',bJ,{Name=bK,Text='',AutoButtonColor=false,AnchorPoint=Vector2.new(
+0.5,0),BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=1,
+BorderSizePixel=0,Visible=false,ZIndex=bM}))new('UICorner',bN,{CornerRadius=UDim
+.new(1,0)})local bO=new('UIStroke',bN,{ApplyStrokeMode=Enum.ApplyStrokeMode.
+Border,Color=bw,Thickness=1,Transparency=1})pcall(function()bO.
+BorderStrokePosition=Enum.BorderStrokePosition.Inner end)new('UIGradient',bO,{
+Rotation=90,Transparency=NumberSequence.new{bx(0,0.8),bx(0.5,0.93),bx(1,0.89)}})
+local bP pcall(function()bP=new('UIShadow',bN,{Name='DarkGlow',Color=Color3.new(
+0,0,0),BlurRadius=UDim.new(0,22),Offset=UDim2.fromOffset(0,8),Transparency=1,
+ZIndex=-1})end)return bN,bO,bP end bG.midFrame,bG.midRim,bG.midShadow=shell(bF,
+'RowCenter',0)bb.rowMid=bG.midFrame function bG.bubble(bJ)local bK=bG.bubbles[bJ
+]if bK then return bK end local bM,bN,bO=shell(bF,'RowBubble',2)if _G.
+_ae_islandSkin then pcall(_G._ae_islandSkin,bM)end local bP=plain(new(
+'ImageLabel',bM,{Name='Art',AnchorPoint=Vector2.new(0.5,0.5),
 BackgroundTransparency=1,Position=UDim2.fromScale(0.5,0.5),ScaleType=Enum.
 ScaleType.Crop,ImageTransparency=1,ZIndex=3}))local bQ=new('UICorner',bP,{
 CornerRadius=UDim.new(1,0)})local bR=plain(new('Frame',bM,{Name='Wash',
@@ -31877,7 +31903,7 @@ spotify())or(bC.apple and bC.apple())))and 0.5 or 4 if bG and(bG.asset or os.
 clock()-bG.at<bH)then bF=bG.asset else local bI,bJ=false if type(_G.
 _ae_musicTrackArt)=='function'then bI,bJ=pcall(_G._ae_musicTrackArt,bD)end bF=(
 bI and type(bJ)=='string'and bJ~='')and bJ or nil by.art[bE]={asset=bF,at=os.
-clock()}end end by.asset=bF by.sound=bC and bC.sound()or nil end local function 
+clock()}end end by.asset=bF by.sound=bC and bC.sound()or nil end local function
 loudnessOf(bC)return bC.PlaybackLoudness end local function synthBeat(bC,bD)
 local bE=tostring(by.name or'')if bz.synthFor~=bE then local bF=0 for bG=1,#bE
 do bF=(bF*31+string.byte(bE,bG))%1000003 end bz.synthFor,bz.bpm,bz.seed=bE,92+bF
@@ -32493,8 +32519,8 @@ fromScale(1,1),Visible=false,ZIndex=7})bF.tileHit.Activated:Connect(function()bF
 Vector2.new(0,0.5),Position=UDim2.fromOffset(170,20),Size=UDim2.fromOffset(28,4)
 ,BackgroundColor3=bw,BackgroundTransparency=0.86,BorderSizePixel=0,
 ClipsDescendants=true,ZIndex=6})bP:SetAttribute('NvNoTone',true)bb('UICorner',{
-Parent=bP,CornerRadius=UDim.new(1,0)})bF.fxBar=bG.group(bP,bF.fxFace,1)local 
-function piece(bQ,bR)local bS=bb('Frame',{Parent=bP,Name=bQ,Size=UDim2.
+Parent=bP,CornerRadius=UDim.new(1,0)})bF.fxBar=bG.group(bP,bF.fxFace,1)
+local function piece(bQ,bR)local bS=bb('Frame',{Parent=bP,Name=bQ,Size=UDim2.
 fromScale(0,1),BackgroundColor3=bw,BorderSizePixel=0,ZIndex=bR})bS:SetAttribute(
 'NvNoTone',true)bb('UICorner',{Parent=bS,CornerRadius=UDim.new(1,0)})return bS
 end bF.bar,bF.fill,bF.ghost=bP,piece('Fill',7),piece('Ghost',7)bF.ghost.Visible=
@@ -32594,7 +32620,7 @@ return nil end local bJ=bE.root local bK=bE.aeBottom and bE.aeBottom()or nil if
 not(bE.on and bJ and bJ.Parent and bJ.Visible)or bE.a<0.1 then return bK end
 local bM=bJ.Position.Y.Offset+bJ.Size.Y.Offset return bK and math.max(bM,bK)or
 bM end _G._ae_islandBottom=bE.bottomFn for bJ,bK in bE.sg:GetDescendants()do bG.
-claim(bK)end bA[#bA+1]=bE.sg.DescendantAdded:Connect(bG.claim)local function 
+claim(bK)end bA[#bA+1]=bE.sg.DescendantAdded:Connect(bG.claim)local function
 spring(bJ,bK,bM,bN)bK=math.min(bK,0.1)local bO=math.clamp(math.ceil(bK*240),1,24
 )local bP=bK/bO for bQ=1,bO do bJ.v+=(-bM*bM*(bJ.x-bJ.g)-2*bN*bM*bJ.v)*bP bJ.x+=
 bJ.v*bP end if math.abs(bJ.x-bJ.g)<0.05 and math.abs(bJ.v)<0.5 then bJ.x,bJ.v=bJ
@@ -33118,9 +33144,9 @@ false,a=0,rowA=0,geo='',hold=0,segs={},chips={},rowW=0,w={x=120,v=0,g=120},h={x=
 bQ,bR)return bO+(bP-bO)*(1-math.exp(-bQ*bR))end local function lerp(bO,bP,bQ)
 return bO+(bP-bO)*bQ end local function tw(bO,bP,bQ,bR)local bS,bT=pcall(
 function()return bz:Create(bO,TweenInfo.new(bP,bR or Enum.EasingStyle.Quint,Enum
-.EasingDirection.Out),bQ)end)if bS and bT then bT:Play()end end local function 
+.EasingDirection.Out),bQ)end)if bS and bT then bT:Play()end end local function
 textW(bO,bP,bQ)local bR,bS=pcall(function()return bA:GetTextSize(bO,bQ,bP,
-Vector2.new(1000,40))end)return bR and math.ceil(bS.X)or#bO*7 end local function 
+Vector2.new(1000,40))end)return bR and math.ceil(bS.X)or#bO*7 end local function
 label(bO,bP,bQ,bR,bS,bT,bU,bV,bW)local bX=bb('TextLabel',{Parent=bO,
 BackgroundTransparency=1,Font=bQ,TextSize=bR,TextColor3=bS,Text=bP,Position=
 UDim2.fromOffset(bT,bU),Size=UDim2.fromOffset(bV,bW),ZIndex=7,TextXAlignment=
@@ -33129,14 +33155,14 @@ local function icon(bO,bP,bQ,bR,bS,bT)local bU=bb('ImageLabel',{Parent=bO,
 BackgroundTransparency=1,Size=UDim2.fromOffset(bQ,bQ),ScaleType=Enum.ScaleType.
 Fit,ImageColor3=bT,ZIndex=7})if bR then bU.Position=UDim2.fromOffset(bR,bS)else
 bU.AnchorPoint=Vector2.new(0.5,0.5)bU.Position=UDim2.fromScale(0.5,0.5)end if _G
-._ae_lazyFluent then _G._ae_lazyFluent(bU,bP)end return bU end local function 
+._ae_lazyFluent then _G._ae_lazyFluent(bU,bP)end return bU end local function
 copy(bO)local bP=setclipboard or toclipboard if bP then pcall(bP,bO)end end
 local function copiedBefore()local bO,bP=pcall(function()return isfile(bF)and
 readfile(bF)or''end)return bO and type(bP)=='string'and bP:find('discord=1',1,
 true)~=nil end local function rememberCopied()pcall(function()if not isfolder
-'Aetheris'then makefolder'Aetheris'end writefile(bF,'discord=1')end)end local 
-function openInApp()task.spawn(function()pcall(function()local bO=(syn and syn.
-request)or(http and http.request)or http_request or request if type(bO)~=
+'Aetheris'then makefolder'Aetheris'end writefile(bF,'discord=1')end)end
+local function openInApp()task.spawn(function()pcall(function()local bO=(syn and
+syn.request)or(http and http.request)or http_request or request if type(bO)~=
 'function'then return end bO{Url='http://127.0.0.1:6463/rpc?v=1',Method='POST',
 Headers={['Content-Type']='application/json',Origin='https://discord.com'},Body=
 bB:JSONEncode{cmd='INVITE_BROWSER',args={code=bD},nonce=bB:GenerateGUID(false)}}
@@ -33254,101 +33280,102 @@ GetGuiInset()local bQ,bR=bK.root.AbsolutePosition,bK.root.AbsoluteSize return bP
 function bK.wire()bK.hit.Activated:Connect(function(bP)if bK.state~='live'then
 return end local bQ=typeof(bP)=='Instance'and bP.UserInputType==Enum.
 UserInputType.Touch if bQ and not bK.open then bK.open,bK.touchOpen=true,os.
-clock()return end local bR=bN[bK.i]if bR then bK.body(bR)end end)end local 
-function spring(bP,bQ,bR,bS)bQ=math.min(bQ,0.1)local bT=math.clamp(math.ceil(bQ*
-240),1,24)local bU=bQ/bT for bV=1,bT do bP.v+=(-bR*bR*(bP.x-bP.g)-2*bS*bR*bP.v)*
-bU bP.x+=bP.v*bU end if math.abs(bP.x-bP.g)<0.05 and math.abs(bP.v)<0.5 then bP.
-x,bP.v=bP.g,0 end end function bK.hoverStep(bP)if bK.state~='live'then return
-end if bK.touchOpen then if bP-bK.touchOpen>6 then bK.touchOpen,bK.open=nil,
-false end return end if bK.over()then bK.leftAt=nil bK.overAt=bK.overAt or bP if
-not bK.open and bP-bK.overAt>0.2 then bK.open=true end else bK.overAt=nil if bK.
-open then bK.leftAt=bK.leftAt or bP if bP-bK.leftAt>0.6 then bK.open=false end
-end end end function bK.timer(bP,bQ)if bK.state~='live'then return end if not(bK
-.tucked or bK.open or bK.overAt or bK.touchOpen or bQ<bK.hold)then bK.t+=bP end
-if bK.t>=bG then local bR=bK.nextIndex(bK.i)if bR then bK.show(bR)else bK.leave(
-)end end for bR,bS in bK.segs do local bT=bR<bK.i and 1 or(bR==bK.i and math.
-clamp(bK.t/bG,0,1)or 0)bT=math.floor(bT*200+0.5)/200 if bS.k~=bT then bS.k=bT bS
-.fill.Size=UDim2.fromScale(bT,1)end end end function bK.shape(bP)local bQ=bN[bK.
-i]local bR=bK.state=='leaving'bK.w.g=bR and 120 or math.max(bQ and bQ.w or 300,
-bK.open and bK.rowW or 0)bK.h.g=bR and 36 or(bK.open and bI or bH)local bS=bM.
-bottom()bK.y.g=bR and-44 or(bS and math.max(10,bS+8)or 10)local bT,bU=16,0.78 if
-bR then bT,bU=14,1 end spring(bK.w,bP,bT,bU)spring(bK.h,bP,bT,bU)spring(bK.y,bP,
-13,0.8)local bV=math.max(40,2*math.floor(bK.w.x/2+0.5))local bW=math.max(20,math
-.floor(bK.h.x+0.5))local bX=math.floor(bK.y.x+0.5)local bY=bK.sg.AbsoluteSize.X
-local bZ=bV..','..bW..','..bX..','..bY if bZ==bK.geo then return end bK.geo=bZ
-bK.root.Size=UDim2.fromOffset(bV,bW)bK.root.Position=bY>0 and UDim2.fromOffset(
-math.floor((bY-bV)/2),bX)or UDim2.new(0.5,-bV/2,0,bX)local b_=UDim.new(0,math.
-floor(math.min(bW/2,28)+0.5))bK.corner.CornerRadius=b_ bK.sheenCorner.
-CornerRadius=b_ if bK.surfCorner then bK.surfCorner.CornerRadius=b_ end end
-function bK.fades(bP)local bQ=(bK.state=='leaving'or bK.tucked)and 0 or 1 local
-bR=ease(bK.a,bQ,bQ==1 and 9 or(bK.tucked and 60 or 10),bP)local bS=bQ==1 or bR>
-0.01 if bK.root.Visible~=bS then bK.root.Visible=bS end if bQ==1 and bR>0.995
-then bR=1 end if bR~=bK.a then bK.a=bR bK.root.GroupTransparency=1-bR if bK.
-shadow then pcall(function()bK.shadow.Transparency=_G._ae_glowT(bK.shadow,1-0.55
-*bR)end)end end local bT=(bK.open and bK.h.x>bH+24)and 1 or 0 local bU=ease(bK.
-rowA,bT,bT==1 and 12 or 26,bP)if math.abs(bU-bT)<0.01 then bU=bT end if bU~=bK.
-rowA then bK.rowA=bU bK.row.Visible=bU>0 bK.row.GroupTransparency=1-bU end if bK
-.sheenT then bK.sheenT+=bP local bV=bK.sheenT/1.1 if bV>=1 then bK.sheenT=nil bK
-.sheen.Visible=false elseif bV>0 then bK.sheen.Visible=true local bW=bV<0.5 and
-2*bV*bV or 1-(-2*bV+2)^2/2 bK.sheenGrad.Offset=Vector2.new(lerp(-1,1,bW),0)end
-end end function bK.stop()if bK.conn then bK.conn:Disconnect()bK.conn=nil end if
-bK.sg then pcall(function()bK.sg:Destroy()end)bK.sg=nil end bK.state='done'end
-local function frame(bP)local bQ=os.clock()local bR=_G._ae_islandBar bK.tucked=
-bK.state=='live'and bR~=nil and bR.covers~=nil and bR.covers()if bK.tucked then
-bK.open,bK.touchOpen,bK.overAt=false,nil,nil else bK.hoverStep(bQ)end bK.timer(
-bP,bQ)bK.shape(bP)bK.fades(bP)if bK.state=='leaving'and bK.a<0.01 then bK.stop()
-end end function bK.start()local bP=bJ or copiedBefore()local bQ for bR,bS in bO
-do if bS.key=='plus'and _G._ae_plus_perms==true then continue end if bS.key==
-'discord'and bP then bQ=bS else bN[#bN+1]=bS end end if bQ then bN[#bN+1]=bQ end
-bK.build()for bR,bS in bN do bK.buildSlide(bS)end bK.buildRow()bK.wire()bK.state
-='live'bK.show(1)bK.conn=game:GetService'RunService'.RenderStepped:Connect(
-function(bR)if not bf.Parent then bK.stop()return end local bS,bT=pcall(frame,bR
-)if not bS and not bK.warned then bK.warned=true warn('Aetheris promo: '..
-tostring(bT))end end)end task.spawn(function()local bP=os.clock()while bf.Parent
-and not(type(_G._aeBoot)=='table'and _G._aeBoot.welcomeDone)and os.clock()-bP<50
-do task.wait(0.25)end task.wait(1)local bQ=os.clock()while bf.Parent and os.
-clock()-bQ<300 and(_G._aeDiscordHoldUi==true or(type(_G._aeBoot)=='table'and _G.
-_aeBoot.tutorialOpen==true))do task.wait(0.25)end task.wait(bJ and 2.5 or 1.2)if
-not bf.Parent then return end local bR=_G._ae_suggest if bR and bR.hasCard then
-local bS,bT=pcall(bR.hasCard)if bS and bT then return end end local bS,bT=pcall(
-bK.start)if not bS then warn('Aetheris promo: '..tostring(bT))pcall(bK.stop)end
-end)bf.Destroying:Connect(function()pcall(bK.stop)end)end end function a.bU():
-typeof(__modImpl())local aa=a.cache.bU if not aa then aa={c=__modImpl()}a.cache.
-bU=aa end return aa.c end end do local function __modImpl()return function(aa)
-local a9=aa.C local bb=aa._fab local bf=aa._fabIcon local bp=aa._genv local bt=
-aa._isMobile local bu=aa._aeL local bv=aa._ae_createTabFrame local bw=aa.
-_ae_ensureTabBuilt local bx=aa.contentFrames local by=aa.createInstance _G.
-_ae_bootPulse=os.clock()local bz='Aetheris/cache'local function stage(bA)_G.
-_ae_bootPulse=os.clock()if _G._ae_ls_setstage then _G._ae_ls_setstage(bA)elseif
-_G._ae_ls_status then _G._ae_ls_status.Text=bA end end local function ensureDir(
-)pcall(function()if type(makefolder)~='function'then return end if type(isfolder
-)~='function'or not isfolder'Aetheris'then makefolder'Aetheris'end if not
-isfolder(bz)then makefolder(bz)end end)end local function flagOn(bA)if type(
-isfile)~='function'or type(readfile)~='function'then return false end local bB,
-bC=pcall(function()local bB=bz..'/'..bA..'.txt'if not isfile(bB)then return''end
-return readfile(bB)end)return bB and bC=='1'end local function flagSet(bA,bB)
-ensureDir()pcall(function()if type(writefile)=='function'then writefile(bz..'/'
-..bA..'.txt',bB and'1'or'0')end end)end local function preload(bA)local bB={}for
-bC=1,#bA do bB[bC]=by('ImageLabel',{BackgroundTransparency=1,Size=UDim2.
-fromOffset(1,1),Image=bA[bC]})end local bC=false task.spawn(function()pcall(
-function()game:GetService'ContentProvider':PreloadAsync(bB)end)for bD=1,#bB do
-pcall(function()bB[bD]:Destroy()end)end bC=true end)local bD=os.clock()while not
-bC and os.clock()-bD<4 do _G._ae_bootPulse=os.clock()task.wait(0.05)end end
-local bA,bB=pcall(function()stage'Loading resources..'task.wait()local bA=os.
-clock()while not _G._ae_moltoReady and os.clock()-bA<4 do _G._ae_bootPulse=os.
-clock()task.wait(0.05)end if not flagOn'artwork'then stage'Loading resources..'
-local bB={}local bC=type(bp)=='table'and bp.AetherisArtwork or nil local 
-function push(bD)local bE=tostring(bD or''):match'%d+'if bE then bB[#bB+1]=
-'rbxassetid://'..bE end end if type(bC)=='table'then push(bC.Home)push(bC.
-Commands)push(bC.Players)push(bC.Scripts)push(bC.Music)push(bC.Plus)push(bC.
-Settings)end if#bB==0 then push'85244670418453'end if bu.lp and bu.lp.UserId
-then bB[#bB+1]='rbxthumb://type=AvatarHeadShot&id='..tostring(bu.lp.UserId)..
-'&w=150&h=150'end _G._ae_bootPulse=os.clock()preload(bB)flagSet('artwork',true)
-task.wait()end stage'Loading resources..'task.wait()if not bx[1]then bv(1,false)
-end local bB=bw(1)==true flagSet('home',bB)_G._ae_bootPulse=os.clock()task.wait(
-)end)if not bA then warn('Aetheris boot: '..tostring(bB))end _G._ae_bootHold=
-false _G._ae_bootDone=true _G._ae_bootPulse=os.clock()if not _G._aeDiscordHoldUi
-then bu.isOpen=true bu._savedTabIndex=bu.firstTab and bu.firstTab()or 1 if _G.
+clock()return end local bR=bN[bK.i]if bR then bK.body(bR)end end)end
+local function spring(bP,bQ,bR,bS)bQ=math.min(bQ,0.1)local bT=math.clamp(math.
+ceil(bQ*240),1,24)local bU=bQ/bT for bV=1,bT do bP.v+=(-bR*bR*(bP.x-bP.g)-2*bS*
+bR*bP.v)*bU bP.x+=bP.v*bU end if math.abs(bP.x-bP.g)<0.05 and math.abs(bP.v)<0.5
+then bP.x,bP.v=bP.g,0 end end function bK.hoverStep(bP)if bK.state~='live'then
+return end if bK.touchOpen then if bP-bK.touchOpen>6 then bK.touchOpen,bK.open=
+nil,false end return end if bK.over()then bK.leftAt=nil bK.overAt=bK.overAt or
+bP if not bK.open and bP-bK.overAt>0.2 then bK.open=true end else bK.overAt=nil
+if bK.open then bK.leftAt=bK.leftAt or bP if bP-bK.leftAt>0.6 then bK.open=false
+end end end end function bK.timer(bP,bQ)if bK.state~='live'then return end if
+not(bK.tucked or bK.open or bK.overAt or bK.touchOpen or bQ<bK.hold)then bK.t+=
+bP end if bK.t>=bG then local bR=bK.nextIndex(bK.i)if bR then bK.show(bR)else bK
+.leave()end end for bR,bS in bK.segs do local bT=bR<bK.i and 1 or(bR==bK.i and
+math.clamp(bK.t/bG,0,1)or 0)bT=math.floor(bT*200+0.5)/200 if bS.k~=bT then bS.k=
+bT bS.fill.Size=UDim2.fromScale(bT,1)end end end function bK.shape(bP)local bQ=
+bN[bK.i]local bR=bK.state=='leaving'bK.w.g=bR and 120 or math.max(bQ and bQ.w or
+300,bK.open and bK.rowW or 0)bK.h.g=bR and 36 or(bK.open and bI or bH)local bS=
+bM.bottom()bK.y.g=bR and-44 or(bS and math.max(10,bS+8)or 10)local bT,bU=16,0.78
+if bR then bT,bU=14,1 end spring(bK.w,bP,bT,bU)spring(bK.h,bP,bT,bU)spring(bK.y,
+bP,13,0.8)local bV=math.max(40,2*math.floor(bK.w.x/2+0.5))local bW=math.max(20,
+math.floor(bK.h.x+0.5))local bX=math.floor(bK.y.x+0.5)local bY=bK.sg.
+AbsoluteSize.X local bZ=bV..','..bW..','..bX..','..bY if bZ==bK.geo then return
+end bK.geo=bZ bK.root.Size=UDim2.fromOffset(bV,bW)bK.root.Position=bY>0 and
+UDim2.fromOffset(math.floor((bY-bV)/2),bX)or UDim2.new(0.5,-bV/2,0,bX)local b_=
+UDim.new(0,math.floor(math.min(bW/2,28)+0.5))bK.corner.CornerRadius=b_ bK.
+sheenCorner.CornerRadius=b_ if bK.surfCorner then bK.surfCorner.CornerRadius=b_
+end end function bK.fades(bP)local bQ=(bK.state=='leaving'or bK.tucked)and 0 or
+1 local bR=ease(bK.a,bQ,bQ==1 and 9 or(bK.tucked and 60 or 10),bP)local bS=bQ==1
+or bR>0.01 if bK.root.Visible~=bS then bK.root.Visible=bS end if bQ==1 and bR>
+0.995 then bR=1 end if bR~=bK.a then bK.a=bR bK.root.GroupTransparency=1-bR if
+bK.shadow then pcall(function()bK.shadow.Transparency=_G._ae_glowT(bK.shadow,1-
+0.55*bR)end)end end local bT=(bK.open and bK.h.x>bH+24)and 1 or 0 local bU=ease(
+bK.rowA,bT,bT==1 and 12 or 26,bP)if math.abs(bU-bT)<0.01 then bU=bT end if bU~=
+bK.rowA then bK.rowA=bU bK.row.Visible=bU>0 bK.row.GroupTransparency=1-bU end if
+bK.sheenT then bK.sheenT+=bP local bV=bK.sheenT/1.1 if bV>=1 then bK.sheenT=nil
+bK.sheen.Visible=false elseif bV>0 then bK.sheen.Visible=true local bW=bV<0.5
+and 2*bV*bV or 1-(-2*bV+2)^2/2 bK.sheenGrad.Offset=Vector2.new(lerp(-1,1,bW),0)
+end end end function bK.stop()if bK.conn then bK.conn:Disconnect()bK.conn=nil
+end if bK.sg then pcall(function()bK.sg:Destroy()end)bK.sg=nil end bK.state=
+'done'end local function frame(bP)local bQ=os.clock()local bR=_G._ae_islandBar
+bK.tucked=bK.state=='live'and bR~=nil and bR.covers~=nil and bR.covers()if bK.
+tucked then bK.open,bK.touchOpen,bK.overAt=false,nil,nil else bK.hoverStep(bQ)
+end bK.timer(bP,bQ)bK.shape(bP)bK.fades(bP)if bK.state=='leaving'and bK.a<0.01
+then bK.stop()end end function bK.start()local bP=bJ or copiedBefore()local bQ
+for bR,bS in bO do if bS.key=='plus'and _G._ae_plus_perms==true then continue
+end if bS.key=='discord'and bP then bQ=bS else bN[#bN+1]=bS end end if bQ then
+bN[#bN+1]=bQ end bK.build()for bR,bS in bN do bK.buildSlide(bS)end bK.buildRow()
+bK.wire()bK.state='live'bK.show(1)bK.conn=game:GetService'RunService'.
+RenderStepped:Connect(function(bR)if not bf.Parent then bK.stop()return end
+local bS,bT=pcall(frame,bR)if not bS and not bK.warned then bK.warned=true warn(
+'Aetheris promo: '..tostring(bT))end end)end task.spawn(function()local bP=os.
+clock()while bf.Parent and not(type(_G._aeBoot)=='table'and _G._aeBoot.
+welcomeDone)and os.clock()-bP<50 do task.wait(0.25)end task.wait(1)local bQ=os.
+clock()while bf.Parent and os.clock()-bQ<300 and(_G._aeDiscordHoldUi==true or(
+type(_G._aeBoot)=='table'and _G._aeBoot.tutorialOpen==true))do task.wait(0.25)
+end task.wait(bJ and 2.5 or 1.2)if not bf.Parent then return end local bR=_G.
+_ae_suggest if bR and bR.hasCard then local bS,bT=pcall(bR.hasCard)if bS and bT
+then return end end local bS,bT=pcall(bK.start)if not bS then warn(
+'Aetheris promo: '..tostring(bT))pcall(bK.stop)end end)bf.Destroying:Connect(
+function()pcall(bK.stop)end)end end function a.bU():typeof(__modImpl())local aa=
+a.cache.bU if not aa then aa={c=__modImpl()}a.cache.bU=aa end return aa.c end
+end do local function __modImpl()return function(aa)local a9=aa.C local bb=aa.
+_fab local bf=aa._fabIcon local bp=aa._genv local bt=aa._isMobile local bu=aa.
+_aeL local bv=aa._ae_createTabFrame local bw=aa._ae_ensureTabBuilt local bx=aa.
+contentFrames local by=aa.createInstance _G._ae_bootPulse=os.clock()local bz=
+'Aetheris/cache'local function stage(bA)_G._ae_bootPulse=os.clock()if _G.
+_ae_ls_setstage then _G._ae_ls_setstage(bA)elseif _G._ae_ls_status then _G.
+_ae_ls_status.Text=bA end end local function ensureDir()pcall(function()if type(
+makefolder)~='function'then return end if type(isfolder)~='function'or not
+isfolder'Aetheris'then makefolder'Aetheris'end if not isfolder(bz)then
+makefolder(bz)end end)end local function flagOn(bA)if type(isfile)~='function'or
+type(readfile)~='function'then return false end local bB,bC=pcall(function()
+local bB=bz..'/'..bA..'.txt'if not isfile(bB)then return''end return readfile(bB
+)end)return bB and bC=='1'end local function flagSet(bA,bB)ensureDir()pcall(
+function()if type(writefile)=='function'then writefile(bz..'/'..bA..'.txt',bB
+and'1'or'0')end end)end local function preload(bA)local bB={}for bC=1,#bA do bB[
+bC]=by('ImageLabel',{BackgroundTransparency=1,Size=UDim2.fromOffset(1,1),Image=
+bA[bC]})end local bC=false task.spawn(function()pcall(function()game:GetService
+'ContentProvider':PreloadAsync(bB)end)for bD=1,#bB do pcall(function()bB[bD]:
+Destroy()end)end bC=true end)local bD=os.clock()while not bC and os.clock()-bD<4
+do _G._ae_bootPulse=os.clock()task.wait(0.05)end end local bA,bB=pcall(function(
+)stage'Loading resources..'task.wait()local bA=os.clock()while not _G.
+_ae_moltoReady and os.clock()-bA<4 do _G._ae_bootPulse=os.clock()task.wait(0.05)
+end if not flagOn'artwork'then stage'Loading resources..'local bB={}local bC=
+type(bp)=='table'and bp.AetherisArtwork or nil local function push(bD)local bE=
+tostring(bD or''):match'%d+'if bE then bB[#bB+1]='rbxassetid://'..bE end end if
+type(bC)=='table'then push(bC.Home)push(bC.Commands)push(bC.Players)push(bC.
+Scripts)push(bC.Music)push(bC.Plus)push(bC.Settings)end if#bB==0 then push
+'85244670418453'end if bu.lp and bu.lp.UserId then bB[#bB+1]=
+'rbxthumb://type=AvatarHeadShot&id='..tostring(bu.lp.UserId)..'&w=150&h=150'end
+_G._ae_bootPulse=os.clock()preload(bB)flagSet('artwork',true)task.wait()end
+stage'Loading resources..'task.wait()if not bx[1]then bv(1,false)end local bB=
+bw(1)==true flagSet('home',bB)_G._ae_bootPulse=os.clock()task.wait()end)if not
+bA then warn('Aetheris boot: '..tostring(bB))end _G._ae_bootHold=false _G.
+_ae_bootDone=true _G._ae_bootPulse=os.clock()if not _G._aeDiscordHoldUi then bu.
+isOpen=true bu._savedTabIndex=bu.firstTab and bu.firstTab()or 1 if _G.
 _ae_setWrapVisible then _G._ae_setWrapVisible(true)end if bt then bb.Visible=
 true bf.ImageColor3=a9.ACCENT end end stage'Loading resources..'task.wait()
 pcall(function()if _G._ae_ls_fade then _G._ae_ls_fade()end end)task.delay(0.75,
@@ -33359,7 +33386,7 @@ local aa=a.cache.bV if not aa then aa={c=__modImpl()}a.cache.bV=aa end return aa
 'table'and rawget(aa,'_ae_session'))then pcall(function()game:GetService
 'StarterGui':SetCore('SendNotification',{Title='Aetheris',Text=
 'Already running in this session',Duration=3})end)return end _G._ae_session=true
-if type(aa)=='table'then aa._ae_session=true end local a9={bootAt=os.clock()}a.
+if type(aa)=='table'then aa._ae_session=true end local a9={bootAt=os.clock(),notify=function()end}a.
 a()()function a9.discard(bb)if typeof(bb)~='Instance'then return end pcall(
 function()if bb:IsA'GuiObject'then bb.Visible=false elseif bb:IsA
 'LayerCollector'then bb.Enabled=false end game:GetService'Debris':AddItem(bb,0)
@@ -33369,7 +33396,7 @@ bf)do if bu==game:GetService'Players'.LocalPlayer.UserId then bp=true break end
 end if not bp then task.spawn(function()pcall(function()local bt=a9._aeHttpGet(
 'src/assets/scripts/Better.luau',{localFile=true})if bt then loadstring(bt)()end
 end)end)end local bt=function(bt)local bu=table.create(8)local bv=0 for bw in bt
-do bv+=1 bu[bv]=bw end for bw=1,bv do bt[bu[bw] ]=nil end end local function 
+do bv+=1 bu[bv]=bw end for bw=1,bv do bt[bu[bw] ]=nil end end local function
 feelPresses(bu,bv)if bv~='TextButton'and bv~='ImageButton'then return end bu.
 MouseButton1Down:Connect(function()local bw=_G._ae_haptic if bw then bw('tap',bu
 )end end)end local bu=function(bu,bv)local bw=Instance.new(bu)feelPresses(bw,bu)
@@ -33380,7 +33407,7 @@ then bw[by]=bz end end if bx~=nil then bw.Parent=bx end return bw end do a.b(){
 _aeL=a9,createInstance=bu}end do local bv=(type(getgenv)=='function'and getgenv(
 ))or nil local bw=bv and rawget(bv,'_ae_safeWrite')local bx=bw and rawget(bv,
 '_ae_rawWrite')or writefile if type(bx)=='function'then local by,bz,bA,bB=
-delfile,isfile,readfile,getcustomasset local bC={}local bD={}local function 
+delfile,isfile,readfile,getcustomasset local bC={}local bD={}local function
 safeWrite(bE,bF,...)if type(bE)=='string'and type(bz)=='function'then local bG,
 bH=pcall(bz,bE)if bG and bH then if type(bF)=='string'and#bF<4000000 and type(bA
 )=='function'then local bI,bJ=pcall(bA,bE)if bI and bJ==bF then return end end
@@ -33709,7 +33736,7 @@ DisplayName.."'s character")or nil,source=bT and bT.DisplayName or nil,icon=
 'mute'}then return end if os.clock()>=bP.cooldown then bP.cooldown=os.clock()+15
 if a9.notify then a9.notify('Spatial Shield',
 'A high-volume audio is being played ('..bQ.Name..
-') and it has been suppressed.')end end end)end local function 
+') and it has been suppressed.')end end end)end local function
 startSpatialShield()if bP.conn then return end local function suppress(bQ)local
 bR=bQ.Volume if bR>0.55 then bP.suppressed[bQ.SoundId]='S'bQ.Volume=0.5 elseif
 bR>0.2 then bP.suppressed[bQ.SoundId]='S2'bQ.Volume=0.1 else bP.suppressed[bQ.
@@ -33762,8 +33789,8 @@ insert(bT,bU)end if bV then table.insert(bT,bV)end for bW,bX in bT do for bY,bZ
 in bX:GetDescendants()do if(bZ:IsA'TextLabel'or bZ:IsA'TextButton'or bZ:IsA
 'TextBox')and bZ.Text and bR:isSpam(bZ.Text)then if bR:destroy(bZ)then bR:
 notify(bZ.Text)end end end end end function bQ.setupScrubber(bR)if bR.setup then
-return end bR.setup=true local bS=game:GetService'CoreGui'local bT={}local 
-function hookChatGui(bU)if not bU or bT[bU]then return end bT[bU]=true bU.
+return end bR.setup=true local bS=game:GetService'CoreGui'local bT={}
+local function hookChatGui(bU)if not bU or bT[bU]then return end bT[bU]=true bU.
 DescendantAdded:Connect(function(bV)if not bJ.antiSpam then return end if bV:IsA
 'TextLabel'or bV:IsA'TextButton'or bV:IsA'TextBox'then task.defer(function()if
 bR:isSpam(bV.Text or'')then if bR:destroy(bV)then bR:notify(bV.Text)end end end)
@@ -33845,22 +33872,22 @@ GetAttribute'_aeFit'then return end bU:SetAttribute('_aeFit',true)bU.TextScaled=
 false bV,bW=bV or bU.TextSize,bW or 8 local bX=false local function width()local
 bY,bZ=1,bU.Parent while bZ and bZ:IsA'GuiObject'do local b_=bZ:
 FindFirstChildOfClass'UIScale'if b_ and b_.Name~='TextLock'and b_.Scale>0.05
-then bY*=b_.Scale end bZ=bZ.Parent end return bU.AbsoluteSize.X/bY end local 
-function apply()if not bU.Parent then return end local bY=bU.Parent while bY do
-if bY.GetAttribute and bY:GetAttribute'_aePlaceHold'then if not bX then bX=true
-task.delay(0.08,function()bX=false apply()end)end return end bY=bY.Parent end
-local bZ=width()if bZ<12 then return end local b_,b0,b1=bU.Font,bU.Text,bV if b0
-~=''then local b2,b3=pcall(bT.GetTextSize,bT,b0,bV,b_,Vector2.new(4000,80))local
-b4=b2 and b3 and b3.X or 0 if b4>bZ and b4>0 then b1=math.max(bW,math.floor(bV*
-bZ/b4+0.001))local b5,b6=pcall(bT.GetTextSize,bT,b0,b1,b_,Vector2.new(4000,80))
-local b7=b5 and b6 and b6.X or 0 if b7>bZ and b1>bW then b1=math.max(bW,math.
-floor(b1*bZ/b7+0.001))end end end if bU.TextSize~=b1 then bU.TextSize=b1 end end
-bU:GetPropertyChangedSignal'Text':Connect(function()bX=false apply()end)bU:
-GetPropertyChangedSignal'AbsoluteSize':Connect(function()if bX then return end
-bX=true task.delay(0.12,function()bX=false apply()end)end)task.defer(apply)end
-do a.g(){_aeAny=bb,runService=bB,tweenService=bz}end local function tween(bU,bV,
-bW)if not(bU and bU.Parent)then return end if bW.GroupTransparency~=nil and bU:
-GetAttribute'NvFade'then local bX={}for bY,bZ in bW do if bY~=
+then bY*=b_.Scale end bZ=bZ.Parent end return bU.AbsoluteSize.X/bY end
+local function apply()if not bU.Parent then return end local bY=bU.Parent while
+bY do if bY.GetAttribute and bY:GetAttribute'_aePlaceHold'then if not bX then bX
+=true task.delay(0.08,function()bX=false apply()end)end return end bY=bY.Parent
+end local bZ=width()if bZ<12 then return end local b_,b0,b1=bU.Font,bU.Text,bV
+if b0~=''then local b2,b3=pcall(bT.GetTextSize,bT,b0,bV,b_,Vector2.new(4000,80))
+local b4=b2 and b3 and b3.X or 0 if b4>bZ and b4>0 then b1=math.max(bW,math.
+floor(bV*bZ/b4+0.001))local b5,b6=pcall(bT.GetTextSize,bT,b0,b1,b_,Vector2.new(
+4000,80))local b7=b5 and b6 and b6.X or 0 if b7>bZ and b1>bW then b1=math.max(bW
+,math.floor(b1*bZ/b7+0.001))end end end if bU.TextSize~=b1 then bU.TextSize=b1
+end end bU:GetPropertyChangedSignal'Text':Connect(function()bX=false apply()end)
+bU:GetPropertyChangedSignal'AbsoluteSize':Connect(function()if bX then return
+end bX=true task.delay(0.12,function()bX=false apply()end)end)task.defer(apply)
+end do a.g(){_aeAny=bb,runService=bB,tweenService=bz}end local function tween(bU
+,bV,bW)if not(bU and bU.Parent)then return end if bW.GroupTransparency~=nil and
+bU:GetAttribute'NvFade'then local bX={}for bY,bZ in bW do if bY~=
 'GroupTransparency'then bX[bY]=bZ end end local bY=_G._ae_frameFade(bU,bW.
 GroupTransparency,bV)if not bb(bX)then return bY end bW=bX end local bX=_G.
 _ae_revealBase local bY=bX and not _G._ae_revealing and bX[bU]if bY then for bZ
@@ -33976,12 +34003,12 @@ NumberSequence.new{NumberSequenceKeypoint.new(0,0.4),NumberSequenceKeypoint.new(
 ),NumberSequenceKeypoint.new(0.87,0.15),NumberSequenceKeypoint.new(1,0.02)},
 Rotation=90})function a9.showMusicCover()if b7.Image==''then return end b6=true
 tw(b7,TweenInfo.new(0.5,Enum.EasingStyle.Quint),{ImageTransparency=0})tw(b8,
-TweenInfo.new(0.5,Enum.EasingStyle.Quint),{BackgroundTransparency=0})end local 
-function hideMusicCover()if not b6 then return end b6=false tw(b7,TweenInfo.new(
-0.4,Enum.EasingStyle.Quint),{ImageTransparency=1})tw(b8,TweenInfo.new(0.35,Enum.
-EasingStyle.Quint),{BackgroundTransparency=1})end function a9.shiftBackpack(b9)
-end local b9=bu('Frame',{Name='TopBar',Size=UDim2.new(1,0,0,44),
-BackgroundTransparency=1,BorderSizePixel=0,ZIndex=21,Parent=b4})a9._tdiv=bu(
+TweenInfo.new(0.5,Enum.EasingStyle.Quint),{BackgroundTransparency=0})end
+local function hideMusicCover()if not b6 then return end b6=false tw(b7,
+TweenInfo.new(0.4,Enum.EasingStyle.Quint),{ImageTransparency=1})tw(b8,TweenInfo.
+new(0.35,Enum.EasingStyle.Quint),{BackgroundTransparency=1})end function a9.
+shiftBackpack(b9)end local b9=bu('Frame',{Name='TopBar',Size=UDim2.new(1,0,0,44)
+,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=21,Parent=b4})a9._tdiv=bu(
 'Frame',{Parent=b9,Size=UDim2.new(1,-32,0,1),Position=UDim2.new(0,16,1,-1),
 Visible=false,BackgroundColor3=bF.DIV,BorderSizePixel=0,BackgroundTransparency=0
 ,ZIndex=22})bH=bu('ImageLabel',{Name='Logo',BackgroundTransparency=1,Position=
@@ -34020,7 +34047,7 @@ local function _ae_createTabFrame(ci,cm)local co=bu('Frame',{Name='Content_'..bU
 cd[ci]=co return co end function a9._ae_unloadTab(ci)local cm=cd[ci]if cm and cm
 .Parent then cm.Visible=false elseif cm then cd[ci]=nil ch[ci]=nil end end
 function a9._ae_unloadOtherTabs(ci)local cm={}for co in cd do if co~=ci then cm[
-#cm+1]=co end end for co,cp in cm do a9._ae_unloadTab(cp)end end local function 
+#cm+1]=co end end for co,cp in cm do a9._ae_unloadTab(cp)end end local function
 _ae_ensureTabBuilt(ci)if ch[ci]then return true end local cm=cd[ci]if not cm or
 not cm.Parent then return false end if not ce[ci]then return false end ch[ci]=
 true local co,cp=pcall(ce[ci],cm)if not co then ch[ci]=false warn(
@@ -34093,9 +34120,9 @@ BackgroundTransparency cy.BackgroundTransparency=cS.BackgroundTransparency cA.
 Transparency=cQ and 0.25 or 1 end end local function settle()cC=false cy.
 BackgroundColor3=cO()tween(cz,cJ,{Position=UDim2.new(0,knobX(cB),0.5,0)})tween(
 cz,cI,{Size=UDim2.fromOffset(ct,cu),BackgroundTransparency=0})tween(cA,cI,{
-Transparency=1})tween(cy,cK,{BackgroundTransparency=cB and cN or 1})end local 
-function travel()cD+=1 cE=os.clock()settle()end local function set(cP,cQ)local
-cR=(cP and true or false)~=cB cB=cP and true or false if cR and cC and _G.
+Transparency=1})tween(cy,cK,{BackgroundTransparency=cB and cN or 1})end
+local function travel()cD+=1 cE=os.clock()settle()end local function set(cP,cQ)
+local cR=(cP and true or false)~=cB cB=cP and true or false if cR and cC and _G.
 _ae_haptic then _G._ae_haptic'toggle'end if cQ and cR and not cF then travel()
 else render(cQ and cq.MOTION or nil)end end local function hookPress(cP)if cG
 then return end cG=cP cP.InputBegan:Connect(function(cQ)if cQ.UserInputType==
@@ -34307,7 +34334,7 @@ Parent)or cm:GetAttribute'_aeFade'then return end local co=cm.ScrollingDirection
 AnchorPoint=cm.AnchorPoint,Position=cm.Position,Size=cm.Size,ZIndex=cm.ZIndex,
 LayoutOrder=cm.LayoutOrder,Visible=cm.Visible,Parent=cm.Parent})cm.AnchorPoint=
 Vector2.zero cm.Position=UDim2.new()cm.Size=UDim2.fromScale(1,1)cm.Parent=cq
-local cr=bu('UIGradient',{Parent=cq,Rotation=co and 0 or 90})local function 
+local cr=bu('UIGradient',{Parent=cq,Rotation=co and 0 or 90})local function
 forward(cs,ct)cm:GetPropertyChangedSignal(cs):Connect(function()if cm[cs]~=ct
 then cq[cs]=cm[cs]cm[cs]=ct end end)end forward('Position',UDim2.new())forward(
 'Size',UDim2.fromScale(1,1))forward('AnchorPoint',Vector2.zero)cm:
@@ -34340,12 +34367,12 @@ or cm:GetAttribute'_aeFadeWatch'then return end cm:SetAttribute('_aeFadeWatch',
 true)for co,cr in cm:GetDescendants()do if cr:IsA'ScrollingFrame'then pcall(_G.
 _ae_scrollFade,cr)end end cm.DescendantAdded:Connect(function(co)if co:IsA
 'ScrollingFrame'then task.defer(function()pcall(_G._ae_scrollFade,co)end)end end
-)end function _G._ae_cascade(cm,co)co=co or{}local cr=co.limit or 260 local 
-function under(cs)local ct=0 local cu,cv={cs},1 while cv>0 do local cw=cu[cv]cv
--=1 for cx,cy in cw:GetChildren()do ct+=1 if ct>=cr then return false end cv+=1
-cu[cv]=cy end end return true end local cs={}for ct,cu in cm:GetChildren()do if
-cu:IsA'GuiObject'and cu.Visible and not a9._aeChrome[cu.Name]and under(cu)then
-cs[#cs+1]=cu end end table.sort(cs,function(ct,cu)local cv,cw=ct.
+)end function _G._ae_cascade(cm,co)co=co or{}local cr=co.limit or 260
+local function under(cs)local ct=0 local cu,cv={cs},1 while cv>0 do local cw=cu[
+cv]cv-=1 for cx,cy in cw:GetChildren()do ct+=1 if ct>=cr then return false end
+cv+=1 cu[cv]=cy end end return true end local cs={}for ct,cu in cm:GetChildren()
+do if cu:IsA'GuiObject'and cu.Visible and not a9._aeChrome[cu.Name]and under(cu)
+then cs[#cs+1]=cu end end table.sort(cs,function(ct,cu)local cv,cw=ct.
 AbsolutePosition.Y,cu.AbsolutePosition.Y if math.abs(cv-cw)>4 then return cv<cw
 end return ct.AbsolutePosition.X<cu.AbsolutePosition.X end)for ct,cu in cs do _G
 ._ae_reveal(cu,(co.delay or 0)+math.min((ct-1)*(co.step or 0.035),0.3),co.rise)
@@ -34418,10 +34445,10 @@ _ae_makeRfEdgeFade(cr,{name='ScrollTopFade',anchor=Vector2.new(0,0),position=
 UDim2.new(0,0,0,cs),size=UDim2.new(1,0,0,ct),rotation=90,radius=0,zIndex=cu,
 shown=false})local cy if co.bottom~=false then cy=_G._ae_makeRfEdgeFade(cr,{name
 ='ScrollBottomFade',anchor=Vector2.new(1,1),position=UDim2.fromScale(1,1),size=
-UDim2.new(1,0,0,ct),rotation=270,radius=cv,zIndex=cu,shown=false})end local 
-function setFade(cz,cA)if not(cz and cz.Parent)then return end tween(cz,cw,{
-BackgroundTransparency=cA and 0 or 1})end local function sync()pcall(function()
-local cz=cm.AbsoluteWindowSize.Y local cA=cm.AbsoluteCanvasSize.Y local cB=cm.
+UDim2.new(1,0,0,ct),rotation=270,radius=cv,zIndex=cu,shown=false})end
+local function setFade(cz,cA)if not(cz and cz.Parent)then return end tween(cz,cw
+,{BackgroundTransparency=cA and 0 or 1})end local function sync()pcall(function(
+)local cz=cm.AbsoluteWindowSize.Y local cA=cm.AbsoluteCanvasSize.Y local cB=cm.
 CanvasPosition.Y setFade(cx,cB>3)if cy then setFade(cy,(cA-cz-cB)>3)end end)end
 cm:GetPropertyChangedSignal'CanvasPosition':Connect(sync)cm:
 GetPropertyChangedSignal'AbsoluteCanvasSize':Connect(sync)cm:
@@ -34590,10 +34617,10 @@ y+cx.Y*ct.h local cA=ct.x+ct.w*0.5 local cB=ct.y+ct.h*0.5 cr.AnchorPoint=Vector2
 cD,cE in cr:GetDescendants()do if(cE:IsA'TextLabel'or cE:IsA'TextBox'or(cE:IsA
 'TextButton'and cE.Text~=''))and not cE.TextScaled then local cF=cE:
 FindFirstChild'PlaceLock'if not(cF and cF:IsA'UIScale')then cF=bu('UIScale',{
-Name='PlaceLock',Parent=cE,Scale=1})end cC[#cC+1]=cF end end local cD local 
-function applyLocks()local cE=cs.Scale if cE<0.05 then cE=0.05 end local cF=cu/
-cE for cG=1,#cC do local cH=cC[cG]if cH.Parent and math.abs(cH.Scale-cF)>0.0008
-then cH.Scale=cF end end end local function clearLocks()if cD then cD:
+Name='PlaceLock',Parent=cE,Scale=1})end cC[#cC+1]=cF end end local cD
+local function applyLocks()local cE=cs.Scale if cE<0.05 then cE=0.05 end local
+cF=cu/cE for cG=1,#cC do local cH=cC[cG]if cH.Parent and math.abs(cH.Scale-cF)>
+0.0008 then cH.Scale=cF end end end local function clearLocks()if cD then cD:
 Disconnect()cD=nil end for cE=1,#cC do local cF=cC[cE]if cF.Parent then cF:
 Destroy()end end end applyLocks()cD=cs:GetPropertyChangedSignal'Scale':Connect(
 applyLocks)cr:SetAttribute('NvFade',true)if _G._ae_frameFade then _G.
@@ -34611,7 +34638,7 @@ userInputService=bC},cr,cs)end(function()return a.ag(){tween=tween}end)();(
 function()return a.ah(){_aeL=a9,createInstance=bu,tween=tween,userInputService=
 bC}end)()local function makeFloatingPanel(cr,cs,ct,cu)return a.ai()({C=bF,
 _fixedPanels=ci,_aeFloatCloseRest=co,_aeL=a9,createInstance=bu,runService=bB,
-screen=cm,tween=tween,userInputService=bC},cr,cs,ct,cu)end local function 
+screen=cm,tween=tween,userInputService=bC},cr,cs,ct,cu)end local function
 makePanelTitleBar(cr,cs,ct)return a.aj()({C=bF,_aeFloatCloseRest=co,_aeL=a9,
 createInstance=bu,tween=tween},cr,cs,ct)end ce[1]=function(cr)return a.ak()({C=
 bF,_genv=bx,_aeL=a9,createInstance=bu,players=bA,sg=bW,tween=tween},cr)end if a9
@@ -34623,9 +34650,9 @@ noclipCache={},infJumpConn=nil,infJumpStateConn=nil,infJumpCharConn=nil,
 infJumpLandOnly=false,infJumpLastLand=0,FLYING=false,QEfly=true,iyflyspeed=1,
 vehicleflyspeed=1,flyKeyDown=nil,flyKeyUp=nil,_flyControl=nil,_flyMouseHeld=
 false,flyMouseDown=nil,flyMouseUp=nil}local cr=_G._aeMove do cr.noclipHold=cr.
-noclipHold or{}cr.noclipWas=cr.noclipWas or setmetatable({},{__mode='k'})local 
-function inChar(cs)local ct=bA.LocalPlayer.Character return ct~=nil and cs.
-Parent~=nil and cs:IsDescendantOf(ct)end local function giveBack(cs)if not cr.
+noclipHold or{}cr.noclipWas=cr.noclipWas or setmetatable({},{__mode='k'})
+local function inChar(cs)local ct=bA.LocalPlayer.Character return ct~=nil and cs
+.Parent~=nil and cs:IsDescendantOf(ct)end local function giveBack(cs)if not cr.
 noclipWas[cs]then return end cr.noclipWas[cs]=nil pcall(function()cs.CanCollide=
 true end)end function cr.noclipStep()if not cr.noclipOn then return end for cs,
 ct in cr.noclipCache do if ct.CanCollide and inChar(ct)then cr.noclipWas[ct]=
@@ -34637,10 +34664,10 @@ cr.noclipConn then cr.noclipConn=bB.Stepped:Connect(cr.noclipStep)end return end
 if cr.noclipConn then cr.noclipConn:Disconnect()cr.noclipConn=nil end cr.
 noclipRestore()end if cr.noclipConn then cr.noclipConn:Disconnect()cr.noclipConn
 =nil if cr.noclipOn then if next(cr.noclipHold)==nil then cr.noclipHold.user=
-true end cr.noclipConn=bB.Stepped:Connect(cr.noclipStep)end end local cs={}local 
-function rebuildNoclipCache(ct)for cu,cv in cs do cv:Disconnect()end table.
-clear(cs)cr.noclipCache={}table.clear(cr.noclipWas)if not ct then return end for
-cu,cv in ct:GetDescendants()do if cv:IsA'BasePart'then cr.noclipCache[#cr.
+true end cr.noclipConn=bB.Stepped:Connect(cr.noclipStep)end end local cs={}
+local function rebuildNoclipCache(ct)for cu,cv in cs do cv:Disconnect()end table
+.clear(cs)cr.noclipCache={}table.clear(cr.noclipWas)if not ct then return end
+for cu,cv in ct:GetDescendants()do if cv:IsA'BasePart'then cr.noclipCache[#cr.
 noclipCache+1]=cv end end cs[1]=ct.DescendantAdded:Connect(function(cu)if cu:IsA
 'BasePart'then cr.noclipCache[#cr.noclipCache+1]=cu end end)cs[2]=ct.
 DescendantRemoving:Connect(function(cu)if not cu:IsA'BasePart'then return end
@@ -34677,29 +34704,29 @@ annoyActive=false,loopWsConn=nil,loopWsCharConn=nil,loopWsVal=nil,loopJpConn=nil
 ,loopJpCharConn=nil,loopJpVal=nil,shaderBaseline={},shaderEnabled=false}local cv
 ={}a9.sitWalkOriginals=nil a9.spasmTrack=nil a9.spasmAnim=nil a9.walktoActive=
 false local cw=game:GetService'TeleportService'_G._ae_serverCtx=_G._ae_serverCtx
-or{}_G._ae_serverCtx.pid=game.PlaceId _G._ae_serverCtx.jid=game.JobId local 
-function stopOrbit()if cv[1]then cv[1]:Disconnect()cv[1]=nil end if cv[2]then cv
-[2]:Disconnect()cv[2]=nil end if cv[3]then cv[3]:Disconnect()cv[3]=nil end if cv
-[4]then cv[4]:Disconnect()cv[4]=nil end a9.orbitTarget=nil end cu.fbActive=false
-cu.fbTarget=nil cu.fbHead=nil cu.fbHeartConn=nil cu.FB_FOLLOW=-0.7 cu.FB_HEIGHT=
-0.8 cu.FB_SPEED=0.1 cu.FB_DIST=1.9 cu.fbDisableAnims=function(cx)if not cx then
-return end pcall(function()local cy=cx:FindFirstChild'Animate'if cy then cy.
-Disabled=true end end)pcall(function()local cy=cx:FindFirstChildOfClass
-'Humanoid'if cy then for cz,cA in cy:GetPlayingAnimationTracks()do cA:Stop()cA:
-Destroy()end cy.PlatformStand=true cy.AutoRotate=false cy:ChangeState(Enum.
-HumanoidStateType.Physics)end end)workspace.Gravity=0 end cu.fbEnableAnims=
-function(cx)if not cx then return end pcall(function()local cy=cx:FindFirstChild
-'Animate'if cy then cy.Disabled=false end end)pcall(function()local cy=cx:
-FindFirstChildOfClass'Humanoid'if cy then cy.PlatformStand=false cy.AutoRotate=
-true cy:ChangeState(Enum.HumanoidStateType.GettingUp)end end)workspace.Gravity=
-192.2 end cu.fbFindNearest=function()local cx,cy=math.huge for cz,cA in bA:
-GetPlayers()do if cA~=a9.lp and cA.Character and cA.Character:FindFirstChild
-'Head'then local cB=getRootPart(a9.lp.Character)if cB then local cC=(cB.Position
--cA.Character.Head.Position).Magnitude if cC<cx then cx=cC cy=cA end end end end
-if cy then cu.fbTarget=cy return cy.Character.Head end return nil end cu.fbEase=
-function(cx)return-(math.cos(math.pi*cx)-1)/2 end cu.fbStopAnims=function()if
-not a9.lp.Character then return end local cx=a9.lp.Character:
-FindFirstChildOfClass'Humanoid'if cx then for cy,cz in cx:
+or{}_G._ae_serverCtx.pid=game.PlaceId _G._ae_serverCtx.jid=game.JobId
+local function stopOrbit()if cv[1]then cv[1]:Disconnect()cv[1]=nil end if cv[2]
+then cv[2]:Disconnect()cv[2]=nil end if cv[3]then cv[3]:Disconnect()cv[3]=nil
+end if cv[4]then cv[4]:Disconnect()cv[4]=nil end a9.orbitTarget=nil end cu.
+fbActive=false cu.fbTarget=nil cu.fbHead=nil cu.fbHeartConn=nil cu.FB_FOLLOW=-
+0.7 cu.FB_HEIGHT=0.8 cu.FB_SPEED=0.1 cu.FB_DIST=1.9 cu.fbDisableAnims=function(
+cx)if not cx then return end pcall(function()local cy=cx:FindFirstChild'Animate'
+if cy then cy.Disabled=true end end)pcall(function()local cy=cx:
+FindFirstChildOfClass'Humanoid'if cy then for cz,cA in cy:
+GetPlayingAnimationTracks()do cA:Stop()cA:Destroy()end cy.PlatformStand=true cy.
+AutoRotate=false cy:ChangeState(Enum.HumanoidStateType.Physics)end end)workspace
+.Gravity=0 end cu.fbEnableAnims=function(cx)if not cx then return end pcall(
+function()local cy=cx:FindFirstChild'Animate'if cy then cy.Disabled=false end
+end)pcall(function()local cy=cx:FindFirstChildOfClass'Humanoid'if cy then cy.
+PlatformStand=false cy.AutoRotate=true cy:ChangeState(Enum.HumanoidStateType.
+GettingUp)end end)workspace.Gravity=192.2 end cu.fbFindNearest=function()local
+cx,cy=(math.huge)for cz,cA in bA:GetPlayers()do if cA~=a9.lp and cA.Character
+and cA.Character:FindFirstChild'Head'then local cB=getRootPart(a9.lp.Character)
+if cB then local cC=(cB.Position-cA.Character.Head.Position).Magnitude if cC<cx
+then cx=cC cy=cA end end end end if cy then cu.fbTarget=cy return cy.Character.
+Head end return nil end cu.fbEase=function(cx)return-(math.cos(math.pi*cx)-1)/2
+end cu.fbStopAnims=function()if not a9.lp.Character then return end local cx=a9.
+lp.Character:FindFirstChildOfClass'Humanoid'if cx then for cy,cz in cx:
 GetPlayingAnimationTracks()do cz:Stop()end cx.PlatformStand=true cx:ChangeState(
 Enum.HumanoidStateType.Physics)end end cu.fbLoop=function(cx)while cu.fbActive
 do if not cx or not cx:IsDescendantOf(workspace)then if cu.fbTarget and cu.
@@ -34720,7 +34747,7 @@ local cE=cx.CFrame*CFrame.new(0,cB,cu.FB_FOLLOW)*CFrame.Angles(0,math.rad(180),0
 RenderStepped:Wait()end end if not cu.bangActive then cu.fbEnableAnims(a9.lp.
 Character)end end cu.bangActive=false cu.bangTarget=nil cu.bangHeartConn=nil cu.
 BANG_FOLLOW=1.05 cu.BANG_HEIGHT=0.25 cu.BANG_SPEED=0.1 cu.BANG_DIST=1.9 cu.
-bangFindNearest=function()local cx,cy=math.huge for cz,cA in bA:GetPlayers()do
+bangFindNearest=function()local cx,cy=(math.huge)for cz,cA in bA:GetPlayers()do
 if cA~=a9.lp and cA.Character and getRootPart(cA.Character)then local cB=
 getRootPart(a9.lp.Character)if cB then local cC=(cB.Position-getRootPart(cA.
 Character).Position).Magnitude if cC<cx then cx=cC cy=cA end end end end if cy
@@ -34757,8 +34784,8 @@ workspace.Gravity=0 end local function enableAnims(cz)if not cz then return end
 pcall(function()local cA=cz:FindFirstChild'Animate'if cA then cA.Disabled=false
 end end)pcall(function()local cA=cz:FindFirstChildOfClass'Humanoid'if not cA
 then return end cA.PlatformStand=false cA.AutoRotate=true cA:ChangeState(Enum.
-HumanoidStateType.GettingUp)end)workspace.Gravity=192.2 end local function 
-findNearest()local cz,cA=math.huge for cB,cC in bA:GetPlayers()do if cC~=a9.lp
+HumanoidStateType.GettingUp)end)workspace.Gravity=192.2 end local function
+findNearest()local cz,cA=(math.huge)for cB,cC in bA:GetPlayers()do if cC~=a9.lp
 and cC.Character and cC.Character:FindFirstChild'Head'then local cD=getRootPart(
 a9.lp.Character)if cD then local cE=(cD.Position-cC.Character.Head.Position).
 Magnitude if cE<cz then cz=cE cA=cC end end end end if cA then cx.target=cA
@@ -34804,7 +34831,7 @@ then return end pcall(function()local cA=cz:FindFirstChild'Animate'if cA then cA
 .Disabled=false end end)pcall(function()local cA=cz:FindFirstChildOfClass
 'Humanoid'if not cA then return end cA.PlatformStand=false cA.AutoRotate=true cA
 :ChangeState(Enum.HumanoidStateType.GettingUp)end)pcall(function()workspace.
-Gravity=192.2 end)end local function findNearest()local cz,cA=math.huge pcall(
+Gravity=192.2 end)end local function findNearest()local cz,cA=(math.huge)pcall(
 function()for cB,cC in bA:GetPlayers()do if cC~=a9.lp and cC.Character and
 getRootPart(cC.Character)then local cD=getRootPart(a9.lp.Character)if cD then
 local cE=(cD.Position-getRootPart(cC.Character).Position).Magnitude if cE<cz
@@ -35029,7 +35056,7 @@ _aeBindPanelEnable('fakelag','_fakelagPanel','_initFakelagPanel',
 _aeL=a9,createInstance=bu,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
 makePanelTitleBar,players=bA,runService=bB,screen=cm}end _G._initRadarPanel=
 _initRadarPanel if _G._aeBindPanelEnable then _G._aeBindPanelEnable('radar',
-'_radarPanel','_initRadarPanel','_aeRadarSetEnable')end local function 
+'_radarPanel','_initRadarPanel','_aeRadarSetEnable')end local function
 _initSpotifyPanel()return a.aZ(){C=bF,_cs=cu,_aeL=a9,createInstance=bu,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar}end _G.
 _initSpotifyPanel=_initSpotifyPanel _G._ae_openSpotify=function()local cy=_G.
@@ -35136,7 +35163,7 @@ a9.currentThemeName)_G._aeAfterBoot(function()local cy='discord.gg/projectreal'
 if type(a9.xnotify)~='function'then return end task.wait(_G._aeBoot.firstRun and
 5.5 or 9.5)a9.xnotify('Join the Discord','Click to copy '..cy,{persistKey=
 'discord_invite',onClick=function()local cz=setclipboard or toclipboard if cz
-then pcall(cz,cy)end end,clickedText='Copied to clipboard!'})end)local function 
+then pcall(cz,cy)end end,clickedText='Copied to clipboard!'})end)local function
 runIntro(cy)return a.bt()({C=bF,_isMobile=bE,_aeL=a9,_ae_version=bK,
 createInstance=bu,players=bA,saveSettings=bN,sg=bW,tween=tween,userInputService=
 bC},cy)end _G._ae_replayIntro=function()if _G._ae_introOpen then return end task
